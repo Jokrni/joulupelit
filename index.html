@@ -23,7 +23,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .lv .stars{margin:0;gap:1px;flex:none}.lv .stars svg{width:19px}
 .lv span small{display:block;font-size:14px;line-height:1.2;opacity:.75}
 .relics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:12px}.relics button{padding:4px 2px 6px;background:#e8ebfa;color:#1d1f5c;font-size:13px;line-height:1.15}
-.relics canvas{position:static;display:block;width:52px;height:52px;margin:0 auto 2px}
+.relics.art button{background:#dcd7f5}.relics canvas{position:static;display:block;width:52px;height:52px;margin:0 auto 2px}
 .feats{display:grid;gap:6px;max-height:46vh;overflow-y:auto;touch-action:pan-y;margin:8px 0 12px;text-align:left}
 .feats>div{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:14px;background:#eef0fa}.feats>.ok{background:#fff1c4}.feats>.secret{background:#dcd7f5}.feats canvas{position:static;flex:none;width:52px;height:52px}
 .feats>div>div{flex:1}.feats b,.feats span,.feats i,.feats u{display:block}.feats b{font-weight:800;line-height:1.2}.feats span{font-size:14px;line-height:1.25}.feats small{font-size:13px}
@@ -87,6 +87,13 @@ const RELICS=[
   ['hylje','Uninen kuutti','Puinen kuutti, joka näyttää nukkuvan.'],['posti','Pulloposti','Viesti kuuluu: hyvää joulua, kuka ikinä oletkin!'],['ankkuri','Vanha ankkuri','Laivasta, joka vei joulukuusia saaristoon.'],
   ['pipari','Piparkakku-ukko','Hymyilee, vaikka jalasta on haukattu pala.'],['kello','Joulukello','Soi vain silloin, kun joku on ollut kiltti.'],['himmeli','Himmeli','Oljista solmittu, vuosisatoja vanhaan tapaan.']
 ].map(([id,name,text])=>({id,name,text}));
+// Salaiset artefaktit: ilmestyvät satunnaisesti mihin tahansa lentoon ja joskus valikkoonkin
+const ARTS=[
+  ['sampo','Sammon siru','Jauhaa yhä hiljaa suolaa, jos oikein kuuntelee.'],['kantele','Hauenleukakantele','Soi itsestään täydenkuun aikaan.'],['avain','Korvatunturin avain','Mihin oveen? Sitä pukki ei suostu kertomaan.'],
+  ['kartta','Pukin salainen kartta','Rasti on piirretty glögitahran päälle.'],['muna','Lohikäärmeen muna','Lämmin. Ja liikahtiko se juuri?'],['kompassi','Väärä kompassi','Näyttää aina kohti lähintä joulutorttua.'],
+  ['tiima','Pysähtynyt tiimalasi','Selittää, miten pukki ehtii joka taloon.'],['ufo','Eksynyt avaruusolio','Luuli revontulia diskovaloiksi.'],['ankka','Kumiankka','Kukaan ei tiedä, miten se tänne päätyi.']
+].map(([id,name,text])=>({id,name,text}));
+const ART_CHANCE=.022, ART_MENU=.15;                 // todennäköisyys jokaista estettä ja jokaista valikon avausta kohti
 const RELIC_AT=[12,28,43], RELIC_Y=[400,85,400];     // milloin (s) ja millä korkeudella esineet tulevat
 
 // ---- Saavutukset: get kertoo edistymisen, goal rajan. id tallentuu puhelimeen, joten älä muuta sitä ----
@@ -117,17 +124,19 @@ const ACH=[
   {id:'tyhja',secret:true,name:'Tyhjin käsin',text:'Pääsit maaliin korkeintaan viiden pisteen kanssa.',hint:'Entä jos ei haluakaan mitään lahjaksi?',goal:1,get:()=>st.empty,pic:()=>{box('#c98a4b',-18,-6,36,24,3);poly('#a5703a',-18,-6,18,-6,26,-16,-26,-16);oval('#5a3420',0,-9,17,4)}},
   {id:'yo',secret:true,name:'Yökyöpeli',text:'Lensit keskiyön ja aamuneljän välillä.',hint:'Joulupukkikin tekee töitä, kun muut nukkuvat.',goal:1,get:()=>st.night,pic:()=>{oval('#7a4b2a',0,3,18,20);poly('#7a4b2a',-17,-4,-16,-22,0,-13,16,-22,17,-4);for(const x of[-8,8]){oval('#fff',x,-4,8);oval('#1d1f3c',x,-4,4)}poly('#ff9a2f',-4,2,4,2,0,10)}},
   {id:'aatto',secret:true,name:'Hyvää joulua!',text:'Lensit jouluaattona.',hint:'Yksi päivä vuodessa on Napille ylitse muiden.',goal:1,get:()=>st.eve,pic:()=>{spruce(0,22,42);star('#ffd23f',0,-21,9,4)}},
-  {id:'kolari',secret:true,name:'Lyhyet pikkujoulut',text:'Menetit kaikki elämäsi alle kymmenessä sekunnissa.',hint:'Kaikki matkat eivät ole pitkiä.',goal:1,get:()=>st.crash,pic:()=>{star('#d9203a',0,0,25,12,9);star('#ffd23f',0,0,14,7,9)}}
+  {id:'kolari',secret:true,name:'Lyhyet pikkujoulut',text:'Menetit kaikki elämäsi alle kymmenessä sekunnissa.',hint:'Kaikki matkat eivät ole pitkiä.',goal:1,get:()=>st.crash,pic:()=>{star('#d9203a',0,0,25,12,9);star('#ffd23f',0,0,14,7,9)}},
+  {id:'muinais',secret:true,name:'Muinaistutkija',text:'Löysit salaisen artefaktin.',hint:'Maailmassa on asioita, joita kukaan ei ole piirtänyt karttaan.',goal:1,get:()=>arts.length,pic:()=>DRAW.sampo()}
 ];
 
 const $=i=>document.getElementById(i), cv=$('c');
 let g=cv.getContext('2d');
 const H=640, GROUND=585, T=Math.PI*2, calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let W=360, hold=false, running=false, last=0, ac, muted=false, best=0, stars=[], found=[], got=[], S;
+let W=360, hold=false, running=false, last=0, ac, muted=false, best=0, stars=[], found=[], arts=[], menuArt=null, got=[], S;
 const st={gifts:0,smash:0,falls:0,clean:0,close:0,longest:0,combo:0,chain:0,slide:0,gold:0,power:0,clouds:0,time:0,nose:0,quiet:0,empty:0,night:0,eve:0,crash:0,flights:0,finishes:0,hits:0,dist:0,stars:0,magnets:0};
 let rec=[];                                           // paras pistemäärä kentittäin   // tilastot saavutuksia varten
 try{best=+localStorage.getItem('porolento-best')||0;stars=JSON.parse(localStorage.getItem('porolento-tarina'))||[]}catch{}
 try{found=(JSON.parse(localStorage.getItem('porolento-kokoelma'))||[]).filter(k=>RELICS.some(r=>r.id===k))}catch{}
+try{arts=(JSON.parse(localStorage.getItem('porolento-artefaktit'))||[]).filter(k=>ARTS.some(a=>a.id===k))}catch{}
 try{const d=JSON.parse(localStorage.getItem('porolento-saavutukset'))||{};got=(d.got||[]).filter(k=>ACH.some(a=>a.id===k));for(const k in st)st[k]=+d.st?.[k]||0;rec=Array.isArray(d.rec)?d.rec.map(Number):[]}catch{}
 const keepSt=()=>{try{localStorage.setItem('porolento-saavutukset',JSON.stringify({got,st,rec}))}catch{}};
 const fresh=(lv=-1)=>({lv,fin:0,y:250,vy:0,x:0,t:0,score:0,lives:LIVES,safe:0,next:500,obs:[],gifts:[],bits:[],items:[],notes:[],nextItem:6,relic:0,chain:0,star:0,magnet:0,over:false});
@@ -234,6 +243,8 @@ function spawn(){
   if(S.lv>=0&&S.t>RELIC_AT[S.relic]){                // keräilyesine, jos sitä ei ole vielä löydetty
     const i=S.relic++, k=RELICS[S.lv*3+i].id;
     if(!found.includes(k)){S.items.push({k,relic:true,x:x+165,y:RELIC_Y[i]});placed=true}}
+  if(!placed&&Math.random()<ART_CHANCE){const k=missingArt();
+    if(k){const y=rnd(110,390);S.items.push({k,art:true,x:x+rnd(140,190),y,y0:y});placed=true}}
   if(!placed&&S.t>S.nextItem){                                // erikoispaketti kuusten väliin
     const r=Math.random(), k=r<(S.lives<LIVES?.45:.15)?'gold':r<.72?'star':'magnet';
     S.items.push({k,x:x+165,y:rnd(150,380)});S.nextItem=S.t+ITEM_EVERY+rnd(0,4)}
@@ -241,8 +252,13 @@ function spawn(){
 }
 const burst=(x,y,n=7)=>{for(let i=0;i<n;i++)S.bits.push({x,y,a:rnd(0,T),t:S.t})};
 const note=(s,x,y)=>S.notes.push({s,x,y,t:S.t});
+const missingArt=()=>{const m=ARTS.filter(a=>!arts.includes(a.id)&&!S.items.some(i=>i.k===a.id));return m.length?m[Math.random()*m.length|0].id:null};
+function takeArt(k){if(!arts.includes(k))arts.push(k);try{localStorage.setItem('porolento-artefaktit',JSON.stringify(arts))}catch{}
+  [523,622,740,880,1047,1245].forEach((f,n)=>setTimeout(()=>beep(f,f*1.03,.35),n*80));
+  if(arts.length===ARTS.length)toast('Kaikki artefaktit! Nappi juoksee nyt revontulten päällä.')}
 function take(i){                                    // mitä erikoispaketti tekee
   burst(i.x,i.y,16);if(i.k==='gold')st.gold++;if(i.k==='star'||i.k==='magnet'){st.power++;st[i.k+'s']++}
+  if(i.art){takeArt(i.k);note(ARTS.find(a=>a.id===i.k).name+'!',i.x,i.y);return}
   if(i.relic){if(!found.includes(i.k))found.push(i.k);try{localStorage.setItem('porolento-kokoelma',JSON.stringify(found))}catch{}
     note(RELICS.find(r=>r.id===i.k).name+'!',i.x,i.y);[784,988,1175,1568].forEach((f,n)=>setTimeout(()=>beep(f,f*1.01,.22),n*90));return}
   beep(500,1600,.35);
@@ -291,6 +307,7 @@ function step(dt){
     if(S.over)return}
   if(S.t<S.magnet)for(const p of S.gifts){const a=X-p.x,b=S.y-p.y,d=Math.hypot(a,b);
     if(d<240&&d>1){const m=Math.min(d,650*dt);p.x+=a/d*m;p.y+=b/d*m}}
+  for(const i of S.items)if(i.art)i.y=i.y0+Math.sin(S.t*1.7+i.x)*45;      // artefaktit harhailevat
   S.items=S.items.filter(i=>{if(Math.hypot(i.x-X,i.y-S.y)<52){take(i);return false}return i.x>S.x-60});
   S.notes=S.notes.filter(n=>S.t-n.t<1.5);
   S.gifts=S.gifts.filter(p=>{if(Math.hypot(p.x-X,p.y-S.y)<44){S.score++;st.gifts++;st.chain=Math.max(st.chain,++S.chain);hud();beep(620,1100); burst(p.x,p.y);return false}if(p.x>S.x-60)return true;S.chain=0;return false});
@@ -349,7 +366,16 @@ const DRAW={                                         // jokainen esine piirretä
   ankkuri(){for(const[c,w]of[['#1c2f55',9],['#b9cbe6',5]]){ring(c,w-1,0,-18,5);line(c,w,0,-12,0,20);line(c,w,-11,-5,11,-5);ring(c,w,0,2,19,19,.25,Math.PI-.25);line(c,w,-23,11,-18,6,-13,11);line(c,w,23,11,18,6,13,11)}},
   pipari(){for(const[c,w]of[['#8a4a1f',15],['#c47a3a',11]]){line(c,w,-16,-1,16,-1);line(c,w,-9,18,0,4,9,18);oval(c,0,-14,w*.8+1)}line('#fff',2.500,-19,-4,-19,2);line('#fff',2.500,19,-4,19,2);oval('#1d1f3c',-3.500,-16,1.500);oval('#1d1f3c',3.500,-16,1.500);ring('#fff',2,0,-13,4,3.500,.3,Math.PI-.3);oval('#e8283f',0,-1,2);oval('#e8283f',0,6,2)},
   kello(){oval('#a8690f',0,17,6);g.fillStyle='#ffc53d';g.beginPath();g.moveTo(-20,14);g.quadraticCurveTo(-13,6,-13,-6);g.arc(0,-6,13,Math.PI,0);g.quadraticCurveTo(13,6,20,14);g.closePath();g.fill();line('#e39a1b',4,-19,14,19,14);line('#fff3b8',3,-8,-7,-8,2);poly('#d9203a',0,-19,-15,-27,-14,-12);poly('#d9203a',0,-19,15,-27,14,-12);oval('#a81430',0,-19,4)},
-  himmeli(){const c='#8a6414',d='#ffe08a';for(const[k,w]of[[c,5.500],[d,2.800]]){line(k,w,0,-26,0,-20);line(k,w,0,-20,-16,-2,0,16,16,-2,0,-20);line(k,w,-16,-2,-3,3,16,-2);line(k,w,0,-20,-3,3,0,16);for(const x of[-16,16])line(k,w,x,-2,x-5,8,x,17,x+5,8,x,-2);line(k,w,0,16,-4,21,0,26,4,21,0,16)}}
+  himmeli(){const c='#8a6414',d='#ffe08a';for(const[k,w]of[[c,5.500],[d,2.800]]){line(k,w,0,-26,0,-20);line(k,w,0,-20,-16,-2,0,16,16,-2,0,-20);line(k,w,-16,-2,-3,3,16,-2);line(k,w,0,-20,-3,3,0,16);for(const x of[-16,16])line(k,w,x,-2,x-5,8,x,17,x+5,8,x,-2);line(k,w,0,16,-4,21,0,26,4,21,0,16)}},
+  sampo(){poly('#8d97c9',-20,8,-14,-14,2,-24,18,-10,20,12,4,22);poly('#c3cbf0',-20,8,-14,-14,2,-24,-2,-2);poly('#6a74ab',4,22,-2,-2,20,12);for(let i=0;i<6;i++){const a=i*T/6;line('#ffd23f',3,-1+Math.cos(a)*5,-1+Math.sin(a)*5,-1+Math.cos(a)*11,-1+Math.sin(a)*11)}oval('#ffd23f',-1,-1,5)},
+  kantele(){poly('#a86a35',-25,10,-14,-12,22,-19,25,-4,4,12,-8,18);poly('#e0b27a',-21,8,-12,-9,20,-16,21,-6,2,9,-8,14);for(let i=0;i<4;i++)line('#fff',1.500,-13+i*5,-5+i*5,17+i,-14+i*3);for(let i=0;i<6;i++)poly('#fff',-10+i*6,-12-i*1.200,-7+i*6,-20-i*1.200,-4+i*6,-13-i*1.200)},
+  avain(){g.save();g.rotate(.75);ring('#ffcf3a',6,-13,0,9);line('#ffcf3a',6,-4,0,24,0);line('#ffcf3a',5,14,0,14,9);line('#ffcf3a',5,22,0,22,9);oval('#e8283f',-13,0,4);g.restore()},
+  kartta(){poly('#f3dca6',-24,-14,-8,-19,8,-14,24,-19,24,14,8,19,-8,14,-24,19);poly('#dcbd7d',-8,-19,8,-14,8,19,-8,14);for(let i=0;i<4;i++)line('#7a4b2a',3,-18+i*7,10-i*4,-15+i*7,8-i*4);line('#d9203a',4,11,-11,19,-3);line('#d9203a',4,19,-11,11,-3)},
+  muna(){oval('#2f9d7c',0,3,17,22);oval('#4fc79f',-3,1,12,17);for(const[x,y]of[[-6,-8],[5,-3],[-8,6],[3,12],[8,8]])ring('#1f7259',2.500,x,y,4,3,0,Math.PI);line('#fff3b8',2.500,-2,-17,2,-12,-2,-8,4,-4)},
+  kompassi(){oval('#c9862a',0,2,23);oval('#fff6dc',0,2,18);ring('#c9862a',4,0,-23,4);g.save();g.translate(0,2);g.rotate(.9);poly('#d9203a',-5,0,0,-16,5,0);poly('#2c3260',-5,0,0,16,5,0);g.restore();oval('#ffcf3a',0,2,3)},
+  tiima(){poly('#d8f3ff',-14,-19,14,-19,2,0,14,19,-14,19,-2,0);poly('#ffcf3a',-9,-11,9,-11,1,0,-1,0);poly('#ffcf3a',-11,18,0,9,11,18);box('#a86a35',-18,-25,36,7,3);box('#a86a35',-18,18,36,7,3)},
+  ufo(){oval('#bdf5ff',0,-7,14,14);oval('#6fdc6a',0,-6,8,9);oval('#1d1f3c',-3,-7,2.500,3.500);oval('#1d1f3c',4,-7,2.500,3.500);oval('#8a93c4',0,6,26,9);oval('#c3cbf0',0,3,26,7);for(const x of[-16,0,16])oval('#ffe45c',x,5,3);poly('#ffe45c66',-10,14,10,14,16,26,-16,26)},
+  ankka(){oval('#ffcf3a',2,10,21,13);poly('#ffcf3a',14,4,26,-4,22,12);oval('#ffdf6a',-7,-9,13);oval('#e8a417',5,10,10,6,-.2);poly('#ff8a2f',-17,-10,-28,-6,-17,-2);oval('#1d1f3c',-11,-12,2.500)}
 };
 const allGot=secret=>ACH.every(a=>!a.secret!==!secret||got.includes(a.id));   // onko koko ryhmä kerätty?
 const heart=c=>{g.fillStyle=c;g.beginPath();g.moveTo(0,20);g.bezierCurveTo(-38,-6,-18,-32,0,-13);g.bezierCurveTo(18,-32,38,-6,0,20);g.fill()};
@@ -358,9 +384,13 @@ function medals(){const keep=g;for(const c of document.querySelectorAll('canvas[
     oval(ok?'#d8941a':'#aab0d4',0,0,35);oval(ok?'#ffcf3a':'#c9cde6',0,0,32);oval(ok?'#fff6d8':'#e3e6f5',0,0,26);
     g.scale(.72,.72);if(ok)a.pic();else{box('#9aa1c9',-12,-3,24,20,4);ring('#9aa1c9',5,0,-4,8,10,Math.PI,T)}}g=keep}
 function icons(){                                    // piirtää esineet valikon pieniin ruutuihin, puuttuvat varjoina
-  const keep=g;for(const c of document.querySelectorAll('canvas[data-r]')){c.width=c.height=144;g=c.getContext('2d');g.setTransform(2.500,0,0,2.500,72,72);DRAW[c.dataset.r]();
+  const keep=g;for(const c of document.querySelectorAll('canvas[data-r]')){c.width=c.height=144;g=c.getContext('2d');g.setTransform(2.500,0,0,2.500,72,72);
+    if(ARTS.some(a=>a.id===c.dataset.r)){if(arts.includes(c.dataset.r))DRAW[c.dataset.r]();else{g.fillStyle='#9a8bd0';g.font='800 40px Grandstander,sans-serif';g.textAlign='center';g.fillText('?',0,14)}continue}
+    DRAW[c.dataset.r]();
     if(!found.includes(c.dataset.r)){g.globalCompositeOperation='source-in';g.fillStyle='#b9bedd';g.fillRect(-40,-40,80,80)}}g=keep}
 function item(i){const x=i.x-S.x,y=i.y+(calm?0:Math.sin(S.t*3)*6);
+  if(i.art){for(const[c,a,b]of[['#c78bff70',62,30],['#7dffd070',52,28]])star(c,x,y,a,b,9,(calm?0:S.t)*(a>60?1:-1.4));oval('#2a1a5e',x,y,36);oval('#4a2f94',x,y,32);
+    g.save();g.translate(x,y);DRAW[i.k]();g.restore();return}
   if(i.relic){star('#ffe08a66',x,y,58,34,12,calm?0:S.t*.8);oval('#fff8e0',x,y,35);g.save();g.translate(x,y);DRAW[i.k]();g.restore();return}
   star('#ffffff38',x,y,46,30,10,calm?0:S.t*.6);
   if(i.k==='gold'){g.fillStyle='#ffd23f';g.fillRect(x-19,y-14,38,32);g.fillStyle='#e8a417';g.fillRect(x+6,y-14,13,32);
@@ -374,6 +404,8 @@ function team(x,y){
   if(S.t<S.star){const c=['#ff5c6c','#ffc53d','#7dffd0','#6fb7ff'];     // tähtilennon vana
     c.forEach((k,i)=>{const p=[];for(let a=0;a<=8;a++)p.push(x-60-a*22,y-15+i*9+(calm?0:Math.sin(S.t*12+a)*4));line(k,9,...p)});
     star('#ffe45c66',x+5,y-6,86,62,12,calm?0:S.t*2)}
+  if(arts.length===ARTS.length&&S.t>=S.star)['#7dffd0a0','#62ffc870','#c78bffa0'].forEach((k,i)=>{const p=[];   // kaikki artefaktit: revontulivana
+    for(let a=0;a<=10;a++)p.push(x+48-a*18,y+34+i*8+(calm?0:Math.sin(S.t*5+a*.7+i)*5));line(k,8,...p)});
   if(S.t<S.magnet){g.strokeStyle='#ffffff70';g.lineWidth=3;for(let i=0;i<2;i++){const q=1-(S.t*1.2+i/2)%1;g.beginPath();g.arc(x,y,50+q*110,0,T);g.stroke()}}
   if(running&&S.t>S.star&&S.t<S.safe&&(calm||Math.sin(S.t*28)>0))g.globalAlpha=.4;
   g.save();g.translate(x,y);g.rotate(Math.max(-.3,Math.min(.3,S.vy/1100)));
@@ -418,6 +450,7 @@ function draw(){
   for(const b of S.bits){const a=S.t-b.t;oval('#ffe08a',b.x-S.x+Math.cos(b.a)*a*110,b.y+Math.sin(b.a)*a*110,4*(1-a*2)+.1)}
   oval('#a9b4e6',px()-25,GROUND+12,Math.max(18,70-(GROUND-S.y)*.1),5);
   team(px(),S.y);
+  if(menuArt)item(menuArt);
   g.font='800 26px Grandstander,sans-serif';g.textAlign='center';g.lineJoin='round';
   for(const n of S.notes){const x=Math.max(80,Math.min(W-80,n.x-S.x)),y=n.y-30-(S.t-n.t)*50;g.strokeStyle='#1d1f5c';g.lineWidth=6;g.strokeText(n.s,x,y);g.fillStyle='#fff';g.fillText(n.s,x,y)}
   for(const[id,end,len]of[['fs',S.star,STAR_TIME],['fm',S.magnet,MAGNET_TIME]]){const p=Math.max(0,end-S.t)/len;$(id).hidden=!p;$(id).style.setProperty('--p',p*100+'%')}
@@ -436,7 +469,8 @@ function panel(title,text,btns,extra=''){$('ti').textContent=title;$('tx').textC
   $('btns').className='';$('panel').hidden=false;$('panel').scrollTop=0;$('pause').hidden=true}
 const relicsOf=lv=>RELICS.slice(lv*3,lv*3+3), have=lv=>relicsOf(lv).filter(r=>found.includes(r.id)).length;
 const relicGrid=list=>`<div class="relics">${list.map(r=>{const h=found.includes(r.id);return`<button data-k="${r.id}"><canvas data-r="${r.id}"></canvas><span>${h?r.name:'Ei löydetty'}</span></button>`}).join('')}</div>`;
-function showRelics(){icons();$('ex').querySelector('.relics').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;
+function showRelics(){icons();for(const q of $('ex').querySelectorAll('.relics'))q.onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;
+  const art=ARTS.find(a=>a.id===b.dataset.k);if(art){$('tx').textContent=arts.includes(art.id)?`${art.name}: ${art.text}`:'Artefaktit ilmestyvät milloin ja missä sattuu. Pidä silmät auki!';return}
   const i=RELICS.findIndex(r=>r.id===b.dataset.k),r=RELICS[i];$('tx').textContent=found.includes(r.id)?`${r.name}: ${r.text}`:`Tämä on piilossa kentässä ${(i/3|0)+1}.`}}
 const num=(v,d=0)=>v.toLocaleString('fi-FI',{maximumFractionDigits:d});
 const km=()=>st.dist<1000?num(st.dist)+' m':num(st.dist/1000,1)+' km';
@@ -455,16 +489,17 @@ function feats(){idle(-1);
     `<div class="feats" tabindex="0" role="group" aria-label="Saavutukset">${ACH.map(a=>{const ok=got.includes(a.id),v=ok?a.goal:Math.min(a.goal,Math.floor(a.get()));
       const hide=a.secret&&!ok;return`<div class="${ok?'ok':hide?'secret':''}"><canvas data-a="${a.id}"></canvas><div><b>${hide?'Salainen':a.name}</b><span>${hide?a.hint:a.text}</span>${ok||hide||a.goal<2?'':`<i><u style="width:${v/a.goal*100}%"></u></i><small>${v}/${a.goal}${a.unit||''}</small>`}</div></div>`}).join('')}</div>`);medals()}
 function album(){idle(-1);const all=found.length===RELICS.length;
-  panel('Kokoelma',all?'Kaikki löytyi! Napin reki on nyt kultainen.':'Etsi kaikki 15 esinettä tarinan kentistä, niin saat kultaisen reen. Napauta esinettä.',[['Valikko',menu]],relicGrid(RELICS));showRelics()}
-const idle=lv=>{S=fresh(lv);S.over=true;hud();draw()};
-function menu(){idle(-1);const n=stars.reduce((a,b)=>a+(b||0),0);
+  panel('Kokoelma',all?'Kaikki löytyi! Napin reki on nyt kultainen.':'Etsi kaikki 15 esinettä tarinan kentistä, niin saat kultaisen reen. Napauta esinettä.',[['Valikko',menu]],
+    `<div class="stat" tabindex="0" role="group" aria-label="Kokoelma">${relicGrid(RELICS)}<h2>Salaiset artefaktit ${arts.length}/${ARTS.length}</h2><div class="relics art">${ARTS.map(a=>{const h=arts.includes(a.id);return`<button data-k="${a.id}"><canvas data-r="${a.id}"></canvas><span>${h?a.name.replace('leukak','leuka&shy;k'):'Tuntematon'}</span></button>`}).join('')}</div></div>`);showRelics()}
+const idle=lv=>{menuArt=null;S=fresh(lv);S.over=true;hud();draw()};
+function menu(){idle(-1);const mk=Math.random()<ART_MENU&&missingArt();if(mk){menuArt={k:mk,art:true,x:rnd(50,W-50),y:rnd(105,170)};draw()}const n=stars.reduce((a,b)=>a+(b||0),0);
   panel('Porolento','Pidä sormea näytöllä, niin poro nousee. Päästä irti, niin se laskeutuu. Kerää paketit ja väistä esteet.',
     [[n?`Tarina (${n}/${LEVELS.length*3} tähteä)`:'Tarina',levels],['Loputon lento'+(best?` (ennätys ${best})`:''),()=>play(-1)],[`Kokoelma\n${found.length}/${RELICS.length}`,album],[`Saavutukset\n${got.length}/${ACH.length}`,feats],[`Tilastot\n${km()}`,stats]]);$('btns').className='main'}
 function levels(){idle(Math.min(stars.length,LEVELS.length-1));
   panel('Tarina','',[['Valikko',menu]],LEVELS.map((l,i)=>`<button class="lv" data-i="${i}" ${i>stars.length?'disabled':''}><span>${i+1}. ${l.name}${i>stars.length?'':`<small>Esineitä ${have(i)}/3</small>`}</span>${i>stars.length?'<small>Lukossa</small>':starRow(stars[i]||0)}</button>`).join(''));
   $('ex').onclick=e=>{const b=e.target.closest('.lv');if(b)intro(+b.dataset.i)}}
 function intro(i){idle(i);panel(LEVELS[i].name,LEVELS[i].text+` Kerää ${LEVELS[i].goal} pakettia, niin saat tähden.`,[['Lähde lentoon',()=>play(i)],['Kentät',levels]])}
-function play(lv){st.flights++;S=fresh(lv);song=pos=0;resume()}
+function play(lv){menuArt=null;st.flights++;S=fresh(lv);song=pos=0;resume()}
 function resume(){if(running)return;
   try{ac??=new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch{}
   $('panel').hidden=true;$('pause').hidden=false;document.activeElement?.blur();hud();running=true;hold=false;last=performance.now();requestAnimationFrame(loop)}
@@ -474,7 +509,11 @@ $('pause').onclick=pause;
 $('mute').onclick=()=>{muted=!muted;if(out)out.gain.value=muted?0:1;$('mute').classList.toggle('off',muted);$('mute').setAttribute('aria-label',muted?'Ääni päälle':'Ääni pois');$('mute').blur()};
 addEventListener('pointerdown',e=>{if(running&&!e.target.closest('button'))hold=true});
 cv.addEventListener('pointerdown',e=>{               // Napin nenä valikossa ja tauolla
-  if(running)return;const k=H/innerHeight;if(Math.hypot(e.clientX*k-px()-56,e.clientY*k-S.y+25)>30)return;
+  if(running)return;const k=H/innerHeight;
+  if(menuArt&&Math.hypot(e.clientX*k-menuArt.x,e.clientY*k-menuArt.y)<48){const a=menuArt.k;menuArt=null;
+    try{ac??=new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch{}
+    takeArt(a);toast(`Löysit artefaktin: ${ARTS.find(q=>q.id===a).name}`);check();draw();return}
+  if(Math.hypot(e.clientX*k-px()-56,e.clientY*k-S.y+25)>30)return;
   try{ac??=new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch{}
   st.nose++;beep(330,180,.25);check();keepSt()});
 for(const e of['pointerup','pointercancel','blur'])addEventListener(e,()=>hold=false);
