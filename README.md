@@ -1,5 +1,11 @@
-# Porolento
+# Joulupelit
 
-Yhdellä sormella pelattava joulupeli selaimeen. Pidä sormea näytöllä (tai välilyöntiä pohjassa), niin poro nousee. Kerää paketit, väistä kuuset ja pilvet.
+Selaimessa pelattavia joulupelejä puhelimelle.
 
-Koko peli on tiedostossa `index.html`: avaa se selaimessa. Säädöt, kuten vauhti ja elämien määrä, ovat koodin alussa.
+- `index.html`: pelivalikko, joka avaa pelit kehykseen
+- `porolento.html`: Porolento, lentopeli yhdellä sormella
+- `paja.html`: Pukin paja, liukuhihnapeli
+- `porolento.jpg`, `paja.jpg`: valikon kuvat
+
+Pelien säädöt ovat kunkin tiedoston alussa. Edistyminen tallentuu selaimen localStorageen.
+Valikko kannattaa avata paikallisen palvelimen kautta: `python3 -m http.server`.
