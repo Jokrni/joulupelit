@@ -602,7 +602,7 @@ function stats(){idle(-1);
     ${rows('Erikoispaketit',[['Tähtiä',num(st.stars)],['Magneetteja',num(st.magnets)],['Kultaisia paketteja',num(st.gold)],['Esteitä halki tähtilennossa',num(st.smash)]])}
     </div>`)}
 function backroom(msg){idle(-1);const n=gear.own.length;
-  panel('Takahuone',msg||(n===GEAR.length?'Kaikki varusteet on koottu. Pukki ei saa tietää!':'Hys! Pukki ei tiedä tästä huoneesta. Kerää lennoilta oransseja varaosia, niin kokoan niistä varusteita.'),[['Reen paja',()=>garage()],['Valikko',menu]],`<div class="feats shop" tabindex="0" role="group" aria-label="Varusteet">${GEAR.map(q=>{const o=gear.own.includes(q.id),u=has(q.id),c=gear.parts[q.id]||0;
+  panel('Takahuone',msg||(n===GEAR.length?'Kaikki varusteet on koottu. Hys, ei sanaakaan Muorille!':'Hys, Muori ei tiedä tästä huoneesta! Kerää lennoilta oransseja varaosia, niin kokoan niistä varusteita.'),[['Reen paja',()=>garage()],['Valikko',menu]],`<div class="feats shop" tabindex="0" role="group" aria-label="Varusteet">${GEAR.map(q=>{const o=gear.own.includes(q.id),u=has(q.id),c=gear.parts[q.id]||0;
     return`<div><canvas data-g="${q.id}"></canvas><div><b>${q.name}</b><span>${q.text}</span>${o?'':`<i><u style="width:${c/q.parts*100}%"></u></i><small>Varaosia ${c}/${q.parts}</small>`}</div>${o?`<button data-use="${q.id}" aria-pressed="${u}" class="${u?'on':''}">${u?'Käytössä':'Pois'}</button>`:''}</div>`}).join('')}</div>`);
   $('panel').className='dark';
   const keep=g;for(const c of $('ex').querySelectorAll('canvas[data-g]')){c.width=c.height=144;g=c.getContext('2d');g.setTransform(2.500,0,0,2.500,72,72);if(!gear.own.includes(c.dataset.g))g.globalAlpha=.45;GEAR.find(q=>q.id===c.dataset.g).pic()}g=keep;
