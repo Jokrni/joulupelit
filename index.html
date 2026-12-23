@@ -2,7 +2,7 @@
 <html lang="fi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Porolento</title>
-<meta name="claude:search" content="A one-touch flying game in Finnish with a five-level story mode and an endless mode. Hold the screen to make a reindeer and sleigh rise, release to glide down, collect presents and dodge spruces and snow clouds. A star gives invincibility, a magnet pulls presents in and a golden present gives an extra life. Music-box Christmas carols play. Illustrated winter scenes: fells, northern lights, a blizzard, icebergs and a village. Similar to Flappy Bird or a helicopter game.">
+<meta name="claude:search" content="A one-touch flying game in Finnish with a five-level story mode and an endless mode. Hold the screen to make a reindeer and sleigh rise, release to glide down, collect presents and dodge spruces and snow clouds. A star gives invincibility, a magnet pulls presents in and a golden present gives an extra life. Each level has its own Christmas or folk tune. Illustrated winter scenes: fells, northern lights, a blizzard, icebergs and a village. Similar to Flappy Bird or a helicopter game.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;800&display=swap">
 <style>
 :root{color-scheme:dark}
@@ -45,22 +45,22 @@ const ITEM_EVERY=9, STAR_TIME=6, MAGNET_TIME=9;   // erikoispaketit: väli ja ke
 // goal = paketit tähteen, block = este, clouds = pilvien todennäköisyys, bob = pilvet liikkuvat, wind = tuulen voima
 const LEVEL_TIME=57;                                 // sekunteja ennen kuin maali tulee näkyviin
 const LEVELS=[
-  {name:'Lähtö Korvatunturilta',goal:50,speed:185,block:'tree',clouds:0,
+  {name:'Lähtö Korvatunturilta',music:['kulkuset'],goal:50,speed:185,block:'tree',clouds:0,
    sky:['#2b4a9b','#6f7fd0','#f59a9a','#ffd9a0'],far:'#8f8fc9',mid:'#6a78b8',wood:'#3f5a94',field:'#d3e0fa',
    text:'On aatonaatto, ja lahjasäkkiin on revennyt reikä! Paketit ovat levinneet pitkin Lappia. Nappi-poro ja Tuisku-tonttu lähtevät keräämään niitä.'},
-  {name:'Revontulten yö',goal:60,speed:205,block:'tree',clouds:.7,aurora:2,
+  {name:'Revontulten yö',music:['jouluyo'],goal:60,speed:205,block:'tree',clouds:.7,aurora:2,
    sky:['#0f1440','#1f3a7a','#2f7f8f','#8fd6b8'],far:'#3c7f94',mid:'#2b5f86',wood:'#1f3f6b',field:'#b5d9e6',
    text:'Revontulet valaisevat reitin, mutta tunturin takaa nousee lumipilviä. Pysy kuusten ja pilvien välissä.'},
-  {name:'Lumimyrsky',goal:60,speed:205,block:'tree',clouds:.4,wind:330,snow:150,
+  {name:'Lumimyrsky',music:['myrsky'],goal:60,speed:205,block:'tree',clouds:.4,wind:330,snow:150,
    sky:['#3a4770','#5c6b98','#8c9bc2','#c3cee6'],far:'#8492ba',mid:'#6a79a5',wood:'#4a5885',field:'#d6def0',
    text:'Tuuli heittelee rekeä ylös ja alas, ja Tuisku pitää hatustaan kiinni. Katso lumihiutaleita: ne näyttävät, minne tuuli vie.'},
-  {name:'Jäämeren yli',goal:65,speed:220,block:'berg',clouds:.7,bob:22,sea:true,
+  {name:'Jäämeren yli',music:['meri'],goal:65,speed:220,block:'berg',clouds:.7,bob:22,sea:true,
    sky:['#10244f','#1f5a8f','#5fb0c9','#ffd0c0'],far:'#4a95b8',mid:'#34789f',wood:'#7fc3d6',field:'#2a6f96',
    text:'Osa lahjoista ajautui merelle jäävuorten sekaan. Täällä pilvetkään eivät pysy paikoillaan.'},
-  {name:'Kylän valot',goal:70,speed:235,block:'tower',clouds:.6,bob:12,houses:240,
+  {name:'Kylän valot',music:['kyla'],goal:70,speed:235,block:'tower',clouds:.6,bob:12,houses:240,
    sky:['#14123f','#3a2670','#8a4288','#f09a7a'],far:'#6b3b80',mid:'#4d2f74',wood:'#33265f',field:'#b9b4e6',
    text:'Viimeinen matka! Kylän ikkunoissa palaa jo valo. Väistä kirkontorneja ja tuo lahjat perille ennen aamua.'}];
-const ENDLESS={speed:SPEED,block:'tree',clouds:.65,aurora:1,moon:true,
+const ENDLESS={music:['kulkuset','deck'],speed:SPEED,block:'tree',clouds:.65,aurora:1,moon:true,
    sky:['#1d1f5c','#5b3f96','#e2718f','#ffc08a'],far:'#a5699f',mid:'#6f56a0',wood:'#3d4486',field:'#c9d2f7'};
 
 const $=i=>document.getElementById(i), cv=$('c'), g=cv.getContext('2d');
@@ -77,34 +77,75 @@ function size(){const d=Math.min(devicePixelRatio||1,2);cv.width=innerWidth*d;cv
 function beep(f,to,len=.12){if(muted||!ac)return;const o=ac.createOscillator(),v=ac.createGain(),n=ac.currentTime;
   o.type='triangle';o.frequency.setValueAtTime(f,n);o.frequency.exponentialRampToValueAtTime(to,n+len);
   v.gain.setValueAtTime(.15,n);v.gain.exponentialRampToValueAtTime(.001,n+len);o.connect(v).connect(ac.destination);o.start();o.stop(n+len)}
-// ---- Joulumusiikki: Kulkuset (Jingle Bells, 1857) ja walesilainen Deck the Halls ----
-// Nuotti = sävel + kesto kahdeksasosina. g a b = matala, C D E F X(fis) G A B = keski, K = korkea C.
-const MUSIC=.09, TEMPO=176;                          // voimakkuus ja iskua minuutissa
-const NOTE={g:-5,a:-3,b:-1,C:0,D:2,E:4,F:5,X:6,G:7,A:9,B:11,K:12}, CHORD={C:[0,4,7],F:[5,9,12],G:[-5,2,5]};
-const J1='E2E2E4 E2E2E4 E2G2C3D1 E8 F2F2F3F1 F2E2E2E1E1 ', D1='G3F1E2D2 C2D2E2C2 D1E1F1D1E3D1 C2b2C4 ';
-const SONGS=[
-  ['g2E2D2C2 g6g1g1 g2E2D2C2 a8 a2F2E2D2 b8 G2G2F2D2 E8 g2E2D2C2 g8 g2E2D2C2 a6a2 a2F2E2D2 G2G2G2G2 A2G2F2D2 C4G4 '
-    +J1+'E2D2D2E2 D4G4 '+J1+'G2G2F2D2 C8','CCCFFGGCCCCFFGGC'+'CCCCFCGGCCCCFCGC'],
-  [D1+D1+'D3E1F2D2 E3F1G2D2 E1X1G2A1B1K2 B2A2G4 G3F1E2D2 C2D2E2C2 A1A1A1A1G3F1 E2D2C4','CCGCCCGCGCGGCCFC']
-].map(([m,c])=>{let n=0;const at={};for(const[,k,d]of m.matchAll(/([a-zA-Z])(\d)/g)){at[n]=[NOTE[k],+d];n+=+d}return{at,c,n}});
+// ---- Joulumusiikki: joka kentällä oma kappale ----
+// Nuotti = sävel + kesto askelina. c d e f g a b = matala, C D E F X(fis) G Y(gis) A B = keski, K L M N Q(fis) P = korkea C D E F Fis G, R = tauko.
+const MUSIC=.09;                                     // voimakkuus
+const NOTE={c:-12,d:-10,e:-8,f:-7,g:-5,a:-3,b:-1,C:0,D:2,E:4,F:5,X:6,G:7,Y:8,A:9,B:11,K:12,L:14,M:16,N:17,Q:18,P:19};
+const CHORD={C:[0,4,7],F:[5,9,12],G:[-5,2,5],m:[-3,0,4],E:[-8,-4,-1],w:[-5,0,4],v:[-7,-3,0],e:[-8,-5,0]};   // m = a-molli, w v e = laskeva basso
+const J1='E2E2E4 E2E2E4 E2G2C3D1 E8 F2F2F3F1 F2E2E2E1E1 ', D1='G3F1E2D2 C2D2E2C2 D1E1F1D1E3D1 C2b2C4 ',
+  S1='K2B1K1A2 '.repeat(4), S2='M2L1M1K2 '.repeat(4), G1='K4L2 M3N1M2 L4B2 G3A1B2 ', G2='P6 P3Q1M2 L4B2 G3A1B2 ', GE='K3B1A2 Y3X1Y2 A6 ';
+// rate = askelta minuutissa, bar = askelta soinnussa, oct = melodian perusäänen korkeus
+const SONGS={
+  kulkuset:{style:'box',rate:352,bar:8,oct:72,          // Jingle Bells, J. Pierpont 1857
+    m:'g2E2D2C2 g6g1g1 g2E2D2C2 a8 a2F2E2D2 b8 G2G2F2D2 E8 g2E2D2C2 g8 g2E2D2C2 a6a2 a2F2E2D2 G2G2G2G2 A2G2F2D2 C4G4 '
+      +J1+'E2D2D2E2 D4G4 '+J1+'G2G2F2D2 C8',c:'CCCFFGGCCCCFFGGCCCCCFCGGCCCCFCGC'},
+  deck:{style:'box',rate:352,bar:8,oct:72,              // Deck the Halls, walesilainen
+    m:D1+D1+'D3E1F2D2 E3F1G2D2 E1X1G2A1B1K2 B2A2G4 G3F1E2D2 C2D2E2C2 A1A1A1A1G3F1 E2D2C4',c:'CCGCCCGCGCGGCCFC'},
+  jouluyo:{style:'calm',rate:190,bar:6,oct:72,          // Jouluyö, juhlayö, F. X. Gruber 1818
+    m:'G3A1G2 E6 G3A1G2 E6 L4L2 B6 K4K2 G6 A4A2 K3B1A2 G3A1G2 E6 A4A2 K3B1A2 G3A1G2 E6 L4L2 N3L1B2 K6 M6 K3G1E2 G3F1D2 C6 R6',
+    c:'CCCCGGCCFFCCFFCCGGCCCGCC'},
+  myrsky:{style:'storm',rate:400,bar:6,oct:72,          // Štšedryk (Carol of the Bells), M. Leontovytš 1916
+    m:S1+S1+S2+S2+S1+'E1X1Y1A1B1K1 B2A2Y2 E1X1Y1A1B1K1 B2A2Y2 '+S1+'A6 R6 ',c:'mwve'.repeat(5)+'EEEE'+'mwve'+'mm'},
+  meri:{style:'sea',rate:330,bar:6,oct:67,              // Greensleeves, englantilainen 1500-luvulta
+    m:G1+'K4A2 A3Y1A2 B4Y2 E4A2 '+G1+GE+'A6 '+G2+'K4A2 A3Y1A2 B4Y2 E6 '+G2+GE+'A4A2',c:'mmGGmFEE'+'mmGGmEmm'+'CCGGmFEE'+'CCGGmEmm'},
+  kyla:{style:'bells',rate:440,bar:4,oct:72,            // Joy to the World, L. Mason 1839
+    m:'K4B3A1 G6F2 E4D4 C6G2 A6A2 B6B2 K6K2 K2B2A2G2 G3F1E2K2 K2B2A2G2 G3F1E2E2 E2E2E2E1F1 G6F1E1 D2D2D2D1E1 F6E1D1 C2K4A2 G3F1E2F2 E4D4 C8 R8',
+    c:'CCCCCGCCFFGGCCCCCCCCCCCCCCGGGGCFCCCGCCCC'}};
+for(const q of Object.values(SONGS)){q.at={};q.n=0;for(const[,k,d]of q.m.matchAll(/([a-zA-Z])(\d)/g)){if(k!=='R')q.at[q.n]=[NOTE[k],+d];q.n+=+d}}
 let song=0, pos=0, when=0, out, hiss;
-function tone(midi,t,len,vol,type='sine'){const o=ac.createOscillator(),v=ac.createGain();o.type=type;o.frequency.value=440*2**((midi-69)/12);
-  v.gain.setValueAtTime(.0001,t);v.gain.exponentialRampToValueAtTime(vol,t+.008);v.gain.exponentialRampToValueAtTime(.0001,t+len);
+function tone(midi,t,len,vol,type='sine',soft=.008){const o=ac.createOscillator(),v=ac.createGain();o.type=type;o.frequency.value=440*2**((midi-69)/12);
+  v.gain.setValueAtTime(.0001,t);v.gain.exponentialRampToValueAtTime(vol,t+soft);v.gain.exponentialRampToValueAtTime(.0001,t+len);
   o.connect(v).connect(out);o.start(t);o.stop(t+len+.02)}
-function jingle(t,vol){const n=ac.createBufferSource(),q=ac.createBiquadFilter(),v=ac.createGain();n.buffer=hiss;q.type='highpass';q.frequency.value=7000;
-  v.gain.setValueAtTime(vol,t);v.gain.exponentialRampToValueAtTime(.0001,t+.09);n.connect(q).connect(v).connect(out);n.start(t);n.stop(t+.1)}
+function noise(t,vol,len=.09,freq=7000,type='highpass',soft=.004){const n=ac.createBufferSource(),q=ac.createBiquadFilter(),v=ac.createGain();n.buffer=hiss;n.loop=true;q.type=type;q.frequency.value=freq;
+  v.gain.setValueAtTime(.0001,t);v.gain.exponentialRampToValueAtTime(vol,t+soft);v.gain.exponentialRampToValueAtTime(.0001,t+len);n.connect(q).connect(v).connect(out);n.start(t);n.stop(t+len)}
+const bell=(midi,t,len,vol)=>[[0,1],[12,.5],[15.200,.3],[19,.22],[24.100,.18]].forEach(([d,v],i)=>tone(midi+d,t,len/(1+i*.4),vol*v));   // kirkonkellon osaäänet
+function beat(s,p,t,e){                              // yksi askel: melodia n, soinnun sävelet c, askel soinnun sisällä q
+  const M=MUSIC, n=s.at[p], c=CHORD[s.c[p/s.bar|0]], q=p%s.bar, l=n&&n[1]*e, k=n&&s.oct+n[0], chord=(len,vol,type,soft)=>{for(const x of c)tone(60+x,t,len,vol,type,soft)};
+  if(s.style==='box'){                               // soittorasia ja kulkuset
+    if(n){const d=Math.max(.5,l*1.5);tone(k,t,d,M);tone(k+12,t,d*.5,M*.35);tone(k+19,t,.12,M*.15)}
+    if(q%4===0)tone(48+c[q?2:0],t,e*3,M*.9,'triangle');
+    if(q%4===2)chord(e*1.6,M*.28,'triangle');
+    if(q%2===0)noise(t,M*(q%4?.5:.8))}
+  if(s.style==='calm'){                              // pehmeä huilu ja hidas harppu
+    if(n){tone(k,t,l*1.7+.3,M*1.2,'sine',.06);tone(k+12,t,l+.3,M*.18,'sine',.1)}
+    if(q===0){tone(48+c[0],t,e*7,M*.8,'triangle',.03);chord(e*7,M*.22,'sine',.5)}
+    if(q%2===0)tone(72+c[q/2],t,1.4,M*.3)}
+  if(s.style==='storm'){                             // terävä kello, jyskyttävä basso ja tuuli
+    if(n){tone(k,t,.45,M*.8,'triangle');tone(k+12,t,.3,M*.4)}
+    if(q%2===0)tone(48+c[0],t,e*1.8,M*(q?.7:1.2),'triangle');
+    if(q===0){tone(60+c[1],t,e*6,M*.35,'triangle',.05);tone(60+c[2],t,e*6,M*.35,'triangle',.05)}
+    if(p%24===0)noise(t,M*.9,e*24,650,'bandpass',e*11)}
+  if(s.style==='sea'){                               // merimiehen haitari ja aallot
+    if(n){tone(k,t,l*1.6+.15,M*.9,'triangle',.03);tone(k+.12,t,l*1.6+.15,M*.6,'triangle',.03)}
+    if(q===0)tone(48+c[0],t,e*5,M,'triangle',.02);
+    if(q===2||q===4)chord(e*2,M*.25,'triangle');
+    if(p%48===0)noise(t,M*.8,e*46,900,'lowpass',e*18)}
+  if(s.style==='bells'){                             // kirkonkellot
+    if(n)bell(k,t,Math.max(.7,l*1.8),M*.75);
+    if(q===0)tone(48+c[0],t,e*4,M*.9,'triangle');
+    if(q===2)chord(e*2,M*.22,'triangle');
+    if(p%32===0)bell(48,t,3.500,M*.8);
+    if(q%2===0)noise(t,M*.4)}
+}
+function setup(){out=ac.createGain();out.gain.value=muted?0:1;out.connect(ac.destination);
+  hiss=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=hiss.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=rnd(-1,1)}
 function music(){                                    // ajastaa nuotit hieman etukäteen
   if(!ac||ac.state!=='running')return;
-  if(!out){out=ac.createGain();out.gain.value=muted?0:1;out.connect(ac.destination);
-    hiss=ac.createBuffer(1,ac.sampleRate/5,ac.sampleRate);const d=hiss.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=rnd(-1,1)}
+  if(!out)setup();
   if(when<ac.currentTime)when=ac.currentTime+.05;
   while(when<ac.currentTime+.25){
-    const s=SONGS[song], e=30/TEMPO/(S.t<S.star?1.3:1), n=s.at[pos], c=CHORD[s.c[pos>>3]];
-    if(n){const l=Math.max(.5,n[1]*e*1.5);tone(72+n[0],when,l,MUSIC);tone(84+n[0],when,l*.5,MUSIC*.35);tone(91+n[0],when,.12,MUSIC*.15)}
-    if(pos%4===0)tone(48+c[pos%8?2:0],when,e*3,MUSIC*.9,'triangle');
-    if(pos%4===2)for(const k of c)tone(60+k,when,e*1.6,MUSIC*.28,'triangle');
-    if(pos%2===0)jingle(when,MUSIC*(pos%4?.5:.8));
-    when+=e;if(++pos>=s.n){pos=0;song=(song+1)%SONGS.length}}
+    const list=L().music, s=SONGS[list[song%list.length]], e=60/s.rate/(S.t<S.star?1.3:1);
+    beat(s,pos,when,e);when+=e;if(++pos>=s.n){pos=0;song++}}
 }
 function hud(){$('score').innerHTML=S.score+(L().goal?`<small>/${L().goal}</small>`:'');$('prog').hidden=S.lv<0;
   $('lives').innerHTML=Array.from({length:LIVES},(_,i)=>`<svg viewBox="0 0 24 22" class="${i<S.lives?'':'off'}"><path d="M12 21C5 15 1 11 1 6.500A5.500 5.500 0 0 1 12 4a5.500 5.500 0 0 1 11 2.500C23 11 19 15 12 21Z"/></svg>`).join('');
@@ -285,7 +326,7 @@ function levels(){idle(Math.min(stars.length,LEVELS.length-1));
   panel('Tarina','',[['Valikko',menu]],LEVELS.map((l,i)=>`<button class="lv" data-i="${i}" ${i>stars.length?'disabled':''}><span>${i+1}. ${l.name}</span>${i>stars.length?'<small>Lukossa</small>':starRow(stars[i]||0)}</button>`).join(''));
   $('ex').onclick=e=>{const b=e.target.closest('.lv');if(b)intro(+b.dataset.i)}}
 function intro(i){idle(i);panel(LEVELS[i].name,LEVELS[i].text+` Kerää ${LEVELS[i].goal} pakettia, niin saat tähden.`,[['Lähde lentoon',()=>play(i)],['Kentät',levels]])}
-function play(lv){S=fresh(lv);resume()}
+function play(lv){S=fresh(lv);song=pos=0;resume()}
 function resume(){if(running)return;
   try{ac??=new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch{}
   $('panel').hidden=true;$('pause').hidden=false;document.activeElement?.blur();hud();running=true;hold=false;last=performance.now();requestAnimationFrame(loop)}
