@@ -2,7 +2,7 @@
 <html lang="fi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Porolento</title>
-<meta name="claude:search" content="A one-touch flying game in Finnish with a five-level story mode and an endless mode. Hold the screen to make a reindeer and sleigh rise, release to glide down, collect presents and dodge spruces and snow clouds. Each story level hides three themed collectibles shown in an album, and there are achievements to unlock, some of them secret. A star gives invincibility, a magnet pulls presents in and a golden present gives an extra life. Each level has its own Christmas or folk tune. Illustrated winter scenes: fells, northern lights, a blizzard, icebergs and a village. Similar to Flappy Bird or a helicopter game.">
+<meta name="claude:search" content="A one-touch flying game in Finnish with a five-level story mode and an endless mode. Hold the screen to make a reindeer and sleigh rise, release to glide down, collect presents and dodge spruces and snow clouds. Each story level hides three themed collectibles shown in an album, and there are achievements to unlock, some of them secret, plus a statistics page with records. A star gives invincibility, a magnet pulls presents in and a golden present gives an extra life. Each level has its own Christmas or folk tune. Illustrated winter scenes: fells, northern lights, a blizzard, icebergs and a village. Similar to Flappy Bird or a helicopter game.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;800&display=swap">
 <style>
 :root{color-scheme:dark}
@@ -28,6 +28,12 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .feats>div{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:14px;background:#eef0fa}.feats>.ok{background:#fff1c4}.feats>.secret{background:#dcd7f5}.feats canvas{position:static;flex:none;width:52px;height:52px}
 .feats>div>div{flex:1}.feats b,.feats span,.feats i,.feats u{display:block}.feats b{font-weight:800;line-height:1.2}.feats span{font-size:14px;line-height:1.25}.feats small{font-size:13px}
 .feats i{height:7px;margin-top:6px;border-radius:4px;background:#cdd2ea;overflow:hidden}.feats u{height:100%;background:#d9203a}
+.stat{max-height:54vh;overflow-y:auto;touch-action:pan-y;margin:8px 0 12px;text-align:left}
+.big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.big div{padding:10px 12px;border-radius:14px;background:#fff1c4;font-size:15px;line-height:1.25}.big b{display:block;font-size:23px;font-weight:800}
+h2{margin:18px 0 6px;font-size:20px;line-height:1.2;font-weight:800}
+.rec{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;padding:5px 0}.rec i{grid-column:1/-1;height:8px;border-radius:4px;background:#e3e6f5;overflow:hidden}.rec u{display:block;height:100%;background:#d9203a}
+dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;margin:0}dd{margin:0;font-weight:800;text-align:right}
+#btns.main{grid-template-columns:repeat(3,minmax(0,1fr))}#btns.main button{white-space:pre-line;font-size:14px;line-height:1.25;padding:8px 2px}#btns.main button:nth-child(-n+2){grid-column:1/-1;font-size:17px}#btns.main button:first-child{font-size:21px}
 #toast{position:fixed;inset:auto 16px 20px;margin:auto;width:fit-content;padding:10px 18px;border-radius:14px;background:#ffcf3a;color:#1d1f5c;font-weight:800;text-align:center;pointer-events:none}
 #panel:not([hidden])~#toast{inset:14px 16px auto}
 #btns{display:grid;gap:8px}#btns button{background:#e8ebfa;color:#1d1f5c}#btns button:first-child{min-height:56px;font-size:21px;font-weight:800;background:#d9203a;color:#fff}
@@ -118,11 +124,12 @@ const $=i=>document.getElementById(i), cv=$('c');
 let g=cv.getContext('2d');
 const H=640, GROUND=585, T=Math.PI*2, calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let W=360, hold=false, running=false, last=0, ac, muted=false, best=0, stars=[], found=[], got=[], S;
-const st={gifts:0,smash:0,falls:0,clean:0,close:0,longest:0,combo:0,chain:0,slide:0,gold:0,power:0,clouds:0,time:0,nose:0,quiet:0,empty:0,night:0,eve:0,crash:0};   // tilastot saavutuksia varten
+const st={gifts:0,smash:0,falls:0,clean:0,close:0,longest:0,combo:0,chain:0,slide:0,gold:0,power:0,clouds:0,time:0,nose:0,quiet:0,empty:0,night:0,eve:0,crash:0,flights:0,finishes:0,hits:0,dist:0,stars:0,magnets:0};
+let rec=[];                                           // paras pistemäärä kentittäin   // tilastot saavutuksia varten
 try{best=+localStorage.getItem('porolento-best')||0;stars=JSON.parse(localStorage.getItem('porolento-tarina'))||[]}catch{}
 try{found=(JSON.parse(localStorage.getItem('porolento-kokoelma'))||[]).filter(k=>RELICS.some(r=>r.id===k))}catch{}
-try{const d=JSON.parse(localStorage.getItem('porolento-saavutukset'))||{};got=(d.got||[]).filter(k=>ACH.some(a=>a.id===k));for(const k in st)st[k]=+d.st?.[k]||0}catch{}
-const keepSt=()=>{try{localStorage.setItem('porolento-saavutukset',JSON.stringify({got,st}))}catch{}};
+try{const d=JSON.parse(localStorage.getItem('porolento-saavutukset'))||{};got=(d.got||[]).filter(k=>ACH.some(a=>a.id===k));for(const k in st)st[k]=+d.st?.[k]||0;rec=Array.isArray(d.rec)?d.rec.map(Number):[]}catch{}
+const keepSt=()=>{try{localStorage.setItem('porolento-saavutukset',JSON.stringify({got,st,rec}))}catch{}};
 const fresh=(lv=-1)=>({lv,fin:0,y:250,vy:0,x:0,t:0,score:0,lives:LIVES,safe:0,next:500,obs:[],gifts:[],bits:[],items:[],notes:[],nextItem:6,relic:0,chain:0,star:0,magnet:0,over:false});
 S=fresh();
 const L=()=>LEVELS[S.lv]||ENDLESS;
@@ -235,7 +242,7 @@ function spawn(){
 const burst=(x,y,n=7)=>{for(let i=0;i<n;i++)S.bits.push({x,y,a:rnd(0,T),t:S.t})};
 const note=(s,x,y)=>S.notes.push({s,x,y,t:S.t});
 function take(i){                                    // mitä erikoispaketti tekee
-  burst(i.x,i.y,16);if(i.k==='gold')st.gold++;if(i.k==='star'||i.k==='magnet')st.power++;
+  burst(i.x,i.y,16);if(i.k==='gold')st.gold++;if(i.k==='star'||i.k==='magnet'){st.power++;st[i.k+'s']++}
   if(i.relic){if(!found.includes(i.k))found.push(i.k);try{localStorage.setItem('porolento-kokoelma',JSON.stringify(found))}catch{}
     note(RELICS.find(r=>r.id===i.k).name+'!',i.x,i.y);[784,988,1175,1568].forEach((f,n)=>setTimeout(()=>beep(f,f*1.01,.22),n*90));return}
   beep(500,1600,.35);
@@ -245,7 +252,7 @@ function take(i){                                    // mitä erikoispaketti tek
 }
 function hit(o){
   if(S.t<S.star){o.gone=true;st.smash++;if(o.k==='cloud')st.clouds++;S.score+=2;hud();burst(o.x,S.y,14);note('+2',o.x,S.y-30);beep(180,420,.15);return}
-  if(S.t<S.safe)return;S.lives--;S.hurt=true;S.safe=S.t+1.8;beep(240,70,.35);hud();
+  if(S.t<S.safe)return;S.lives--;st.hits++;S.hurt=true;S.safe=S.t+1.8;beep(240,70,.35);hud();
   if(S.lives<=0){S.over=true;running=false;hold=false;st.falls++;if(S.t<10)st.crash=1;check();keepSt();
     if(S.lv>=0)return panel('Voi ei!',`Reki jäi matkalle kentässä ${S.lv+1}. Nappi pudistelee lumet turkistaan ja on valmis uuteen yritykseen.`,[['Yritä uudelleen',()=>play(S.lv)],['Valikko',menu]]);
     const rec=S.score>best;
@@ -255,7 +262,7 @@ function finish(){                                   // kenttä läpi: tähdet p
   S.over=true;running=false;hold=false;$('bar').style.width='100%';
   const l=L(), a=S.score>=l.goal, b=!S.hurt, n=1+a+b, lastLv=S.lv===LEVELS.length-1;
   stars[S.lv]=Math.max(stars[S.lv]||0,n);try{localStorage.setItem('porolento-tarina',JSON.stringify(stars))}catch{}
-  if(b)st.clean=1;if(S.lives===1)st.close=1;if(S.score<=5)st.empty=1;if(muted&&S.lv===1)st.quiet=1;check();keepSt();
+  st.finishes++;rec[S.lv]=Math.max(rec[S.lv]||0,S.score);if(b)st.clean=1;if(S.lives===1)st.close=1;if(S.score<=5)st.empty=1;if(muted&&S.lv===1)st.quiet=1;check();keepSt();
   [660,880,1100,1320].forEach((f,i)=>setTimeout(()=>beep(f,f*1.01,.3),i*130));
   const got=`${S.score} pakettia`+(a?'':`, tähteen tarvitaan ${l.goal}`)+'. '+(b?'Reki säilyi ehjänä!':'Ilman osumia saat vielä tähden.');
   panel(lastLv?'Joulu on pelastettu!':'Perillä!',(lastLv?'Lahjat ovat perillä, ja Nappi saa ison kasan jäkälää. Hyvää joulua! ':'')+got,
@@ -263,10 +270,10 @@ function finish(){                                   // kenttä läpi: tähdet p
 const WIDTH={tree:d=>14+d*.2,berg:d=>Math.min(75,16+d*.45),tower:d=>d<70?10+d*.25:38};   // esteen puolileveys d yksikköä huipun alla
 const WIND=1.3;                                      // puuskien tiheys
 function step(dt){
-  S.t+=dt;S.x+=Math.min(SPEED_MAX,L().speed+S.t*(S.lv<0?2.5:1))*(S.t<S.star?1.4:1)*dt;
+  const x0=S.x;S.t+=dt;S.x+=Math.min(SPEED_MAX,L().speed+S.t*(S.lv<0?2.5:1))*(S.t<S.star?1.4:1)*dt;
   S.vy=Math.max(-330,Math.min(360,S.vy+(hold?-LIFT:GRAVITY)*dt+(L().wind||0)*Math.sin(S.t*WIND)*dt));S.y+=S.vy*dt;
   if(S.y>=GROUND-29&&!L().sea)st.slide+=dt;
-  st.time+=dt;
+  st.time+=dt;st.dist+=(S.x-x0)/20;                 // 20 yksikköä = 1 metri
   if(S.lv<0)st.longest=Math.max(st.longest,S.t);
   if(S.star>S.t&&S.magnet>S.t)st.combo=1;
   if((nextCheck-=dt)<0){nextCheck=.3;const d=new Date();if(d.getHours()<4)st.night=1;if(d.getMonth()===11&&d.getDate()===24)st.eve=1;check()}
@@ -426,11 +433,23 @@ function loop(n){if(!running)return;let dt=Math.min(.05,(n-last)/1000);last=n;
 const starRow=n=>`<div class="stars" role="img" aria-label="${n} tähteä kolmesta">`+[0,1,2].map(i=>`<svg viewBox="0 0 24 24" class="${i<n?'':'off'}"><path d="M12 1l3.300 7 7.700 1-5.600 5.300 1.400 7.700L12 18.300 5.200 22l1.400-7.700L1 9l7.700-1z"/></svg>`).join('')+'</div>';
 function panel(title,text,btns,extra=''){$('ti').textContent=title;$('tx').textContent=text;$('ex').innerHTML=extra;$('btns').replaceChildren(
     ...btns.map(([t,f])=>{const b=document.createElement('button');b.textContent=t;b.onclick=f;return b}));
-  $('panel').hidden=false;$('panel').scrollTop=0;$('pause').hidden=true}
+  $('btns').className='';$('panel').hidden=false;$('panel').scrollTop=0;$('pause').hidden=true}
 const relicsOf=lv=>RELICS.slice(lv*3,lv*3+3), have=lv=>relicsOf(lv).filter(r=>found.includes(r.id)).length;
 const relicGrid=list=>`<div class="relics">${list.map(r=>{const h=found.includes(r.id);return`<button data-k="${r.id}"><canvas data-r="${r.id}"></canvas><span>${h?r.name:'Ei löydetty'}</span></button>`}).join('')}</div>`;
 function showRelics(){icons();$('ex').querySelector('.relics').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;
   const i=RELICS.findIndex(r=>r.id===b.dataset.k),r=RELICS[i];$('tx').textContent=found.includes(r.id)?`${r.name}: ${r.text}`:`Tämä on piilossa kentässä ${(i/3|0)+1}.`}}
+const num=(v,d=0)=>v.toLocaleString('fi-FI',{maximumFractionDigits:d});
+const km=()=>st.dist<1000?num(st.dist)+' m':num(st.dist/1000,1)+' km';
+const clock=v=>{v=Math.floor(v);const h=v/3600|0,m=(v/60|0)%60;return h?`${h} h ${m} min`:m?`${m} min ${v%60} s`:`${v} s`};
+function stats(){idle(-1);
+  const fin=Math.max(st.finishes,stars.filter(Boolean).length), top=Math.max(best,1,...LEVELS.map((_,i)=>rec[i]||0));
+  const rows=(t,l)=>`<h2>${t}</h2><dl>${l.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>`;
+  panel('Tilastot','',[['Valikko',menu]],`<div class="stat" tabindex="0" role="group" aria-label="Tilastot">
+    <div class="big">${[[num(st.gifts),'pakettia'],[km(),'lennetty'],[clock(st.time),'ilmassa'],[num(Math.max(st.flights,st.falls+fin)),'lentoa']].map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join('')}</div>
+    <h2>Ennätykset</h2>${[['Loputon lento',best],...LEVELS.map((l,i)=>[l.name,rec[i]||0])].map(([n,v])=>`<div class="rec"><span>${n}</span><b>${v||'–'}</b><i><u style="width:${v/top*100}%"></u></i></div>`).join('')}
+    ${rows('Lentäminen',[['Pisin loputon lento',clock(st.longest)],['Pisin pakettiputki',num(st.chain)],['Maaliin päästy',num(fin)],['Kaatumisia',num(st.falls)],['Osumia esteisiin',num(st.hits)],['Hangella liu’uttu',clock(st.slide)]])}
+    ${rows('Erikoispaketit',[['Tähtiä',num(st.stars)],['Magneetteja',num(st.magnets)],['Kultaisia paketteja',num(st.gold)],['Esteitä halki tähtilennossa',num(st.smash)]])}
+    </div>`)}
 function feats(){idle(-1);
   panel('Saavutukset',allGot(false)&&allGot(true)?'Kaikki saavutettu, salaisetkin!':'Tavallisista Nappi saa kultaiset sarvet. Mitäköhän salaisista saa?',[['Valikko',menu]],
     `<div class="feats" tabindex="0" role="group" aria-label="Saavutukset">${ACH.map(a=>{const ok=got.includes(a.id),v=ok?a.goal:Math.min(a.goal,Math.floor(a.get()));
@@ -440,12 +459,12 @@ function album(){idle(-1);const all=found.length===RELICS.length;
 const idle=lv=>{S=fresh(lv);S.over=true;hud();draw()};
 function menu(){idle(-1);const n=stars.reduce((a,b)=>a+(b||0),0);
   panel('Porolento','Pidä sormea näytöllä, niin poro nousee. Päästä irti, niin se laskeutuu. Kerää paketit ja väistä esteet.',
-    [[n?`Tarina (${n}/${LEVELS.length*3} tähteä)`:'Tarina',levels],['Loputon lento'+(best?` (ennätys ${best})`:''),()=>play(-1)],[`Kokoelma (${found.length}/${RELICS.length})`,album],[`Saavutukset (${got.length}/${ACH.length})`,feats]])}
+    [[n?`Tarina (${n}/${LEVELS.length*3} tähteä)`:'Tarina',levels],['Loputon lento'+(best?` (ennätys ${best})`:''),()=>play(-1)],[`Kokoelma\n${found.length}/${RELICS.length}`,album],[`Saavutukset\n${got.length}/${ACH.length}`,feats],[`Tilastot\n${km()}`,stats]]);$('btns').className='main'}
 function levels(){idle(Math.min(stars.length,LEVELS.length-1));
   panel('Tarina','',[['Valikko',menu]],LEVELS.map((l,i)=>`<button class="lv" data-i="${i}" ${i>stars.length?'disabled':''}><span>${i+1}. ${l.name}${i>stars.length?'':`<small>Esineitä ${have(i)}/3</small>`}</span>${i>stars.length?'<small>Lukossa</small>':starRow(stars[i]||0)}</button>`).join(''));
   $('ex').onclick=e=>{const b=e.target.closest('.lv');if(b)intro(+b.dataset.i)}}
 function intro(i){idle(i);panel(LEVELS[i].name,LEVELS[i].text+` Kerää ${LEVELS[i].goal} pakettia, niin saat tähden.`,[['Lähde lentoon',()=>play(i)],['Kentät',levels]])}
-function play(lv){S=fresh(lv);song=pos=0;resume()}
+function play(lv){st.flights++;S=fresh(lv);song=pos=0;resume()}
 function resume(){if(running)return;
   try{ac??=new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch{}
   $('panel').hidden=true;$('pause').hidden=false;document.activeElement?.blur();hud();running=true;hold=false;last=performance.now();requestAnimationFrame(loop)}
