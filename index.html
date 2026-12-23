@@ -2,7 +2,7 @@
 <html lang="fi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Porolento</title>
-<meta name="claude:search" content="A one-touch endless flying game in Finnish. Hold the screen to make a reindeer and sleigh rise, release to glide down, collect presents and dodge spruces and snow clouds. A star gives invincibility, a magnet pulls presents in and a golden present gives an extra life. Music-box Christmas carols play. Illustrated winter dusk with fells and northern lights. Similar to Flappy Bird or a helicopter game.">
+<meta name="claude:search" content="A one-touch flying game in Finnish with a five-level story mode and an endless mode. Hold the screen to make a reindeer and sleigh rise, release to glide down, collect presents and dodge spruces and snow clouds. A star gives invincibility, a magnet pulls presents in and a golden present gives an extra life. Music-box Christmas carols play. Illustrated winter scenes: fells, northern lights, a blizzard, icebergs and a village. Similar to Flappy Bird or a helicopter game.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;800&display=swap">
 <style>
 :root{color-scheme:dark}
@@ -11,33 +11,65 @@ html,body{height:100%;margin:0;overflow:hidden;background:#1d1f5c;color:#fff;fon
 body{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 canvas{position:fixed;inset:0;width:100%;height:100%}
 #hud{position:fixed;inset:12px 16px auto;display:flex;align-items:center;gap:10px;pointer-events:none}
-#score{font-size:34px;font-weight:800;line-height:1;margin-right:auto}
+#score{text-shadow:0 0 5px #14164a,0 2px 3px #14164a;font-size:34px;font-weight:800;line-height:1;margin-right:auto}
 #lives{display:flex;gap:4px}#lives svg{width:26px;fill:#ff4b55}#lives .off{fill:#ffffff40}
 button{font:inherit;color:#fff;border:0;border-radius:14px;min-height:44px;padding:8px 14px;background:#14164acc;cursor:pointer;pointer-events:auto}
 button:focus-visible{outline:3px solid #fff;outline-offset:2px}
-#fx{position:fixed;top:64px;left:16px;display:flex;gap:8px;pointer-events:none}
+#score small{font-size:18px}#hud button{padding:0;width:44px;flex:none}#hud svg{display:block}#hud button svg{width:26px;margin:auto;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round}
+[hidden]{display:none!important}.no,.off .on{display:none}.off .no{display:inline}
+#prog{position:fixed;inset:66px 16px auto;height:8px;border-radius:4px;background:#14164a99;overflow:hidden;pointer-events:none}#bar{height:100%;width:0;border-radius:4px;background:#ffd23f}
+.stars{display:flex;justify-content:center;gap:4px;margin-bottom:12px}.stars svg{width:46px;fill:#ffb81f}.stars .off{fill:#d3d6ea}
+.lv{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;margin-bottom:8px;background:#e8ebfa;color:#1d1f5c;text-align:left}.lv:disabled{opacity:.6;cursor:default}
+.lv .stars{margin:0;gap:1px;flex:none}.lv .stars svg{width:19px}
+#btns{display:grid;gap:8px}#btns button{background:#e8ebfa;color:#1d1f5c}#btns button:first-child{min-height:56px;font-size:21px;font-weight:800;background:#d9203a;color:#fff}
+#panel button:focus-visible{outline-color:#1d1f5c}#tx:empty{display:none}
+#fx{position:fixed;top:82px;left:16px;display:flex;gap:8px;pointer-events:none}
 #fx span{padding:5px 14px;border-radius:12px;color:#1d1f5c;background:linear-gradient(90deg,#ffe45c var(--p),#fff var(--p))}#fx [hidden]{display:none}
-#panel{position:fixed;inset:auto 16px max(5vh,20px);margin:auto;max-width:400px;padding:22px;border-radius:26px;background:#fff;color:#1d1f5c;text-align:center}
-#panel[hidden]{display:none}
-h1{font-size:44px;line-height:1.05;margin:0 0 6px;font-weight:800}p{margin:0 0 16px}
-#go{width:100%;min-height:56px;font-size:21px;font-weight:800;background:#d9203a}
+#panel{position:fixed;inset:auto 16px max(5vh,20px);margin:auto;max-width:400px;padding:22px;border-radius:26px;background:#fff;color:#1d1f5c;text-align:center;max-height:calc(100% - 90px);overflow-y:auto;touch-action:pan-y}
+h1{font-size:clamp(30px,9vw,40px);line-height:1.05;margin:0 0 6px;font-weight:800}p{margin:0 0 16px}
 </style></head><body>
 <canvas id="c" aria-label="Pelialue"></canvas>
-<div id="hud"><div id="score">0</div><div id="lives"></div><button id="mute">Ääni pois</button><button id="pause">Tauko</button></div>
+<div id="hud"><div id="score">0</div><div id="lives"></div>
+<button id="mute" aria-label="Ääni pois"><svg viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3z" fill="#fff"/><path class="on" d="M16 8.500q3 3.500 0 7M19 6q5 6 0 12"/><path class="no" d="M16 9l6 6M22 9l-6 6"/></svg></button>
+<button id="pause" aria-label="Tauko" hidden><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" style="stroke-width:4"/></svg></button></div>
+<div id="prog" hidden><div id="bar"></div></div>
 <div id="fx"><span id="fs" hidden>Tähtilento</span><span id="fm" hidden>Magneetti</span></div>
-<div id="panel"><h1 id="ti">Porolento</h1><p id="tx">Pidä sormea näytöllä, niin poro nousee. Päästä irti, niin se laskeutuu. Kerää paketit, väistä kuuset ja pilvet. Tähti, magneetti ja kultainen paketti antavat erikoisvoimia.</p><button id="go">Lähde lentoon</button></div>
+<div id="panel"><h1 id="ti">Porolento</h1><div id="ex"></div><p id="tx"></p><div id="btns"></div></div>
 <script>
 {
 // ---- Säädöt: muuta näitä, niin peli muuttuu ----
 const SPEED=200, SPEED_MAX=400, LIFT=1250, GRAVITY=950, LIVES=3, GAP=235;
 const ITEM_EVERY=9, STAR_TIME=6, MAGNET_TIME=9;   // erikoispaketit: väli ja kestot sekunteina
 
+// ---- Tarinan kentät ----
+// goal = paketit tähteen, block = este, clouds = pilvien todennäköisyys, bob = pilvet liikkuvat, wind = tuulen voima
+const LEVEL_TIME=57;                                 // sekunteja ennen kuin maali tulee näkyviin
+const LEVELS=[
+  {name:'Lähtö Korvatunturilta',goal:50,speed:185,block:'tree',clouds:0,
+   sky:['#2b4a9b','#6f7fd0','#f59a9a','#ffd9a0'],far:'#8f8fc9',mid:'#6a78b8',wood:'#3f5a94',field:'#d3e0fa',
+   text:'On aatonaatto, ja lahjasäkkiin on revennyt reikä! Paketit ovat levinneet pitkin Lappia. Nappi-poro ja Tuisku-tonttu lähtevät keräämään niitä.'},
+  {name:'Revontulten yö',goal:60,speed:205,block:'tree',clouds:.7,aurora:2,
+   sky:['#0f1440','#1f3a7a','#2f7f8f','#8fd6b8'],far:'#3c7f94',mid:'#2b5f86',wood:'#1f3f6b',field:'#b5d9e6',
+   text:'Revontulet valaisevat reitin, mutta tunturin takaa nousee lumipilviä. Pysy kuusten ja pilvien välissä.'},
+  {name:'Lumimyrsky',goal:60,speed:205,block:'tree',clouds:.4,wind:330,snow:150,
+   sky:['#3a4770','#5c6b98','#8c9bc2','#c3cee6'],far:'#8492ba',mid:'#6a79a5',wood:'#4a5885',field:'#d6def0',
+   text:'Tuuli heittelee rekeä ylös ja alas, ja Tuisku pitää hatustaan kiinni. Katso lumihiutaleita: ne näyttävät, minne tuuli vie.'},
+  {name:'Jäämeren yli',goal:65,speed:220,block:'berg',clouds:.7,bob:22,sea:true,
+   sky:['#10244f','#1f5a8f','#5fb0c9','#ffd0c0'],far:'#4a95b8',mid:'#34789f',wood:'#7fc3d6',field:'#2a6f96',
+   text:'Osa lahjoista ajautui merelle jäävuorten sekaan. Täällä pilvetkään eivät pysy paikoillaan.'},
+  {name:'Kylän valot',goal:70,speed:235,block:'tower',clouds:.6,bob:12,houses:240,
+   sky:['#14123f','#3a2670','#8a4288','#f09a7a'],far:'#6b3b80',mid:'#4d2f74',wood:'#33265f',field:'#b9b4e6',
+   text:'Viimeinen matka! Kylän ikkunoissa palaa jo valo. Väistä kirkontorneja ja tuo lahjat perille ennen aamua.'}];
+const ENDLESS={speed:SPEED,block:'tree',clouds:.65,aurora:1,moon:true,
+   sky:['#1d1f5c','#5b3f96','#e2718f','#ffc08a'],far:'#a5699f',mid:'#6f56a0',wood:'#3d4486',field:'#c9d2f7'};
+
 const $=i=>document.getElementById(i), cv=$('c'), g=cv.getContext('2d');
 const H=640, GROUND=585, T=Math.PI*2, calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let W=360, hold=false, running=false, last=0, ac, muted=false, best=0, S;
-try{best=+localStorage.getItem('porolento-best')||0}catch{}
-const fresh=()=>({y:250,vy:0,x:0,t:0,score:0,lives:LIVES,safe:0,next:500,obs:[],gifts:[],bits:[],items:[],notes:[],nextItem:6,star:0,magnet:0,over:false});
+let W=360, hold=false, running=false, last=0, ac, muted=false, best=0, stars=[], S;
+try{best=+localStorage.getItem('porolento-best')||0;stars=JSON.parse(localStorage.getItem('porolento-tarina'))||[]}catch{}
+const fresh=(lv=-1)=>({lv,fin:0,y:250,vy:0,x:0,t:0,score:0,lives:LIVES,safe:0,next:500,obs:[],gifts:[],bits:[],items:[],notes:[],nextItem:6,star:0,magnet:0,over:false});
 S=fresh();
+const L=()=>LEVELS[S.lv]||ENDLESS;
 const rnd=(a,b)=>a+Math.random()*(b-a), px=()=>Math.min(W*.37,230);
 
 function size(){const d=Math.min(devicePixelRatio||1,2);cv.width=innerWidth*d;cv.height=innerHeight*d;
@@ -74,15 +106,15 @@ function music(){                                    // ajastaa nuotit hieman et
     if(pos%2===0)jingle(when,MUSIC*(pos%4?.5:.8));
     when+=e;if(++pos>=s.n){pos=0;song=(song+1)%SONGS.length}}
 }
-function hud(){$('score').textContent=S.score;
+function hud(){$('score').innerHTML=S.score+(L().goal?`<small>/${L().goal}</small>`:'');$('prog').hidden=S.lv<0;
   $('lives').innerHTML=Array.from({length:LIVES},(_,i)=>`<svg viewBox="0 0 24 22" class="${i<S.lives?'':'off'}"><path d="M12 21C5 15 1 11 1 6.500A5.500 5.500 0 0 1 12 4a5.500 5.500 0 0 1 11 2.500C23 11 19 15 12 21Z"/></svg>`).join('');
   $('lives').setAttribute('aria-label',`Elämiä ${S.lives}`)}
 
 // ---- Pelilogiikka ----
 function spawn(){
   const tree=rnd(120,300), top=GROUND-tree, x=S.x+W+80;
-  S.obs.push({k:'tree',x,h:tree});
-  if(S.t>8&&top-GAP>70&&Math.random()<.65)S.obs.push({k:'cloud',x:x+rnd(-20,20),y:rnd(35,top-GAP-35)});
+  S.obs.push({k:L().block,x,h:tree});
+  if(S.t>8&&top-GAP>70&&Math.random()<L().clouds){const y=rnd(35,top-GAP-35);S.obs.push({k:'cloud',x:x+rnd(-20,20),y,y0:y})}
   const n=3+(Math.random()*3|0), gy=Math.max(90,top-rnd(65,130));
   for(let i=0;i<n;i++){const o=i-(n-1)/2;S.gifts.push({x:x+o*48,y:gy+o*o*9,c:Math.random()*3|0})}
   if(S.t>S.nextItem){                                // erikoispaketti kuusten väliin
@@ -100,20 +132,35 @@ function take(i){                                    // mitä erikoispaketti tek
 }
 function hit(o){
   if(S.t<S.star){o.gone=true;S.score+=2;hud();burst(o.x,S.y,14);note('+2',o.x,S.y-30);beep(180,420,.15);return}
-  if(S.t<S.safe)return;S.lives--;S.safe=S.t+1.8;beep(240,70,.35);hud();
-  if(S.lives<=0){S.over=true;running=false;hold=false;const rec=S.score>best;
+  if(S.t<S.safe)return;S.lives--;S.hurt=true;S.safe=S.t+1.8;beep(240,70,.35);hud();
+  if(S.lives<=0){S.over=true;running=false;hold=false;
+    if(S.lv>=0)return panel('Voi ei!',`Reki jäi matkalle kentässä ${S.lv+1}. Nappi pudistelee lumet turkistaan ja on valmis uuteen yritykseen.`,[['Yritä uudelleen',()=>play(S.lv)],['Valikko',menu]]);
+    const rec=S.score>best;
     if(rec){best=S.score;try{localStorage.setItem('porolento-best',best)}catch{}}
-    panel(rec?'Uusi ennätys!':'Peli päättyi',`Keräsit ${S.score} pakettia. Ennätys on ${best}.`,'Uusi peli')}}
+    panel(rec?'Uusi ennätys!':'Peli päättyi',`Keräsit ${S.score} pakettia. Ennätys on ${best}.`,[['Uusi peli',()=>play(-1)],['Valikko',menu]])}}
+function finish(){                                   // kenttä läpi: tähdet perille pääsystä, paketeista ja ehjästä reestä
+  S.over=true;running=false;hold=false;$('bar').style.width='100%';
+  const l=L(), a=S.score>=l.goal, b=!S.hurt, n=1+a+b, lastLv=S.lv===LEVELS.length-1;
+  stars[S.lv]=Math.max(stars[S.lv]||0,n);try{localStorage.setItem('porolento-tarina',JSON.stringify(stars))}catch{}
+  [660,880,1100,1320].forEach((f,i)=>setTimeout(()=>beep(f,f*1.01,.3),i*130));
+  const got=`${S.score} pakettia`+(a?'':`, tähteen tarvitaan ${l.goal}`)+'. '+(b?'Reki säilyi ehjänä!':'Ilman osumia saat vielä tähden.');
+  panel(lastLv?'Joulu on pelastettu!':'Perillä!',(lastLv?'Lahjat ovat perillä, ja Nappi saa ison kasan jäkälää. Hyvää joulua! ':'')+got,
+    [lastLv?['Kentät',levels]:['Seuraava kenttä',()=>intro(S.lv+1)],['Pelaa uudelleen',()=>play(S.lv)],['Valikko',menu]],starRow(n))}
+const WIDTH={tree:d=>14+d*.2,berg:d=>Math.min(75,16+d*.45),tower:d=>d<70?10+d*.25:38};   // esteen puolileveys d yksikköä huipun alla
+const WIND=1.3;                                      // puuskien tiheys
 function step(dt){
-  S.t+=dt;S.x+=Math.min(SPEED_MAX,SPEED+S.t*2.5)*(S.t<S.star?1.4:1)*dt;
-  S.vy=Math.max(-330,Math.min(360,S.vy+(hold?-LIFT:GRAVITY)*dt));S.y+=S.vy*dt;
+  S.t+=dt;S.x+=Math.min(SPEED_MAX,L().speed+S.t*(S.lv<0?2.5:1))*(S.t<S.star?1.4:1)*dt;
+  S.vy=Math.max(-330,Math.min(360,S.vy+(hold?-LIFT:GRAVITY)*dt+(L().wind||0)*Math.sin(S.t*WIND)*dt));S.y+=S.vy*dt;
   if(S.y<45){S.y=45;S.vy=0}
   if(S.y>GROUND-28){S.y=GROUND-28;S.vy=0}           // hangella saa liukua
-  if(S.x>S.next)spawn();
+  if(S.lv>=0&&!S.fin&&S.t>=LEVEL_TIME)S.fin=Math.max(S.x+W+150,...S.obs.map(o=>o.x+330));
+  if(S.x>S.next&&!S.fin)spawn();
   const X=S.x+px();
+  if(S.fin&&X>S.fin)return finish();
+  for(const o of S.obs)if(o.y0&&L().bob)o.y=o.y0+Math.sin(S.t*2+o.x)*L().bob;
   for(const o of S.obs){
     const dx=Math.abs(o.x-X);
-    if(o.k==='tree'){const top=GROUND-o.h, d=S.y+16-top;if(d>0&&dx<14+d*.2)hit(o)}
+    if(o.k!=='cloud'){const d=S.y+16-(GROUND-o.h);if(d>0&&dx<WIDTH[o.k](d))hit(o)}
     else if((dx/72)**2+((o.y-S.y)/42)**2<1)hit(o);
     if(S.over)return}
   if(S.t<S.magnet)for(const p of S.gifts){const a=X-p.x,b=S.y-p.y,d=Math.hypot(a,b);
@@ -139,6 +186,18 @@ function spruce(x,y,h,far){
     if(!far){poly('#0e3a4a',x,t,x+q,b,x+q*.4,b+6,x+q*.1,b+2);
       poly('#f3f7ff',x,t,x-q*.6,b-(b-t)*.4,x-q*.3,b-(b-t)*.46,x-q*.08,b-(b-t)*.36,x+q*.2,b-(b-t)*.62)}}
 }
+function berg(x,y,h,far){const t=y-h,w=Math.min(68,12+h*.42);
+  poly(far||'#dff5fb',x-w-8,y,x-w,y-h*.35,x-w*.5,t+h*.3,x-10,t,x+12,t+8,x+w*.55,t+h*.36,x+w,y-h*.3,x+w+8,y);if(far)return;
+  poly('#8fd0e4',x+12,t+8,x+w*.55,t+h*.36,x+w,y-h*.3,x+w+8,y,x+6,y,x+18,t+h*.5);poly('#b9e6f1',x-10,t,x+12,t+8,x+18,t+h*.5,x-8,t+h*.38);
+  line('#fff',3,x-w,y-h*.35,x-w*.5,t+h*.3,x-10,t);oval('#ffffff60',x,y+4,w+22,5)}
+function tower(x,y,h){const t=y-h,b=t+70;
+  poly('#f1dfc9',x-26,y,x-26,b,x+26,b,x+26,y);poly('#cfae9f',x+6,y,x+6,b,x+26,b,x+26,y);
+  poly('#a5304a',x-34,b+3,x,t+8,x+34,b+3);poly('#7d2039',x+4,b+3,x,t+8,x+34,b+3);poly('#f3f7ff',x-20,b-20,x,t+8,x+13,b-34,x+2,b-26,x-8,b-30);
+  line('#ffd66b',3,x,t+10,x,t-8);line('#ffd66b',3,x-6,t-2,x+6,t-2);
+  oval('#fff6d8',x,b+20,11);line('#5b3040',2.500,x,b+12,x,b+20,x+6,b+22);
+  g.fillStyle='#ffd66b';for(let q=b+44;q<y-26;q+=40){g.beginPath();g.roundRect(x-7,q,14,22,[7,7,0,0]);g.fill()}}
+function gate(x){for(const q of[x-62,x+62]){for(let y=130,i=0;y<GROUND+4;y+=20,i++){g.fillStyle=i%2?'#fff':'#e8283f';g.fillRect(q-6,y,12,20)}oval('#ffd66b',q,124,11)}
+  g.fillStyle='#e8283f';g.fillRect(x-62,140,124,44);g.fillStyle='#fff';g.font='800 28px Grandstander,sans-serif';g.textAlign='center';g.fillText('MAALI',x,172)}
 function cabin(x,y){poly('#8f2740',x-34,y,x-34,y-30,x+34,y-30,x+34,y);poly('#f3f7ff',x-44,y-27,x-22,y-56,x+22,y-56,x+44,y-27);
   poly('#5b3040',x+10,y-54,x+10,y-70,x+21,y-70,x+21,y-54);g.fillStyle='#ffd66b';g.fillRect(x-22,y-22,14,13);g.fillRect(x+9,y-22,14,13)}
 function cloud(x,y){for(const[c,d]of[['#8a8fd0',7],['#e9ecff',0]]){oval(c,x-42,y+8+d,32,22);oval(c,x+42,y+8+d,34,22);oval(c,x-10,y-8+d,38,30);oval(c,x+24,y-4+d,28,24);oval(c,x,y+14+d,56,18)}}
@@ -181,19 +240,21 @@ function team(x,y){
   g.restore();g.globalAlpha=1;
 }
 function draw(){
-  let s=g.createLinearGradient(0,0,0,470);s.addColorStop(0,'#1d1f5c');s.addColorStop(.5,'#5b3f96');s.addColorStop(.82,'#e2718f');s.addColorStop(1,'#ffc08a');
+  const l=L();
+  let s=g.createLinearGradient(0,0,0,470);[0,.5,.82,1].forEach((p,i)=>s.addColorStop(p,l.sky[i]));
   g.fillStyle=s;g.fillRect(0,0,W,H);
-  for(let i=0;i<46;i++)oval('#ffffffb0',(i*137.5)%W,(i*71)%230,i%5?1:2);
+  if(!l.wind)for(let i=0;i<46;i++)oval('#ffffffb0',(i*137.5)%W,(i*71)%230,i%5?1:2);
   // revontulet
-  for(let b=0;b<2;b++)for(let x=0;x<W;x+=7){const u=x/95+b*2+S.t*.25,y=105+b*55+Math.sin(u)*28+Math.sin(u*2.1)*9,h=80+Math.sin(u*3)*22;
-    const q=g.createLinearGradient(0,y-h,0,y);q.addColorStop(0,'#62ffc800');q.addColorStop(1,b?'#62ffc840':'#7dffd066');g.fillStyle=q;g.fillRect(x,y-h,7.500,h)}
-  oval('#fff1d6',W*.78,150,30);oval('#f1d9c4',W*.78+9,143,7);oval('#f1d9c4',W*.78-9,158,5);
-  hills('#a5699f',.06,440,38,150,0);hills('#6f56a0',.14,480,30,105,2);
-  for(let i=Math.floor(S.x*.3/46)-1;i*46-S.x*.3<W+60;i++){const n=Math.abs(Math.sin(i*12.9)*43.7)%1;spruce(i*46-S.x*.3,565,60+n*70,'#3d4486')}
-  hills('#c9d2f7',.5,556,7,130,1);
-  {const p=760,o=S.x*.5;for(let i=Math.floor(o/p)-1;i*p-o<W+100;i++)cabin(i*p+290-o,566)}
-  for(const o of S.obs)if(o.k==='tree')spruce(o.x-S.x,GROUND+4,o.h+4);
-  g.fillStyle='#f3f7ff';g.fillRect(0,GROUND,W,H);hills('#d5ddfa',1,618,5,80,0);
+  if(l.aurora)for(let b=0;b<2;b++)for(let x=0;x<W;x+=7){const u=x/95+b*2+S.t*.25,y=105+b*55+Math.sin(u)*28+Math.sin(u*2.1)*9,h=(80+Math.sin(u*3)*22)*(l.aurora>1?1.25:1);
+    const q=g.createLinearGradient(0,y-h,0,y);q.addColorStop(0,'#62ffc800');q.addColorStop(1,l.aurora>1?(b?'#c78bff80':'#7dffd0a0'):b?'#62ffc840':'#7dffd066');g.fillStyle=q;g.fillRect(x,y-h,7.500,h)}
+  if(!l.wind){oval('#fff1d6',W*.78,150,30);oval('#f1d9c4',W*.78+9,143,7);oval('#f1d9c4',W*.78-9,158,5)}
+  hills(l.far,.06,440,38,150,0);hills(l.mid,.14,480,30,105,2);
+  for(let i=Math.floor(S.x*.3/46)-1;i*46-S.x*.3<W+60;i++){const n=Math.abs(Math.sin(i*12.9)*43.7)%1;if(!l.sea)spruce(i*46-S.x*.3,565,60+n*70,l.wood);else if(i%4===0)berg(i*46-S.x*.3,560,40+n*50,l.wood)}
+  hills(l.field,.5,556,7,130,1);
+  if(!l.sea){const p=l.houses||760,o=S.x*.5;for(let i=Math.floor(o/p)-1;i*p-o<W+100;i++)cabin(i*p+290-o,566)}
+  for(const o of S.obs)if(o.k!=='cloud')({tree:spruce,berg,tower})[o.k](o.x-S.x,GROUND+4,o.h+4);
+  if(S.fin)gate(S.fin-S.x);
+  g.fillStyle=l.sea?'#17527a':'#f3f7ff';g.fillRect(0,GROUND,W,H);hills(l.sea?'#0f3f63':'#d5ddfa',1,618,5,80,0);
   for(const o of S.obs)if(o.k==='cloud')cloud(o.x-S.x,o.y);
   for(const p of S.gifts)gift(p.x-S.x,p.y,p.c);
   for(const i of S.items)item(i);
@@ -203,20 +264,35 @@ function draw(){
   g.font='800 26px Grandstander,sans-serif';g.textAlign='center';g.lineJoin='round';
   for(const n of S.notes){const x=Math.max(80,Math.min(W-80,n.x-S.x)),y=n.y-30-(S.t-n.t)*50;g.strokeStyle='#1d1f5c';g.lineWidth=6;g.strokeText(n.s,x,y);g.fillStyle='#fff';g.fillText(n.s,x,y)}
   for(const[id,end,len]of[['fs',S.star,STAR_TIME],['fm',S.magnet,MAGNET_TIME]]){const p=Math.max(0,end-S.t)/len;$(id).hidden=!p;$(id).style.setProperty('--p',p*100+'%')}
-  for(let i=0;i<40;i++)oval('#fff',(((i*97-S.x*(.4+i%3*.3))%W)+W)%W,(i*53+S.t*(28+i%4*12))%H,1.500+i%3*.7);
+  if(S.lv>=0)$('bar').style.width=Math.min(96,S.t/LEVEL_TIME*96)+'%';
+  const gust=l.wind?-90*Math.cos(S.t*WIND):0;
+  for(let i=0;i<(l.snow||40);i++)oval('#fff',(((i*97-S.x*(.4+i%3*.3))%W)+W)%W,((i*53+S.t*(28+i%4*12)+gust)%H+H)%H,1.500+i%3*.7);
 }
 function loop(n){if(!running)return;let dt=Math.min(.05,(n-last)/1000);last=n;
   while(dt>0&&running){step(Math.min(dt,1/60));dt-=1/60}
   music();draw();requestAnimationFrame(loop)}
 
 // ---- Ohjaus ----
-function panel(a,b,c){$('ti').textContent=a;$('tx').textContent=b;$('go').textContent=c;$('panel').hidden=false;$('pause').hidden=true}
-function start(){if(running)return;if(S.over)S=fresh();
+const starRow=n=>`<div class="stars" role="img" aria-label="${n} tähteä kolmesta">`+[0,1,2].map(i=>`<svg viewBox="0 0 24 24" class="${i<n?'':'off'}"><path d="M12 1l3.300 7 7.700 1-5.600 5.300 1.400 7.700L12 18.300 5.200 22l1.400-7.700L1 9l7.700-1z"/></svg>`).join('')+'</div>';
+function panel(title,text,btns,extra=''){$('ti').textContent=title;$('tx').textContent=text;$('ex').innerHTML=extra;$('btns').replaceChildren(
+    ...btns.map(([t,f])=>{const b=document.createElement('button');b.textContent=t;b.onclick=f;return b}));
+  $('panel').hidden=false;$('panel').scrollTop=0;$('pause').hidden=true}
+const idle=lv=>{S=fresh(lv);S.over=true;hud();draw()};
+function menu(){idle(-1);const n=stars.reduce((a,b)=>a+(b||0),0);
+  panel('Porolento','Pidä sormea näytöllä, niin poro nousee. Päästä irti, niin se laskeutuu. Kerää paketit ja väistä esteet.',
+    [[n?`Tarina (${n}/${LEVELS.length*3} tähteä)`:'Tarina',levels],['Loputon lento'+(best?` (ennätys ${best})`:''),()=>play(-1)]])}
+function levels(){idle(Math.min(stars.length,LEVELS.length-1));
+  panel('Tarina','',[['Valikko',menu]],LEVELS.map((l,i)=>`<button class="lv" data-i="${i}" ${i>stars.length?'disabled':''}><span>${i+1}. ${l.name}</span>${i>stars.length?'<small>Lukossa</small>':starRow(stars[i]||0)}</button>`).join(''));
+  $('ex').onclick=e=>{const b=e.target.closest('.lv');if(b)intro(+b.dataset.i)}}
+function intro(i){idle(i);panel(LEVELS[i].name,LEVELS[i].text+` Kerää ${LEVELS[i].goal} pakettia, niin saat tähden.`,[['Lähde lentoon',()=>play(i)],['Kentät',levels]])}
+function play(lv){S=fresh(lv);resume()}
+function resume(){if(running)return;
   try{ac??=new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch{}
-  $('panel').hidden=true;$('pause').hidden=false;$('go').blur();hud();running=true;hold=false;last=performance.now();requestAnimationFrame(loop)}
-function pause(){if(!running)return;running=false;hold=false;panel('Tauko',`Paketteja koossa ${S.score}. Ennätys on ${best}.`,'Jatka')}
-$('go').onclick=start;$('pause').onclick=pause;
-$('mute').onclick=()=>{muted=!muted;if(out)out.gain.value=muted?0:1;$('mute').textContent=muted?'Ääni päälle':'Ääni pois';$('mute').blur()};
+  $('panel').hidden=true;$('pause').hidden=false;document.activeElement?.blur();hud();running=true;hold=false;last=performance.now();requestAnimationFrame(loop)}
+function paused(){panel('Tauko',S.lv<0?`Paketteja koossa ${S.score}. Ennätys on ${best}.`:`Kenttä ${S.lv+1}: ${LEVELS[S.lv].name}. Paketteja koossa ${S.score}.`,[['Jatka',resume],['Valikko',menu]])}
+function pause(){if(!running)return;running=false;hold=false;paused()}
+$('pause').onclick=pause;
+$('mute').onclick=()=>{muted=!muted;if(out)out.gain.value=muted?0:1;$('mute').classList.toggle('off',muted);$('mute').setAttribute('aria-label',muted?'Ääni päälle':'Ääni pois');$('mute').blur()};
 addEventListener('pointerdown',e=>{if(running&&!e.target.closest('button'))hold=true});
 for(const e of['pointerup','pointercancel','blur'])addEventListener(e,()=>hold=false);
 addEventListener('contextmenu',e=>e.preventDefault());
@@ -227,9 +303,8 @@ addEventListener('resize',size);
 
 const hot=window.claude?.hot;
 hot?.snapshot(()=>({S}));
-function boot(d){if(d?.S){S=Object.assign(fresh(),d.S);if(!S.over&&S.t>0)panel('Tauko',`Paketteja koossa ${S.score}.`,'Jatka')}
-  if(!S.t){S.gifts=[{x:px()+95,y:215,c:0},{x:px()+145,y:195,c:1}]}
-  $('pause').hidden=true;hud();size()}
+function boot(d){if(d?.S){S=Object.assign(fresh(),d.S);if(!S.over&&S.t>0){hud();size();return paused()}}
+  size();menu()}
 hot?.ready?hot.ready(boot):boot(hot?.data);
 }
 </script></body></html>
