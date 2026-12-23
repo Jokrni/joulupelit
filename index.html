@@ -2,7 +2,7 @@
 <html lang="fi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Porolento</title>
-<meta name="claude:search" content="A one-touch flying game in Finnish with a five-level story mode and an endless mode. Hold the screen to make a reindeer and sleigh rise, release to glide down, collect presents and dodge spruces and snow clouds. Each story level hides three themed collectibles shown in an album. A star gives invincibility, a magnet pulls presents in and a golden present gives an extra life. Each level has its own Christmas or folk tune. Illustrated winter scenes: fells, northern lights, a blizzard, icebergs and a village. Similar to Flappy Bird or a helicopter game.">
+<meta name="claude:search" content="A one-touch flying game in Finnish with a five-level story mode and an endless mode. Hold the screen to make a reindeer and sleigh rise, release to glide down, collect presents and dodge spruces and snow clouds. Each story level hides three themed collectibles shown in an album, and there are fifteen achievements to unlock. A star gives invincibility, a magnet pulls presents in and a golden present gives an extra life. Each level has its own Christmas or folk tune. Illustrated winter scenes: fells, northern lights, a blizzard, icebergs and a village. Similar to Flappy Bird or a helicopter game.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;800&display=swap">
 <style>
 :root{color-scheme:dark}
@@ -24,6 +24,12 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .lv span small{display:block;font-size:14px;line-height:1.2;opacity:.75}
 .relics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:12px}.relics button{padding:4px 2px 6px;background:#e8ebfa;color:#1d1f5c;font-size:13px;line-height:1.15}
 .relics canvas{position:static;display:block;width:52px;height:52px;margin:0 auto 2px}
+.feats{display:grid;gap:6px;max-height:46vh;overflow-y:auto;touch-action:pan-y;margin:8px 0 12px;text-align:left}
+.feats>div{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:14px;background:#eef0fa}.feats>.ok{background:#fff1c4}.feats canvas{position:static;flex:none;width:52px;height:52px}
+.feats>div>div{flex:1}.feats b,.feats span,.feats i,.feats u{display:block}.feats b{font-weight:800;line-height:1.2}.feats span{font-size:14px;line-height:1.25}.feats small{font-size:13px}
+.feats i{height:7px;margin-top:6px;border-radius:4px;background:#cdd2ea;overflow:hidden}.feats u{height:100%;background:#d9203a}
+#toast{position:fixed;inset:auto 16px 20px;margin:auto;width:fit-content;padding:10px 18px;border-radius:14px;background:#ffcf3a;color:#1d1f5c;font-weight:800;text-align:center;pointer-events:none}
+#panel:not([hidden])~#toast{inset:14px 16px auto}
 #btns{display:grid;gap:8px}#btns button{background:#e8ebfa;color:#1d1f5c}#btns button:first-child{min-height:56px;font-size:21px;font-weight:800;background:#d9203a;color:#fff}
 #panel button:focus-visible{outline-color:#1d1f5c}#tx:empty{display:none}
 #fx{position:fixed;top:82px;left:16px;display:flex;gap:8px;pointer-events:none}
@@ -38,11 +44,12 @@ h1{font-size:clamp(30px,9vw,40px);line-height:1.05;margin:0 0 6px;font-weight:80
 <div id="prog" hidden><div id="bar"></div></div>
 <div id="fx"><span id="fs" hidden>Tähtilento</span><span id="fm" hidden>Magneetti</span></div>
 <div id="panel"><h1 id="ti">Porolento</h1><div id="ex"></div><p id="tx"></p><div id="btns"></div></div>
+<div id="toast" role="status" hidden></div>
 <script>
 {
 // ---- Säädöt: muuta näitä, niin peli muuttuu ----
 const SPEED=200, SPEED_MAX=400, LIFT=1250, GRAVITY=950, LIVES=3, GAP=235;
-const ITEM_EVERY=9, STAR_TIME=6, MAGNET_TIME=9;   // erikoispaketit: väli ja kestot sekunteina
+const ITEM_EVERY=9, STAR_TIME=6, MAGNET_TIME=12;   // erikoispaketit: väli ja kestot sekunteina
 
 // ---- Tarinan kentät ----
 // goal = paketit tähteen, block = este, clouds = pilvien todennäköisyys, bob = pilvet liikkuvat, wind = tuulen voima
@@ -76,13 +83,35 @@ const RELICS=[
 ].map(([id,name,text])=>({id,name,text}));
 const RELIC_AT=[12,28,43], RELIC_Y=[400,85,400];     // milloin (s) ja millä korkeudella esineet tulevat
 
+// ---- Saavutukset: get kertoo edistymisen, goal rajan. id tallentuu puhelimeen, joten älä muuta sitä ----
+const ACH=[
+  {id:'maali',name:'Ensilento',text:'Pääse maaliin tarinan kentässä.',goal:1,get:()=>stars.filter(Boolean).length,pic:()=>gift(0,2,0)},
+  {id:'tarina',name:'Joulun pelastaja',text:'Läpäise kaikki tarinan kentät.',goal:LEVELS.length,get:()=>stars.filter(Boolean).length,pic:()=>DRAW.kello()},
+  {id:'tahdet',name:'Tähtitaivas',text:'Kerää jokainen tarinan tähti.',goal:LEVELS.length*3,get:()=>stars.reduce((a,b)=>a+(b||0),0),pic:()=>{star('#e8a417',1,2,25,12);star('#ffd23f',0,0,24,11)}},
+  {id:'ehja',name:'Naarmuitta',text:'Läpäise kenttä ilman osumia.',goal:1,get:()=>st.clean||+stars.includes(3),pic:()=>heart('#e8283f')},
+  {id:'tapara',name:'Täpärästi perille',text:'Pääse maaliin viimeisellä elämällä.',goal:1,get:()=>st.close,pic:()=>{heart('#e8283f');line('#fff',4,2,-13,-5,-3,5,4,-2,15)}},
+  {id:'aarre',name:'Aarteenetsijä',text:'Löydä ensimmäinen keräilyesine.',goal:1,get:()=>found.length,pic:()=>DRAW.kapy()},
+  {id:'kokoelma',name:'Museonjohtaja',text:'Löydä kaikki keräilyesineet.',goal:RELICS.length,get:()=>found.length,pic:()=>DRAW.himmeli()},
+  {id:'sata',name:'Satanen',text:'Tee 100 pistettä loputtomassa lennossa.',goal:100,get:()=>Math.max(best,S.lv<0?S.score:0),pic:()=>{gift(-9,8,1);gift(9,8,2);gift(0,-9,0)}},
+  {id:'maraton',name:'Maratonporo',text:'Lennä kaksi minuuttia yhtä loputonta lentoa.',goal:120,unit:' s',get:()=>st.longest,pic:()=>{oval('#2c3260',0,0,22);oval('#fff',0,0,18);line('#2c3260',3.500,0,-12,0,0,8,6)}},
+  {id:'tuhat',name:'Pukin apuri',text:'Kerää yhteensä 1000 pakettia.',goal:1000,get:()=>st.gifts,pic:()=>{oval('#7a4b2a',0,6,20,18);poly('#7a4b2a',-7,-10,-13,-23,13,-23,7,-10);line('#ffd66b',4,-8,-11,8,-11)}},
+  {id:'metsuri',name:'Metsuri',text:'Lennä tähtilennossa 20 esteen läpi.',goal:20,get:()=>st.smash,pic:()=>spruce(0,22,46)},
+  {id:'tupla',name:'Tuplateho',text:'Pidä tähti ja magneetti päällä yhtä aikaa.',goal:1,get:()=>st.combo,pic:()=>item({k:'magnet',x:S.x,y:0})},
+  {id:'putki',name:'Ei yhtään hukkaan',text:'Kerää 30 pakettia putkeen niin, ettei yksikään mene ohi.',goal:30,get:()=>st.chain,pic:()=>{for(const[x,y]of[[-11,-8],[11,8],[0,0]])ring(x?'#8a93c4':'#e8a417',5,x,y,11,7,0,T)}},
+  {id:'hiihto',name:'Hiihtoretki',text:'Liu’u hangella yhteensä 30 sekuntia.',goal:30,unit:' s',get:()=>st.slide,pic:()=>{for(const x of[-9,7])line('#d9203a',6,x-2,23,x-2,-15,x+3,-23);line('#2c3260',2.500,20,-18,20,22);line('#2c3260',2.500,-21,-18,-21,22)}},
+  {id:'sisu',name:'Suomalainen sisu',text:'Kaadu 10 kertaa ja jatka silti.',goal:10,get:()=>st.falls,pic:()=>DRAW.sukka()}
+];
+
 const $=i=>document.getElementById(i), cv=$('c');
 let g=cv.getContext('2d');
 const H=640, GROUND=585, T=Math.PI*2, calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let W=360, hold=false, running=false, last=0, ac, muted=false, best=0, stars=[], found=[], S;
+let W=360, hold=false, running=false, last=0, ac, muted=false, best=0, stars=[], found=[], got=[], S;
+const st={gifts:0,smash:0,falls:0,clean:0,close:0,longest:0,combo:0,chain:0,slide:0};   // tilastot saavutuksia varten
 try{best=+localStorage.getItem('porolento-best')||0;stars=JSON.parse(localStorage.getItem('porolento-tarina'))||[]}catch{}
 try{found=(JSON.parse(localStorage.getItem('porolento-kokoelma'))||[]).filter(k=>RELICS.some(r=>r.id===k))}catch{}
-const fresh=(lv=-1)=>({lv,fin:0,y:250,vy:0,x:0,t:0,score:0,lives:LIVES,safe:0,next:500,obs:[],gifts:[],bits:[],items:[],notes:[],nextItem:6,relic:0,star:0,magnet:0,over:false});
+try{const d=JSON.parse(localStorage.getItem('porolento-saavutukset'))||{};got=(d.got||[]).filter(k=>ACH.some(a=>a.id===k));for(const k in st)st[k]=+d.st?.[k]||0}catch{}
+const keepSt=()=>{try{localStorage.setItem('porolento-saavutukset',JSON.stringify({got,st}))}catch{}};
+const fresh=(lv=-1)=>({lv,fin:0,y:250,vy:0,x:0,t:0,score:0,lives:LIVES,safe:0,next:500,obs:[],gifts:[],bits:[],items:[],notes:[],nextItem:6,relic:0,chain:0,star:0,magnet:0,over:false});
 S=fresh();
 const L=()=>LEVELS[S.lv]||ENDLESS;
 const rnd=(a,b)=>a+Math.random()*(b-a), px=()=>Math.min(W*.37,230);
@@ -167,6 +196,14 @@ function hud(){$('score').innerHTML=S.score+(L().goal?`<small>/${L().goal}</smal
   $('lives').setAttribute('aria-label',`Elämiä ${S.lives}`)}
 
 // ---- Pelilogiikka ----
+let toasts=[], toastOn=false, nextCheck=0;
+function toast(t){if(t)toasts.push(t);if(toastOn||!toasts.length)return;toastOn=true;$('toast').textContent=toasts.shift();$('toast').hidden=false;
+  setTimeout(()=>{$('toast').hidden=true;toastOn=false;toast()},2600)}
+function check(){                                    // onko uusia saavutuksia?
+  const n=ACH.filter(a=>!got.includes(a.id)&&a.get()>=a.goal);if(!n.length)return;
+  got.push(...n.map(a=>a.id));keepSt();setTimeout(()=>beep(900,1800,.4),150);
+  if(n.length>2)toast(`${n.length} uutta saavutusta!`);else n.forEach(a=>toast(`Saavutus: ${a.name}`));
+  if(got.length===ACH.length)toast('Kaikki saavutukset! Napilla on kultaiset sarvet.')}
 function spawn(){
   const tree=rnd(120,300), top=GROUND-tree, x=S.x+W+80;
   S.obs.push({k:L().block,x,h:tree});
@@ -194,9 +231,9 @@ function take(i){                                    // mitä erikoispaketti tek
   if(i.k==='magnet'){S.magnet=S.t+MAGNET_TIME;note('Magneetti!',i.x,i.y)}
 }
 function hit(o){
-  if(S.t<S.star){o.gone=true;S.score+=2;hud();burst(o.x,S.y,14);note('+2',o.x,S.y-30);beep(180,420,.15);return}
+  if(S.t<S.star){o.gone=true;st.smash++;S.score+=2;hud();burst(o.x,S.y,14);note('+2',o.x,S.y-30);beep(180,420,.15);return}
   if(S.t<S.safe)return;S.lives--;S.hurt=true;S.safe=S.t+1.8;beep(240,70,.35);hud();
-  if(S.lives<=0){S.over=true;running=false;hold=false;
+  if(S.lives<=0){S.over=true;running=false;hold=false;st.falls++;check();keepSt();
     if(S.lv>=0)return panel('Voi ei!',`Reki jäi matkalle kentässä ${S.lv+1}. Nappi pudistelee lumet turkistaan ja on valmis uuteen yritykseen.`,[['Yritä uudelleen',()=>play(S.lv)],['Valikko',menu]]);
     const rec=S.score>best;
     if(rec){best=S.score;try{localStorage.setItem('porolento-best',best)}catch{}}
@@ -205,6 +242,7 @@ function finish(){                                   // kenttä läpi: tähdet p
   S.over=true;running=false;hold=false;$('bar').style.width='100%';
   const l=L(), a=S.score>=l.goal, b=!S.hurt, n=1+a+b, lastLv=S.lv===LEVELS.length-1;
   stars[S.lv]=Math.max(stars[S.lv]||0,n);try{localStorage.setItem('porolento-tarina',JSON.stringify(stars))}catch{}
+  if(b)st.clean=1;if(S.lives===1)st.close=1;check();keepSt();
   [660,880,1100,1320].forEach((f,i)=>setTimeout(()=>beep(f,f*1.01,.3),i*130));
   const got=`${S.score} pakettia`+(a?'':`, tähteen tarvitaan ${l.goal}`)+'. '+(b?'Reki säilyi ehjänä!':'Ilman osumia saat vielä tähden.');
   panel(lastLv?'Joulu on pelastettu!':'Perillä!',(lastLv?'Lahjat ovat perillä, ja Nappi saa ison kasan jäkälää. Hyvää joulua! ':'')+got,
@@ -214,6 +252,10 @@ const WIND=1.3;                                      // puuskien tiheys
 function step(dt){
   S.t+=dt;S.x+=Math.min(SPEED_MAX,L().speed+S.t*(S.lv<0?2.5:1))*(S.t<S.star?1.4:1)*dt;
   S.vy=Math.max(-330,Math.min(360,S.vy+(hold?-LIFT:GRAVITY)*dt+(L().wind||0)*Math.sin(S.t*WIND)*dt));S.y+=S.vy*dt;
+  if(S.y>=GROUND-29&&!L().sea)st.slide+=dt;
+  if(S.lv<0)st.longest=Math.max(st.longest,S.t);
+  if(S.star>S.t&&S.magnet>S.t)st.combo=1;
+  if((nextCheck-=dt)<0){nextCheck=.3;check()}
   if(S.y<45){S.y=45;S.vy=0}
   if(S.y>GROUND-28){S.y=GROUND-28;S.vy=0}           // hangella saa liukua
   if(S.lv>=0&&!S.fin&&S.t>=LEVEL_TIME)S.fin=Math.max(S.x+W+150,...S.obs.map(o=>o.x+330));
@@ -230,7 +272,7 @@ function step(dt){
     if(d<240&&d>1){const m=Math.min(d,650*dt);p.x+=a/d*m;p.y+=b/d*m}}
   S.items=S.items.filter(i=>{if(Math.hypot(i.x-X,i.y-S.y)<52){take(i);return false}return i.x>S.x-60});
   S.notes=S.notes.filter(n=>S.t-n.t<1.5);
-  S.gifts=S.gifts.filter(p=>{if(Math.hypot(p.x-X,p.y-S.y)<44){S.score++;hud();beep(620,1100); burst(p.x,p.y);return false}return p.x>S.x-60});
+  S.gifts=S.gifts.filter(p=>{if(Math.hypot(p.x-X,p.y-S.y)<44){S.score++;st.gifts++;st.chain=Math.max(st.chain,++S.chain);hud();beep(620,1100); burst(p.x,p.y);return false}if(p.x>S.x-60)return true;S.chain=0;return false});
   S.obs=S.obs.filter(o=>!o.gone&&o.x>S.x-150);S.bits=S.bits.filter(b=>S.t-b.t<.5);
 }
 
@@ -288,6 +330,11 @@ const DRAW={                                         // jokainen esine piirretä
   kello(){oval('#a8690f',0,17,6);g.fillStyle='#ffc53d';g.beginPath();g.moveTo(-20,14);g.quadraticCurveTo(-13,6,-13,-6);g.arc(0,-6,13,Math.PI,0);g.quadraticCurveTo(13,6,20,14);g.closePath();g.fill();line('#e39a1b',4,-19,14,19,14);line('#fff3b8',3,-8,-7,-8,2);poly('#d9203a',0,-19,-15,-27,-14,-12);poly('#d9203a',0,-19,15,-27,14,-12);oval('#a81430',0,-19,4)},
   himmeli(){const c='#8a6414',d='#ffe08a';for(const[k,w]of[[c,5.500],[d,2.800]]){line(k,w,0,-26,0,-20);line(k,w,0,-20,-16,-2,0,16,16,-2,0,-20);line(k,w,-16,-2,-3,3,16,-2);line(k,w,0,-20,-3,3,0,16);for(const x of[-16,16])line(k,w,x,-2,x-5,8,x,17,x+5,8,x,-2);line(k,w,0,16,-4,21,0,26,4,21,0,16)}}
 };
+const heart=c=>{g.fillStyle=c;g.beginPath();g.moveTo(0,20);g.bezierCurveTo(-38,-6,-18,-32,0,-13);g.bezierCurveTo(18,-32,38,-6,0,20);g.fill()};
+function medals(){const keep=g;for(const c of document.querySelectorAll('canvas[data-a]')){const a=ACH.find(a=>a.id===c.dataset.a),ok=got.includes(a.id);
+    c.width=c.height=144;g=c.getContext('2d');g.setTransform(2,0,0,2,72,72);
+    oval(ok?'#d8941a':'#aab0d4',0,0,35);oval(ok?'#ffcf3a':'#c9cde6',0,0,32);oval(ok?'#fff6d8':'#e3e6f5',0,0,26);
+    g.scale(.72,.72);if(ok)a.pic();else{box('#9aa1c9',-12,-3,24,20,4);ring('#9aa1c9',5,0,-4,8,10,Math.PI,T)}}g=keep}
 function icons(){                                    // piirtää esineet valikon pieniin ruutuihin, puuttuvat varjoina
   const keep=g;for(const c of document.querySelectorAll('canvas[data-r]')){c.width=c.height=144;g=c.getContext('2d');g.setTransform(2.500,0,0,2.500,72,72);DRAW[c.dataset.r]();
     if(!found.includes(c.dataset.r)){g.globalCompositeOperation='source-in';g.fillStyle='#b9bedd';g.fillRect(-40,-40,80,80)}}g=keep}
@@ -321,7 +368,8 @@ function team(x,y){
   for(const[c,o]of[['#6b3f2b',-1],['#8b573a',1]]){line(c,6,-16,8,-20-k*o,20,-27-k*o,29);line(c,6,18,8,25+k*o,18,34+k*o,27)}
   oval('#a56a45',2,0,28,15);oval('#c98f66',2,7,20,7);oval('#fff',-26,-6,7,5,.5);
   line('#a56a45',14,22,-5,34,-23);oval('#a56a45',42,-28,15,9.500,.25);oval('#a56a45',28,-34,8,3.500,.5);
-  line('#f2dcb8',3.500,34,-35,30,-50,36,-62);line('#f2dcb8',3.500,31,-48,21,-56);line('#f2dcb8',3.500,38,-35,42,-48,51,-56);line('#f2dcb8',3.500,42,-47,40,-58);
+  const horn=got.length===ACH.length?'#ffcf3a':'#f2dcb8';   // kaikki saavutukset: kultaiset sarvet
+  line(horn,3.500,34,-35,30,-50,36,-62);line(horn,3.500,31,-48,21,-56);line(horn,3.500,38,-35,42,-48,51,-56);line(horn,3.500,42,-47,40,-58);
   oval('#1d1f3c',43,-31,2.200);oval('#ff3344',56,-25,5.500);oval('#ffc0c4',54.500,-27,1.600);
   line('#d9203a',7,21,-15,34,-10);line('#d9203a',6,23,-13,12,-19+k*.4);
   g.restore();g.globalAlpha=1;
@@ -368,12 +416,16 @@ const relicsOf=lv=>RELICS.slice(lv*3,lv*3+3), have=lv=>relicsOf(lv).filter(r=>fo
 const relicGrid=list=>`<div class="relics">${list.map(r=>{const h=found.includes(r.id);return`<button data-k="${r.id}"><canvas data-r="${r.id}"></canvas><span>${h?r.name:'Ei löydetty'}</span></button>`}).join('')}</div>`;
 function showRelics(){icons();$('ex').querySelector('.relics').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;
   const i=RELICS.findIndex(r=>r.id===b.dataset.k),r=RELICS[i];$('tx').textContent=found.includes(r.id)?`${r.name}: ${r.text}`:`Tämä on piilossa kentässä ${(i/3|0)+1}.`}}
+function feats(){idle(-1);
+  panel('Saavutukset',got.length===ACH.length?'Kaikki saavutettu! Napilla on nyt kultaiset sarvet.':'Kerää kaikki, niin Nappi saa kultaiset sarvet.',[['Valikko',menu]],
+    `<div class="feats" tabindex="0" role="group" aria-label="Saavutukset">${ACH.map(a=>{const ok=got.includes(a.id),v=ok?a.goal:Math.min(a.goal,Math.floor(a.get()));
+      return`<div class="${ok?'ok':''}"><canvas data-a="${a.id}"></canvas><div><b>${a.name}</b><span>${a.text}</span>${ok||a.goal<2?'':`<i><u style="width:${v/a.goal*100}%"></u></i><small>${v}/${a.goal}${a.unit||''}</small>`}</div></div>`}).join('')}</div>`);medals()}
 function album(){idle(-1);const all=found.length===RELICS.length;
   panel('Kokoelma',all?'Kaikki löytyi! Napin reki on nyt kultainen.':'Etsi kaikki 15 esinettä tarinan kentistä, niin saat kultaisen reen. Napauta esinettä.',[['Valikko',menu]],relicGrid(RELICS));showRelics()}
 const idle=lv=>{S=fresh(lv);S.over=true;hud();draw()};
 function menu(){idle(-1);const n=stars.reduce((a,b)=>a+(b||0),0);
   panel('Porolento','Pidä sormea näytöllä, niin poro nousee. Päästä irti, niin se laskeutuu. Kerää paketit ja väistä esteet.',
-    [[n?`Tarina (${n}/${LEVELS.length*3} tähteä)`:'Tarina',levels],['Loputon lento'+(best?` (ennätys ${best})`:''),()=>play(-1)],[`Kokoelma (${found.length}/${RELICS.length})`,album]])}
+    [[n?`Tarina (${n}/${LEVELS.length*3} tähteä)`:'Tarina',levels],['Loputon lento'+(best?` (ennätys ${best})`:''),()=>play(-1)],[`Kokoelma (${found.length}/${RELICS.length})`,album],[`Saavutukset (${got.length}/${ACH.length})`,feats]])}
 function levels(){idle(Math.min(stars.length,LEVELS.length-1));
   panel('Tarina','',[['Valikko',menu]],LEVELS.map((l,i)=>`<button class="lv" data-i="${i}" ${i>stars.length?'disabled':''}><span>${i+1}. ${l.name}${i>stars.length?'':`<small>Esineitä ${have(i)}/3</small>`}</span>${i>stars.length?'<small>Lukossa</small>':starRow(stars[i]||0)}</button>`).join(''));
   $('ex').onclick=e=>{const b=e.target.closest('.lv');if(b)intro(+b.dataset.i)}}
@@ -383,7 +435,7 @@ function resume(){if(running)return;
   try{ac??=new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch{}
   $('panel').hidden=true;$('pause').hidden=false;document.activeElement?.blur();hud();running=true;hold=false;last=performance.now();requestAnimationFrame(loop)}
 function paused(){panel('Tauko',S.lv<0?`Paketteja koossa ${S.score}. Ennätys on ${best}.`:`Kenttä ${S.lv+1}: ${LEVELS[S.lv].name}. Paketteja koossa ${S.score}.`,[['Jatka',resume],['Valikko',menu]])}
-function pause(){if(!running)return;running=false;hold=false;paused()}
+function pause(){if(!running)return;running=false;hold=false;keepSt();paused()}
 $('pause').onclick=pause;
 $('mute').onclick=()=>{muted=!muted;if(out)out.gain.value=muted?0:1;$('mute').classList.toggle('off',muted);$('mute').setAttribute('aria-label',muted?'Ääni päälle':'Ääni pois');$('mute').blur()};
 addEventListener('pointerdown',e=>{if(running&&!e.target.closest('button'))hold=true});
@@ -397,7 +449,7 @@ addEventListener('resize',size);
 const hot=window.claude?.hot;
 hot?.snapshot(()=>({S}));
 function boot(d){if(d?.S){S=Object.assign(fresh(),d.S);if(!S.over&&S.t>0){hud();size();return paused()}}
-  size();menu()}
+  size();check();menu()}
 hot?.ready?hot.ready(boot):boot(hot?.data);
 }
 </script></body></html>
