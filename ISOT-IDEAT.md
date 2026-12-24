@@ -27,3 +27,13 @@ Nämä ovat isompia ideoita kuin IDEAT.md:n lyhyet pelit. Tiedosto on suunnitelm
 - Pelaaja valmistelee porojaan ja reittiään ennen kisaa: ruokintaa, lepoa ja varusteita.
 - Kisa on lyhyt tapahtuma. Porolento on lähellä, joten uuden pitää olla reitin suunnittelussa.
 - Yhteys: kisa ja Porolento voivat jakaa porot ja tilastot.
+
+## 5. Tonttujen lahjapiilo (keräilykorttipeli)
+Korttipeli, jossa kortit tekevät toimintoja. Pelin tavoite on lahjapiilo: pelaajat piilottavat lahjoja ja yrittävät ryöstää vastustajan piilotetut lahjat. Kortit ja säännöt ovat omia, eikä mitään kopioida olemassa olevista peleistä.
+
+- **Tavoite:** ryöstä vastustajalta 3–5 piilotettua lahjaa (määrä valitaan ennen peliä).
+- **Kortit ovat toimintoja:** esim. "Piilota lahja", "Etsi taloa", "Vartioi taloa" tai "Häiritse": sekoita vastustajan lahjojen paikat tai peitä talo lumella.
+- **Ei taistelua:** tontut eivät vahingoita toisiaan. Jos vartija löytää hiiviskelijän, hiiviskelijä palaa kotiin ilman lahjaa.
+- **Kokoelma:** kortit avataan paketeista, kuten joulukalenterin luukuista.
+- **Yhteys muihin peleihin:** kortit tulevat Pukin pajasta ja Piippupostista, ja niitä voi käyttää Joulukaupungissa.
+- **Ensimmäinen versio:** 20 korttia, 3 lahjaa, yksi vastustaja (tietokone).
