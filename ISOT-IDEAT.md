@@ -29,6 +29,7 @@ Nämä ovat isompia ideoita kuin IDEAT.md:n lyhyet pelit. Tiedosto on suunnitelm
 - Yhteys: kisa ja Porolento voivat jakaa porot ja tilastot.
 
 ## 5. Tonttujen lahjapiilo (keräilykorttipeli)
+Tarkempi suunnitelma, säännöt ja 15 korttia: `TONTTUKORTIT.md`. Alla on alkuperäinen idea.
 Korttipeli, jossa kortit tekevät toimintoja. Kortit ja säännöt ovat omia, eikä mitään kopioida olemassa olevista peleistä.
 
 - **Resurssi:** joulumieli. Se kasvaa yhdellä joka vuorolla, ja sillä pelataan kortteja.
