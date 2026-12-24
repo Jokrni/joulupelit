@@ -4,7 +4,7 @@
 - [ ] Pukin pajan vaikeuden viilaus pelikokemusten perusteella
 
 ## Valmiina
-- [x] Porolento, Pukin paja, Tonttutehdas, Piippuposti, Pukin talo, Muorin maatila, Tonttukaupunki, Tunturiretki, Joulukalenteri, Kelkkamäki, Suksipeli ja Joulukeittiö sekä Tonttukortit ovat valikossa.
+- [x] Porolento, Pukin paja, Tonttutehdas, Piippuposti, Pukin talo, Muorin maatila, Tonttukaupunki, Tunturiretki, Joulukalenteri, Kelkkamäki, Suksipeli, Joulukeittiö, Tonttukortit ja Joulumarkkinat ovat valikossa.
 - [x] Varmuuskopiokoodi valikossa: edistyminen talteen ja toiseen laitteeseen
 - [x] Joulukalenteri: 24 luukkua, neljä minipeliä, tehtäviä muissa peleissä ja tarina
 - [x] Projektin ohjeet (CLAUDE.md) ja tämä lista ovat repossa.
@@ -28,6 +28,11 @@
 - [x] Ensimmäinen versio: kuusi iltaa, Loputon ilta, yhdeksän reseptiä, keittokirja ja viisi parannusta
 - [ ] Vaikeuden viilaus pelikokemusten perusteella
 - [x] Joulukeittiön tehtävä joulukalenteriin (luukku 10)
+
+### Joulumarkkinat (kauppa ja hinnat)
+- [x] Ensimmäinen versio: viisi toria, kahdeksan tavaraa, viisi viikkoa, Suurmarkkinat, huhut, pyynnöt ja kasvava soittokunta
+- [ ] Tähtirajojen viilaus pelikokemusten perusteella
+- [ ] Joulumarkkinoiden tehtävä joulukalenteriin
 
 ### 3. Tonttukaupunki
 - [x] Ensimmäinen versio: mökit, neljä palvelua, kyläkuusi, 12 tonttua ja 14 tavoitetta
@@ -66,6 +71,7 @@ Maatila, Tonttukaupunki ja Kelkkamäki ovat jo valmiina omina peleinään. Seura
 - [x] Pajan lahjat tuovat pipareita ja Porolennon paketit lahjoja Tonttukaupunkiin
 - [x] Joulukalenterin luukut tuovat pipareita Pukin taloon
 - [x] Maatilan sato tuo koreja ja Pukin talon uuni pipareita Joulukeittiöön
+- [x] Maatilan tuotteet ja Tonttukaupungin tontut tuovat tuliaisia Joulumarkkinoille
 - [ ] Porolennon edistymisestä jotain Pukin pajaan
 - [ ] Maatila tuottaa raaka-aineita Tonttutehtaalle
 - [ ] Tunturiretken esineet ja Piippupostin uusi kylä (valon löytäminen)

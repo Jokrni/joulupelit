@@ -1,9 +1,9 @@
 # Isot minipeli-ideat
 
-Nämä ovat isompia ideoita kuin IDEAT.md:n lyhyet pelit. Tiedosto on suunnitelma, ei pelin koodi. Joulukalenteri, Joulukeittiö ja Tonttukortit on tehty, muita ei ole vielä valittu.
+Nämä ovat isompia ideoita kuin IDEAT.md:n lyhyet pelit. Tiedosto on suunnitelma, ei pelin koodi. Joulukalenteri, Joulukeittiö, Joulumarkkinat ja Tonttukortit on tehty, muita ei ole vielä valittu.
 
 ## Suositus
-**Joulukalenteri**, **Joulukeittiö** ja **Tonttukortit** ovat valmiita. Seuraavaksi sopisi **Joulumarkkinat**, joka hyödyntää muita pelejä.
+**Joulukalenteri**, **Joulukeittiö**, **Joulumarkkinat** ja **Tonttukortit** ovat valmiita. Jäljellä on **Pohjoisen kisa**.
 
 ## 1. Joulukalenteri (valmis, `kalenteri.html`)
 - Joka päivä aukeaa yksi luukku, 1.–24. joulukuuta, ja sen takana on pieni peli.
@@ -18,7 +18,7 @@ Nämä ovat isompia ideoita kuin IDEAT.md:n lyhyet pelit. Tiedosto on suunnitelm
 - Käyttää samaa tilaus- ja aikataulumekaniikkaa kuin Pukin paja.
 - Yhteys: raaka-aineet tulevat Muorin maatilalta ja piparit Pukin talosta.
 
-## 3. Joulumarkkinat (kauppa ja hinnat)
+## 3. Joulumarkkinat (valmis, `joulumarkkinat.html`)
 - Pelaaja ostaa ja myy tavaroita kylän markkinoilla. Hinnat vaihtelevat kysynnän mukaan.
 - Lievä talouspeli. Ei konkurssia, eikä pelaaja voi menettää kaikkea.
 - Yhteys: Muorin maatila ja Joulukaupunki tuottavat tavaroita myytäväksi.

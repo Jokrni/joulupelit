@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="fi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Joulumarkkinat</title>
+<meta name="claude:search" content="A gentle turn-based trading game in Finnish. An elf and a reindeer pull a sleigh between five snowy Christmas markets, buying goods where they are cheap and selling them where they are wanted. Prices react to every sale, gossip announces shortages, and villagers ask for special deliveries. Five market weeks with stars and a long grand fair. Similar to a merchant or trade-route game.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;800&display=swap">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0;overflow:hidden;background:#28306f;color:#fff;font:600 17px/1.4 Grandstander,"Trebuchet MS",sans-serif}
+body{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#c{position:fixed;left:0;top:0}
+button{font:inherit;color:#fff;border:0;border-radius:14px;min-height:44px;padding:8px 14px;background:#14164acc;cursor:pointer}
+button:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
+#hud{position:fixed;inset:10px 12px auto;display:flex;align-items:center;gap:8px;pointer-events:none;z-index:1}
+#hud button{pointer-events:auto;padding:0;width:44px;flex:none}#hud button svg{display:block;width:26px;margin:auto;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pill{height:44px;border-radius:14px;background:#14164acc;padding:4px 12px;display:flex;align-items:center;gap:6px;font-weight:800;white-space:nowrap}
+#coin{font-size:20px}.coin{display:inline-block;width:17px;height:17px;flex:none;border-radius:50%;background:#ffd23f;border:3px solid #e39a1b;vertical-align:-2px}#day{margin-right:auto;font-size:15px}
+.no,.off .on{display:none}.off .no{display:inline}
+#low{position:fixed;inset:auto 0 0;max-width:560px;margin:auto;padding:10px 10px 12px;border-radius:24px 24px 0 0;background:#fff;color:#1d1f5c}
+#low h2{display:flex;align-items:baseline;gap:8px;font-size:22px;line-height:1.1;font-weight:800;margin:0 4px 6px}#low h2 small{font-size:14px;font-weight:600;margin-left:auto}
+#rows{max-height:calc(100vh - 310px);max-height:calc(100dvh - 310px);overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain}
+.r{display:flex;align-items:center;gap:6px;padding:4px 0;border-top:2px solid #eef0fb}.r canvas{width:38px;height:38px;flex:none}.r div{flex:1;line-height:1.15}.r b{font-weight:800;font-size:16px}.r small{display:block;font-size:13.5px}
+.r em{font-style:normal;font-size:13px;font-weight:800;padding:0 6px;border-radius:8px;margin-left:5px}.r em:empty{display:none}.lo{background:#cdf3d6;color:#13592c}#low[inert] #act{opacity:.5}.hi{background:#ffe1b0;color:#7a3c00}
+.r button{flex:none;width:62px;padding:2px 0;font-size:13.5px;line-height:1.1;background:#1f7f75;touch-action:none}.r button+button{background:#d9203a}.r button u{display:block;text-decoration:none;font-size:18px;font-weight:800}.r button.dim{background:#d9ddee;color:#5b6088}
+.ask{display:flex;align-items:center;gap:8px;padding:6px 8px;margin-bottom:6px;border-radius:16px;background:#fff1c4;font-size:15px;line-height:1.2}.ask canvas{width:42px;height:42px;flex:none}.ask span{flex:1}.ask button{flex:none;background:#d9203a;font-weight:800}
+.say{padding:6px 10px;margin:0 0 6px;border-radius:14px;background:#e8eafb;font-size:15px;line-height:1.25}
+.ic{display:flex;align-items:center;gap:2px;flex-wrap:wrap;font-size:15px;margin:0 4px 4px}.ic canvas{width:32px;height:32px}.ic span{width:112px}
+#act{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:8px;margin-top:8px}#act button{min-height:52px;line-height:1.1;background:#e8eafb;color:#1d1f5c;font-size:15px;padding:4px 8px}#act button.big{background:#d9203a;color:#fff;font-size:19px;font-weight:800}#act button:disabled{background:#eef0fb;color:#686d94;cursor:default}
+#toast{position:fixed;inset:64px 16px auto;margin:auto;width:fit-content;max-width:360px;padding:8px 16px;border-radius:16px;background:#1d1f5cf2;text-align:center;line-height:1.25;pointer-events:none;z-index:4}
+#panel{position:fixed;inset:auto 16px max(4vh,18px);margin:auto;max-width:400px;max-height:calc(100% - 90px);overflow-y:auto;touch-action:pan-y;padding:20px 22px;border-radius:26px;background:#fff;color:#1d1f5c;text-align:center;z-index:3}
+#panel button:focus-visible,#low button:focus-visible{outline-color:#1d1f5c}
+h1{font-size:clamp(28px,8.6vw,38px);line-height:1.05;margin:0 0 8px;font-weight:800}p{margin:0 0 14px}p:empty{display:none}
+#btns{display:grid;gap:8px}#btns button{background:#e8eafb;color:#1d1f5c}#btns button:first-child{min-height:56px;font-size:21px;font-weight:800;background:#d9203a;color:#fff}
+.stars{display:flex;justify-content:center;gap:4px;margin-bottom:10px}.stars svg{width:46px;fill:#ffb81f}.stars .off{fill:#d5d9ee}
+.list{display:grid;gap:7px;margin:0 0 12px;max-height:50vh;overflow-y:auto;touch-action:pan-y;text-align:left}
+.lv{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;background:#e8eafb;color:#1d1f5c;text-align:left}.lv:disabled{opacity:.6}.lv small{display:block;font-size:14px;line-height:1.2;opacity:.8}.lv .stars{margin:0;gap:1px;flex:none}.lv .stars svg{width:19px}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:12px}.sum div{padding:8px 4px;border-radius:14px;background:#fff1c4;font-size:14px;line-height:1.2}.sum b{display:block;font-size:23px;font-weight:800}
+@media(max-height:480px){#low{inset:0 0 0 50%;max-width:none;margin:0;border-radius:0;padding-top:62px;display:flex;flex-direction:column}#rows{max-height:none;flex:1}#toast{right:50%}}
+</style></head><body>
+<canvas id="c" aria-label="Joulumarkkinat"></canvas>
+<div id="hud"><div id="coin" class="pill"><i class="coin"></i><span id="ct">0</span></div><div id="day" class="pill"></div>
+<button id="home" aria-label="Pelivalikko" hidden><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M6 9v11h12V9"/></svg></button>
+<button id="mute" aria-label="Ääni pois"><svg viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3z" fill="#fff"/><path class="on" d="M16 8.500q3 3.500 0 7M19 6q5 6 0 12"/><path class="no" d="M16 9l6 6M22 9l-6 6"/></svg></button>
+<button id="pause" aria-label="Tauko" hidden><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" style="stroke-width:4"/></svg></button></div>
+<div id="toast" role="status" hidden></div>
+<div id="low" hidden></div>
+<div id="panel"><h1 id="ti">Joulumarkkinat</h1><div id="ex"></div><p id="tx"></p><div id="btns"></div></div>
+<script>
+{
+// ---- Säädöt ---- (tavaroiden ja torien id-arvot ovat kesken jääneissä markkinoissa: älä muuta niitä)
+const CUT=.9, STEP=.05, HEAL=.35;                      // myyntihinta ostohinnasta, hinnan muutos jokaisesta kaupasta, kuinka nopeasti kysyntä palautuu päivässä
+const CAP=10, CRATE=5, CRATES=[40,90,160];             // reen koko, lisälaatikon koko ja hinnat
+const UP=1.8, DOWN=.5;                                 // huhun vaikutus hintaan
+const GOODS={
+  limppu:{n:'Limput',p:'limppua',v:8},pipari:{n:'Piparit',p:'piparipussia',v:12},kynttila:{n:'Kynttilät',p:'kynttilää',v:16},torttu:{n:'Tortut',p:'torttulautasta',v:20},
+  glogi:{n:'Glögi',p:'glögimukia',v:26},lapaset:{n:'Lapaset',p:'lapasparia',v:34},nalle:{n:'Nallet',p:'nallea',v:42},kranssi:{n:'Kranssit',p:'kranssia',v:52}};
+// at = paikka kartalla, f = hintakerroin (alle 1 = täällä tehdään, yli 1 = täällä kaivataan), near = naapurit yhden päivän päässä (muualle kaksi)
+const PLACES={
+  tori:{n:'Kylätori',on:'Kylätorilla',to:'kylätorille',at:[176,176],near:['paja','metsa','satama'],f:{limppu:.65,pipari:.65,torttu:.65,kynttila:1.3,nalle:1.25,kranssi:1.25,lapaset:1.1}},
+  paja:{n:'Pajan piha',on:'Pajan pihalla',to:'pajan pihalle',at:[70,112],near:['tori','tunturi'],f:{nalle:.65,pipari:1.4,torttu:1.3,limppu:1.1,glogi:1.3,kynttila:.9}},
+  metsa:{n:'Metsäpirtti',on:'Metsäpirtillä',to:'metsäpirtille',at:[292,120],near:['tori','tunturi','satama'],f:{kynttila:.6,kranssi:.65,limppu:1.5,pipari:1.2,nalle:1.3,lapaset:1.2}},
+  satama:{n:'Satama',on:'Satamassa',to:'satamaan',at:[262,248],near:['tori','metsa'],f:{glogi:.62,lapaset:1.35,torttu:1.35,limppu:1.3,kranssi:1.3,kynttila:1.1}},
+  tunturi:{n:'Tunturimaja',on:'Tunturimajalla',to:'tunturimajalle',at:[182,56],near:['paja','metsa'],f:{lapaset:.6,glogi:1.5,torttu:1.45,kranssi:1.4,nalle:1.35,kynttila:1.35,pipari:1.3}}};
+const DAY0=25;                                         // viimeinen päivä on aina 24.12.
+// goal = kolikot, joilla saa 1, 2 ja 3 tähteä, news = huhun todennäköisyys päivässä, asks = pyyntöjä, sway = hintojen heilunta
+const LEVELS=[
+  {name:'Ensimmäiset myyjäiset',days:7,coins:50,goal:[90,140,190],news:0,asks:0,sway:.05,places:['tori','paja','metsa'],goods:['limppu','pipari','kynttila','nalle'],
+   text:'Tuisku haaveilee kylän omasta soittokunnasta. Soittimiin tarvitaan kolikoita! Osta tavaraa sieltä, missä se on halpaa, ja vie se sinne, missä sitä kaivataan.',
+   won:'Kolikoilla saatiin kulkuset! Napin valjaat soivat nyt joka askeleella. Kuuntele tarkkaan, musiikkikin muuttui.'},
+  {name:'Torilla huhutaan',days:8,coins:60,goal:[120,210,320],news:.8,asks:0,sway:.07,places:['tori','paja','metsa','satama'],goods:['limppu','pipari','kynttila','torttu','glogi','nalle'],
+   text:'Satamakin avasi torinsa. Kartalla näkyy, mitä huhutaan: jossain tavara loppuu kesken, jossain sitä on liikaa. Huhut pitävät aina paikkansa.',
+   won:'Soittokunta sai rummun. Pukki kokeili sitä pajassa ja kertoi Muorille, että se oli kutomakone.'},
+  {name:'Erikoistoiveita',days:9,coins:70,goal:[140,260,390],news:.7,asks:.8,sway:.08,places:['tori','paja','metsa','satama'],goods:['limppu','pipari','torttu','glogi','lapaset','nalle'],
+   text:'Kyläläiset pyytävät nyt tavaraa suoraan kotiin. Pyynnöstä maksetaan hyvin, kun ehdit perille ajoissa. Mitään ei menetä, vaikkei ehtisi.',
+   won:'Soittokunta sai harmonikan! Se kuuluu tuulisella säällä satamasta metsäpirtille asti.'},
+  {name:'Kutsu tunturiin',days:10,coins:80,goal:[220,420,620],news:.8,asks:.7,sway:.1,places:['tori','paja','metsa','satama','tunturi'],goods:['limppu','pipari','kynttila','torttu','glogi','lapaset','kranssi'],
+   text:'Tunturimajalla kudotaan lämpimimmät lapaset, ja siellä kaivataan melkein kaikkea muuta. Matka on pitkä, joten lähde täydellä reellä.',
+   won:'Tunturista löytyi vanha torvi. Kun siihen puhalsi, vuori vastasi.'},
+  {name:'Aatonaaton hälinä',days:11,coins:90,goal:[320,560,800],news:1,asks:.9,sway:.13,places:['tori','paja','metsa','satama','tunturi'],goods:Object.keys(GOODS),
+   text:'Viimeinen markkinaviikko! Kaikki tavarat ovat myynnissä, ja hinnat heiluvat kuin kulkuset. Enää yksi soitin puuttuu.',
+   won:'Viimeinen soitin on pikkuruinen kellopeli. Nyt soittokunta on koossa, ja aattona koko tori laulaa! Suurmarkkinat aukesivat.'}];
+const GRAND={name:'Suurmarkkinat',days:24,coins:100,goal:[0,0,0],news:1,asks:.9,sway:.13,places:Object.keys(PLACES),goods:Object.keys(GOODS)};
+const WHO={naapuri:'Naapurin väki',pukki:'Pukki',nappi:'Nappi',posti:'Postitonttu',ukko:'Lumiukko'};
+const FARM=[[1,'limppu',3],[40,'torttu',2],[120,'glogi',2]], TOWN=[[2,1],[5,2],[9,3]];      // maatilan tuotteet -> lahjatavaraa rekeen, kaupungin tonttuja -> lapaspareja
+
+const $=i=>document.getElementById(i), cv=$('c'), KEY='joulumarkkinat-peli';
+let g=cv.getContext('2d');
+const T=Math.PI*2, calm=matchMedia('(prefers-reduced-motion: reduce)').matches, inShell=window.name==='joulupeli';
+let W=360, H=300, k=1, dpr=1, playing=false, clock=0, last=0, ac, muted=false, S, notes=[], fly=[], trip=null, sel=null, toastT, save={stars:[],best:0,made:0,earn:0,run:null};
+try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&typeof d==='object'){save={...save,...d};if(!Array.isArray(save.stars))save.stars=[];for(const q of['best','made','earn'])save[q]=+save[q]||0}}catch{}
+const other=q=>{try{return JSON.parse(localStorage.getItem(q))}catch{return null}};
+const rnd=(a,b)=>a+Math.random()*(b-a), pick=a=>a[Math.random()*a.length|0], sum=o=>Object.values(o).reduce((a,b)=>a+b,0);
+const L=()=>LEVELS[S.lv]||GRAND, grand=()=>S.lv>=LEVELS.length;
+const keep=()=>{save.run=S&&!S.over&&!S.demo?S:null;try{localStorage.setItem(KEY,JSON.stringify(save))}catch{}};
+
+// ---- Kauppa ----
+function fresh(lv){const l=LEVELS[lv]||GRAND,o={lv,day:1,at:'tori',coins:l.coins,box:0,stock:{},cost:{},h:{},w:{},ev:[],ask:[],sold:0,asked:0,map:false,over:false};
+  for(const p of l.places){o.h[p]={};o.w[p]={};for(const q of l.goods){o.h[p][q]=1;o.w[p][q]=1+rnd(-l.sway,l.sway)}}return o}
+function gifts(){                                      // tuliaiset Muorin maatilalta ja Tonttukaupungista, vain tämän viikon tavaroita
+  const made=+other('maatila-peli')?.made||0,town=other('tonttukaupunki-peli'),n=Array.isArray(town?.elves)?town.elves.length:0,out=[],add=(q,m)=>{if(L().goods.includes(q)){S.stock[q]=(S.stock[q]||0)+m;S.cost[q]=0;out.push(`${m} ${GOODS[q].p}`)}};
+  for(const[a,q,m]of FARM)if(made>=a)add(q,m);const e=TOWN.filter(q=>n>=q[0]).at(-1);if(e)add('lapaset',e[1]);return out}
+const evAt=(p,q,d=S.day)=>S.ev.find(e=>e.p===p&&e.g===q&&d>=e.a&&d<=e.b);
+const raw=(p,q)=>{const e=evAt(p,q);return GOODS[q].v*(PLACES[p].f[q]||1)*S.w[p][q]*S.h[p][q]*(e?e.up?UP:DOWN:1)};
+const buyP=(q,p=S.at)=>Math.max(2,Math.ceil(raw(p,q))), sellP=(q,p=S.at)=>Math.max(1,Math.min(buyP(q,p)-1,Math.floor(raw(p,q)*CUT)));
+const cap=()=>CAP+S.box*CRATE, load=()=>sum(S.stock), days=(a,b)=>a===b?1:PLACES[a].near.includes(b)?1:2;
+function buy(q){const c=buyP(q);if(S.coins<c)return nope('Kolikot eivät riitä.');if(load()>=cap())return nope('Reki on täynnä.');
+  const n=S.stock[q]||0;S.cost[q]=((S.cost[q]||0)*n+c)/(n+1);S.stock[q]=n+1;S.coins-=c;S.h[S.at][q]*=1+STEP;fly.push({k:q,t:clock,buy:true});beep(340,440,.07);changed();return true}
+function sell(q){if(!S.stock[q])return nope('Tätä ei ole reessä.');const c=sellP(q);
+  S.stock[q]--;S.coins+=c;S.sold++;save.made++;S.h[S.at][q]/=1+STEP;fly.push({k:q,t:clock});notes.push({s:'+'+c,x:W/2+72,y:H-104,t:clock});beep(620,1100,.12);if(!S.stock[q])delete S.stock[q];changed();return true}
+function crate(){const c=CRATES[S.box];if(!c)return;if(S.coins<c)return nope(`Lisälaatikko maksaa ${c}.`);S.coins-=c;S.box++;beep(300,600,.2);toast(`Rekeen mahtuu nyt ${cap()} tavaraa.`);changed()}
+function give(i){const a=S.ask[i];if(!a||a.p!==S.at||(S.stock[a.g]||0)<a.n)return nope('Tavaraa ei ole tarpeeksi.');
+  S.stock[a.g]-=a.n;if(!S.stock[a.g])delete S.stock[a.g];S.coins+=a.pay;S.asked++;S.sold+=a.n;save.made+=a.n;S.ask.splice(i,1);notes.push({s:'+'+a.pay,x:W/2+72,y:H-110,t:clock});fanfare();toast(`${WHO[a.who]} kiittää!`);changed()}
+function dawn(){const l=L();S.day++;                   // uusi päivä: kysyntä palautuu, hinnat heiluvat, huhut ja pyynnöt vaihtuvat
+  for(const p of l.places)for(const q of l.goods){S.h[p][q]+=(1-S.h[p][q])*HEAL;S.w[p][q]=Math.max(.72,Math.min(1.32,1+(S.w[p][q]-1)*.6+rnd(-l.sway,l.sway)))}
+  S.ev=S.ev.filter(e=>e.b>=S.day);S.ask=S.ask.filter(a=>a.till>=S.day);rumour()}
+function rumour(){const l=L(),left=l.days-S.day;
+  if(left>1&&S.ev.length<2&&Math.random()<l.news){const p=pick(l.places.filter(q=>q!==S.at&&!S.ev.some(e=>e.p===q))),q=pick(l.goods),up=Math.random()<.65;S.ev.push({p,g:q,up,a:S.day,b:Math.min(l.days,S.day+3)})}
+  if(left>2&&S.ask.length<2&&Math.random()<l.asks){const p=pick(l.places.filter(q=>q!==S.at&&!S.ask.some(a=>a.p===q))),q=pick(l.goods.filter(q=>(PLACES[p].f[q]||1)>=1)),n=2+(Math.random()*3|0);
+    S.ask.push({p,g:q,n,who:pick(Object.keys(WHO).filter(w=>!S.ask.some(a=>a.who===w))),pay:Math.round(GOODS[q].v*n*1.9+4),till:Math.min(l.days,S.day+4+(Math.random()*2|0))})}}
+function arrive(p,n){$('low').inert=false;for(let i=0;i<n;i++)dawn();S.at=p;S.map=false;sel=null;
+  const q=Object.entries(GOODS).filter(([i])=>L().goods.includes(i)).map(([i])=>buyP(i));
+  if(!load()&&S.coins<Math.min(...q)&&S.day<L().days){S.stock.limppu=3;S.cost.limppu=0;toast('Muori lähetti kolme limppua, jotta pääset taas alkuun.')}      // konkurssia ei ole
+  else if(S.day===L().days)toast('Viimeinen päivä! Myy, mitä voit.');
+  changed()}
+function go(p){const n=days(S.at,p);if(trip||S.day+n>L().days)return;
+  if(p===S.at){beep(400,300,.2);return arrive(p,1)}
+  trip={a:S.at,b:p,n,t:clock,len:calm?.3:.8+n*.5};$('low').inert=true;for(let i=0;i<5;i++)setTimeout(()=>beep(i%2?1500:1800,i%2?1510:1810,.08,.05),i*170)}
+const leftover=()=>Object.entries(S.stock).reduce((a,[q,n])=>a+Math.floor(GOODS[q].v*.5)*n,0);
+function finish(){const x=leftover();S.coins+=x;S.over=true;playing=false;save.earn+=Math.max(0,S.coins-L().coins);const lv=S.lv,c=S.coins,l=L();
+  const table=`<div class="sum"><div><b>${c}</b>kolikkoa</div><div><b>${S.sold}</b>tavaraa myyty</div><div><b>${S.asked}</b>pyyntöä täytetty</div></div>`,rest=x?` Loput tavarat menivät puoleen hintaan, yhteensä ${x} kolikkoa.`:'';
+  if(grand()){const rec=c>save.best;save.best=Math.max(save.best,c);keep();if(rec)fanfare();return panel(rec?'Uusi ennätys!':'Markkinat ohi',`Ennätys on ${save.best} kolikkoa.${rest}`,[['Uudestaan',()=>play(lv)],['Valikko',menu]],table)}
+  const n=l.goal.filter(q=>c>=q).length,fin=lv===LEVELS.length-1;
+  if(!n){keep();return panel('Vähän jäi puuttumaan',`Soittimeen tarvitaan ${l.goal[0]} kolikkoa.${rest} Katso kartalta, mitä missäkin kaivataan.`,[['Yritä uudelleen',()=>play(lv)],['Viikot',levels],['Valikko',menu]],table)}
+  const first=!save.stars[lv];save.stars[lv]=Math.max(save.stars[lv]||0,n);keep();fanfare();
+  panel(first?'Uusi soitin!':'Viikko on ohi!',(first?l.won:n<3?`Kolmeen tähteen tarvitaan ${l.goal[2]} kolikkoa.`:'Loistavat kaupat!')+rest,[fin?['Viikot',levels]:['Seuraava viikko',()=>intro(lv+1)],['Pelaa uudelleen',()=>play(lv)],['Valikko',menu]],starRow(n)+table)}
+
+// ---- Ääni ja musiikki (Maa riemuitkoon, sävelmä 1700-luvulta). Jokainen viikko tuo yhden soittimen lisää ----
+function wake(){try{ac??=new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch{}}
+function beep(f,to,len=.12,vol=.13){if(muted||!ac)return;const o=ac.createOscillator(),v=ac.createGain(),n=ac.currentTime;o.type='triangle';o.frequency.setValueAtTime(f,n);o.frequency.exponentialRampToValueAtTime(to,n+len);
+  v.gain.setValueAtTime(vol,n);v.gain.exponentialRampToValueAtTime(.001,n+len);o.connect(v).connect(ac.destination);o.start();o.stop(n+len)}
+const fanfare=()=>[523,659,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,f*1.01,.3),i*110));
+const nope=s=>{beep(210,150,.14);toast(s)};
+const NOTE={C:0,D:2,E:4,F:5,G:7,A:9,B:11,K:12}, CHORD={C:[0,4,7],F:[5,9,12],G:[-5,-1,2]};
+const SONG={unit:.155,at:{},n:0,c:'CCCCFGCCCCCCCGGCCGC'};
+for(const[,a,d]of'K4B3A1 G6F2 E4D4 C6G2 A6A2 B6B2 K6K2 K2B2A2G2 G3F1E2K2 K2B2A2G2 G3F1E2E2 E2E2E2E1F1 G6F1E1 D2D2D2D1E1 F6E1D1 C2K4A2 G3F1E2F2 E4D4 C8'.matchAll(/([A-Z])(\d)/g)){SONG.at[SONG.n]=[NOTE[a],+d];SONG.n+=+d}
+let pos=0, when=0, out, hiss;
+function tone(midi,t,len,vol,type='sine',soft=.008){const o=ac.createOscillator(),v=ac.createGain();o.type=type;o.frequency.value=440*2**((midi-69)/12);v.gain.setValueAtTime(.0001,t);v.gain.exponentialRampToValueAtTime(vol,t+soft);v.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(v).connect(out);o.start(t);o.stop(t+len+.02)}
+function noise(t,vol,f,type,len){const n=ac.createBufferSource(),q=ac.createBiquadFilter(),v=ac.createGain();n.buffer=hiss;q.type=type;q.frequency.value=f;v.gain.setValueAtTime(vol,t);v.gain.exponentialRampToValueAtTime(.0001,t+len);n.connect(q).connect(v).connect(out);n.start(t);n.stop(t+len+.01)}
+function music(){if(!ac||ac.state!=='running')return;
+  if(!out){out=ac.createGain();out.gain.value=muted?0:1;out.connect(ac.destination);hiss=ac.createBuffer(1,ac.sampleRate/5,ac.sampleRate);const d=hiss.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=rnd(-1,1)}
+  if(when<ac.currentTime)when=ac.currentTime+.05;const b=doneN();
+  while(when<ac.currentTime+.3){const e=SONG.unit,n=SONG.at[pos],c=CHORD[SONG.c[pos>>3]],q=pos%8,M=.055;
+    if(n){const l=Math.max(.35,n[1]*e*1.3);tone(65+n[0],when,l,M);if(b>4)tone(89+n[0],when,.5,M*.35)}                       // kellopeli
+    if(q%4===0)tone(41+c[q?2:0],when,e*3.5,M,'triangle');
+    if(b>0&&q%2===0)noise(when,M*(q%4?.35:.6),7500,'highpass',.08);                                                          // kulkuset
+    if(b>1&&(q===0||q===4||q===6)){noise(when,M*(q?1.3:2.4),q?420:170,'lowpass',.12)}                                        // rumpu
+    if(b>2&&q%4===2)for(const x of c)tone(53+x,when,e*1.8,M*.22,'sawtooth',.03);                                             // harmonikka
+    if(b>3&&q===0)tone(53+c[1],when,e*7,M*.3,'square',.09);                                                                  // torvi
+    when+=e;if(++pos>=SONG.n){pos=0;when+=1.2}}}
+
+// ---- Piirtotyökalut ----
+const poly=(c,...p)=>{g.fillStyle=c;g.beginPath();for(let i=0;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);g.closePath();g.fill()};
+const oval=(c,x,y,a,b=a,r=0)=>{g.fillStyle=c;g.beginPath();g.ellipse(x,y,Math.max(0,a),Math.max(0,b),r,0,T);g.fill()};
+const line=(c,w,...p)=>{g.strokeStyle=c;g.lineWidth=w;g.lineCap=g.lineJoin='round';g.beginPath();for(let i=0;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);g.stroke()};
+const box=(c,x,y,w,h,q=4)=>{g.fillStyle=c;g.beginPath();g.roundRect(x,y,w,h,q);g.fill()};
+const ring=(c,w,x,y,a,b=a,f=0,t=T)=>{g.strokeStyle=c;g.lineWidth=w;g.lineCap='round';g.beginPath();g.ellipse(x,y,a,b,0,f,t);g.stroke()};
+const at=(x,y,z,f,r=0)=>{g.save();g.translate(x,y);g.scale(z,Math.abs(z));if(r)g.rotate(r);f();g.restore()};
+const star=(c,x,y,a,b)=>{g.fillStyle=c;g.beginPath();for(let i=0;i<10;i++){const q=i*Math.PI/5-Math.PI/2,d=i%2?b:a;g.lineTo(x+Math.cos(q)*d,y+Math.sin(q)*d)}g.closePath();g.fill()};
+const text=(s,x,y,z,c='#fff',e='#1d1f5c')=>{g.font=`800 ${z}px Grandstander,sans-serif`;g.textAlign='center';g.lineJoin='round';if(e){g.strokeStyle=e;g.lineWidth=z/4;g.strokeText(s,x,y)}g.fillStyle=c;g.fillText(s,x,y)};
+const INK='#2a1238', GR='#2f9e55', GD='#1f7a3f';
+const leaf=(x,y,a,b,r,c=GR)=>oval(c,x,y,a,b,r);
+// tavarat noin 56 x 56 ruudussa, keskipiste 0,0 (samat kuin Muorin maatilalla ja pajassa)
+const ART={
+  kynttila(){for(const[x,h,c,d]of[[-12,24,'#d9203a','#a81430'],[12,18,'#fff3d0','#e3cf9a'],[0,34,'#2fa396','#1f7f75']]){box(c,x-7,24-h,14,h,3);box(d,x+2,24-h,5,h,2);line('#2a1238',2,x,24-h,x,19-h);oval('#ff9a3c',x,14-h,4,7);oval('#ffe45c',x,16-h,2.4,4)}},
+  nalle(){const c='#c98246',d='#9a5c2c';oval(d,-13,-19,7);oval(d,13,-19,7);oval(c,-12,-18,5);oval(c,12,-18,5);oval(d,-15,5,6,9,.5);oval(d,15,5,6,9,-.5);oval(d,-9,21,8,6);oval(d,9,21,8,6);oval(c,0,8,15,15);oval(c,0,-11,15,13);oval('#ffe9cf',0,-6,7,5);oval(INK,-6,-13,2);oval(INK,6,-13,2);oval(INK,0,-8,2.5,2);poly('#d9203a',0,3,-10,-2,-10,8);poly('#d9203a',0,3,10,-2,10,8);oval('#a81430',0,3,3)},
+  limppu(){oval('#5b2c12',0,8,26,15);oval('#8a4a1f',0,3,26,16);oval('#a65f2a',-3,-1,19,10);for(const x of[-11,0,11])line('#f0cd98',3.5,x-3,-7,x+3,5);for(const[x,y]of[[-17,0],[17,2],[5,-9],[-6,9]])oval('#f7dfb0',x,y,1.5)},
+  pipari(){const h=(x,y,z,r)=>at(x,y,z,()=>{star('#8a4a1f',0,2,23,13);star('#c47a3a',0,0,22,12);star('#fff6dc',0,0,11,5);star('#c47a3a',0,0,7,3)},r);h(8,-6,.85,.3);at(-8,8,1,()=>{g.fillStyle='#8a4a1f';for(const[o,c]of[[2,'#8a4a1f'],[0,'#c47a3a']]){g.fillStyle=c;g.beginPath();g.moveTo(0,15+o);g.bezierCurveTo(-24,0+o,-14,-17+o,0,-7+o);g.bezierCurveTo(14,-17+o,24,0+o,0,15+o);g.fill()}oval('#fff',-6,-3,2);oval('#fff',0,2,2);oval('#fff',6,-3,2);oval('#d9203a',0,8,2)})},
+  torttu(){oval('#c9d2f2',0,17,24,6);for(let i=0;i<4;i++)at(0,0,1,()=>{poly('#c4802e',0,2,0,-25,22,-17,8,2);poly('#f0bd6a',0,0,0,-26,20,-19,6,0)},i*T/4);oval('#5f2f91',0,0,8);oval('#7c49b0',-2,-2,3.5);for(const[x,y]of[[8,-13],[13,7],[-8,13],[-13,-7]])oval('#fff',x,y,1.7)},
+  glogi(){ring('#c9d7f7',5,17,3,8,9);poly('#ffffffc0',-17,-17,17,-17,13,23,-13,23);poly('#9c1838',-15,-8,15,-8,12,20,-12,20);oval('#c72a50',0,-8,15,4);oval('#5f2f91',-5,-8,4,2);oval('#ffe0a8',5,-8,4,2);line('#8a4a1f',4,8,-6,14,-28);ring('#ffffffb0',2.5,-7,-24,3,6,1.8,4.5)},
+  lapaset(){for(const[x,r,z]of[[-12,-.15,1],[12,.15,-1]])at(x,0,z,()=>{oval('#a81430',11,4,5,9,.5);box('#d9203a',-10,-18,19,34,9);box('#fff',-11,10,21,12,4);star('#fff',-1,-4,7,3)},r*z)},
+  kranssi(){for(let i=0;i<14;i++){const a=i*T/14;oval(i%2?'#23834a':'#1b6b3c',Math.cos(a)*17,Math.sin(a)*17,9,6,a+.8)}for(const a of[.6,1.9,3.3,4.6,5.6])oval('#ff3b4e',Math.cos(a)*17,Math.sin(a)*17,3);poly('#d9203a',0,16,-14,8,-14,24);poly('#d9203a',0,16,14,8,14,24);oval('#a81430',0,16,4.5)}};
+const tonttu=(c)=>{oval(c,0,24,17,14);poly('#ffd9bf',-13,0,-24,-6,-12,6);poly('#ffd9bf',13,0,24,-6,12,6);oval('#ffd9bf',0,4,15);poly('#d9203a',-16,-3,16,-3,5,-30);oval('#fff',5,-29,5);box('#fff',-17,-8,34,8,4);oval(INK,-5,4,2);oval(INK,5,4,2);ring(INK,2,0,7,5,4,.3,Math.PI-.3)};
+const FACES={
+  naapuri(){oval('#3f8df0',0,26,20,14);oval('#ffd9bf',0,2,16);box('#2464b8',-17,-19,34,18,9);oval('#fff',0,-20,6);box('#6fa8f5',-18,-7,36,8,4);oval(INK,-5,4,2);oval(INK,5,4,2);ring(INK,2,0,8,5,4,.3,Math.PI-.3);line('#d9203a',7,-13,18,13,18)},
+  pukki(){oval('#d9203a',0,27,22,13);oval('#ffd9bf',0,0,15);oval('#fff',0,12,17,14);oval('#ffd9bf',0,1,9,5);oval('#ff9f8f',0,3,3.500);oval('#fff',-5,7,6,3,-.2);oval('#fff',5,7,6,3,.2);poly('#d9203a',-16,-6,16,-6,8,-30);oval('#fff',9,-28,5);box('#fff',-18,-11,36,9,4);oval(INK,-6,-1,1.900);oval(INK,6,-1,1.900)},
+  tuisku(){tonttu('#2fb3a4')},posti(){tonttu('#3f6fd0');box('#fff',-9,14,18,12,2);line('#d9203a',2,-8,15,0,21,8,15)},
+  nappi(){for(const z of[-1,1])at(0,0,z,()=>{line('#d9b98a',4,6,-10,14,-28);line('#d9b98a',4,11,-20,22,-23);oval('#a56a45',18,-6,8,4,-.3)});oval('#a56a45',0,4,14,18);oval('#c98f66',0,13,11,10);oval('#ff3344',0,12,6);oval(INK,-6,0,2.300);oval(INK,6,0,2.300);line('#2fb3a4',7,-12,25,12,25)},
+  ukko(){oval('#dfe7fb',0,24,22,15);oval('#fff',0,2,17);box(INK,-11,-28,22,15,2);box(INK,-17,-15,34,5,2);oval(INK,-6,-1,2.300);oval(INK,6,-1,2.300);poly('#ff8b2e',-2,3,-2,8,16,6);line('#d9203a',7,-13,17,13,17)}};
+const spruce=(x,y,h,c='#2f6b5a')=>{for(let i=0;i<3;i++)poly(i?c:c,x-h*(.34-i*.07),y-h*i*.26,x,y-h*i*.26-h*.5,x+h*(.34-i*.07),y-h*i*.26);poly('#f3f7ff',x-h*.09,y-h*.86,x,y-h*1.02,x+h*.09,y-h*.86)};
+function hut(x,y,z,c,d,o={}){at(x,y,z,()=>{box('#6b3a3a',14,-62,11,22,2);box('#f3f7ff',12,-65,15,6,3);box(c,-32,-36,64,36,3);box(d,18,-36,14,36,2);if(o.log)for(let i=0;i<4;i++)line(d,2,-32,-29+i*9,32,-29+i*9);poly('#5b3040',-40,-32,-20,-56,20,-56,40,-32);poly('#f3f7ff',-41,-36,-20,-60,20,-60,41,-36,30,-39,20,-34,6,-41,-8,-35,-22,-41,-32,-35);box('#4a2a2a',-6,-22,14,22,2);box('#ffdf8a',-25,-25,13,12,2);box('#ffdf8a',13,-25,13,12,2)})}
+const SPOT={                                           // torien maisemat, 0,0 = maan pinta keskellä
+  tori(){hut(-46,0,1,'#c9483a','#a5392d');hut(46,0,1,'#e0a03c','#bd7f22');at(0,-30,1.15,()=>{box('#7a4b2a',-4,14,8,12,2);for(const[y,w,c]of[[18,23,'#1b6b3c'],[4,18,'#23834a'],[-9,13,'#2c9b58']])poly(c,-w,y,0,y-23,w,y);star('#ffd23f',0,-32,8,3.5)})},
+  paja(){hut(-8,0,1.35,'#b5304a','#8f2238');at(52,0,1,()=>{box('#8a5527',-16,-24,32,24,3);box('#a9743f',-16,-24,32,6,2);at(0,-34,.6,ART.nalle)});at(-62,-6,.5,()=>ART.kynttila())},
+  metsa(){spruce(-66,0,74);spruce(70,0,86);spruce(-44,2,50,'#3a7d68');hut(6,0,1.15,'#a06a3a','#7d4f28',{log:1})},
+  satama(){box('#3f7fb5',-90,-10,180,12,0);hut(-40,-4,1.05,'#3f8fa0','#2f7180');at(42,-8,1,()=>{poly('#8a4a2a',-34,-10,34,-10,24,8,-26,8);line('#5b3020',4,0,-10,0,-66);poly('#fff',4,-62,4,-18,34,-18);poly('#ffdfe2',-4,-54,-4,-18,-24,-18);poly('#d9203a',0,-66,14,-61,0,-56)})},
+  tunturi(){poly('#8f9fd6',-100,0,-34,-84,30,0);poly('#f3f7ff',-52,-62,-34,-84,-16,-60,-26,-54,-36,-62,-44,-52);poly('#a5b3e2',-20,0,48,-64,110,0);poly('#f3f7ff',30,-47,48,-64,66,-46,54,-40,46,-46,38,-38);hut(-4,2,.95,'#7a62b8','#5f4999')}};
+const SKY={tori:['#1d1f5c','#5b3f96','#e2718f'],paja:['#2b1440','#7a2f6a','#ff9a7a'],metsa:['#0f1f4a','#2a5f80','#8fd6b8'],satama:['#22315f','#5470a8','#ffc9a0'],tunturi:['#101442','#3a4aa0','#a98ad8']};
+function snow(n,w,h){for(let i=0;i<n;i++){const z=.5+i%5*.25;oval('#ffffffd8',(i*.618034%1*w+Math.sin(clock*.5+i)*8+w)%w,(i*.754878%1*h+(calm?0:clock*22*z))%h,1+z)}}
+function market(){const p=S.at,s=g.createLinearGradient(0,0,0,H),y=H-38,c=W/2;SKY[p].forEach((q,i)=>s.addColorStop(i/2,q));g.fillStyle=s;g.fillRect(0,0,W,H);
+  for(let i=0;i<24;i++)oval('#ffffffa0',i*97.3%W,i*41.7%(H*.6),.8+i%3*.4);
+  for(let x=(c%46)-46,i=0;x<W+46;x+=46,i++)spruce(x,y+2,46+i*13%26,'#3a4a86');
+  g.fillStyle='#dfe7fb';g.fillRect(0,y-2,W,H);const tall=Math.min(1.25,Math.max(.75,(H-70)/130));at(c-86,y+2,tall*.95,SPOT[p]);
+  g.fillStyle='#f3f7ff';g.beginPath();g.moveTo(0,H);for(let x=0;x<=W+12;x+=12)g.lineTo(x,y+6+Math.sin(x/34)*3);g.lineTo(W+12,H);g.fill();
+  at(c+72,H-16,1,()=>{                                 // Tuiskun koju
+    box('#8a5527',-68,-106,6,98,2);box('#8a5527',62,-106,6,98,2);at(-27,-68,.84,()=>FACES.tuisku());
+    const n=S.demo?'nappi':['naapuri','nappi','posti','pukki','ukko'][(S.day+S.at.length)%5],f=fly.findLast(f=>!f.buy);at(29,-66-(f&&!calm?Math.abs(Math.sin((clock-f.t)*9))*6*Math.max(0,1-(clock-f.t)*1.6):0),.8,FACES[n]);
+    box('#7a4a26',-66,-34,132,30,3);box('#c98f4e',-70,-38,140,9,3);for(let i=0;i<5;i++)star('#ffd23f',-48+i*24,-16,6,2.6);
+    Object.keys(S.stock).slice(0,5).forEach((q,i,a)=>at((i-(a.length-1)/2)*25,-45,.4,ART[q]));
+    for(let i=0;i<8;i++)box(i%2?'#fff':'#d9203a',-76+i*19,-126,19,24,[2,2,9,9]);box('#f3f7ff',-80,-131,160,9,5)});
+  for(const f of fly){const p=(clock-f.t)/.4,a=[c+72,H-62],b=f.buy?[c+20,H-10]:[c+104,H-70],[u,v]=[a,b];at(u[0]+(v[0]-u[0])*p,u[1]+(v[1]-u[1])*p-Math.sin(p*Math.PI)*26,.6,ART[f.k])}
+  snow(34,W,H)}
+const curve=(a,b)=>{const[x,y]=PLACES[a].at,[u,v]=PLACES[b].at,s=a<b?1:-1;return[x,y,(x+u)/2+(v-y)*.12*s,(y+v)/2-(u-x)*.12*s,u,v]}, on=(q,t)=>[0,1].map(i=>(1-t)**2*q[i]+2*t*(1-t)*q[2+i]+t*t*q[4+i]);
+function path(a,b){const v=(p,seen)=>PLACES[p].near.includes(b)?[p,b]:null;if(PLACES[a].near.includes(b))return[a,b];const m=PLACES[a].near.find(q=>L().places.includes(q)&&PLACES[q].near.includes(b))||PLACES[a].near.find(q=>PLACES[q].near.includes(b));return m?[a,m,b]:[a,b]}
+function sleigh(x,y,dir){at(x,y,.42,()=>{g.scale(dir,1);const l=calm?0:Math.sin(clock*12)*7;line('#ffd66b',2.5,-52,0,8,-4);poly('#d9203a',-126,-14,-116,-6,-60,-6,-54,-14,-56,14,-116,14);line('#ffd66b',4,-118,24,-64,24,-52,16);at(-74,-26,.62,FACES.tuisku);box('#a9743f',-116,-26,26,20,3);
+  for(const[c,o]of[['#6b3f2b',-1],['#8b573a',1]]){line(c,6,-16,8,-20-l*o,26);line(c,6,18,8,25+l*o,26)}oval('#a56a45',2,0,28,15);line('#a56a45',14,22,-5,34,-23);oval('#a56a45',42,-28,15,9.5,.25);line('#f2dcb8',3.5,34,-35,30,-50,36,-62);line('#f2dcb8',3.5,38,-35,42,-48,51,-56);oval(INK,43,-31,2.2);oval('#ff3344',56,-25,5.5);line('#2fb3a4',7,21,-15,34,-10)})}
+const MW=360, MH=300;let mx=0, my=0, mz=1;             // kartan paikka canvasilla
+function mapView(){g.fillStyle='#dbe4fb';g.fillRect(0,0,W,H);mz=Math.min(W/MW,(H-58)/MH);mx=(W-MW*mz)/2;my=58+(H-58-MH*mz)/2;
+  at(mx,my,mz,()=>{const l=L().places;
+    for(const[x,y,a,b]of[[60,220,120,60],[300,60,110,50],[120,20,140,40],[330,180,90,60]])oval('#e9effe',x,y,a,b);
+    if(l.includes('satama')){g.fillStyle='#4f8fc4';g.beginPath();g.moveTo(420,215);g.quadraticCurveTo(330,215,316,262);g.quadraticCurveTo(290,292,215,290);g.quadraticCurveTo(170,300,160,340);g.lineTo(420,340);g.fill();for(let i=0;i<6;i++)line('#8fc0e6',2.5,300+i%2*20-i*14,285+i*9,314+i%2*20-i*14,285+i*9)}
+    for(const[x,y,h]of[[30,190,30],[52,204,36],[20,232,34],[84,244,30],[110,224,26],[338,64,34],[318,48,28],[244,150,24],[352,160,30],[128,120,22],[228,96,24],[26,60,28],[108,276,30],[60,276,34]])spruce(x,y,h,'#5f8fa0');
+    for(const a of l)for(const b of PLACES[a].near)if(a<b&&l.includes(b)){const q=curve(a,b);for(const[c,w]of[['#a9b8e6',11],['#c98f5a',5]]){g.strokeStyle=c;g.lineWidth=w;g.lineCap='round';g.setLineDash(w<9?[2,11]:[]);g.beginPath();g.moveTo(q[0],q[1]);g.quadraticCurveTo(q[2],q[3],q[4],q[5]);g.stroke()}g.setLineDash([])}
+    for(const p of l){const[x,y]=PLACES[p].at,me=p===S.at&&!trip,pk=p===sel;if(pk){oval('#ffd23f',x,y+4,45,19);oval('#fff1c4',x,y+4,39,15)}else oval('#c3d0f2',x,y+5,40,15);at(x,y+6,.44,SPOT[p]);
+      text(PLACES[p].n,x,y+29,14,'#fff')}
+    S.ev.forEach(e=>{const[x,y]=PLACES[e.p].at,q=y-44+(calm?0:Math.sin(clock*3+x)*1.5);poly('#fff',x+8,q+12,x+20,q+12,x+12,q+20);box('#fff',x-6,q-16,50,30,11);at(x+9,q-1,.46,ART[e.g]);const c=e.up?'#1f9a5c':'#d9203a',s=e.up?-1:1;line(c,4,x+31,q-1-s*7,x+31,q-1+s*6);poly(c,x+23,q-1+s*3,x+39,q-1+s*3,x+31,q-1+s*11)});
+    S.ask.forEach(a=>{const[x,y]=PLACES[a.p].at,q=y-40;oval('#ffd23f',x-30,q,17);at(x-30,q+2,.42,FACES[a.who]);text('!',x-15,q-5,17,'#d9203a','#fff')});
+    if(trip){const w=path(trip.a,trip.b),t=Math.min(.999,(clock-trip.t)/trip.len)*(w.length-1),i=t|0,q=curve(w[i],w[i+1]),[x,y]=on(q,t-i),[u]=on(q,Math.min(1,t-i+.05));sleigh(x,y-4,u<x?-1:1)}
+    else{const[x,y]=PLACES[S.at].at;sleigh(x+24,y+3,1)}});
+  snow(26,W,H)}
+function draw(){g.setTransform(dpr*k,0,0,dpr*k,0,0);if(S.map||trip)mapView();else market();
+  notes=notes.filter(n=>clock-n.t<1.1);fly=fly.filter(f=>clock-f.t<.4);for(const n of notes)text(n.s,n.x,n.y-(clock-n.t)*30,23)}
+const ACOL=()=>{for(const c of document.querySelectorAll('canvas[data-k]'))if(!c.done){c.done=true;const o=g,[a,b]=c.dataset.k.split(':');c.width=c.height=120;g=c.getContext('2d');g.setTransform(2,0,0,2,60,60);(a==='f'?FACES:ART)[b]();g=o}};
+const ico=n=>`<canvas data-k="${n}"></canvas>`;
+function size(){dpr=Math.min(devicePixelRatio||1,2);const low=$('low').hidden,wide=innerHeight<=480,w=wide&&!low?innerWidth/2:innerWidth,h=wide||low?innerHeight:Math.min(innerHeight,$('low').offsetTop+24);
+  cv.width=w*dpr;cv.height=h*dpr;cv.style.width=w+'px';cv.style.height=h+'px';k=Math.max(.45,Math.min(w/360,h/170));W=w/k;H=h/k;draw()}
+
+// ---- Tori ja kartta ----
+function toast(s){$('toast').textContent=s;$('toast').hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>$('toast').hidden=true,2600)}
+function hud(){$('ct').textContent=S.coins;const l=L(),n=l.days-S.day;$('day').textContent=S.demo?'':`${DAY0-1-n}.12. ${n?`(${n} jäljellä)`:'(aatto)'}`;$('day').style.visibility=S.demo?'hidden':''}
+const tag=q=>{const r=raw(S.at,q)/GOODS[q].v;return r<.8?['lo','Halpa']:r>1.65?['hi','Huippu']:r>1.2?['hi','Kallis']:['','']};
+const askText=a=>`${WHO[a.who]}: ${a.n} ${GOODS[a.g].p}`, till=a=>a.till===S.day?'viimeistään tänään':`viimeistään ${DAY0-1-L().days+a.till}.12.`;
+const evText=e=>`${PLACES[e.p].on} ${e.up?`kaivataan nyt kovasti: ${GOODS[e.g].n.toLowerCase()}`:`on liikaa: ${GOODS[e.g].n.toLowerCase()}`} (${DAY0-1-L().days+e.b}.12. asti).`;
+function build(){const e=$('low'),l=L(),y=$('rows')?.scrollTop||0;
+  if(S.map){const p=sel,P=p&&PLACES[p],n=p?days(S.at,p):0,late=S.day+n>l.days,f=p?l.goods.filter(q=>P.f[q]):[],lo=f.filter(q=>P.f[q]<.8),hi=f.filter(q=>P.f[q]>=1.25).sort((a,b)=>P.f[b]-P.f[a]),ev=S.ev.find(q=>q.p===p),a=S.ask.find(q=>q.p===p);
+    e.innerHTML=(p?`<h2>${P.n}<small>${p===S.at?'Olet täällä':n===1?'1 päivän matka':n+' päivän matka'}</small></h2><div id="rows">${ev?`<p class="say">${evText(ev)}</p>`:''}${a?`<div class="ask">${ico('f:'+a.who)}<span>${askText(a)}, ${till(a)}. Maksaa ${a.pay}.</span></div>`:''}
+      <div class="ic"><span>Täällä halpaa</span>${lo.map(q=>ico('i:'+q)).join('')||'-'}</div><div class="ic"><span>Täällä kaivataan</span>${hi.map(q=>ico('i:'+q)).join('')||'-'}</div></div>`:`<h2>Minne reki vie?</h2><p class="say">${S.ev.length?'Napauta toria. Kuplat kertovat huhuista: vihreä nuoli nostaa hintaa, punainen laskee.':'Napauta toria, niin näet, mitä siellä kaivataan.'}</p>`)
+      +`<div id="act"><button data-a="tori">Takaisin</button><button class="big" data-a="go" ${!p||late?'disabled':''}>${!p?'Valitse tori':late?'Ei ehdi enää':p===S.at?'Odota huomiseen':'Lähde matkaan'}</button></div>`}
+  else{const c=CRATES[S.box],end=S.day>=l.days;
+    e.innerHTML=`<h2>${PLACES[S.at].n}<small id="ld"></small></h2><div id="rows">${S.ask.map((a,i)=>a.p===S.at?`<div class="ask">${ico('f:'+a.who)}<span>${askText(a)}</span><button data-a="give:${i}">+${a.pay}</button></div>`:'').join('')}${S.ev.filter(q=>q.p===S.at).map(q=>`<p class="say">${evText(q)}</p>`).join('')}
+      ${l.goods.map(q=>`<div class="r" data-g="${q}">${ico('i:'+q)}<div><b>${GOODS[q].n}</b><em></em><small></small></div><button data-t="sell" aria-label="Myy ${GOODS[q].n}">Myy<u></u></button><button data-t="buy" aria-label="Osta ${GOODS[q].n}">Osta<u></u></button></div>`).join('')}</div>
+      <div id="act"><button data-a="crate" ${c&&!end?'':'disabled'}>${c?`Lisälaatikko<br>${ico2} ${c}`:'Reki on suurin'}</button><button class="big" data-a="${end?'end':'map'}">${end?'Päätä markkinat':'Kartalle'}</button></div>`}
+  ACOL();e.key=[S.map,S.at,S.day,S.box,S.ask.length,sel].join();if($('rows'))$('rows').scrollTop=y}
+const ico2='<i class="coin"></i>';
+function changed(){hud();const e=$('low');e.hidden=false;if(e.key!==[S.map,S.at,S.day,S.box,S.ask.length,sel].join()){build();size()}
+  if(!S.map){$('ld').textContent=`Reessä ${load()}/${cap()}`;for(const r of e.querySelectorAll('.r')){const q=r.dataset.g,n=S.stock[q]||0,[c,t]=tag(q),[a,b]=r.querySelectorAll('button'),m=r.querySelector('em');m.className=c;m.textContent=t;
+    r.querySelector('small').textContent=n?`${n} reessä${S.cost[q]>=1?`, maksoi ${Math.round(S.cost[q])}`:', lahjaksi saatu'}`:'Ei reessä';a.lastChild.textContent=sellP(q);b.lastChild.textContent=buyP(q);a.classList.toggle('dim',!n);b.classList.toggle('dim',S.coins<buyP(q)||load()>=cap())}
+    for(const b of e.querySelectorAll('[data-a^=give]')){const a=S.ask[+b.dataset.a.slice(5)];b.style.opacity=a&&(S.stock[a.g]||0)>=a.n?1:.5}}
+  if(!S.demo)keep()}
+const DO={map(){S.map=true;sel=null;changed()},tori(){S.map=false;changed()},go(){if(sel)go(sel)},crate,give:i=>give(+i),end(){if(load()&&!DO.sure){DO.sure=true;setTimeout(()=>DO.sure=false,3000);return nope(`Reessä on vielä ${load()} tavaraa. Paina uudelleen, jos lopetat.`)}finish()}};
+$('low').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled||!playing)return;wake();if(b.dataset.t){if(e.detail===0)deal(b);return}const[a,x]=(b.dataset.a||'').split(':');DO[a]?.(x)});
+let hold=0;
+const deal=b=>{const q=b.closest('.r').dataset.g;return b.dataset.t==='buy'?buy(q):sell(q)}, stop=()=>{clearTimeout(hold);hold=0};
+$('low').addEventListener('pointerdown',e=>{const b=e.target.closest('button[data-t]');if(!b||!playing)return;e.preventDefault();wake();stop();if(!deal(b))return;const again=()=>{hold=setTimeout(()=>{if(playing&&b.isConnected&&deal(b))again()},130)};hold=setTimeout(()=>{if(playing&&b.isConnected&&deal(b))again()},420)});      // pohjassa pitäminen toistaa
+for(const q of['pointerup','pointercancel','blur'])addEventListener(q,stop);
+cv.addEventListener('pointerdown',e=>{e.preventDefault();wake();if(!playing||trip)return;if(!S.map)return;const x=(e.clientX/k-mx)/mz,y=(e.clientY/k-my)/mz;
+  const p=L().places.map(p=>[Math.hypot(PLACES[p].at[0]-x,(PLACES[p].at[1]-8-y)*1.1),p]).sort((a,b)=>a[0]-b[0])[0];if(p[0]<52){sel=p[1];beep(500,640,.08,.08);changed()}});
+function loop(n){requestAnimationFrame(loop);const dt=Math.min(.1,(n-last)/1000);if(dt<.02)return;last=n;clock+=dt;music();
+  if(trip&&clock-trip.t>=trip.len){const q=trip;trip=null;arrive(q.b,q.n)}draw()}
+
+// ---- Valikot ----
+const starRow=n=>`<div class="stars" role="img" aria-label="${n} tähteä kolmesta">`+[0,1,2].map(i=>`<svg viewBox="0 0 24 24" class="${i<n?'':'off'}"><path d="M12 1l3.300 7 7.700 1-5.600 5.300 1.400 7.700L12 18.300 5.200 22l1.400-7.700L1 9l7.700-1z"/></svg>`).join('')+'</div>';
+function panel(t,x,btns,extra=''){playing=false;stop();$('ti').textContent=t;$('tx').textContent=x;$('ex').innerHTML=extra;$('ex').onclick=null;$('btns').replaceChildren(...btns.map(([a,f])=>{const b=document.createElement('button');b.textContent=a;b.onclick=()=>{wake();f()};return b}));
+  $('panel').hidden=false;$('panel').scrollTop=0;$('toast').hidden=true;$('low').hidden=true;$('pause').hidden=true;$('home').hidden=!inShell;size();const top=$('panel').offsetTop;if(innerHeight>480&&top>200&&!S.map){cv.height=(top+40)*dpr;cv.style.height=top+40+'px';k=Math.min(innerWidth/360,(top+40)/170);W=innerWidth/k;H=(top+40)/k;draw()}}
+const doneN=()=>save.stars.filter(Boolean).length;
+function demo(lv){trip=null;const at=['tori','satama','metsa','tunturi','paja','tori'][lv]||'tori';S={...fresh(LEVELS.length),demo:true,lv,at,coins:LEVELS[lv]?.coins||GRAND.coins,stock:{limppu:1,pipari:1,kynttila:1,glogi:1,nalle:1}};hud()}
+const running=()=>save.run&&LEVELS[save.run.lv]||save.run&&GRAND;
+function menu(){keepRun();const n=doneN(),all=n>=LEVELS.length,r=save.run;demo(Math.min(n,LEVELS.length));$('ct').textContent=save.earn;
+  panel('Joulumarkkinat',r?`${running().name} on kesken. Reki odottaa.`:all?'Soittokunta soittaa, ja koko seutu tulee torille.':'Osta halvalla, kulje torilta torille ja myy sinne, missä tavaraa kaivataan. Kiirettä ei ole.',
+    [r?[`Jatka: ${running().name}`,()=>resume(r)]:all?['Suurmarkkinat'+(save.best?` (ennätys ${save.best})`:''),()=>intro(LEVELS.length)]:[n?`Jatka: ${LEVELS[n].name}`:'Pelaa',()=>intro(n)],['Viikot',levels]])}
+function keepRun(){if(S&&!S.demo&&!S.over)keep()}
+function levels(){demo(0);const n=doneN();
+  panel('Viikot','',[['Valikko',menu]],`<div class="list">${LEVELS.map((d,i)=>`<button class="lv" data-i="${i}" ${i>n?'disabled':''}><span>${i+1}. ${d.name}</span>${i>n?'<small>Lukossa</small>':starRow(save.stars[i]||0)}</button>`).join('')}
+    <button class="lv" data-i="${LEVELS.length}" ${n<LEVELS.length?'disabled':''}><span>Suurmarkkinat<small>${n<LEVELS.length?'Aukeaa viimeisen viikon jälkeen':save.best?`Ennätys ${save.best} kolikkoa`:'24 päivää ja kaikki torit'}</small></span></button></div>`);
+  $('ex').onclick=e=>{const b=e.target.closest('.lv');if(b)intro(+b.dataset.i)}}
+function intro(i){demo(i);const l=LEVELS[i];panel(l?.name||GRAND.name,(l?`${l.text}`:'Koko joulukuu, kaikki torit ja kaikki tavarat. Kuinka paljon soittokunnan kassaan kertyy?')+(save.run?' Kesken oleva viikko päättyy, jos aloitat tämän.':''),[['Torille',()=>play(i)],['Valikko',menu]],l?`<div class="sum">${l.goal.map((q,j)=>`<div><b>${q}</b>${['yksi tähti','kaksi tähteä','kolme tähteä'][j]}</div>`).join('')}</div>`:'')}
+function play(lv){S=fresh(lv);const q=gifts();rumour();pos=0;start();if(q.length)toast(`Tuliaisina maatilalta ja kylästä: ${q.join(', ')}.`);else if(!lv)toast('Osta tavaraa, joka on halpaa, ja avaa sitten kartta.')}
+function start(){playing=true;notes=[];fly=[];trip=null;sel=null;$('panel').hidden=true;$('home').hidden=true;$('pause').hidden=false;document.activeElement?.blur();$('low').key='';$('low').inert=false;changed()}
+function resume(r){wake();S=r;start()}
+function pause(){if(!playing)return;if(trip){const q=trip;trip=null;arrive(q.b,q.n)}keep();const l=L();panel('Tauko',`${l.name}: ${grand()?`ennätys on ${save.best} kolikkoa.`:`tähdet saa, kun koossa on ${l.goal.join(', ')} kolikkoa.`}`,[['Jatka',()=>resume(S)],['Valikko',menu]])}
+$('pause').onclick=pause;$('mute').onclick=()=>{muted=!muted;if(out)out.gain.value=muted?0:1;$('mute').classList.toggle('off',muted);$('mute').setAttribute('aria-label',muted?'Ääni päälle':'Ääni pois');$('mute').blur()};
+$('home').onclick=()=>{keepRun();parent.postMessage('peli-valikko','*')};
+addEventListener('keydown',e=>{if(e.key==='Escape')playing?S.map?DO.tori():pause():0});
+addEventListener('contextmenu',e=>e.preventDefault());document.addEventListener('visibilitychange',()=>{if(document.hidden){stop();ac?.suspend()}else ac?.resume()});addEventListener('resize',()=>size());
+
+function sane(r){                                      // kesken jäänyt viikko kelpaa vain, jos sen tavarat ja torit ovat yhä olemassa
+  try{if(!r||r.over||r.demo||!Number.isInteger(r.lv)||r.lv<0||r.lv>LEVELS.length)return null;const f=fresh(r.lv),l=LEVELS[r.lv]||GRAND,o={...f,...r};if(!l.places.includes(o.at)||!(o.day>=1&&o.day<=l.days)||!Number.isFinite(o.coins))return null;
+    for(const q of['h','w'])for(const p of l.places)for(const i of l.goods)o[q][p]={...f[q][p],...o[q][p]};
+    o.stock=Object.fromEntries(Object.entries(o.stock||{}).filter(([i,n])=>l.goods.includes(i)&&n>0));o.ev=(o.ev||[]).filter(e=>l.places.includes(e.p)&&l.goods.includes(e.g));o.ask=(o.ask||[]).filter(a=>l.places.includes(a.p)&&l.goods.includes(a.g)&&WHO[a.who]);return o}catch{return null}}
+function boot(d){save.run=sane(save.run);const s=sane(d?.S);if(s&&d.on){S=s;start()}else menu();document.fonts?.ready.then(()=>draw());last=performance.now();requestAnimationFrame(loop)}
+window.snap=()=>({S:S.demo?null:S,on:playing});
+const hot=window.claude?.hot;
+if(inShell){let d;try{d=parent.takeData?.()}catch{}boot(d);parent.postMessage('peli-valmis','*')}
+else{hot?.snapshot(()=>window.snap());hot?.ready?hot.ready(boot):boot(hot?.data)}
+}
+</script></body></html>
