@@ -5,19 +5,17 @@
 - [ ] Pukin pajan vaikeuden viilaus pelikokemusten perusteella
 
 ## Valmiina
-- [x] Porolento, Pukin paja, Tonttutehdas, Piippuposti ja Pukin talo ovat valikossa.
+- [x] Porolento, Pukin paja, Tonttutehdas, Piippuposti, Pukin talo, Muorin maatila ja Tonttukaupunki ovat valikossa.
 - [x] Projektin ohjeet (CLAUDE.md) ja tämä lista ovat repossa.
 
 ## Uusia pelejä
 
 ### 2. Muorin maatila (Hay Day -tyylinen)
-- [ ] Ensimmäinen versio (tee varmuuskopiokoodi ennen tätä, koska edistymistä kertyy viikkojen ajan)
-- Muori hoitaa tilaa Korvatunturilla, lumen alla on lämmin kasvihuone
-- Kasvatetaan jäkälää, viljaa, perunoita ja joulukuusia
-- Eläimet: porot, lampaat, kanat, lehmä
-- Jalostus: vilja → jauhot → piparit, villa → lapaset
-- Tilaukset naapureille ja Pukin pajalle, tilaa laajennetaan
-- Sato kypsyy myös pelin ollessa kiinni (peli ei voi lähettää ilmoituksia)
+- [x] Ensimmäinen versio: 8 kasvia, 4 eläintä, leipomo, keittiö, kutomo, tilaukset ja joulupöytä
+- [ ] Varmuuskopiokoodi on tälle pelille tärkeä, koska edistymistä kertyy pitkään
+- [ ] Aikojen ja hintojen viilaus pelikokemusten perusteella
+- [ ] Vaakanäyttö: tila näkyy nyt hyvin pienenä
+- [ ] Lisää kasvatettavaa ja hoidettavaa: jäkälä ja porot
 - Avautuu laaksosta tunturiretkellä (ks. kohta 4)
 
 ### 3. Tonttukaupunki
@@ -69,7 +67,7 @@ Jokainen minipeli kestää noin minuutin tai pari, ei ole pakollinen ja antaa pa
 - **Kylä → Tonttukaupunki** (kohta 3), kun Piippupostin uusi kylä on avattu.
 - **Pukin talo → Kuusen koristelu** (valmis talo): napauta kuusen paikkaa ja valitse koriste.
 
-Järjestys: kelkkamäki ja revontulirytmi ensin, koska ne ovat helpoimmat ja käyttävät napautusta. Maatila ja tonttukaupunki myöhemmin.
+Järjestys: kelkkamäki ja revontulirytmi ensin, koska ne ovat helpoimmat ja käyttävät napautusta. Maatila ja tonttukaupunki ovat jo valmiina valikossa.
 
 ## Pelien yhteydet
 - [x] 50 lahjaa Pukin pajassa avaa Matkanallen Porolentoon

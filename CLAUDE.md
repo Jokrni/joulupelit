@@ -33,6 +33,7 @@ Edistyminen on pelaajan localStoragessa. Älä muuta näitä avaimia äläkä ni
 
 ## Maailma ja tyyli
 - Nappi on poro, Tuisku tonttu. Pukki on juonessa mukana, mutta Muori ei saa tietää takahuoneesta ("Hys, Muori...").
+- Maatilan joulupossut ovat lemmikkejä: ne tonkivat manteleita, eikä niistä tehdä ruokaa.
 - Sävy on lämmin ja leikkisä. Älä arvaa hahmojen sukupuolta.
 - Fontti Grandstander, litteät muodot, valkoinen paneeli ja punainen pääpainike. Ei emojeja peleissä.
 - Vain vapaita sävelmiä, omat sovitukset.
@@ -48,4 +49,5 @@ Edistyminen on pelaajan localStoragessa. Älä muuta näitä avaimia äläkä ni
 ## Julkaisu
 - Vie muutokset `main`-haaraan pienin, suomenkielisin commitein.
 - Peli on myös Claude-artefaktina: https://claude.ai/artifact/3ZUFEUZtwuhZb1wA4C1oqq. Päivitä se samaan osoitteeseen, älä luo uutta.
+- Useampi istunto voi tehdä pelejä yhtä aikaa. Hae `main` ennen työn aloitusta ja vientiä, ja yhdistä muiden muutokset. Lue artefaktin nykyinen `index.html` ennen päivitystä ja lisää omat rivisi siihen, älä korvaa sitä vanhalla.
 - Repo on julkinen: ei henkilötietoja eikä avaimia.
