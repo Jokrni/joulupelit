@@ -7,7 +7,7 @@
 ## Uusia pelejä
 
 ### 3. Tonttukaupunki
-- [ ] Ensimmäinen versio: kolme taloa, kaksi palvelua ja muutama tonttu
+- [x] Ensimmäinen versio: mökit, neljä palvelua, kyläkuusi, 12 tonttua ja 14 tavoitetta
 - Tontuilla on nimi ja neljä tarvetta: lepo, ruoka, seura ja joulumieli. Jokainen tarve on yksi mittari.
 - Pelaaja rakentaa taloja ja palveluita, ja tontut reagoivat niihin. Palvelut ovat leipomo (piparit), sauna, kirjasto ja tanssilava.
 - Tapahtumat näkyvät muutamana rivinä kerrallaan, esim. "Pärtti löysi uuden ystävän" tai "Aino haluaa lämpimämmän talon".
@@ -16,6 +16,7 @@
 
 ## Pelien yhteydet
 - [x] 50 lahjaa Pukin pajassa avaa Matkanallen Porolentoon
+- [x] Pajan lahjat tuovat pipareita ja Porolennon paketit lahjoja Tonttukaupunkiin
 - [ ] Porolennon edistymisestä jotain Pukin pajaan
 - [ ] Maatila tuottaa raaka-aineita Tonttutehtaalle
 
