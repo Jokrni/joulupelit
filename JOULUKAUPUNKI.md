@@ -113,3 +113,21 @@ Jokainen tonttulistan tonttu asuu alun perin jossain muualla. Kun pelaaja voitta
 - **Vartija:** asui linnan muurilla ja suojeli lahjoja. Hän muutti kylään, kun pelaaja voitti lahjapiilon niin reilusti, että Vartija tunnusti pelaajan taitavaksi.
 
 Lorea kasvatetaan vähitellen, kun tontut muuttavat kylään.
+
+## Voittoehdot: mikä tuo tontun
+Jokaisella pelillä on yksi selvä voittoehto. Kun se täyttyy, tonttu muuttaa kylään. Ehdot ovat ehdotuksia, ja ne sovitetaan pelien nykyiseen tilanteeseen.
+
+| Peli | Voittoehto | Tonttu |
+|---|---|---|
+| Porolento | Kaikki viisi tarinan kenttää läpi | Aino, lentäjä |
+| Pukin paja | Kuusi työpäivää suoritettu | Pärtti, rakentaja |
+| Tonttutehdas | Viisi pulmakenttää ratkaistu | Tuisku |
+| Piippuposti | Viisi kylää kierretty | Kolle, postitonttu |
+| Pukin talo | Kaikki kuusi paikkaa täytetty huonekaluilla | Kotiapulainen |
+| Tunturiretki | Huippu saavutettu ja valo löydetty | Opas |
+| Joulukeittiö | Kaikki tilaukset toimitettu yhdessä päivässä | Kokki |
+| Suksipeli | Kaikki kolme rataa läpi | Hiihtäjä |
+| Joulukalenteri | Kaikki 24 luukkua avattu | Kalenteritonttu |
+| Lahjapiilo | Kaikki kolme kilpeä rikottu | Vartija |
+
+**Miksi näin:** voittoehto on yksi lause, jonka pelaaja tuntee. Tonttu on palkinto siitä, mitä pelaaja on tehnyt, eikä pelkkä pisteiden määrä.
