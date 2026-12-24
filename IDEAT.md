@@ -3,6 +3,7 @@
 ## Seuraavaksi
 - [ ] Varmuuskopiokoodi: edistymisen siirto toiseen laitteeseen tai osoitteeseen
 - [ ] Pukin pajan vaikeuden viilaus pelikokemusten perusteella
+- [ ] Piippupostin vaikeus oikealla pelaajalla ja musiikin kuuntelu (Jolly Old Saint Nicholas on kirjoitettu muistista)
 
 ## Valmiina
 - [x] Porolento, Pukin paja, Tonttutehdas, Piippuposti, Pukin talo, Muorin maatila ja Tonttukaupunki ovat valikossa.
