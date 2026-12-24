@@ -29,7 +29,7 @@ Edistyminen on pelaajan localStoragessa. Älä muuta näitä avaimia äläkä ni
 - Tonttutehdas: `tonttutehdas-peli` (`stars`, `belts` = paras hihnamäärä, `lay` = kenttien rakennelmat, `made`). Rakennelma viittaa ruutuihin ja koneiden id-arvoihin, joten kentän esteiden siirto voi pudottaa siitä osia.
 - Piippuposti: `piippuposti-peli` (`stars`, `best` = Loputtoman yön ennätys, `made`, `bull` = täysosumat)
 - Muorin maatila: `maatila-peli` (`inv`, `plots`, `animals`, `shops`, `orders`, `table`, `did`). Ajat ovat kellonaikoja sekunteina, joten sato kypsyy pelin ollessa kiinni. Valikon `stats()` toistaa `TABLE`-määrät: muuta molemmat.
-- Pukin talo: `talo-peli` (`w` = piparit, `it` = kuusi paikkaa huonekaluille, `nd` = tarpeet)
+- Pukin talo: `talo-peli` (`w` = piparit, `it` = kuusi paikkaa huonekaluille, `nd` = tarpeet, `ts` = tallennushetki)
 - Tonttukaupunki: `tonttukaupunki-peli` (koko kylän tila). Talojen ja tonttujen id-arvot sekä tonttien ja tavoitteiden järjestys ovat tallennuksessa. Kylä lukee pajan `made`-luvun (piparit) ja Porolennon `st.gifts`-luvun (lahjat), ja `seen` muistaa, mitä on jo tuotu.
 
 ## Maailma ja tyyli
@@ -45,6 +45,7 @@ Edistyminen on pelaajan localStoragessa. Älä muuta näitä avaimia äläkä ni
 - Pelin muuttujat ovat lohkon sisällä. Simulointia varten tee väliaikainen kopio, johon lisäät `window`-funktion.
 - Aja tasapainomuutoksille automaattipelaaja ja varmista, että kentät pääsee läpi ja jokaisen saavutuksen voi saada.
 - Kokeile myös vanhalla tallennuksella.
+- Kokeile myös pelin päättymistä kesken tehosteen. Rajaa kutistuvien ympyröiden säde nollaan (`Math.max(0, ...)`), sillä negatiivinen säde kaataa piirron.
 
 ## Julkaisu
 - Pelejä tehdään useassa keskustelussa yhtä aikaa. Hae uusin `main` ennen aloitusta ja uudelleen ennen vientiä, ja säilytä muiden muutokset.
