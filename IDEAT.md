@@ -4,7 +4,21 @@
 - [ ] Varmuuskopiokoodi: edistymisen siirto toiseen laitteeseen tai osoitteeseen
 - [ ] Pukin pajan vaikeuden viilaus pelikokemusten perusteella
 
+## Valmiina
+- [x] Porolento, Pukin paja, Tonttutehdas, Piippuposti ja Pukin talo ovat valikossa.
+- [x] Projektin ohjeet (CLAUDE.md) ja tämä lista ovat repossa.
+
 ## Uusia pelejä
+
+### 2. Muorin maatila (Hay Day -tyylinen)
+- [ ] Ensimmäinen versio (tee varmuuskopiokoodi ennen tätä, koska edistymistä kertyy viikkojen ajan)
+- Muori hoitaa tilaa Korvatunturilla, lumen alla on lämmin kasvihuone
+- Kasvatetaan jäkälää, viljaa, perunoita ja joulukuusia
+- Eläimet: porot, lampaat, kanat, lehmä
+- Jalostus: vilja → jauhot → piparit, villa → lapaset
+- Tilaukset naapureille ja Pukin pajalle, tilaa laajennetaan
+- Sato kypsyy myös pelin ollessa kiinni (peli ei voi lähettää ilmoituksia)
+- Avautuu laaksosta tunturiretkellä (ks. kohta 4)
 
 ### 3. Tonttukaupunki
 - [x] Ensimmäinen versio: mökit, neljä palvelua, kyläkuusi, 12 tonttua ja 14 tavoitetta
@@ -17,7 +31,13 @@
 ### 4. Tunturiretki (selviytyminen, ylhäältä, avoin mutta karsittu)
 Juoni: Pukin talosta on kadonnut jouluvalo, tähti, joka valaisee tien kotiin. Se putosi tunturiin, ja Pukki lähtee etsimään sitä.
 
-Kartta: yksi pieni, yhtenäinen alue, noin kolme x kolme näyttöä. Pukki kävelee vapaasti, ja sumu paljastuu tutkiessa.
+Kartta: isompi, avoin maailma, jossa liikutaan napauttamalla. Maailma on jaettu alueisiin (noin 3 x 3), ja niiden välillä kävellään vapaasti. Sumu paljastuu tutkiessa. Ensimmäisessä versiossa on yksi alue.
+- Napauta kohtaa, ja Pukki kävelee sinne. Resurssi kerätään napauttamalla ja se vie hetken. Vaara, esim. susi, voitetaan napauttamalla tai lahjoilla, ei väistämällä.
+- Juoni kulkee maailman mukana: paikat kertovat tarinaa (vanha leiri, kirjeet), ja alueet avautuvat tarinan mukaan (silta, sumun takana näkyvä huippu).
+- Maailma reagoi tekemisiin: korjattu silta, sytytetty nuotio ja kerätty puu muuttavat paikkoja.
+- Kolme vaihetta: alku (lähtö ja ensimmäinen palanen), keskikohta (tunturi ja reitin etsintä) ja loppu (huippu ja valo). Vaihe etenee, kun tietty määrä palasia on löydetty.
+- Sivutarinat ovat valinnaisia.
+
 - Viisi maamerkkiä: laakso, metsä, jäärinne, jääluola ja huippu. Jokainen on paikka, johon voi mennä heti, mutta ne aukeavat vähitellen (esim. joki vaatii sillan, jäärinne vaatii lämpöä ja varusteita).
 - Pelaajan tavoite näkyy aina listana, esim. "Etsi puuta sillalle" tai "Löydä huipun reitti".
 
@@ -32,17 +52,32 @@ Karsinta:
 - Tarpeet: nälkä, lämpö, uni ja joulumieli, sama kuin Pukin talossa.
 - Ei erillisiä päiviä. Aika kuluu kävelystä ja tarpeista, ei kalenterista.
 - Ensimmäinen versio: laakso ja kaksi maamerkkiä, eli yksi palanen juonesta.
+- Riski: kun pelaaja voi kulkea minne tahansa, tarina voi tuntua hajanaiselta. Pakolliset palaset näkyvät aina listana.
 
 Yhteydet:
 - Retkeltä löytyvät tavarat ovat huonekalujen raaka-aineita. Puu tekee sängyn, ja jää jääkaapin.
 - Jäkälä ja villa menevät Pukin pajaan.
 - Valon löytäminen avaa Piippupostiin uuden kylän.
 
+### 5. Minipelit, jotka aukeavat alueista
+Jokainen minipeli kestää noin minuutin tai pari, ei ole pakollinen ja antaa palkinnon (esine tai tarpeen täyttö).
+- **Laakso → Muorin maatila** (kohta 2)
+- **Metsä → Metsäeläinten ruokinta:** napauta kaksi samaa kuvaa, kun eläimet ovat hetken näkyvissä (pariutus).
+- **Jäärinne → Kelkkamäki:** napauta hypätäksesi kelkalla. Samankaltainen kuin Porolento, mutta eri maisema.
+- **Jääluola → Revontulirytmi:** napauta revontulien pulssin mukaan. Sama idea kuin Pukin pajan musiikki.
+- **Huippu → Tähden kokoaminen:** palapeli, jossa palat asetetaan paikoilleen. Kuuluu juoneen.
+- **Kylä → Tonttukaupunki** (kohta 3), kun Piippupostin uusi kylä on avattu.
+- **Pukin talo → Kuusen koristelu** (valmis talo): napauta kuusen paikkaa ja valitse koriste.
+
+Järjestys: kelkkamäki ja revontulirytmi ensin, koska ne ovat helpoimmat ja käyttävät napautusta. Maatila ja tonttukaupunki myöhemmin.
+
 ## Pelien yhteydet
 - [x] 50 lahjaa Pukin pajassa avaa Matkanallen Porolentoon
 - [x] Pajan lahjat tuovat pipareita ja Porolennon paketit lahjoja Tonttukaupunkiin
 - [ ] Porolennon edistymisestä jotain Pukin pajaan
 - [ ] Maatila tuottaa raaka-aineita Tonttutehtaalle
+- [ ] Tunturiretken esineet ja Piippupostin uusi kylä (valon löytäminen)
+- [ ] Pukin talon huonekalut nopeuttavat tunturiretkeä (sänky nopeuttaa unta)
 
 ## Ehkä joskus
 - [ ] Saavutukset myös Pukin pajaan
