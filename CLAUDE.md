@@ -11,6 +11,7 @@ Suomenkielisiä joulupelejä puhelimen selaimeen. Käyttäjä kehittää projekt
 - `maatila.html`: Muorin maatila, Hay Day -tyylinen tila (kasvit, eläimet, leipomo, keittiö, kutomo, tilaukset, joulupöytä). Kaikki sisältö on `ITEMS`-, `ANIMALS`-, `SHOPS`- ja `TABLE`-listoissa.
 - `pukintalo.html`: Pukin talo (`GAMES`-listassa `talo`), 2D-leikkauskuva talosta. Pukki käyttää huonekaluja, jotka ostetaan pipareilla. Sen tarpeet ovat nälkä, uni, viihde ja joulumieli.
 - `tonttukaupunki.html`: Tonttukaupunki, kylänrakennus (12 paikkaa, 12 tonttua, neljä tarvetta, 14 tavoitetta `GOALS`-listassa).
+- `tunturiretki.html`: Tunturiretki, selviytymispeli ylhäältä (lämpö, nälkä, nuotiot, pyry; laakso, metsä ja jäärinne samalla kartalla, yhdeksän tavoitetta `goals()`-funktiossa, kolme salaisuutta `SECRETS`-listassa).
 - `kalenteri.html`: Joulukalenteri. 24 luukkua `DAYS`-listassa: eläinparit, kuvapalapeli, revontulirytmi, kuusen koristelu ja tehtävät muissa peleissä (`GOALS`). Avaa toisen pelin viestillä `avaa-<peli>`, ja valikko palaa siitä takaisin kalenteriin.
 - `*.jpg`: valikon kuvat pelien omasta grafiikasta, 840 x 480.
 
@@ -34,6 +35,7 @@ Edistyminen on pelaajan localStoragessa. Älä muuta näitä avaimia äläkä ni
 - Pukin talo: `talo-peli` (`w` = piparit, `it` = kuusi paikkaa huonekaluille, `nd` = tarpeet, `kal` = kalenterin luukut, joista piparit on jo saatu)
 - Tonttukaupunki: `tonttukaupunki-peli` (koko kylän tila). Talojen ja tonttujen id-arvot sekä tonttien ja tavoitteiden järjestys ovat tallennuksessa. Kylä lukee pajan `made`-luvun (piparit) ja Porolennon `st.gifts`-luvun (lahjat), ja `seen` muistaa, mitä on jo tuotu.
 - Joulukalenteri: `kalenteri-peli` (`done` = avatut luukut, `base` = tehtävien lähtöluvut). Pukin talo lukee `done`-listan.
+- Tunturiretki: `tunturi-peli` (koko retken tila, `g` = tehdyt tavoitteet, `seen` = tutkittu kartta, `sec` = salaisuudet). Kartta syntyy siemenluvusta, ja tallennus viittaa sen ruutuihin ja tavaroiden järjestykseen (`picked`): älä muuta siementä, kokoa, `P`-paikkoja tai satunnaislukujen järjestystä. Uudet alueet lisätään niin, että vanha kartta pysyy samana.
 - Varmuuskopiokoodi (`JOULU1.<g|p>.<tarkiste>.<sisältö>`, `index.html`) sisältää kaikki yllä olevat avaimet. Vanhojen koodien pitää aina kelvata.
 
 ## Maailma ja tyyli

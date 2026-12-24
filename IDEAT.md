@@ -4,7 +4,7 @@
 - [ ] Pukin pajan vaikeuden viilaus pelikokemusten perusteella
 
 ## Valmiina
-- [x] Porolento, Pukin paja, Tonttutehdas, Piippuposti, Pukin talo, Muorin maatila, Tonttukaupunki ja Joulukalenteri ovat valikossa.
+- [x] Porolento, Pukin paja, Tonttutehdas, Piippuposti, Pukin talo, Muorin maatila, Tonttukaupunki, Tunturiretki ja Joulukalenteri ovat valikossa.
 - [x] Varmuuskopiokoodi valikossa: edistyminen talteen ja toiseen laitteeseen
 - [x] Joulukalenteri: 24 luukkua, neljä minipeliä, tehtäviä muissa peleissä ja tarina
 - [x] Projektin ohjeet (CLAUDE.md) ja tämä lista ovat repossa.
@@ -29,36 +29,16 @@
 - [x] Piparit tulevat Pukin pajasta ja lahjat Porolennosta
 - Tontut voivat muuttaa pois tai saada ystävän, mutta eivät kuole eikä kylä tuhoudu.
 
-### 4. Tunturiretki (selviytyminen, ylhäältä, avoin mutta karsittu)
-Juoni: Pukin talosta on kadonnut jouluvalo, tähti, joka valaisee tien kotiin. Se putosi tunturiin, ja Pukki lähtee etsimään sitä.
-
-Kartta: isompi, avoin maailma, jossa liikutaan napauttamalla. Maailma on jaettu alueisiin (noin 3 x 3), ja niiden välillä kävellään vapaasti. Sumu paljastuu tutkiessa. Ensimmäisessä versiossa on yksi alue.
-- Napauta kohtaa, ja Pukki kävelee sinne. Resurssi kerätään napauttamalla ja se vie hetken. Vaara, esim. susi, voitetaan napauttamalla tai lahjoilla, ei väistämällä.
-- Juoni kulkee maailman mukana: paikat kertovat tarinaa (vanha leiri, kirjeet), ja alueet avautuvat tarinan mukaan (silta, sumun takana näkyvä huippu).
-- Maailma reagoi tekemisiin: korjattu silta, sytytetty nuotio ja kerätty puu muuttavat paikkoja.
-- Kolme vaihetta: alku (lähtö ja ensimmäinen palanen), keskikohta (tunturi ja reitin etsintä) ja loppu (huippu ja valo). Vaihe etenee, kun tietty määrä palasia on löydetty.
-- Sivutarinat ovat valinnaisia.
-
-- Viisi maamerkkiä: laakso, metsä, jäärinne, jääluola ja huippu. Jokainen on paikka, johon voi mennä heti, mutta ne aukeavat vähitellen (esim. joki vaatii sillan, jäärinne vaatii lämpöä ja varusteita).
-- Pelaajan tavoite näkyy aina listana, esim. "Etsi puuta sillalle" tai "Löydä huipun reitti".
-
-Juoni kootaan palasista:
-- Jokaisessa maamerkissä on yksi muistoesine, esim. Muorin lapasen pari, Napin kello tai vanha kartta.
-- Esineitä kerätessä pelaaja saa kotonaan (Pukin talossa) kirjan, joka kertoo tarinaa kuvin ja lauseina.
-- Kun kaikki viisi palaa on löydetty, tarina on valmis ja valo palaa.
-- Palaset kertovat saman tarinan sekä Porolennolle että Piippupostille, joten muut pelit tukevat juonta.
-
-Karsinta:
-- Ei vihollisia. Uhka on sää, nälkä ja eksyminen.
-- Tarpeet: nälkä, lämpö, uni ja joulumieli, sama kuin Pukin talossa.
-- Ei erillisiä päiviä. Aika kuluu kävelystä ja tarpeista, ei kalenterista.
-- Ensimmäinen versio: laakso ja kaksi maamerkkiä, eli yksi palanen juonesta.
-- Riski: kun pelaaja voi kulkea minne tahansa, tarina voi tuntua hajanaiselta. Pakolliset palaset näkyvät aina listana.
-
-Yhteydet:
-- Retkeltä löytyvät tavarat ovat huonekalujen raaka-aineita. Puu tekee sängyn, ja jää jääkaapin.
-- Jäkälä ja villa menevät Pukin pajaan.
-- Valon löytäminen avaa Piippupostiin uuden kylän.
+### 4. Tunturiretki (selviytyminen ylhäältä)
+Pukki etsii tunturiin pudonnutta ja särkynyttä joulun tähteä.
+- [x] Ensimmäinen versio: laakso, metsä ja jäärinne, lämpö ja nälkä, nuotiot, pyry, kuuden paikan reppu, viisi kirjettä, Napin kello, ensimmäinen valon palanen ja kolme salaisuutta
+- Päätökset: kartta on aina sama, ei vihollisia (susi on ystävä), ja lämmön loppuessa Nappi hakee Pukin viimeiselle nuotiolle.
+- Jatkon sisältöideat ovat tiedostossa TUNTURI-SISALTO.md. Se on tehty ennen ensimmäistä versiota: valmiissa pelissä lapaset löytyvät leiristä, kello jäärinteeltä ja kirjeet kirjoitti M.
+- [ ] Pituuden ja kylmyyden viilaus pelikokemusten perusteella
+- [ ] Jääluola, huippu ja loput valon palaset
+- [ ] Muistoesineet näkyviin Pukin taloon kirjana
+- [ ] Retkeltä raaka-aineita huonekaluihin (puu sänkyyn, jää jääkaappiin), jäkälää ja villaa Pukin pajaan
+- [ ] Valon löytäminen avaa Piippupostiin uuden kylän
 
 ### 5. Minipelit, jotka aukeavat alueista
 Jokainen minipeli kestää noin minuutin tai pari, ei ole pakollinen ja antaa palkinnon (esine tai tarpeen täyttö).
