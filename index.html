@@ -23,11 +23,12 @@ button{font:inherit;min-height:48px;padding:8px 20px;border:0;border-radius:14px
 <a href="#paja"><img src="paja.jpg" alt="Pukin pajan liukuhihna, leluja ja Muori ikkunassa"><div><h2>Pukin paja</h2><p id="s-paja">Tee toivotut lelut ennen kuin hihna loppuu.</p></div></a>
 <a href="#tonttutehdas"><img src="tonttutehdas.jpg" alt="Tehtaan lattia, jolla hihnat kuljettavat leluja koneelta toiselle"><div><h2>Tonttutehdas</h2><p id="s-tonttutehdas">Vedä hihnat ja rakenna toimiva lelutehdas.</p></div></a>
 <a href="#piippuposti"><img src="piippuposti.jpg" alt="Reki pudottaa paketteja kylän savupiippuihin"><div><h2>Piippuposti</h2><p id="s-piippuposti">Pudota paketit savupiippuihin.</p></div></a>
+<a href="#talo"><img src="pukintalo.jpg" alt="Pukin talon leikkauskuva: keittiö, makuuhuone ja olohuone, joissa Pukki kävelee"><div><h2>Pukin talo</h2><p id="s-talo">Hoida Pukin tarpeet ja sisusta talo.</p></div></a>
 </div><svg viewBox="0 0 400 84" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40Q90 8 190 34T400 22V84H0Z" fill="#c9d2f7"/><path d="M0 62Q120 34 240 56T400 50V84H0Z" fill="#f3f7ff"/></svg></main>
 <div id="view" hidden><div id="wait"></div></div>
 <script>
 {
-const GAMES={porolento:'porolento.html',paja:'paja.html',tonttutehdas:'tonttutehdas.html',piippuposti:'piippuposti.html'};      // uusi peli: lisää tiedosto tähän ja kortti yllä
+const GAMES={porolento:'porolento.html',paja:'paja.html',tonttutehdas:'tonttutehdas.html',piippuposti:'piippuposti.html',talo:'pukintalo.html'};      // uusi peli: lisää tiedosto tähän ja kortti yllä
 const $=i=>document.getElementById(i), read=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
 let now=null, frame=null, ready=false, data=null;
 window.takeData=()=>{const d=data;data=null;return d};           // peli hakee tästä keskeytyneen tilansa
@@ -36,6 +37,7 @@ function stats(){                                                // korttien tek
   if(a||b)$('s-porolento').innerHTML=[a&&`<b>${+a}/15</b> tähteä`,b&&`ennätys <b>${b}</b>`].filter(Boolean).join(', ');
   if(p?.made)$('s-paja').innerHTML=`<b>${+(p.stars||[]).reduce((x,y)=>x+(y||0),0)}/18</b> tähteä, <b>${+p.made}</b> lahjaa tehty`;
   if(u?.made)$('s-tonttutehdas').innerHTML=`<b>${+(u.stars||[]).reduce((x,y)=>x+(y||0),0)}/15</b> tähteä, <b>${+u.made}</b> tavaraa rekeen`;
+  const t=read('talo-peli');if(t?.it)$('s-talo').innerHTML=`<b>${t.it.filter(Boolean).length}/6</b> huonekalua, <b>${+t.w||0}</b> pipariä`;
   if(q?.made)$('s-piippuposti').innerHTML=`<b>${+(q.stars||[]).reduce((x,y)=>x+(y||0),0)}/15</b> tähteä, <b>${+q.made}</b> pakettia perillä`}
 function make(){frame?.remove();ready=false;frame=document.createElement('iframe');frame.name='joulupeli';frame.title=now;frame.allow='autoplay';return frame}
 function wait(t,retry){$('wait').replaceChildren(t);if(retry)for(const[n,f]of[['Yritä uudelleen',()=>start(now)],['Pelivalikko',close]]){const b=document.createElement('button');b.textContent=n;b.onclick=f;$('wait').append(b)}}
