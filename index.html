@@ -2,7 +2,7 @@
 <html lang="fi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Joulupelit</title>
-<meta name="claude:search" content="A small collection of Finnish Christmas games behind one illustrated menu: Porolento (one-touch flying with a reindeer), Pukin paja (a toy-factory rush), Tonttutehdas (a pocket-sized factory-building puzzle), Piippuposti (dropping presents down chimneys), Muorin maatila (a cosy Christmas farm), Joulukeittiö (a cooking rush at Mrs Claus's counter), Pukin talo (a house to furnish for Santa), Tonttukaupunki (a cosy village builder with named elves), Tunturiretki (a gentle winter survival walk seen from above), Kelkkamäki (one-touch sledding with somersaults), Suksipeli (ski jumps with spins and stylish landings) and Joulukalenteri (an advent calendar with a small game behind each of its 24 doors). Tap a picture to play; each game remembers its own progress, and a backup code moves it to another device. A Christmas arcade or minigame collection.">
+<meta name="claude:search" content="A small collection of Finnish Christmas games behind one illustrated menu: Porolento (one-touch flying with a reindeer), Pukin paja (a toy-factory rush), Tonttutehdas (a pocket-sized factory-building puzzle), Piippuposti (dropping presents down chimneys), Muorin maatila (a cosy Christmas farm), Joulukeittiö (a cooking rush at Mrs Claus's counter), Tonttukortit (a small elf card game with deck building), Pukin talo (a house to furnish for Santa), Tonttukaupunki (a cosy village builder with named elves), Tunturiretki (a gentle winter survival walk seen from above), Kelkkamäki (one-touch sledding with somersaults), Suksipeli (ski jumps with spins and stylish landings) and Joulukalenteri (an advent calendar with a small game behind each of its 24 doors). Tap a picture to play; each game remembers its own progress, and a backup code moves it to another device. A Christmas arcade or minigame collection.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;800&display=swap">
 <style>
 :root{color-scheme:dark}*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
@@ -30,6 +30,7 @@ dialog button{display:block;width:100%;margin-top:8px}dialog .calm{background:#e
 <a href="#tonttutehdas"><img src="tonttutehdas.jpg" alt="Tehtaan lattia, jolla hihnat kuljettavat leluja koneelta toiselle"><div><h2>Tonttutehdas</h2><p id="s-tonttutehdas">Vedä hihnat ja rakenna toimiva lelutehdas.</p></div></a>
 <a href="#piippuposti"><img src="piippuposti.jpg" alt="Reki pudottaa paketteja kylän savupiippuihin"><div><h2>Piippuposti</h2><p id="s-piippuposti">Pudota paketit savupiippuihin.</p></div></a>
 <a href="#maatila"><img src="maatila.jpg" alt="Joulupossuja tonttulakeissaan, leipomo ja lämmin kasvihuone lumen keskellä"><div><h2>Muorin maatila</h2><p id="s-maatila">Kasvata jouluruokia ja hoida joulupossuja.</p></div></a>
+<a href="#tonttukortit"><img src="tonttukortit.jpg" alt="Tonttukortteja lumisilla poluilla: hiiviskelijöitä, vartijoita ja lahjakilpiä"><div><h2>Tonttukortit</h2><p id="s-tonttukortit">Hiivi, vahdi ja kokoa oma tonttupakka.</p></div></a>
 <a href="#joulukeittio"><img src="joulukeittio.jpg" alt="Tuisku, Pukki ja Nappi odottavat jouluruokia Muorin keittiön tiskillä"><div><h2>Joulukeittiö</h2><p id="s-joulukeittio">Kokkaa tilaukset ennen kuin nälkä yllättää.</p></div></a>
 <a href="#talo"><img src="pukintalo.jpg" alt="Pukin talon leikkauskuva: keittiö, makuuhuone ja olohuone, joissa Pukki kävelee"><div><h2>Pukin talo</h2><p id="s-talo">Hoida Pukin tarpeet ja sisusta talo.</p></div></a>
 <a href="#tonttukaupunki"><img src="tonttukaupunki.jpg" alt="Luminen kylä, jossa tontut kävelevät talojen ja kyläkuusen välissä"><div><h2>Tonttukaupunki</h2><p id="s-tonttukaupunki">Rakenna kylä ja pidä tontuista huolta.</p></div></a>
@@ -47,7 +48,7 @@ dialog button{display:block;width:100%;margin-top:8px}dialog .calm{background:#e
 <div id="view" hidden><div id="wait"></div></div>
 <script>
 {
-const GAMES={porolento:'porolento.html',paja:'paja.html',tonttutehdas:'tonttutehdas.html',piippuposti:'piippuposti.html',talo:'pukintalo.html',maatila:'maatila.html',joulukeittio:'joulukeittio.html',tonttukaupunki:'tonttukaupunki.html',tunturiretki:'tunturiretki.html',kelkkamaki:'kelkkamaki.html',suksipeli:'suksipeli.html',kalenteri:'kalenteri.html'};      // uusi peli: lisää tiedosto tähän ja kortti yllä
+const GAMES={porolento:'porolento.html',paja:'paja.html',tonttutehdas:'tonttutehdas.html',piippuposti:'piippuposti.html',talo:'pukintalo.html',maatila:'maatila.html',joulukeittio:'joulukeittio.html',tonttukortit:'tonttukortit.html',tonttukaupunki:'tonttukaupunki.html',tunturiretki:'tunturiretki.html',kelkkamaki:'kelkkamaki.html',suksipeli:'suksipeli.html',kalenteri:'kalenteri.html'};      // uusi peli: lisää tiedosto tähän ja kortti yllä
 const $=i=>document.getElementById(i), read=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
 let now=null, frame=null, ready=false, data=null, from=null;      // from = peli, johon palataan (kalenteri avaa muita pelejä)
 window.takeData=()=>{const d=data;data=null;return d};           // peli hakee tästä keskeytyneen tilansa
@@ -56,6 +57,7 @@ function stats(){for(const i in PLAIN)$(i).textContent=PLAIN[i];                
   const a=(read('porolento-tarina')||[]).reduce((x,y)=>x+(y||0),0),b=+read('porolento-best')||0,p=read('paja-peli'),u=read('tonttutehdas-peli'),q=read('piippuposti-peli'),v=read('tonttukaupunki-peli'),m=read('maatila-peli');
   const j=read('kelkka-peli');if(j?.lit)$('s-kelkkamaki').innerHTML=`<b>${+(j.stars||[]).reduce((x,y)=>x+(y||0),0)}/15</b> tähteä, `+(j.best?`ennätys <b>${+j.best}</b> m`:`<b>${+j.lit}</b> lyhtyä sytytetty`);
   const c=read('joulukeittio-peli');if(c?.made)$('s-joulukeittio').innerHTML=`<b>${+(c.stars||[]).reduce((x,y)=>x+(y||0),0)}/18</b> tähteä, <b>${+c.made}</b> annosta tarjoiltu`;
+  const tk=read('tonttukortit-peli');if(tk?.wins)$('s-tonttukortit').innerHTML=`<b>${[].concat(tk.stars||[]).filter(Boolean).length}/5</b> vastustajaa voitettu, <b>${[].concat(tk.stars||[]).reduce((x,y)=>x+(+y||0),0)}/15</b> tähteä`;
   const su=read('suksi-peli');if(su?.stars?.length)$('s-suksipeli').innerHTML=`<b>${su.stars.reduce((x,y)=>x+(+y||0),0)}/9</b> tähteä, paras rata <b>${Math.max(0,...(su.best||[]).map(x=>+x||0))}</b> pistettä`;
   const e=read('tunturi-peli');if(e?.t>1)$('s-tunturiretki').innerHTML=`<b>${+e.g||0}/9</b> tavoitetta, <b>${+(e.sec||[]).length}/3</b> salaisuutta`;
   if(a||b)$('s-porolento').innerHTML=[a&&`<b>${+a}/15</b> tähteä`,b&&`ennätys <b>${b}</b>`].filter(Boolean).join(', ');
@@ -85,7 +87,7 @@ $('games').onclick=e=>{const a=e.target.closest('a');if(!a)return;e.preventDefau
 addEventListener('hashchange',route);
 
 // ---- Varmuuskopio: kaikkien pelien avaimet yhteen koodiin JOULU1.<g|p>.<tarkiste>.<sisältö> ----
-const OURS=/^(porolento-[a-z]+|[a-z]+-peli)$/, group=k=>k.split('-')[0], NAMES={porolento:'Porolento',paja:'Pukin paja',tonttutehdas:'Tonttutehdas',piippuposti:'Piippuposti',maatila:'Muorin maatila',joulukeittio:'Joulukeittiö',talo:'Pukin talo',tonttukaupunki:'Tonttukaupunki',tunturi:'Tunturiretki',kelkka:'Kelkkamäki',suksi:'Suksipeli',kalenteri:'Joulukalenteri'};
+const OURS=/^(porolento-[a-z]+|[a-z]+-peli)$/, group=k=>k.split('-')[0], NAMES={porolento:'Porolento',paja:'Pukin paja',tonttutehdas:'Tonttutehdas',piippuposti:'Piippuposti',maatila:'Muorin maatila',joulukeittio:'Joulukeittiö',tonttukortit:'Tonttukortit',talo:'Pukin talo',tonttukaupunki:'Tonttukaupunki',tunturi:'Tunturiretki',kelkka:'Kelkkamäki',suksi:'Suksipeli',kalenteri:'Joulukalenteri'};
 const all=()=>{const o={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(OURS.test(k))o[k]=localStorage.getItem(k)}}catch{}return o};
 const names=o=>[...new Set(Object.keys(o).map(group))].map(q=>NAMES[q]||q).join(', ');
 const sum=s=>{let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h.toString(36)};

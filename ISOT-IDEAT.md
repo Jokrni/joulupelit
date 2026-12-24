@@ -1,9 +1,9 @@
 # Isot minipeli-ideat
 
-Nämä ovat isompia ideoita kuin IDEAT.md:n lyhyet pelit. Tiedosto on suunnitelma, ei pelin koodi. Joulukalenteri ja Joulukeittiö on tehty, muita ei ole vielä valittu.
+Nämä ovat isompia ideoita kuin IDEAT.md:n lyhyet pelit. Tiedosto on suunnitelma, ei pelin koodi. Joulukalenteri, Joulukeittiö ja Tonttukortit on tehty, muita ei ole vielä valittu.
 
 ## Suositus
-**Joulukalenteri** ja **Joulukeittiö** ovat valmiita. Seuraavaksi sopisi **Joulumarkkinat**, joka hyödyntää muita pelejä.
+**Joulukalenteri**, **Joulukeittiö** ja **Tonttukortit** ovat valmiita. Seuraavaksi sopisi **Joulumarkkinat**, joka hyödyntää muita pelejä.
 
 ## 1. Joulukalenteri (valmis, `kalenteri.html`)
 - Joka päivä aukeaa yksi luukku, 1.–24. joulukuuta, ja sen takana on pieni peli.
@@ -28,7 +28,7 @@ Nämä ovat isompia ideoita kuin IDEAT.md:n lyhyet pelit. Tiedosto on suunnitelm
 - Kisa on lyhyt tapahtuma. Porolento on lähellä, joten uuden pitää olla reitin suunnittelussa.
 - Yhteys: kisa ja Porolento voivat jakaa porot ja tilastot.
 
-## 5. Tonttujen lahjapiilo (keräilykorttipeli)
+## 5. Tonttujen lahjapiilo (valmis, `tonttukortit.html`)
 Tarkempi suunnitelma, säännöt ja 15 korttia: `TONTTUKORTIT.md`. Alla on alkuperäinen idea.
 Korttipeli, jossa kortit tekevät toimintoja. Kortit ja säännöt ovat omia, eikä mitään kopioida olemassa olevista peleistä.
 

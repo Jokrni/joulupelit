@@ -1,8 +1,8 @@
 # Tonttukortit: suunnitelma
 
-Tonttujen lahjapiilo (ISOT-IDEAT.md, kohta 5) tarkennettuna. Tiedosto on suunnitelma, ei pelin koodi. Kortit ja säännöt ovat omia.
+Tonttujen lahjapiilo (ISOT-IDEAT.md, kohta 5) tarkennettuna. Kortit ja säännöt ovat omia.
 
-**Tilanne:** 15 korttia ja säännöt on suunniteltu ja kokeiltu simulaatiolla. Peliä ei ole vielä tehty.
+**Tilanne:** ensimmäinen versio on valmis (`tonttukortit.html`): 15 korttia, viisi vastustajaa, pakan muokkaus ja vapaa peli arvottua vastustajaa vastaan.
 
 ## Idea
 Kaksi tonttuporukkaa leikkii lahjapiiloa. Molemmilla on kolme lahjaa ja jokaisen edessä kilpi. Hiiviskelijät yrittävät ohi, vartijat pysäyttävät. Kukaan ei satu, ja lahjat palautetaan leikin jälkeen.
@@ -72,7 +72,7 @@ Jokainen ensimmäinen voitto avaa uuden kortin. Pelaaja aloittaa aina, mikä ant
 | Muori | Puolustaa sitkeästi | Pyry |
 | Pukki | Pelaa huolellisesti, kaikki kortit käytössä | Tuisku |
 
-Tähdet: voitto, voitto kahdella ehjällä kilvellä ja voitto ennen kierrosta 9.
+Tähdet: voitto, voitto vähintään kahdella ehjällä kilvellä ja voitto viimeistään kierroksella 10.
 
 ## Puhelimella
 - Ylhäällä vastustajan kilvet ja käden koko, keskellä kolme polkua, alhaalla omat kilvet, joulumieli ja käsi.
@@ -90,7 +90,11 @@ Kaksi tietokonepelaajaa pelasi tuhansia pelejä satunnaisilla pakoilla.
 
 Hylätty: Impi hiipi ensin heti samalla vuorolla, mutta se oli ylivoimainen, koska siihen ei ehtinyt vastata.
 
+### Vastustajien vaikeus valmiissa pelissä
+Melko huolellinen konepelaaja (joka kahdeksas siirto umpimähkään) voittaa Kanervan noin 93 %, Lumin 79 %, Napin 71 %, Muorin 77 % ja Pukin 46 % peleistä. Vaikeutta säädetään `FOES`-listan `err`-arvolla.
+
 ## Myöhemmin
+- Vaikeuden viilaus pelikokemusten perusteella
 - Kortteja muista peleistä, esimerkiksi Pukin pajasta ja Piippupostista
 - Uusia kortteja: Kanerva ja Lumi ovat vielä vapaana
 - Lahjojen kerääminen kilpien rikkomisen tilalle, jos se tuntuu hauskemmalta
