@@ -5,20 +5,22 @@
 - [ ] Pukin pajan vaikeuden viilaus pelikokemusten perusteella
 
 ## Valmiina
-- [x] Porolento, Pukin paja, Tonttutehdas, Piippuposti ja Pukin talo ovat valikossa.
+- [x] Porolento, Pukin paja, Tonttutehdas, Piippuposti, Pukin talo, Muorin maatila ja Tonttukaupunki ovat valikossa.
 - [x] Projektin ohjeet (CLAUDE.md) ja tämä lista ovat repossa.
 
-## Uusia pelejä
+## Uusia pelejä ja jatkoa valmiille
+
+### 1. Tonttutehdas (mini-Factorio)
+- [x] Ensimmäinen versio: viisi pulmakenttää, neljä konetta, risteävät hihnat ja kumoaminen
+- [ ] Vapaa rakentelu, joka aukeaa kenttien jälkeen
+- [ ] Tuntuuko hihnojen vetäminen hyvältä oikealla puhelimella, ja onko vaikeus sopiva?
 
 ### 2. Muorin maatila (Hay Day -tyylinen)
-- [ ] Ensimmäinen versio (tee varmuuskopiokoodi ennen tätä, koska edistymistä kertyy viikkojen ajan)
-- Muori hoitaa tilaa Korvatunturilla, lumen alla on lämmin kasvihuone
-- Kasvatetaan jäkälää, viljaa, perunoita ja joulukuusia
-- Eläimet: porot, lampaat, kanat, lehmä
-- Jalostus: vilja → jauhot → piparit, villa → lapaset
-- Tilaukset naapureille ja Pukin pajalle, tilaa laajennetaan
+- [x] Ensimmäinen versio: kahdeksan kasvia, neljä eläintä, leipomo, keittiö, kutomo, tilaukset ja joulupöytä
 - Sato kypsyy myös pelin ollessa kiinni (peli ei voi lähettää ilmoituksia)
-- Avautuu laaksosta tunturiretkellä (ks. kohta 4)
+- [ ] Varmuuskopiokoodi pian, koska edistymistä kertyy pitkältä ajalta
+- [ ] Porot ja jäkälä puuttuvat vielä tilalta
+- [ ] Avautuu laaksosta tunturiretkellä (ks. kohta 4)
 
 ### 3. Tonttukaupunki
 - [x] Ensimmäinen versio: mökit, neljä palvelua, kyläkuusi, 12 tonttua ja 14 tavoitetta
@@ -69,7 +71,7 @@ Jokainen minipeli kestää noin minuutin tai pari, ei ole pakollinen ja antaa pa
 - **Kylä → Tonttukaupunki** (kohta 3), kun Piippupostin uusi kylä on avattu.
 - **Pukin talo → Kuusen koristelu** (valmis talo): napauta kuusen paikkaa ja valitse koriste.
 
-Järjestys: kelkkamäki ja revontulirytmi ensin, koska ne ovat helpoimmat ja käyttävät napautusta. Maatila ja tonttukaupunki myöhemmin.
+Järjestys: kelkkamäki ja revontulirytmi ensin, koska ne ovat helpoimmat ja käyttävät napautusta. Maatila ja Tonttukaupunki ovat jo valmiina omina peleinään.
 
 ## Pelien yhteydet
 - [x] 50 lahjaa Pukin pajassa avaa Matkanallen Porolentoon
