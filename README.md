@@ -5,7 +5,7 @@ Selaimessa pelattavia joulupelejä puhelimelle.
 - `index.html`: pelivalikko, joka avaa pelit kehykseen
 - `porolento.html`: Porolento, lentopeli yhdellä sormella
 - `paja.html`: Pukin paja, liukuhihnapeli
-- `tonttutehdas.html`: Tonttutehdas, pieni tehtaanrakennuspulma
+- `tonttutehdas.html`: Tonttutehdas, pieni tehtaanrakennuspulma ja vapaa rakentelu
 - `piippuposti.html`: Piippuposti, pakettien pudottelua savupiippuihin
 - `maatila.html`: Muorin maatila, jouluinen maatilapeli
 - `pukintalo.html`: Pukin talo, Pukin arkea ja talon sisustamista

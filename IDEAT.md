@@ -13,7 +13,7 @@
 
 ### 1. Tonttutehdas (mini-Factorio)
 - [x] Ensimmäinen versio: viisi pulmakenttää, neljä konetta, risteävät hihnat ja kumoaminen
-- [ ] Vapaa rakentelu, joka aukeaa kenttien jälkeen
+- [x] Vapaa rakentelu, joka aukeaa kenttien jälkeen: rajattomasti koneita, siirrettävät varastot, Tuiskun toiveet ja tehtaan teho
 - [ ] Tuntuuko hihnojen vetäminen hyvältä oikealla puhelimella, ja onko vaikeus sopiva?
 
 ### 2. Muorin maatila (Hay Day -tyylinen)

@@ -6,7 +6,7 @@ Suomenkielisiä joulupelejä puhelimen selaimeen. Käyttäjä kehittää projekt
 - `index.html`: pelivalikko. Avaa pelin iframeen, jonka nimi on `joulupeli`.
 - `porolento.html`: lentopeli (tarina, loputon lento, kokoelma, saavutukset, reen paja, takahuone, arvonimet, tilastot).
 - `paja.html`: Pukin paja, liukuhihnapeli (päivät 19.–24.12., ylityöt, parannukset).
-- `tonttutehdas.html`: Tonttutehdas, mini-Factorio 8 x 10 ruudukolla (viisi pulmakenttää `LEVELS`-listassa).
+- `tonttutehdas.html`: Tonttutehdas, mini-Factorio 8 x 10 ruudukolla (viisi pulmakenttää `LEVELS`-listassa, niiden jälkeen vapaa rakentelu `FREE`: toiveet `WISHES`-listassa ja `wishAt()`-funktiossa).
 - `piippuposti.html`: Piippuposti, pakettien pudottelu savupiippuihin (viisi kylää, Loputon yö).
 - `maatila.html`: Muorin maatila, Hay Day -tyylinen tila (kasvit, eläimet, leipomo, keittiö, kutomo, tilaukset, joulupöytä). Kaikki sisältö on `ITEMS`-, `ANIMALS`-, `SHOPS`- ja `TABLE`-listoissa.
 - `pukintalo.html`: Pukin talo (`GAMES`-listassa `talo`), 2D-leikkauskuva talosta. Pukki käyttää huonekaluja, jotka ostetaan pipareilla. Sen tarpeet ovat nälkä, uni, viihde ja joulumieli.
@@ -30,7 +30,7 @@ Jokainen peli on yksi itsenäinen HTML-tiedosto: ei koontivaihetta, kirjastoja e
 Edistyminen on pelaajan localStoragessa. Älä muuta näitä avaimia äläkä niissä olevia id-arvoja. Uudet kentät saavat oletusarvon, ja vanhan tallennuksen pitää aina latautua.
 - Porolento: `porolento-best`, `porolento-tarina`, `porolento-kokoelma`, `porolento-artefaktit`, `porolento-saavutukset` (myös tilastot), `porolento-paja` (myös varusteet)
 - Pukin paja: `paja-peli`. Porolento lukee siitä `made`-luvun Matkanallea varten.
-- Tonttutehdas: `tonttutehdas-peli` (`stars`, `belts` = paras hihnamäärä, `lay` = kenttien rakennelmat, `made`). Rakennelma viittaa ruutuihin ja koneiden id-arvoihin, joten kentän esteiden siirto voi pudottaa siitä osia.
+- Tonttutehdas: `tonttutehdas-peli` (`stars`, `belts` = paras hihnamäärä, `lay` = kenttien rakennelmat, vapaan avain `vapaa`, `free` = täytetyt toiveet ja ennätysteho, `made`). Rakennelma viittaa ruutuihin ja koneiden id-arvoihin, joten kentän esteiden siirto voi pudottaa siitä osia.
 - Piippuposti: `piippuposti-peli` (`stars`, `best` = Loputtoman yön ennätys, `made`, `bull` = täysosumat)
 - Muorin maatila: `maatila-peli` (`inv`, `plots`, `animals`, `shops`, `orders`, `table`, `did`). Ajat ovat kellonaikoja sekunteina, joten sato kypsyy pelin ollessa kiinni. Valikon `stats()` toistaa `TABLE`-määrät: muuta molemmat.
 - Pukin talo: `talo-peli` (`w` = piparit, `it` = kuusi paikkaa huonekaluille, `nd` = tarpeet, `kal` = kalenterin luukut, joista piparit on jo saatu)

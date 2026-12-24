@@ -56,7 +56,7 @@ function stats(){for(const i in PLAIN)$(i).textContent=PLAIN[i];                
   const e=read('tunturi-peli');if(e?.t>1)$('s-tunturiretki').innerHTML=`<b>${+e.g||0}/9</b> tavoitetta, <b>${+(e.sec||[]).length}/3</b> salaisuutta`;
   if(a||b)$('s-porolento').innerHTML=[a&&`<b>${+a}/15</b> tähteä`,b&&`ennätys <b>${b}</b>`].filter(Boolean).join(', ');
   if(p?.made)$('s-paja').innerHTML=`<b>${+(p.stars||[]).reduce((x,y)=>x+(y||0),0)}/18</b> tähteä, <b>${+p.made}</b> lahjaa tehty`;
-  if(u?.made)$('s-tonttutehdas').innerHTML=`<b>${+(u.stars||[]).reduce((x,y)=>x+(y||0),0)}/15</b> tähteä, <b>${+u.made}</b> tavaraa rekeen`;
+  if(u?.made)$('s-tonttutehdas').innerHTML=`<b>${+(u.stars||[]).reduce((x,y)=>x+(y||0),0)}/15</b> tähteä, <b>${+u.made}</b> tavaraa rekeen`+(u.free?.wish>0?`, <b>${+u.free.wish}</b> toivetta`:'');
   const t=read('talo-peli');if(t?.it)$('s-talo').innerHTML=`<b>${t.it.filter(Boolean).length}/6</b> huonekalua, <b>${+t.w||0}</b> pipariä`;
   if(q?.made)$('s-piippuposti').innerHTML=`<b>${+(q.stars||[]).reduce((x,y)=>x+(y||0),0)}/15</b> tähteä, <b>${+q.made}</b> pakettia perillä`;
   if(v?.t>1)$('s-tonttukaupunki').innerHTML=`<b>${+(v.elves||[]).length}/12</b> tonttua, <b>${+v.goal||0}/14</b> tavoitetta`;

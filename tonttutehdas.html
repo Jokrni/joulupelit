@@ -2,7 +2,7 @@
 <html lang="fi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tonttutehdas</title>
-<meta name="claude:search" content="A tiny factory-building puzzle game in Finnish. The player drags conveyor belts with a finger across an 8 by 10 workshop floor and places a saw, an assembler, a paint shop and a wrapping machine so that enough wooden toys reach the sleigh every minute. Five levels, stars for short belts. Similar to a pocket-sized Factorio or an automation puzzle.">
+<meta name="claude:search" content="A tiny factory-building puzzle game in Finnish. The player drags conveyor belts with a finger across an 8 by 10 workshop floor and places a saw, an assembler, a paint shop and a wrapping machine so that enough wooden toys reach the sleigh every minute. Five levels with stars for short belts, then a free building mode with endless wishes. Similar to a pocket-sized Factorio or an automation puzzle.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;800&display=swap">
 <style>
 :root{color-scheme:dark}
@@ -63,7 +63,7 @@ const MACHINES={
   maalaamo:{name:'Maalaamo',time:3},  // lelu -> maalattu lelu
   paketoija:{name:'Paketoija',time:2}};// lelu -> paketti
 const PART={pyora:'juna',naru:'heppa'};               // kokoaja valitsee lelun osan mukaan
-const PAINT=[['Maalaamaton','#dba56b','#a9743f'],['Punainen','#e8283f','#a81430'],['Sininen','#3f8df0','#2464b8']];
+const PAINT=[['Maalaamaton','#dba56b','#a9743f'],['Punainen','#e8283f','#a81430'],['Sininen','#3f8df0','#2464b8'],['Keltainen','#ffcb3a','#d9971c']];
 const NAMES={puu:'Puu',lauta:'Lauta',pyora:'Pyörä',naru:'Naru',juna:'Juna',heppa:'Heppa'};
 
 // ---- Kentät: paikat ovat [x, y] vasemmasta yläkulmasta. rate = kappaletta minuutissa, par = hihnaruutuja kolmeen ja kahteen tähteen ----
@@ -89,32 +89,49 @@ const LEVELS=[
     how:'Naru ja lauta tekevät hepan. Vaihda maalaamon väri napauttamalla sitä.',
     src:[[3,0,'puu'],[0,1,'pyora'],[7,1,'naru']],fix:[],out:[[1,9,{k:'heppa',c:2,p:1},12],[6,9,{k:'juna',c:1,p:1},12]],wall:[[0,0],[7,0],[1,2],[6,2],[0,7],[7,6],[3,9],[4,9]]}];
 
+// ---- Vapaa rakentelu: aukeaa kenttien jälkeen. Varastot ja reet ovat siirrettäviä, ja kaikki lelut ja laudat kelpaavat ----
+const FREE={free:true,name:'Vapaa rakentelu',par:[0,0],tools:{saha:99,kokoaja:99,maalaamo:99,paketoija:99},paints:3,
+  text:'Koko tehdassali on nyt sinun! Tuisku lukee toivekirjeitä ääneen, ja sinä saat rakentaa juuri niin hurjan tehtaan kuin haluat.',
+  how:'Koneita saa käyttää niin monta kuin mahtuu. Siirrä varastoa tai rekeä napauttamalla ensin sitä ja sitten uutta ruutua.',
+  src:[[1,0,'puu'],[6,0,'puu'],[3,0,'pyora'],[4,0,'naru']],fix:[],out:[[2,9,{},0],[5,9,{},0]],wall:[]};
+const WORTH={lauta:1,lelu:3,maali:2,paketti:3};       // tehtaan teho: pisteitä tavarasta, lasketaan minuuttia kohti
+// Tuiskun toiveet: [lelu, väri, paketti, kappaletta minuutissa]. Näiden jälkeen toiveet jatkuvat loputtomiin.
+const WISHES=[['juna',0,0,12],['heppa',2,0,12],['juna',3,1,12],['heppa',1,1,18],['juna',2,1,24],['heppa',3,0,30]];
+const RATES=[18,24,30,36];
+function wishAt(n){if(n<WISHES.length){const[k,c,p,rate]=WISHES[n];return{k,c,p,rate}}
+  const q=n*7%16;return{k:q&1?'heppa':'juna',c:q>>1&3,p:q>>3,rate:RATES[(n+(n>>2))%4]}}
+
 const $=i=>document.getElementById(i), cv=$('c');
 let g=cv.getContext('2d');
 const T=Math.PI*2, U=48, calm=matchMedia('(prefers-reduced-motion: reduce)').matches, inShell=window.name==='joulupeli';
 const DX=[1,0,-1,0], DY=[0,1,0,-1];   // suunnat: oikea, alas, vasen, ylös
 let k=1, ox=0, oy=0, dpr=1, running=false, last=0, ac, muted=false, S, tool='hihna', path=null, ghost=null, toastT;
-let save={stars:[],belts:[],lay:{},made:0};
+let save={stars:[],belts:[],lay:{},made:0,free:{wish:0,best:0}}, carry=null;
 try{const d=JSON.parse(localStorage.getItem('tonttutehdas-peli'));if(d)save={...save,...d}}catch{}
+save.free={wish:Math.max(0,save.free?.wish|0),best:Math.max(0,save.free?.best|0)};
 const keep=()=>{try{localStorage.setItem('tonttutehdas-peli',JSON.stringify(save))}catch{}};
-const L=()=>LEVELS[S.lev], at=(x,y)=>x>=0&&y>=0&&x<COLS&&y<ROWS?S.cells[y*COLS+x]:undefined, put=(x,y,c)=>S.cells[y*COLS+x]=c;
+const level=i=>i==='vapaa'?FREE:LEVELS[i], L=()=>level(S.lev), wish=()=>wishAt(save.free.wish), at=(x,y)=>x>=0&&y>=0&&x<COLS&&y<ROWS?S.cells[y*COLS+x]:undefined, put=(x,y,c)=>S.cells[y*COLS+x]=c;
 
 // ---- Tehtaan osat ----
 // ruutu: null, {t:'hihna',lanes}, {t:'kone',kind,...}, {t:'varasto',k}, {t:'reki',want}, {t:'este'}
 // kaista: i = suunta sisään tullessa, o = suunta ulos. Risteyksessä on kaksi kaistaa.
 const lane=(i,o)=>({i,o,items:[]});
 const machine=(kind,c=1,fix=false)=>({t:'kone',kind,c,fix,in:[],out:[],busy:null,p:0,rr:0});
-function fresh(lev){const d=LEVELS[lev];S={lev,t:0,cells:Array(COLS*ROWS).fill(null),got:d.out.map(()=>[]),notes:[],undo:[],won:false};
-  for(const[x,y,k]of d.src)put(x,y,{t:'varasto',k,p:0,rr:0});
-  d.out.forEach(([x,y,want],n)=>put(x,y,{t:'reki',n,want:{c:0,p:0,...want}}));
+function fresh(lev){const d=level(lev);S={lev,t:0,cells:Array(COLS*ROWS).fill(null),got:d.free?[[]]:d.out.map(()=>[]),notes:[],undo:[],won:false};
+  d.src.forEach(([x,y,k],id)=>put(x,y,{t:'varasto',id,k,p:0,rr:0}));
+  d.out.forEach(([x,y,want],n)=>put(x,y,{t:'reki',id:d.src.length+n,n:d.free?0:n,want:{c:0,p:0,...want}}));
   for(const[x,y]of d.wall)put(x,y,{t:'este'});
   for(const[x,y,kind]of d.fix)put(x,y,machine(kind,1,true))}
 const beltCount=()=>S.cells.reduce((n,c)=>n+(c?.t==='hihna'?c.lanes.length:0),0);
 const left=kind=>(L().tools[kind]||0)-S.cells.filter(c=>c?.t==='kone'&&!c.fix&&c.kind===kind).length;
 // rakennelma pelkkinä lukuina tallennusta ja kumoamista varten
-const layout=()=>S.cells.flatMap((c,n)=>c?.t==='hihna'?[[n,...c.lanes.map(l=>[l.i,l.o])]]:c?.t==='kone'?[[n,c.kind,c.c]]:[]);
+const layout=()=>S.cells.flatMap((c,n)=>c?.t==='hihna'?[[n,...c.lanes.map(l=>[l.i,l.o])]]:c?.t==='kone'?[[n,c.kind,c.c]]:L().free&&c?[[n,'*',c.id]]:[]);   // '*' = siirrettävä varasto tai reki
+function spots(list){                                // vapaan rakentelun varastot ja reet: tallennetut paikat, tai oletukset jos jokin puuttuu
+  const d=L(),all=[...d.src,...d.out],own=[];for(const[n,a,id]of Array.isArray(list)?list:[])if(a==='*'&&all[id]&&S.cells[n]!==undefined&&!own.includes(n))own[id]=n;
+  const ok=all.every((_,i)=>own[i]!==undefined);return all.map(([x,y],i)=>ok?own[i]:y*COLS+x)}
 function setLayout(list){const old=S.cells.slice();
-  S.cells=old.map(c=>c&&(c.t==='hihna'||c.t==='kone'&&!c.fix)?null:c);
+  S.cells=old.map(c=>c&&(c.t==='hihna'||c.t==='kone'&&!c.fix||L().free)?null:c);
+  if(L().free){const obj=old.filter(c=>c?.t==='varasto'||c?.t==='reki');spots(list).forEach((n,id)=>S.cells[n]=obj.find(o=>o.id===id))}
   for(const[n,a,b]of Array.isArray(list)?list:[]){const c=S.cells[n],o=old[n];
     if(typeof a==='string'){const col=b>=1&&b<=L().paints?b:1;
       if(c?.fix)c.c=col;
@@ -153,13 +170,15 @@ function laneFor(c,d){                               // kaista, jolle suuntaan d
   if(c?.t!=='hihna')return null;
   if(c.lanes.length>1)return c.lanes.find(l=>l.o===d);
   return c.lanes[0].o===(d+2)%4?null:c.lanes[0]}
+const worth=it=>it.k==='lauta'?WORTH.lauta:TOYS.includes(it.k)?WORTH.lelu+(it.c?WORTH.maali:0)+(it.p?WORTH.paketti:0):0;
 const room=l=>!l.items.length||l.items[l.items.length-1].q>=GAP;
 function enter(l,it,d){l.items.push({...it,q:0,d})}
 function give(x,y,it,d){                             // hihnan pää antaa tavaran ruutuun x, y
   const c=at(x,y);if(!c)return false;
   if(c.t==='hihna'){const l=laneFor(c,d);if(!l||!room(l))return false;enter(l,it,d);return true}
   if(c.t==='kone'){if(!suits(c,it)||c.in.filter(o=>o.k===it.k).length>1)return false;c.in.push(it);return true}
-  if(c.t==='reki'){if(same(c.want,it)){S.got[c.n].push({m:it.m,t:S.t});save.made++;c.hit=S.t;beep(620,930,.09,.06)}
+  if(c.t==='reki'&&L().free&&worth(it)){const w=wish(),hit=same(w,it);S.got[0].push({m:it.m,t:S.t,v:worth(it),k:it.k,c:it.c,p:it.p});save.made++;c.hit=S.t;beep(hit?620:420,hit?930:560,.09,hit?.06:.035);return true}
+  if(c.t==='reki'){if(!L().free&&same(c.want,it)){S.got[c.n].push({m:it.m,t:S.t});save.made++;c.hit=S.t;beep(620,930,.09,.06)}
     else if(S.t-(c.no??-9)>1.5){c.no=S.t;S.notes.push({s:'Ei toivottu',x:x+.5,y,t:S.t})}
     return true}
   return false}
@@ -184,9 +203,13 @@ function step(dt){S.t+=dt;
       if(c.out.length&&push(c,x,y,c.out[0]))c.out.shift()}});
   S.notes=S.notes.filter(n=>S.t-n.t<1.5);
   S.got=S.got.map(a=>a.filter(o=>S.t-o.t<WINDOW));
-  if(!S.won&&L().out.every((o,n)=>count(n)>=o[3]*WINDOW/60))win()}
+  if(L().free){if(count(0)>=wish().rate*WINDOW/60)granted()}
+  else if(!S.won&&L().out.every((o,n)=>count(n)>=o[3]*WINDOW/60))win()}
 // valmistusajan mukaan, jotta hihnoille kasattu varasto ei näytä tuotannolta
-function count(n){const a=S.got[n],m=a.reduce((x,o)=>Math.max(x,o.m),0);return a.filter(o=>m-o.m<WINDOW).length}
+const recent=a=>{const m=a.reduce((x,o)=>Math.max(x,o.m),0);return a.filter(o=>m-o.m<WINDOW)};
+const count=n=>recent(L().free?S.got[0].filter(o=>same(wish(),o)):S.got[n]).length;
+const power=()=>Math.round(recent(S.got[0]).reduce((a,o)=>a+o.v,0)*60/WINDOW);
+function granted(){save.free.wish++;keep();goals();[660,880,1100].forEach((f,q)=>setTimeout(()=>beep(f,f*1.01,.25),q*120));toast(`Toive ${save.free.wish} täyttyi!`)}
 
 // ---- Rakentaminen ----
 const dirOf=(a,b)=>b[0]>a[0]?0:b[1]>a[1]?1:b[0]<a[0]?2:3, solid=c=>c&&c.t!=='hihna';
@@ -200,7 +223,7 @@ function extend(cell){                               // jatkaa vedettävää rei
       if(at(...e)?.t==='reki'&&path.length>1)break;
       if(canEnter(p)){path.push(p);beep(300+path.length*12,330+path.length*12,.04,.05);ok=true;break}}
     if(!ok)return}}
-function commit(){const P=path;path=null;if(!P||P.length<2)return;
+function commit(){const P=path;path=null;carry=null;if(!P||P.length<2)return;
   const before=layout();let tight=false;
   P.forEach((p,n)=>{const c=at(...p),prev=P[n-1],next=P[n+1],i=prev?dirOf(prev,p):null,o=next?dirOf(p,next):null;
     if(solid(c)){if(prev&&solid(at(...prev)))tight=true;return}
@@ -221,10 +244,14 @@ function place(kind,[x,y]){const c=at(x,y);if(c===undefined)return;
   if(solid(c)){toast('Ruutu on varattu.');beep(200,140,.12);return}
   if(left(kind)<1){toast('Kaikki tämän kentän koneet ovat jo käytössä.');beep(200,140,.12);return}
   const b=layout();put(x,y,machine(kind));if(left(kind)<1)tool='hihna';$('toast').hidden=true;edited(b);beep(240,480,.14)}
-function erase([x,y]){const c=at(x,y);if(!c)return false;
+function erase([x,y]){carry=null;const c=at(x,y);if(!c)return false;
   if(c.fix){toast('Tämä kone on pultattu lattiaan.');return false}
   if(c.t!=='hihna'&&c.t!=='kone')return false;put(x,y,null);return true}
 function tapCell(p){const c=at(...p);
+  if(carry!==null){const from=carry,to=p[1]*COLS+p[0];carry=null;if(from===to)return;
+    if(!solid(c)){const b=layout();S.cells[to]=S.cells[from];S.cells[from]=null;edited(b);beep(240,480,.14);$('toast').hidden=true;return}
+    if(c.t!=='varasto'&&c.t!=='reki'){toast('Ruutu on varattu.');beep(200,140,.12);return}}
+  if(L().free&&(c?.t==='varasto'||c?.t==='reki')){carry=p[1]*COLS+p[0];toast((c.k?NAMES[c.k]:'Reki')+': napauta uutta paikkaa.');return}
   if(tool!=='hihna'&&tool!=='purku'&&!solid(c))return place(tool,p);
   if(c?.t==='kone'){if(c.kind==='maalaamo'&&L().paints>1){const b=layout();c.c=c.c%L().paints+1;edited(b);toast('Maali: '+PAINT[c.c][0].toLowerCase());beep(500,700,.1)}
     else toast({saha:'Saha: puusta lauta',kokoaja:'Kokoaja: lauta ja osa leluksi',maalaamo:'Maalaamo: lelu saa värin',paketoija:'Paketoija: lelu pakettiin'}[c.kind])}
@@ -261,7 +288,7 @@ const ART={                                          // tavarat noin 50 x 50
   naru(){oval('#a81430',0,3,20,18);oval('#ff8fb8',0,0,20,18);for(const y of[-9,-2,5,12])ring('#d9487d',2.5,0,y-6,17,6,.25,Math.PI-.25);line('#ff8fb8',4,15,12,24,18)},
   juna(c,d){box(d,-23,4,46,11,3);box(c,-22,-7,29,15,6);box(c,4,-20,18,27,3);box('#d8f3ff',8,-15,10,9,2);box(d,1,-24,24,6,3);box(d,-17,-19,8,13,2);box(d,-20,-22,14,5,2);oval('#ffd23f',-22,0,3.5);for(const x of[-14,1,15]){oval(INK,x,15,7);oval('#ffd23f',x,15,3)}},
   heppa(c,d){ring(d,5,0,-6,26,26,.55,Math.PI-.55);line(d,6,-10,4,-13,16);line(d,6,9,4,13,16);line('#ffd23f',6,16,-4,23,4);oval(c,1,0,17,10);poly(c,-15,2,-20,-16,-10,-22,-1,-6);oval(c,-19,-14,9,6,-.5);poly(d,-12,-20,-8,-28,-5,-18);line('#ffd23f',4,-9,-18,-3,-7);oval(INK,-17,-16,2);box('#fff6dc',-4,-11,12,7,3)}};
-function parcel(it){const c=PAINT[it.c];box(c[2],-22,-20,44,42,5);box(c[1],-22,-20,44,37,5);box('#ffe08a',-4,-20,8,42,0);box('#ffe08a',-22,-4,44,7,0);ring('#ffe08a',4.5,-8,-24,7,5);ring('#ffe08a',4.5,8,-24,7,5);
+function parcel(it){const c=PAINT[it.c],rib=it.c===3?'#d9203a':'#ffe08a';box(c[2],-22,-20,44,42,5);box(c[1],-22,-20,44,37,5);box(rib,-4,-20,8,42,0);box(rib,-22,-4,44,7,0);ring(rib,4.5,-8,-24,7,5);ring(rib,4.5,8,-24,7,5);
   oval('#fff',0,1,14);inPlace(0,1,.44,()=>ART[it.k](PAINT[it.c][1],PAINT[it.c][2]))}
 const thing=(it,x,y,z)=>inPlace(x,y,z,()=>it.p?parcel(it):ART[it.k](PAINT[it.c||0][1],PAINT[it.c||0][2]));
 const label=w=>{const n=NAMES[w.k];return(w.c?PAINT[w.c][0]+' ':'')+(w.c?n.toLowerCase():n)};
@@ -282,7 +309,7 @@ function belt(l,x,y,n){                              // yksi kaista reunasta reu
 function goods(l,x,y){for(const it of l.items){const d=it.q<.5?it.d:l.o,r=it.q-.5;thing(it,(x+.5+DX[d]*r)*U,(y+.5+DY[d]*r)*U-2,.5)}}
 function jam(l,x,y){const f=l.items[0],c=at(x+DX[l.o],y+DY[l.o]);if(!(f?.wait>1.2)||c?.t!=='kone'||suits(c,f))return;   // väärä tavara koneen ovella
   const X=(x+.5)*U,Y=(y+.5)*U-15;oval('#fff',X,Y,11);oval('#d9203a',X,Y,9);g.fillStyle='#fff';g.font='800 15px Grandstander,sans-serif';g.textAlign='center';g.fillText('!',X,Y+5)}
-function sleigh(c,X,Y){const b=S.t-(c.hit??-9)<.18?1.08:1;inPlace(X,Y,b,()=>{box('#c9e6e2',-23,-23,46,46,10);line('#e0a81f',3.5,-19,18,14,18,19,12);line('#e0a81f',3,-10,10,-10,18);line('#e0a81f',3,9,10,9,18);poly('#d9203a',-20,-6,-12,-6,-9,2,20,2,15,12,-17,12);box('#fff',-22,-9,12,5,2);thing(c.want,5,-7,.5)})}
+function sleigh(c,X,Y){const b=S.t-(c.hit??-9)<.18?1.08:1;inPlace(X,Y,b,()=>{box('#c9e6e2',-23,-23,46,46,10);line('#e0a81f',3.5,-19,18,14,18,19,12);line('#e0a81f',3,-10,10,-10,18);line('#e0a81f',3,9,10,9,18);poly('#d9203a',-20,-6,-12,-6,-9,2,20,2,15,12,-17,12);box('#fff',-22,-9,12,5,2);thing(L().free?wish():c.want,5,-7,.5)})}
 function wall(x,y,X,Y){if((x*7+y*3)%3){box('#00000028',X-19,Y-14,40,36,5);box('#8a5527',X-19,Y-19,38,38,4);box('#b57a42',X-16,Y-16,32,32,2);line('#8a5527',5,X-13,Y-13,X+13,Y+13);line('#8a5527',5,X+13,Y-13,X-13,Y+13)}
   else{oval('#00000028',X,Y+17,17,5);box('#7a4a22',X-4,Y+8,8,11,1);poly('#1b6b4c',X-18,Y+12,X,Y-10,X+18,Y+12);poly('#23855f',X-14,Y,X,Y-22,X+14,Y);oval('#ffd23f',X,Y-21,3.5);oval('#ff5c6c',X-6,Y+6,2.5);oval('#fff',X+7,Y+4,2.5)}}
 function draw(){
@@ -307,6 +334,7 @@ function draw(){
     const seg=h.slice(1).map((p,i)=>Math.abs(p[0]-h[i][0])+Math.abs(p[1]-h[i][1])),all=seg.reduce((a,b)=>a+b);let q=calm?all:Math.min(all,performance.now()/1000*4%(all+3)),i=0;while(i<seg.length-1&&q>seg[i])q-=seg[i++];
     const r=q/seg[i],X=pt[i*2]+(pt[i*2+2]-pt[i*2])*r,Y=pt[i*2+1]+(pt[i*2+3]-pt[i*2+1])*r;oval('#d9203a55',X,Y,20);oval('#d9203a',X,Y,11);oval('#fff',X,Y,5)}
   if(path){const pt=path.flatMap(p=>[(p[0]+.5)*U,(p[1]+.5)*U]);if(path.length>1){line('#fff',20,...pt);line('#d9203a',12,...pt)}oval('#fff',pt[pt.length-2],pt[pt.length-1],15);oval('#d9203a',pt[pt.length-2],pt[pt.length-1],10)}
+  if(carry!==null){g.strokeStyle='#d9203a';g.lineWidth=4;g.setLineDash([7,5]);g.strokeRect(carry%COLS*U+2,(carry/COLS|0)*U+2,U-4,U-4);g.setLineDash([])}
   if(!running)tuisku(30,-31,1.15);
   if(ghost){const[x,y]=ghost.cell,c=at(x,y);if(c!==undefined){box(solid(c)?'#d9203a88':'#1f9d6b88',x*U,y*U,U,U,6)}inPlace(ghost.x,ghost.y,1.15,()=>body(ghost.kind,1,0,false))}
   g.textAlign='center';g.lineJoin='round';g.font='800 18px Grandstander,sans-serif';
@@ -319,15 +347,18 @@ function size(){dpr=Math.min(devicePixelRatio||1,2);const w=innerWidth,h=innerHe
 // ---- Näytön tekstit ja työkalut ----
 function toast(s){$('toast').textContent=s;$('toast').hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>$('toast').hidden=true,2200)}
 const starsFor=(n,par)=>n<=par[0]?3:n<=par[1]?2:1;
-function hud(){const n=beltCount(),p=L().par;$('belts').innerHTML=running?`<b>${n}</b>hihnaa, ${n<=p[0]?`3 tähteä: ${p[0]}`:`2 tähteä: ${p[1]}`}`:'';$('undo').disabled=!S.undo.length}
-function goals(){$('goals').replaceChildren(...L().out.map(([,,w,rate])=>{const d=document.createElement('div'),c=document.createElement('canvas');d.className='goal';mini(c,()=>thing(w,0,2,1),1.9);
-  d.innerHTML=`<div><span>${label(w)}</span><p><i><u></u></i><b></b></p></div>`;d.prepend(c);d.setAttribute('aria-label',`${label(w)}${w.p?' paketissa':''}: tavoite ${rate} minuutissa`);return d}));meter()}
-function meter(){[...$('goals').children].forEach((d,n)=>{const r=L().out[n][3],now=Math.round(count(n)*60/WINDOW),s=`${now}/${r} min`;
-  const b=d.querySelector('b');if(b.textContent!==s){b.textContent=s;d.querySelector('u').style.width=Math.min(100,now/r*100)+'%';d.classList.toggle('ok',now>=r)}})}
+function hud(){const n=beltCount(),p=L().par;$('undo').disabled=!S.undo.length;if(L().free&&running){$('belts').innerHTML='<b></b><span></span>';return score()}
+  $('belts').innerHTML=running?`<b>${n}</b>hihnaa, ${n<=p[0]?`3 tähteä: ${p[0]}`:`2 tähteä: ${p[1]}`}`:''}
+function score(){const n=power(),b=$('belts');if(n>save.free.best){save.free.best=n;keep()}const s=`teho, ennätys ${save.free.best}`;if(b.firstChild.textContent!==String(n))b.firstChild.textContent=n;if(b.lastChild.textContent!==s)b.lastChild.textContent=s}
+const targets=()=>L().free?[[0,0,wish(),wish().rate]]:L().out;
+function goals(){$('goals').replaceChildren(...targets().map(([,,w,rate])=>{const d=document.createElement('div'),c=document.createElement('canvas');d.className='goal';mini(c,()=>thing(w,0,2,1),1.9);
+  d.innerHTML=`<div><span>${L().free?`Toive ${save.free.wish+1}: `:''}${L().free?(w.c?'':'puinen ')+label(w).toLowerCase():label(w)}${L().free&&w.p?' paketissa':''}</span><p><i><u></u></i><b></b></p></div>`;d.prepend(c);d.setAttribute('aria-label',`${label(w)}${w.p?' paketissa':''}: tavoite ${rate} minuutissa`);return d}));meter()}
+function meter(){[...$('goals').children].forEach((d,n)=>{const r=targets()[n][3],now=Math.round(count(n)*60/WINDOW),s=`${now}/${r} min`;
+  const b=d.querySelector('b');if(b.textContent!==s){b.textContent=s;d.querySelector('u').style.width=Math.min(100,now/r*100)+'%';d.classList.toggle('ok',now>=r)}});if(L().free)score()}
 function tools(){const list=['hihna',...Object.keys(MACHINES).filter(m=>L().tools[m]),'purku'];
   $('tools').replaceChildren(...list.map(id=>{const b=document.createElement('button'),c=document.createElement('canvas'),m=MACHINES[id];b.append(c,m?m.name:id==='hihna'?'Hihna':'Purku');b.className=(id===tool?'sel ':'')+(m&&left(id)<1?'none':'');b.setAttribute('aria-pressed',id===tool);
     mini(c,()=>{if(m)body(id,1,0,false);else if(id==='hihna'){box('#241f4a',-22,-16,44,32,5);box('#4b4590',-22,-12,44,24,3);for(const x of[-13,1,15])line('#b9b3ff',4,x-4,-6,x+2,0,x-4,6)}else{line('#d9203a',8,-12,-12,12,12);line('#d9203a',8,12,-12,-12,12)}},2.2);
-    if(m){const e=document.createElement('em');e.textContent=left(id);b.append(e);b.setAttribute('aria-label',`${m.name}, jäljellä ${left(id)}`)}
+    if(m&&!L().free){const e=document.createElement('em');e.textContent=left(id);b.append(e);b.setAttribute('aria-label',`${m.name}, jäljellä ${left(id)}`)}
     b.addEventListener('pointerdown',e=>{e.preventDefault();wake();grab(e,id)});b.onclick=e=>{if(e.detail===0)pick(id)};return b}))}
 function pick(id){if(MACHINES[id]&&left(id)<1){toast('Kaikki tämän kentän koneet ovat jo käytössä.');return}tool=id;tools();
   if(MACHINES[id])toast('Napauta ruutua, johon kone tulee.');else if(id==='purku')toast('Pyyhi hihnoja ja koneita sormella.')}
@@ -344,27 +375,28 @@ function loop(n){if(!running)return;let dt=Math.min(.1,(n-last)/1000)*speed;last
 
 // ---- Valikot ----
 const starRow=n=>`<div class="stars" role="img" aria-label="${n} tähteä kolmesta">`+[0,1,2].map(i=>`<svg viewBox="0 0 24 24" class="${i<n?'':'off'}"><path d="M12 1l3.300 7 7.700 1-5.600 5.300 1.400 7.700L12 18.300 5.200 22l1.400-7.700L1 9l7.700-1z"/></svg>`).join('')+'</div>';
-function panel(t,x,btns,extra=''){running=false;path=ghost=eraseFrom=null;$('ti').textContent=t;$('tx').textContent=x;$('ex').innerHTML=extra;$('ex').onclick=null;$('btns').replaceChildren(...btns.map(([a,f])=>{const b=document.createElement('button');b.textContent=a;b.onclick=()=>f();return b}));
+function panel(t,x,btns,extra=''){running=false;path=ghost=eraseFrom=carry=null;$('ti').textContent=t;$('tx').textContent=x;$('ex').innerHTML=extra;$('ex').onclick=null;$('btns').replaceChildren(...btns.map(([a,f])=>{const b=document.createElement('button');b.textContent=a;b.onclick=()=>f();return b}));
   $('panel').hidden=false;$('panel').scrollTop=0;for(const i of['pause','undo','speed','tools','goals','toast'])$(i).hidden=true;$('home').hidden=!inShell;hud();draw()}
 const open=()=>{let n=0;while(n<LEVELS.length&&save.stars[n])n++;return n};
 function load(i){fresh(i);setLayout(save.lay[i])}
-function menu(){const n=Math.min(open(),LEVELS.length-1),all=open()>=LEVELS.length;load(n);
-  panel('Tonttutehdas',all?'Kaikki reet ovat täynnä! Saatko joka kentästä kolme tähteä lyhyemmillä hihnoilla?':n?'Tuisku odottaa jo hihnan vieressä.':'Pukin paja ei ehdi kaikkea käsin. Tuisku rakentaa tehtaan, ja sinä saat vetää hihnat.',
-    [all?['Kentät',levels]:[`Kenttä ${n+1}: ${LEVELS[n].name}`,()=>intro(n)],...(all?[]:[['Kentät',levels]])])}
-function levels(){const n=open();panel('Kentät','',[['Valikko',menu]],`<div class="list">${LEVELS.map((d,i)=>`<button class="lev" data-i="${i}" ${i>n?'disabled':''}><span>${i+1}. ${d.name}<small>${i>n?'Lukossa':save.stars[i]?`Paras ${+save.belts[i]} hihnaa`:'Rakentamatta'}</small></span>${i>n?'':starRow(save.stars[i]||0)}</button>`).join('')}</div>`);
-  $('ex').onclick=e=>{const b=e.target.closest('.lev');if(b)intro(+b.dataset.i)}}
-function intro(i){load(i);const d=LEVELS[i],o=d.out.map(([,,w,r])=>`${label(w)}${w.p?' paketissa':''}: <span style="white-space:nowrap">${r} / min</span>`).join('<br>');
-  panel(d.name,d.text,[['Rakentamaan',()=>play(i)],['Kentät',levels]],`<div class="how"><b>${o}</b><span>${d.how}</span></div>`)}
-function play(i){load(i);S.won=!!save.stars[i]&&beltCount()>=save.belts[i];tool='hihna';pos=0;resume();if(S.won)toast('Tehdas toimii! Saatko hihnat lyhyemmiksi?')}
+function menu(){const n=Math.min(open(),LEVELS.length-1),all=open()>=LEVELS.length;load(all?'vapaa':n);
+  panel('Tonttutehdas',all?'Kaikki reet ovat täynnä, mutta toivekirjeitä sataa yhä. Rakenna oma tehdas!':n?'Tuisku odottaa jo hihnan vieressä.':'Pukin paja ei ehdi kaikkea käsin. Tuisku rakentaa tehtaan, ja sinä saat vetää hihnat.',
+    [all?['Vapaa rakentelu',()=>intro('vapaa')]:[`Kenttä ${n+1}: ${LEVELS[n].name}`,()=>intro(n)],['Kentät',levels]])}
+function levels(){const n=open();panel('Kentät','',[['Valikko',menu]],`<div class="list">${LEVELS.map((d,i)=>`<button class="lev" data-i="${i}" ${i>n?'disabled':''}><span>${i+1}. ${d.name}<small>${i>n?'Lukossa':save.stars[i]?`Paras ${+save.belts[i]} hihnaa`:'Rakentamatta'}</small></span>${i>n?'':starRow(save.stars[i]||0)}</button>`).join('')}
+    <button class="lev" data-i="vapaa" ${n<LEVELS.length?'disabled':''}><span>Vapaa rakentelu<small>${n<LEVELS.length?'Aukeaa viidennen kentän jälkeen':`Toiveita täytetty ${save.free.wish}, ennätysteho ${save.free.best}`}</small></span></button></div>`);
+  $('ex').onclick=e=>{const b=e.target.closest('.lev');if(b)intro(b.dataset.i==='vapaa'?'vapaa':+b.dataset.i)}}
+function intro(i){load(i);const d=level(i),o=(d.free?[]:d.out).map(([,,w,r])=>`${label(w)}${w.p?' paketissa':''}: <span style="white-space:nowrap">${r} / min</span>`).join('<br>');
+  panel(d.name,d.text,[['Rakentamaan',()=>play(i)],['Kentät',levels]],`<div class="how">${o&&`<b>${o}</b>`}<span>${d.how}</span></div>`)}
+function play(i){load(i);S.won=i!=='vapaa'&&!!save.stars[i]&&beltCount()>=save.belts[i];tool='hihna';pos=0;resume();if(S.won)toast('Tehdas toimii! Saatko hihnat lyhyemmiksi?')}
 function resume(){if(running)return;wake();$('panel').hidden=true;$('home').hidden=true;for(const i of['pause','undo','speed','tools','goals'])$(i).hidden=false;document.activeElement?.blur();
   running=true;hud();goals();tools();last=performance.now();requestAnimationFrame(loop)}
 function win(){S.won=true;const i=S.lev,n=beltCount(),st=starsFor(n,L().par),lastLev=i===LEVELS.length-1;
   save.belts[i]=save.stars[i]?Math.min(save.belts[i]??n,n):n;save.stars[i]=Math.max(save.stars[i]||0,st);keep();
   [660,880,1100,1320].forEach((f,q)=>setTimeout(()=>beep(f,f*1.01,.3),q*130));
-  panel(lastLev?'Aatto on pelastettu!':'Tavoite täynnä!',`Käytit ${n} hihnaa. `+(st<3?`Kolmeen tähteen riittää ${L().par[0]}.`:lastLev?'Tuisku ripustaa kypärän naulaan ja lähtee glögille.':'Tuisku taputtaa molemmilla lapasilla.'),
-    [lastLev?['Kentät',levels]:['Seuraava kenttä',()=>intro(i+1)],['Viilaa tehdasta',resume],['Valikko',menu]],starRow(st))}
+  panel(lastLev?'Aatto on pelastettu!':'Tavoite täynnä!',`Käytit ${n} hihnaa. `+(st<3?`Kolmeen tähteen riittää ${L().par[0]}.`:lastLev?'Tuisku ripustaa kypärän naulaan. Vapaa rakentelu aukesi!':'Tuisku taputtaa molemmilla lapasilla.'),
+    [lastLev?['Vapaa rakentelu',()=>intro('vapaa')]:['Seuraava kenttä',()=>intro(i+1)],['Viilaa tehdasta',resume],['Valikko',menu]],starRow(st))}
 function pause(){if(!running)return;keep();paused()}
-function paused(){const i=S.lev;panel('Tauko',`Kenttä ${i+1}: ${LEVELS[i].name}`,[['Jatka',resume],['Pura kaikki',()=>{const b=layout();setLayout([]);running=true;edited(b);running=false;resume();toast('Kumoa-nappi palauttaa tehtaan.')}],['Ohje',()=>panel(LEVELS[i].name,LEVELS[i].how,[['Jatka',resume]])],['Valikko',menu]])}
+function paused(){const i=S.lev;panel('Tauko',L().free?`Vapaa rakentelu. Toiveita täytetty ${save.free.wish}.`:`Kenttä ${i+1}: ${LEVELS[i].name}`,[['Jatka',resume],['Pura kaikki',()=>{const b=layout();setLayout([]);running=true;edited(b);running=false;resume();toast('Kumoa-nappi palauttaa tehtaan.')}],['Ohje',()=>panel(L().name,L().how,[['Jatka',resume]])],['Valikko',menu]])}
 $('pause').onclick=pause;$('undo').onclick=()=>{undo();$('undo').blur()};
 $('speed').onclick=()=>{speed=speed>1?1:FAST;$('speed').textContent=speed+'x';$('speed').classList.toggle('fast',speed>1);$('speed').blur()};
 $('mute').onclick=()=>{muted=!muted;if(out)out.gain.value=muted?0:1;$('mute').classList.toggle('off',muted);$('mute').setAttribute('aria-label',muted?'Ääni päälle':'Ääni pois');$('mute').blur()};
@@ -372,7 +404,7 @@ $('home').onclick=()=>{keep();parent.postMessage('peli-valikko','*')};
 addEventListener('keydown',e=>{if(e.key==='Escape')pause();if(e.key==='z'&&running)undo()});
 addEventListener('contextmenu',e=>e.preventDefault());document.addEventListener('visibilitychange',()=>document.hidden&&pause());addEventListener('resize',size);
 
-function boot(d){load(0);size();const s=d?.S;if(s&&LEVELS[s.lev]&&s.cells?.length===COLS*ROWS&&s.t>0){S=s;return paused()}menu()}
+function boot(d){load(0);size();const s=d?.S;if(s&&level(s.lev)&&s.cells?.length===COLS*ROWS&&s.t>0){S=s;return paused()}menu()}
 window.snap=()=>({S});
 const hot=window.claude?.hot;
 if(inShell){let d;try{d=parent.takeData?.()}catch{}boot(d);parent.postMessage('peli-valmis','*')}
