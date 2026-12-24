@@ -14,7 +14,7 @@ Selaimessa pelattavia joulupelejä puhelimelle.
 - `tonttukaupunki.html`: Tonttukaupunki, leppoisa kylänrakennuspeli
 - `tunturiretki.html`: Tunturiretki, leppoisa selviytymispeli lumisella tunturilla
 - `kelkkamaki.html`: Kelkkamäki, mäenlaskua, hyppyjä ja voltteja yhdellä sormella
-- `suksipeli.html`: Suksipeli, temppuhyppyjä suksilla kolmella radalla
+- `suksipeli.html`: Suksipeli, temppuhyppyjä suksilla yhdeksällä radalla
 - `kalenteri.html`: Joulukalenteri, 24 luukkua ja pieniä pelejä
 - `porolento.jpg`, `paja.jpg`, `tonttutehdas.jpg`, `piippuposti.jpg`, `maatila.jpg`, `joulukeittio.jpg`, `tonttukortit.jpg`, `pukintalo.jpg`, `tonttukaupunki.jpg`, `tunturiretki.jpg`, `kelkkamaki.jpg`, `suksipeli.jpg`, `kalenteri.jpg`: valikon kuvat
 
