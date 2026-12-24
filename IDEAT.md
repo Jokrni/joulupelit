@@ -4,7 +4,7 @@
 - [ ] Pukin pajan vaikeuden viilaus pelikokemusten perusteella
 
 ## Valmiina
-- [x] Porolento, Pukin paja, Tonttutehdas, Piippuposti, Pukin talo, Muorin maatila, Tonttukaupunki, Tunturiretki ja Joulukalenteri ovat valikossa.
+- [x] Porolento, Pukin paja, Tonttutehdas, Piippuposti, Pukin talo, Muorin maatila, Tonttukaupunki, Tunturiretki, Joulukalenteri ja Kelkkamäki ovat valikossa.
 - [x] Varmuuskopiokoodi valikossa: edistyminen talteen ja toiseen laitteeseen
 - [x] Joulukalenteri: 24 luukkua, neljä minipeliä, tehtäviä muissa peleissä ja tarina
 - [x] Projektin ohjeet (CLAUDE.md) ja tämä lista ovat repossa.
@@ -44,7 +44,9 @@ Pukki etsii tunturiin pudonnutta ja särkynyttä joulun tähteä.
 Jokainen minipeli kestää noin minuutin tai pari, ei ole pakollinen ja antaa palkinnon (esine tai tarpeen täyttö).
 - **Laakso → Muorin maatila** (kohta 2, valmis)
 - **Metsä → Metsäeläinten ruokinta:** napauta kaksi samaa kuvaa, kun eläimet ovat hetken näkyvissä (pariutus).
-- **Jäärinne → Kelkkamäki:** napauta hypätäksesi kelkalla. Samankaltainen kuin Porolento, mutta eri maisema.
+- **Jäärinne → Kelkkamäki** (valmis omana pelinään): hyppyjä, voltteja ja lyhtyjen sytyttämistä, viisi mäkeä ja loputon mäki.
+  - [ ] Avautuu jäärinteeltä tunturiretkellä
+  - [ ] Vauhdin ja vaikeuden viilaus pelikokemusten perusteella
 - **Jääluola → Revontulirytmi:** napauta revontulien pulssin mukaan. Sama idea kuin Pukin pajan musiikki.
 - **Huippu → Tähden kokoaminen:** palapeli, jossa palat asetetaan paikoilleen. Kuuluu juoneen.
 - **Kylä → Tonttukaupunki** (kohta 3, valmis), kun Piippupostin uusi kylä on avattu.
@@ -52,7 +54,7 @@ Jokainen minipeli kestää noin minuutin tai pari, ei ole pakollinen ja antaa pa
 
 Joulukalenterissa on jo ensimmäiset versiot metsäeläinten pareista, revontulirytmistä, tähden kokoamisesta ja kuusen koristelusta (`kalenteri.html`, `G`). Niitä voi käyttää pohjana tunturiretkellä.
 
-Järjestys: kelkkamäki ja revontulirytmi ensin, koska ne ovat helpoimmat ja käyttävät napautusta. Maatila ja Tonttukaupunki ovat jo valmiina omina peleinään.
+Maatila, Tonttukaupunki ja Kelkkamäki ovat jo valmiina omina peleinään. Seuraavaksi helpoin on revontulirytmi.
 
 ## Pelien yhteydet
 - [x] 50 lahjaa Pukin pajassa avaa Matkanallen Porolentoon
