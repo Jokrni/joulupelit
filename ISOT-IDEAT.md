@@ -33,7 +33,7 @@ Korttipeli, jossa kortit tekevät toimintoja. Kortit ja säännöt ovat omia, ei
 
 - **Resurssi:** joulumieli. Se kasvaa yhdellä joka vuorolla, ja sillä pelataan kortteja.
 - **Kilvet:** jokaisella pelaajalla on kolme kilpeä, jotka suojaavat taloja.
-- **Voitto (ensimmäinen versio):** rriko vastustajan kolme kilpeä ensin. Kilven rikkominen tarkoittaa lahjan ryöstämistä.
+- **Voitto (ensimmäinen versio):** Riko vastustajan kolme kilpeä ensin. Kilven rikkominen tarkoittaa lahjan ryöstämistä.
 - **Muutos myöhemmin:** voidaan vaihtaa lahjojen keräämiseen (3–5 lahjaa), jos kilpien rikkominen ei tunnu hauskalta.
 - **Kortit:** tontut (vartijat ja hiiviskelijät) sekä toimintokortit, kuten "Lumipeite", "Sekoitus" tai "Häiritse".
 - **Ei taistelua:** tontut eivät vahingoita toisiaan. Jos vartija voittaa hiiviskelijän, hiiviskelijä palaa kotiin.
