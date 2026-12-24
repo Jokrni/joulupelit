@@ -27,7 +27,7 @@
 ### Joulukeittiö (ruoanlaitto)
 - [x] Ensimmäinen versio: kuusi iltaa, Loputon ilta, yhdeksän reseptiä, keittokirja ja viisi parannusta
 - [ ] Vaikeuden viilaus pelikokemusten perusteella
-- [ ] Joulukeittiön tehtävä joulukalenteriin
+- [x] Joulukeittiön tehtävä joulukalenteriin (luukku 10)
 
 ### 3. Tonttukaupunki
 - [x] Ensimmäinen versio: mökit, neljä palvelua, kyläkuusi, 12 tonttua ja 14 tavoitetta
