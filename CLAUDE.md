@@ -14,7 +14,7 @@ Suomenkielisiä joulupelejä puhelimen selaimeen. Käyttäjä kehittää projekt
 - `tonttukaupunki.html`: Tonttukaupunki, kylänrakennus (12 paikkaa, 12 tonttua, neljä tarvetta, 14 tavoitetta `GOALS`-listassa).
 - `tunturiretki.html`: Tunturiretki, selviytymispeli ylhäältä (lämpö, nälkä, nuotiot, pyry; laakso, metsä ja jäärinne samalla kartalla, yhdeksän tavoitetta `goals()`-funktiossa, kolme salaisuutta `SECRETS`-listassa).
 - `kelkkamaki.html`: Kelkkamäki, yhden napautuksen mäenlasku (viisi mäkeä `LEVELS`-listassa, loputon mäki, kymmenen kelkkaa `SLEDS`-listassa: kertoimet vauhdille, hypylle ja volteille sekä avautumisehto). Mäki syntyy siemenluvusta, joten säätöjen muutos muuttaa myös esteiden paikkoja: aja botti uudelleen.
-- `suksipeli.html`: Suksipeli, temppuhyppyjä sivusta (kolme rataa `LEVELS`-listassa: hyppyrit ja toivotut kierrokset). Iso Hyppää-nappi keskellä, pieni Kyykky vasemmalla. Ruudun vasen ja oikea puoli pyörittävät siihen suuntaan, ja laskun hetkellä sama painallus on kieriminen. Suunnitelma ja jatkoideat: `SUKSIPELI.md`.
+- `suksipeli.html`: Suksipeli, temppuhyppyjä sivusta (kolme rataa `LEVELS`-listassa: hyppyrit ja toivotut voltit). Iso Hyppää-nappi keskellä, pieni Kyykky vasemmalla. Ruudun vasen ja oikea reuna tekevät voltin siihen suuntaan. Kaksi erillistä Kieri-nappia laskun hetkelle. Yksi nappi, yksi tehtävä. Suunnitelma ja jatkoideat: `SUKSIPELI.md`.
 - `kalenteri.html`: Joulukalenteri. 24 luukkua `DAYS`-listassa: eläinparit, kuvapalapeli, revontulirytmi, kuusen koristelu ja tehtävät muissa peleissä (`GOALS`). Avaa toisen pelin viestillä `avaa-<peli>`, ja valikko palaa siitä takaisin kalenteriin.
 - `*.jpg`: valikon kuvat pelien omasta grafiikasta, 840 x 480.
 
@@ -41,7 +41,7 @@ Edistyminen on pelaajan localStoragessa. Älä muuta näitä avaimia äläkä ni
 - Joulukalenteri: `kalenteri-peli` (`done` = avatut luukut, `base` = tehtävien lähtöluvut). Pukin talo lukee `done`-listan.
 - Tunturiretki: `tunturi-peli` (koko retken tila, `g` = tehdyt tavoitteet, `seen` = tutkittu kartta, `sec` = salaisuudet). Kartta syntyy siemenluvusta, ja tallennus viittaa sen ruutuihin ja tavaroiden järjestykseen (`picked`): älä muuta siementä, kokoa, `P`-paikkoja tai satunnaislukujen järjestystä. Uudet alueet lisätään niin, että vanha kartta pysyy samana.
 - Kelkkamäki: `kelkka-peli` (`stars`, `best` = loputtoman ennätys metreinä, `lit` = sytytetyt lyhdyt, `flips`, `dbl` = tuplavoltit, `full` = mäet kaikilla lyhdyillä, `clean` = kaatumatta lasketut mäet, `sled` ja `seen` = kelkkojen id-arvoja)
-- Suksipeli: `suksi-peli` (`stars` ja `best` ratojen järjestyksessä, `spins` = kierrokset, `rolls` = kierimiset). Uudet radat lisätään listan loppuun.
+- Suksipeli: `suksi-peli` (`stars` ja `best` ratojen järjestyksessä, `spins` = voltit, `rolls` = kierimiset). Uudet radat lisätään listan loppuun.
 - Varmuuskopiokoodi (`JOULU1.<g|p>.<tarkiste>.<sisältö>`, `index.html`) sisältää kaikki yllä olevat avaimet. Vanhojen koodien pitää aina kelvata.
 
 ## Maailma ja tyyli
