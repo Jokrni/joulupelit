@@ -2,6 +2,8 @@
 
 Oma peli, ei kelkkamäen laajennus. Tiedosto on suunnitelma, ei pelin koodi.
 
+**Tilanne:** ensimmäinen versio on valmis (`suksipeli.html`): kolme rataa, 3–4 hyppyä radalla, hyppy napauttamalla ja kaikki kolme painiketta. Tekemättä: 24 rataa ja yhteys joulukalenteriin.
+
 ## Idea
 Pukki laskee mäkeä suksilla ja tekee temppuja. Pisteet tulevat temppujen laadusta ja laskeutumisen tarkkuudesta. Sopii joulukalenterin luukkuihin: yksi rata per luukku.
 

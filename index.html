@@ -34,6 +34,7 @@ dialog button{display:block;width:100%;margin-top:8px}dialog .calm{background:#e
 <a href="#tonttukaupunki"><img src="tonttukaupunki.jpg" alt="Luminen kylä, jossa tontut kävelevät talojen ja kyläkuusen välissä"><div><h2>Tonttukaupunki</h2><p id="s-tonttukaupunki">Rakenna kylä ja pidä tontuista huolta.</p></div></a>
 <a href="#tunturiretki"><img src="tunturiretki.jpg" alt="Pukki ja susi nuotion lämmössä lumisessa metsässä"><div><h2>Tunturiretki</h2><p id="s-tunturiretki">Etsi kadonnut valo ja pysy lämpimänä.</p></div></a>
 <a href="#kelkkamaki"><img src="kelkkamaki.jpg" alt="Tuisku ja Nappi hyppäävät kelkalla puron yli lyhtyjen valossa"><div><h2>Kelkkamäki</h2><p id="s-kelkkamaki">Laske mäkeä, tee voltteja ja sytytä lyhdyt.</p></div></a>
+<a href="#suksipeli"><img src="suksipeli.jpg" alt="Pukki pyörii suksilla ilmassa hyppyrin jälkeen, tontut hurraavat"><div><h2>Suksipeli</h2><p id="s-suksipeli">Ponnista hyppyristä, pyöri ilmassa ja laskeudu tyylillä.</p></div></a>
 </div><button id="save">Varmuuskopio</button><svg viewBox="0 0 400 84" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40Q90 8 190 34T400 22V84H0Z" fill="#c9d2f7"/><path d="M0 62Q120 34 240 56T400 50V84H0Z" fill="#f3f7ff"/></svg></main>
 <dialog id="copy" aria-labelledby="ch"><h2 id="ch">Varmuuskopio</h2>
 <p id="msg" role="status"></p>
@@ -45,7 +46,7 @@ dialog button{display:block;width:100%;margin-top:8px}dialog .calm{background:#e
 <div id="view" hidden><div id="wait"></div></div>
 <script>
 {
-const GAMES={porolento:'porolento.html',paja:'paja.html',tonttutehdas:'tonttutehdas.html',piippuposti:'piippuposti.html',talo:'pukintalo.html',maatila:'maatila.html',tonttukaupunki:'tonttukaupunki.html',tunturiretki:'tunturiretki.html',kelkkamaki:'kelkkamaki.html',kalenteri:'kalenteri.html'};      // uusi peli: lisää tiedosto tähän ja kortti yllä
+const GAMES={porolento:'porolento.html',paja:'paja.html',tonttutehdas:'tonttutehdas.html',piippuposti:'piippuposti.html',talo:'pukintalo.html',maatila:'maatila.html',tonttukaupunki:'tonttukaupunki.html',tunturiretki:'tunturiretki.html',kelkkamaki:'kelkkamaki.html',suksipeli:'suksipeli.html',kalenteri:'kalenteri.html'};      // uusi peli: lisää tiedosto tähän ja kortti yllä
 const $=i=>document.getElementById(i), read=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
 let now=null, frame=null, ready=false, data=null, from=null;      // from = peli, johon palataan (kalenteri avaa muita pelejä)
 window.takeData=()=>{const d=data;data=null;return d};           // peli hakee tästä keskeytyneen tilansa
@@ -53,6 +54,7 @@ const PLAIN=Object.fromEntries([...document.querySelectorAll('#games p')].map(p=
 function stats(){for(const i in PLAIN)$(i).textContent=PLAIN[i];                                                // korttien tekstit pelien omista tallennuksista
   const a=(read('porolento-tarina')||[]).reduce((x,y)=>x+(y||0),0),b=+read('porolento-best')||0,p=read('paja-peli'),u=read('tonttutehdas-peli'),q=read('piippuposti-peli'),v=read('tonttukaupunki-peli'),m=read('maatila-peli');
   const j=read('kelkka-peli');if(j?.lit)$('s-kelkkamaki').innerHTML=`<b>${+(j.stars||[]).reduce((x,y)=>x+(y||0),0)}/15</b> tähteä, `+(j.best?`ennätys <b>${+j.best}</b> m`:`<b>${+j.lit}</b> lyhtyä sytytetty`);
+  const su=read('suksi-peli');if(su?.stars?.length)$('s-suksipeli').innerHTML=`<b>${su.stars.reduce((x,y)=>x+(+y||0),0)}/9</b> tähteä, paras rata <b>${Math.max(0,...(su.best||[]).map(x=>+x||0))}</b> pistettä`;
   const e=read('tunturi-peli');if(e?.t>1)$('s-tunturiretki').innerHTML=`<b>${+e.g||0}/9</b> tavoitetta, <b>${+(e.sec||[]).length}/3</b> salaisuutta`;
   if(a||b)$('s-porolento').innerHTML=[a&&`<b>${+a}/15</b> tähteä`,b&&`ennätys <b>${b}</b>`].filter(Boolean).join(', ');
   if(p?.made)$('s-paja').innerHTML=`<b>${+(p.stars||[]).reduce((x,y)=>x+(y||0),0)}/18</b> tähteä, <b>${+p.made}</b> lahjaa tehty`;
@@ -81,7 +83,7 @@ $('games').onclick=e=>{const a=e.target.closest('a');if(!a)return;e.preventDefau
 addEventListener('hashchange',route);
 
 // ---- Varmuuskopio: kaikkien pelien avaimet yhteen koodiin JOULU1.<g|p>.<tarkiste>.<sisältö> ----
-const OURS=/^(porolento-[a-z]+|[a-z]+-peli)$/, group=k=>k.split('-')[0], NAMES={porolento:'Porolento',paja:'Pukin paja',tonttutehdas:'Tonttutehdas',piippuposti:'Piippuposti',maatila:'Muorin maatila',talo:'Pukin talo',tonttukaupunki:'Tonttukaupunki',tunturi:'Tunturiretki',kelkka:'Kelkkamäki',kalenteri:'Joulukalenteri'};
+const OURS=/^(porolento-[a-z]+|[a-z]+-peli)$/, group=k=>k.split('-')[0], NAMES={porolento:'Porolento',paja:'Pukin paja',tonttutehdas:'Tonttutehdas',piippuposti:'Piippuposti',maatila:'Muorin maatila',talo:'Pukin talo',tonttukaupunki:'Tonttukaupunki',tunturi:'Tunturiretki',kelkka:'Kelkkamäki',suksi:'Suksipeli',kalenteri:'Joulukalenteri'};
 const all=()=>{const o={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(OURS.test(k))o[k]=localStorage.getItem(k)}}catch{}return o};
 const names=o=>[...new Set(Object.keys(o).map(group))].map(q=>NAMES[q]||q).join(', ');
 const sum=s=>{let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h.toString(36)};
