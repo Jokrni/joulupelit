@@ -7,7 +7,8 @@ Selaimessa pelattavia joulupelejä puhelimelle.
 - `paja.html`: Pukin paja, liukuhihnapeli
 - `tonttutehdas.html`: Tonttutehdas, pieni tehtaanrakennuspulma
 - `piippuposti.html`: Piippuposti, pakettien pudottelua savupiippuihin
-- `porolento.jpg`, `paja.jpg`, `tonttutehdas.jpg`, `piippuposti.jpg`: valikon kuvat
+- `tonttukaupunki.html`: Tonttukaupunki, leppoisa kylänrakennuspeli
+- `porolento.jpg`, `paja.jpg`, `tonttutehdas.jpg`, `piippuposti.jpg`, `tonttukaupunki.jpg`: valikon kuvat
 
 Pelien säädöt ovat kunkin tiedoston alussa. Edistyminen tallentuu selaimen localStorageen.
 Valikko kannattaa avata paikallisen palvelimen kautta: `python3 -m http.server`.
