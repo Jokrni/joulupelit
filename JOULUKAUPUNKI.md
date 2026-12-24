@@ -52,3 +52,31 @@ Takahuonetta tai tarinan vihjeitä ei tarvitse käsitellä tässä.
 - Viisi tavoitetta.
 
 Tämä on noin kaksi–kolme kertaa enemmän työtä kuin Tonttukaupunki. Lisäykset, kuten teollisuus, laajeneva kartta ja useampi tapahtuma, tehdään vasta, kun ensimmäinen versio toimii.
+
+## Tonttulista (kokoelma)
+Ensimmäinen versio on pelkkä lista kerätyistä tonteista. Kylää ei rakenneta vielä.
+
+- Jokainen peli tuo yhden tontun, kun se on voitettu.
+- Tonttu näkyy listassa kortilla: nimi, kuva, peli, josta hän tuli, ja lyhyt kuvaus.
+- Lista näkyy valikossa, ja se on helppo lisätä myöhemmin kylän pohjaksi.
+
+**Bonukset pidetään kevyinä**, jotta tasapaino ei hajoa:
+- Bonukset eivät muuta vaikeutta, eivätkä ne koske pelien tuloksia.
+- Bonus on ulkoasua (esim. tontun hattu näkyy kylässä), tai se nopeuttaa odottelua, esim. tehdas ei jää tyhjäksi.
+- Yhden tontun bonus ei ylitä toista. Maksimi on yksi bonus per tonttu.
+- Bonukset kerätään listassa, ja niitä voi tarkistaa myöhemmin ennen kuin ne tulevat peleihin.
+
+**Tontut ja pelit:**
+
+| Peli | Tonttu | Kevyt bonus |
+|---|---|---|
+| Pukin paja | Pärtti, rakentaja | Uusi työkalu kuvana |
+| Porolento | Aino, lentäjä | Lentopelin tausta vaihtuu |
+| Tonttutehdas | Tuisku | Tehtaan kone saa uuden ulkoasun |
+| Piippuposti | Kolle, postitonttu | Pakettien ääni vaihtuu |
+| Pukin talo | Kotiapulainen | Uusi huonekalun kuva |
+| Tunturiretki | Opas | Kartan kuvitus |
+| Joulukeittiö | Kokki | Uusi esiliina |
+| Suksipeli | Hiihtäjä | Uusi suksien väri |
+| Joulukalenteri | Kalenteritonttu | Luukun kuva vaihtuu |
+| Lahjapiilo | Vartija | Kilven kuva |
