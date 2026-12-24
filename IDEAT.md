@@ -14,17 +14,29 @@
 - Tontut voivat muuttaa pois tai saada ystävän, mutta eivät kuole eikä kylä tuhoudu.
 - Piparit tulevat Pukin pajasta ja lahjat Porolennosta.
 
-### 4. Tunturiretki (selviytyminen, ylhäältä)
-Juoni: Pukin talosta on kadonnut jouluvalo, tähti, joka valaisee tien kotiin. Muori kertoo, että se putosi Korvatunturin toiselle puolelle. Pukki lähtee hakemaan sitä, ja Nappi-poro lentää ilmasta kartan avaamaan osia.
-- Viisi päivää: jokainen päivä on yksi luku ja yksi kartan alue (laakso, metsä, jäärinne, jääluola, huippu).
-- Pelaaja ohjaa Pukkia ylhäältä kuvattuna ruudukossa. Tutkiminen paljastaa karttaa (sumu).
-- Kerätään puuta, jäkälää, kiviä ja jäätä. Niistä rakennetaan nuotio, leiri tai työkalu.
-- Tarpeet: nälkä, lämpö, uni ja joulumieli, sama kuin Pukin talossa. Ne laskevat koko ajan, ja sää vaikuttaa lämpöön (lumimyrsky, pakkanen).
-- Ei vihollisia. Uhka on sää, nälkä ja eksyminen. Sävy pysyy lempeänä.
-- Yhteys Pukin taloon: retkeltä löytyvät tavarat ovat huonekalujen raaka-aineita, esim. puu sänkyyn ja jää jääkaappiin. Kotona tehdyt huonekalut tekevät retkestä helpomman, esim. sänky nopeuttaa unta.
-- Yhteys Pukin pajaan: jäkälä ja villa tulevat pajan materiaaleiksi.
-- Yhteys Piippupostiin: valon löytäminen avaa Piippupostin uuden kylän.
-- Ensimmäinen versio: yksi alue (laakso) ja kaksi päivää. Tallennus leirin kohdalla.
+### 4. Tunturiretki (selviytyminen, ylhäältä, avoin mutta karsittu)
+Juoni: Pukin talosta on kadonnut jouluvalo, tähti, joka valaisee tien kotiin. Se putosi tunturiin, ja Pukki lähtee etsimään sitä.
+
+Kartta: yksi pieni, yhtenäinen alue, noin kolme x kolme näyttöä. Pukki kävelee vapaasti, ja sumu paljastuu tutkiessa.
+- Viisi maamerkkiä: laakso, metsä, jäärinne, jääluola ja huippu. Jokainen on paikka, johon voi mennä heti, mutta ne aukeavat vähitellen (esim. joki vaatii sillan, jäärinne vaatii lämpöä ja varusteita).
+- Pelaajan tavoite näkyy aina listana, esim. "Etsi puuta sillalle" tai "Löydä huipun reitti".
+
+Juoni kootaan palasista:
+- Jokaisessa maamerkissä on yksi muistoesine, esim. Muorin lapasen pari, Napin kello tai vanha kartta.
+- Esineitä kerätessä pelaaja saa kotonaan (Pukin talossa) kirjan, joka kertoo tarinaa kuvin ja lauseina.
+- Kun kaikki viisi palaa on löydetty, tarina on valmis ja valo palaa.
+- Palaset kertovat saman tarinan sekä Porolennolle että Piippupostille, joten muut pelit tukevat juonta.
+
+Karsinta:
+- Ei vihollisia. Uhka on sää, nälkä ja eksyminen.
+- Tarpeet: nälkä, lämpö, uni ja joulumieli, sama kuin Pukin talossa.
+- Ei erillisiä päiviä. Aika kuluu kävelystä ja tarpeista, ei kalenterista.
+- Ensimmäinen versio: laakso ja kaksi maamerkkiä, eli yksi palanen juonesta.
+
+Yhteydet:
+- Retkeltä löytyvät tavarat ovat huonekalujen raaka-aineita. Puu tekee sängyn, ja jää jääkaapin.
+- Jäkälä ja villa menevät Pukin pajaan.
+- Valon löytäminen avaa Piippupostiin uuden kylän.
 
 ## Pelien yhteydet
 - [x] 50 lahjaa Pukin pajassa avaa Matkanallen Porolentoon
