@@ -33,6 +33,7 @@
 Pukki etsii tunturiin pudonnutta ja särkynyttä joulun tähteä.
 - [x] Ensimmäinen versio: laakso, metsä ja jäärinne, lämpö ja nälkä, nuotiot, pyry, kuuden paikan reppu, viisi kirjettä, Napin kello, ensimmäinen valon palanen ja kolme salaisuutta
 - Päätökset: kartta on aina sama, ei vihollisia (susi on ystävä), ja lämmön loppuessa Nappi hakee Pukin viimeiselle nuotiolle.
+- Jatkon sisältöideat ovat tiedostossa TUNTURI-SISALTO.md. Se on tehty ennen ensimmäistä versiota: valmiissa pelissä lapaset löytyvät leiristä, kello jäärinteeltä ja kirjeet kirjoitti M.
 - [ ] Pituuden ja kylmyyden viilaus pelikokemusten perusteella
 - [ ] Jääluola, huippu ja loput valon palaset
 - [ ] Muistoesineet näkyviin Pukin taloon kirjana
