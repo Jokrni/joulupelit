@@ -6,6 +6,14 @@
 
 ## Uusia pelejä
 
+### 3. Tonttukaupunki
+- [ ] Ensimmäinen versio: yksi tonttukylä, johon tontut muuttavat
+- Tontuilla on nimi ja tarpeita, esim. lepo, ruoka, seura ja joulumieli
+- Talot ja palvelut: leipomo (piparit), sauna, kirjasto, tanssilava, joulupostitoimisto ja kehräämö
+- Palvelut parantavat tontuiden mielialaa ja houkuttelevat uusia muuttajia
+- Piparit tulevat Pukin pajasta ja lahjat Porolennosta, joten pelit tukevat toisiaan
+- Pidä ensimmäinen versio pienenä: 3 taloa ja 2 palvelua
+
 ### 1. Tonttutehdas (mini-Factorio)
 - [x] Ensimmäinen versio: viisi pulmakenttää, joissa on tuotantotavoite, esim. "10 punaista junaa minuutissa"
 - Ruudukko noin 8 x 10, liukuhihnat vedetään sormella
