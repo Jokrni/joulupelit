@@ -2,7 +2,7 @@
 
 Oma peli, ei kelkkamäen laajennus. Tiedosto on suunnitelma, ei pelin koodi.
 
-**Tilanne:** peli on valmis (`suksipeli.html`): yhdeksän rataa, 3–6 hyppyä radalla, iso hyppynappi keskellä, pieni kyykky, jatkuvat voltit pitämällä ruudun reunaa pohjassa ja omat Kierre-napit ilmassa tehtäville kierteille. Tämä korvaa alla olevan alkuperäisen ohjaussuunnitelman. Radoilla 4–9 on kullakin oma juju: peräkkäiset hyppyrit, voltin suunta, tuuli, kevyt painovoima, pimeys ja suurmäki. Tekemättä: loput 24 radasta ja yhteys joulukalenteriin.
+**Tilanne:** peli on valmis (`suksipeli.html`): yhdeksän rataa, 3–6 hyppyä radalla, iso hyppynappi keskellä, pieni kyykky, jatkuvat voltit pitämällä ruudun reunaa pohjassa ja omat Kierre-napit ilmassa tehtäville kierteille. Tämä korvaa alla olevan alkuperäisen ohjaussuunnitelman. Radoilla 4–9 on kullakin oma juju: peräkkäiset hyppyrit, voltin suunta, tuuli, kevyt painovoima, pimeys ja suurmäki. Vaikeus kasvaa hitaasti: radat 1–5 pyytävät yhden tempun kerrallaan, ensimmäinen voltti ja kierre samalla lennolla on radan 6 lopussa, ja niitä harjoitellaan leijuvassa kuutamossa radalla 7. Tekemättä: loput 24 radasta ja yhteys joulukalenteriin.
 
 ## Idea
 Pukki laskee mäkeä suksilla ja tekee temppuja. Pisteet tulevat temppujen laadusta ja laskeutumisen tarkkuudesta. Sopii joulukalenterin luukkuihin: yksi rata per luukku.
