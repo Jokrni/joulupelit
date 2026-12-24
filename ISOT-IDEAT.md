@@ -28,11 +28,12 @@ Nämä ovat isompia ideoita kuin IDEAT.md:n lyhyet pelit. Tiedosto on suunnitelm
 - Kisa on lyhyt tapahtuma. Porolento on lähellä, joten uuden pitää olla reitin suunnittelussa.
 - Yhteys: kisa ja Porolento voivat jakaa porot ja tilastot.
 
-## 5. Tonttien keräilykorttipeli
-Korttipeli, joka muistuttaa keräilykorttipelejä. Kortit ja säännöt ovat omia, eikä mitään kopioida olemassa olevista peleistä.
+## 5. Tonttujen lahjapiilo (keräilykorttipeli)
+Korttipeli, jossa kortit tekevät toimintoja. Pelin tavoite on lahjapiilo: pelaajat piilottavat lahjoja ja yrittävät ryöstää vastustajan piilotetut lahjat. Kortit ja säännöt ovat omia, eikä mitään kopioida olemassa olevista peleistä.
 
-- **Kortit:** tontut, lahjat ja tapahtumat. Esim. "Pärtti, lämmittää kolme korttia" tai "Aino, löytää lahjan".
-- **Kokoelma:** pelaaja kerää kortteja napauttamalla avattavista paketeista, kuten joulukalenterin luukuista.
-- **Vuorot:** pelaaja ja tietokone pelaavat vuoroin. Tavoite voi olla saada tontuille kylä tai kerätä tietty määrä lahjoja.
-- **Yhteys muihin peleihin:** kortit voivat tulla Pukin pajasta ja Piippupostista. Kortteja voi käyttää Joulukaupungissa.
-- **Ensimmäinen versio:** 20 korttia, yksi kätesääntö ja yksi vastustaja.
+- **Tavoite:** ryöstä vastustajalta 3–5 piilotettua lahjaa (määrä valitaan ennen peliä).
+- **Kortit ovat toimintoja:** esim. "Piilota lahja", "Etsi taloa", "Vartioi taloa" tai "Häiritse": sekoita vastustajan lahjojen paikat tai peitä talo lumella.
+- **Ei taistelua:** tontut eivät vahingoita toisiaan. Jos vartija löytää hiiviskelijän, hiiviskelijä palaa kotiin ilman lahjaa.
+- **Kokoelma:** kortit avataan paketeista, kuten joulukalenterin luukuista.
+- **Yhteys muihin peleihin:** kortit tulevat Pukin pajasta ja Piippupostista, ja niitä voi käyttää Joulukaupungissa.
+- **Ensimmäinen versio:** 20 korttia, 3 lahjaa, yksi vastustaja (tietokone).
