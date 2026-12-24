@@ -80,3 +80,30 @@ Ensimmäinen versio on pelkkä lista kerätyistä tonteista. Kylää ei rakennet
 | Suksipeli | Hiihtäjä | Uusi suksien väri |
 | Joulukalenteri | Kalenteritonttu | Luukun kuva vaihtuu |
 | Lahjapiilo | Vartija | Kilven kuva |
+
+## Kylän perusta (seuraava vaihe)
+Kun tonttulista toimii, kylä rakennetaan sen päälle. Perusta on pieni ja pysyy samana, kun kylä kasvaa.
+
+- **Keskusaukio:** kylän keskellä on kuusi, johon tulevat kaikki kerätyt tontut.
+- **Talot:** jokainen kerätty tonttu saa oman talonsa. Talo näkyy kylässä, kun tonttu on muuttanut.
+- **Kylän koko:** alussa kolme taloa. Kun tonttuja tulee, kylä laajenee.
+- **Tapahtumat:** kylässä on lempeitä tapahtumia, esim. kuusen valaisu, kun viisi tonttua on muuttanut.
+- **Kylän mittari:** joulumieli, joka kasvaa, kun tontut ovat kylässä.
+
+## Pelien väliset toiminnot
+Kylä voi tuoda toiminnallisuutta muihin peleihin. Toiminnot ovat aina vapaaehtoisia, ja ne pysyvät pieninä.
+
+- **Mukavuus:** esim. Pukin talossa huonekalut voi ostaa kylän kauppiaalta, jolloin niitä ei tarvitse etsiä.
+- **Odottelun lyhentäminen:** esim. Tonttutehdas tuottaa pienen määrän, kun pelaaja ei ole paikalla.
+- **Kylän palvelut:** esim. leipomo tarjoaa pipareita, kun pelaaja käy kylässä.
+- **Ei vaikeuden muutoksia:** toiminnot eivät muuta pelien vaikeutta, joten tasapaino pysyy.
+
+## Lore (kylän tarina)
+Lore on kylän taustatarina. Se pysyy lyhyenä, ja se kerrotaan kylässä, ei pelien päälle.
+
+- **Joulukaupunki:** kylä perustettiin, kun Pukki kutsui tontut asumaan lähelle pajaa. Tontut halusivat paikan, jossa on lämmintä ja joulumieltä.
+- **Muori:** hän kertoo kylän vanhoja tarinoita, mutta ei tiedä takahuoneesta.
+- **Valo:** tunturissa kadonnut valo on kylän muisto. Kun se löytyy, kylä muistaa, mistä se tuli.
+- **Tontut:** jokaisella tontulla on oma pieni tarina, joka kertoo, miksi hän muutti kylään.
+
+Lorea voi kasvattaa vähitellen, kun tontut muuttavat kylään.
