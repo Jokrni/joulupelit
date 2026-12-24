@@ -7,11 +7,11 @@
 ## Uusia pelejä
 
 ### 1. Tonttutehdas (mini-Factorio)
-- [ ] Ensimmäinen versio: viisi pulmakenttää, joissa on tuotantotavoite, esim. "10 punaista junaa minuutissa"
+- [x] Ensimmäinen versio: viisi pulmakenttää, joissa on tuotantotavoite, esim. "10 punaista junaa minuutissa"
 - Ruudukko noin 8 x 10, liukuhihnat vedetään sormella
 - Koneet: saha, maalaamo, kokoaja, paketoija
 - Tuotantoketju: puu → lauta → juna → maalattu juna → paketti
-- Kenttien jälkeen aukeaa vapaa rakentelu
+- [ ] Kenttien jälkeen aukeaa vapaa rakentelu
 - Kokeile ensimmäisenä: tuntuuko hihnojen vetäminen hyvältä pienellä näytöllä?
 
 ### 2. Muorin maatila (Hay Day -tyylinen)

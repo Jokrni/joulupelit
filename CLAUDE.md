@@ -6,6 +6,7 @@ Suomenkielisiä joulupelejä puhelimen selaimeen. Käyttäjä kehittää projekt
 - `index.html`: pelivalikko. Avaa pelin iframeen, jonka nimi on `joulupeli`.
 - `porolento.html`: lentopeli (tarina, loputon lento, kokoelma, saavutukset, reen paja, takahuone, arvonimet, tilastot).
 - `paja.html`: Pukin paja, liukuhihnapeli (päivät 19.–24.12., ylityöt, parannukset).
+- `tonttutehdas.html`: Tonttutehdas, mini-Factorio 8 x 10 ruudukolla (viisi pulmakenttää `LEVELS`-listassa).
 - `*.jpg`: valikon kuvat pelien omasta grafiikasta, 840 x 480.
 
 Jokainen peli on yksi itsenäinen HTML-tiedosto: ei koontivaihetta, kirjastoja eikä minifiointia. Säädöt ovat tiedoston alussa. Grafiikka piirretään canvasille ja äänet syntetisoidaan Web Audiolla.
@@ -20,6 +21,7 @@ Jokainen peli on yksi itsenäinen HTML-tiedosto: ei koontivaihetta, kirjastoja e
 Edistyminen on pelaajan localStoragessa. Älä muuta näitä avaimia äläkä niissä olevia id-arvoja. Uudet kentät saavat oletusarvon, ja vanhan tallennuksen pitää aina latautua.
 - Porolento: `porolento-best`, `porolento-tarina`, `porolento-kokoelma`, `porolento-artefaktit`, `porolento-saavutukset` (myös tilastot), `porolento-paja` (myös varusteet)
 - Pukin paja: `paja-peli`. Porolento lukee siitä `made`-luvun Matkanallea varten.
+- Tonttutehdas: `tonttutehdas-peli` (`stars`, `belts` = paras hihnamäärä, `lay` = kenttien rakennelmat, `made`). Rakennelma viittaa ruutuihin ja koneiden id-arvoihin, joten kentän esteiden siirto voi pudottaa siitä osia.
 
 ## Maailma ja tyyli
 - Nappi on poro, Tuisku tonttu. Pukki on juonessa mukana, mutta Muori ei saa tietää takahuoneesta ("Hys, Muori...").
