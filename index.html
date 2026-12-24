@@ -59,7 +59,7 @@ function stats(){for(const i in PLAIN)$(i).textContent=PLAIN[i];                
   const j=read('kelkka-peli');if(j?.lit)$('s-kelkkamaki').innerHTML=`<b>${+(j.stars||[]).reduce((x,y)=>x+(y||0),0)}/15</b> tähteä, `+(j.best?`ennätys <b>${+j.best}</b> m`:`<b>${+j.lit}</b> lyhtyä sytytetty`);
   const c=read('joulukeittio-peli');if(c?.made)$('s-joulukeittio').innerHTML=`<b>${+(c.stars||[]).reduce((x,y)=>x+(y||0),0)}/18</b> tähteä, <b>${+c.made}</b> annosta tarjoiltu`;
   const tk=read('tonttukortit-peli');if(tk?.wins)$('s-tonttukortit').innerHTML=`<b>${[].concat(tk.stars||[]).filter(Boolean).length}/5</b> vastustajaa voitettu, <b>${[].concat(tk.stars||[]).reduce((x,y)=>x+(+y||0),0)}/15</b> tähteä`;
-  const su=read('suksi-peli');if(su?.stars?.length)$('s-suksipeli').innerHTML=`<b>${su.stars.reduce((x,y)=>x+(+y||0),0)}/9</b> tähteä, paras rata <b>${Math.max(0,...(su.best||[]).map(x=>+x||0))}</b> pistettä`;
+  const su=read('suksi-peli');if(su?.stars?.length)$('s-suksipeli').innerHTML=`<b>${su.stars.reduce((x,y)=>x+(+y||0),0)}/27</b> tähteä, paras rata <b>${Math.max(0,...(su.best||[]).map(x=>+x||0))}</b> pistettä`;
   const n=read('joulumarkkinat-peli');if(n?.made)$('s-joulumarkkinat').innerHTML=`<b>${+(n.stars||[]).reduce((x,y)=>x+(+y||0),0)}/15</b> tähteä, `+(n.best?`ennätys <b>${+n.best}</b> kolikkoa`:`<b>${+n.made}</b> tavaraa myyty`);
   const e=read('tunturi-peli');if(e?.t>1)$('s-tunturiretki').innerHTML=`<b>${+e.g||0}/9</b> tavoitetta, <b>${+(e.sec||[]).length}/3</b> salaisuutta`;
   if(a||b)$('s-porolento').innerHTML=[a&&`<b>${+a}/15</b> tähteä`,b&&`ennätys <b>${b}</b>`].filter(Boolean).join(', ');

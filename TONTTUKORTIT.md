@@ -2,7 +2,7 @@
 
 Tonttujen lahjapiilo (ISOT-IDEAT.md, kohta 5) tarkennettuna. Kortit ja säännöt ovat omia.
 
-**Tilanne:** ensimmäinen versio on valmis (`tonttukortit.html`): 15 korttia, viisi vastustajaa, pakan muokkaus ja vapaa peli arvottua vastustajaa vastaan.
+**Tilanne:** ensimmäinen versio on valmis (`tonttukortit.html`): 15 peruskorttia, yhdeksän korttia muista peleistä, viisi vastustajaa, pakan muokkaus ja vapaa peli arvottua vastustajaa vastaan.
 
 ## Idea
 Kaksi tonttuporukkaa leikkii lahjapiiloa. Molemmilla on kolme lahjaa ja jokaisen edessä kilpi. Hiiviskelijät yrittävät ohi, vartijat pysäyttävät. Kukaan ei satu, ja lahjat palautetaan leikin jälkeen.
@@ -54,12 +54,27 @@ Tontut ovat samoja kuin Tonttukaupungissa: samat nimet, takit ja lakit.
 | **Piparipelti** | 1 | Nosta kaksi korttia. |
 | **Kaakaotauko** | 3 | Vastustajan valittu tonttu palaa käteen. |
 | **Lumipeite** * | 1 | Oma hiiviskelijä pääsee seuraavalla kerralla minkä tahansa vartijan ohi. |
-| **Pyry** * | 4 | Vastustajan hiiviskelijät eivät lähde seuraavalla vuorolla. |
+| **Pyry** * | 5 | Vastustajan hiiviskelijät eivät lähde seuraavalla vuorolla. |
 
 \* Avataan pelaamalla. Muut kymmenen ovat aloituspakassa.
 
+### Kortit muista peleistä
+Kortti jää pysyvästi omaksi, kun ehto on kerran täyttynyt.
+
+| Kortti | Laji | Hinta | Voima | Kyky | Avautuu |
+|---|---|---|---|---|---|
+| **Nallevahti** | vartija | 3 | 4 | Ei väsy, kun pysäyttää. | Pukin paja: 40 lahjaa |
+| **Postitonttu** | hiiviskelijä | 2 | 2 | Perille päästyään palaa käteen. | Piippuposti: 40 pakettia |
+| **Joulupossu** | vartija | 1 | 2 | +1 voimaa oman vuoron alussa, enintään 6. | Muorin maatila: 5 tilausta |
+| **Riisipuuro** | toiminto | 1 | | Omat tontut poluilla saavat +1 voimaa. Nosta kortti. | Joulukeittiö: 30 annosta |
+| **Revontulet** | toiminto | 1 | | Vastustajan vartijoiden voima laskee kahdella. | Porolento: 100 pakettia |
+| **Kanerva** | hiiviskelijä | 2 | 1 | Tullessaan +1 voimaa jokaisesta muusta omasta tontusta. | Tonttukaupunki: 6 tonttua |
+| **Susi** | vartija | 4 | 4 | Vahtii myös viereisiä polkuja, joilla ei ole omaa vartijaa. | Tunturiretki: 4 tavoitetta |
+| **Kelkkakyyti** | toiminto | 4 | | Oma hiiviskelijä lähtee hiipimään heti. | Kelkkamäki: 40 lyhtyä |
+| **Suksitonttu** | hiiviskelijä | 3 | 3 | Pääsee aina ohi vartijasta, jonka voima on vähintään 5. | Suksipeli: 25 volttia |
+
 ## Pakka
-Valitse 10 korttia 15:stä. Jokaista tulee pakkaan kaksi, eli pakassa on 20 korttia. Mukana pitää olla vähintään kaksi hiiviskelijää, muuten voittaminen on lähes mahdotonta.
+Valitse 10 korttia omistamistasi. Jokaista tulee pakkaan kaksi, eli pakassa on 20 korttia. Mukana pitää olla vähintään kaksi hiiviskelijää, muuten voittaminen on lähes mahdotonta.
 
 ## Vastustajat
 Jokainen ensimmäinen voitto avaa uuden kortin. Pelaaja aloittaa aina, mikä antaa pienen edun.
@@ -95,6 +110,5 @@ Melko huolellinen konepelaaja (joka kahdeksas siirto umpimähkään) voittaa Kan
 
 ## Myöhemmin
 - Vaikeuden viilaus pelikokemusten perusteella
-- Kortteja muista peleistä, esimerkiksi Pukin pajasta ja Piippupostista
-- Uusia kortteja: Kanerva ja Lumi ovat vielä vapaana
+- Uusia kortteja: Lumi on vielä vapaana
 - Lahjojen kerääminen kilpien rikkomisen tilalle, jos se tuntuu hauskemmalta

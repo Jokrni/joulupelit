@@ -2,7 +2,7 @@
 <html lang="fi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Suksipeli</title>
-<meta name="claude:search" content="A freestyle skiing game in Finnish. Santa skis down a snowy hill seen from the side, takes off from kickers, somersaults in the air and lands for points. Use thumb buttons to jump, crouch, flip and twist either way. Three short courses with stars and high scores. A trick-based ski jump arcade game.">
+<meta name="claude:search" content="A freestyle skiing game in Finnish. Santa skis down a snowy hill seen from the side, takes off from kickers, somersaults in the air and lands for points. Use thumb buttons to jump, crouch, twist, and hold the screen edges to keep flipping either way. Nine courses, each with its own idea such as wind, moonlight or darkness, with stars and high scores. A trick-based ski jump arcade game.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;800&display=swap">
 <style>
 :root{color-scheme:dark}
@@ -30,7 +30,7 @@ h1{font-size:clamp(30px,9vw,40px);line-height:1.05;margin:0 0 8px;font-weight:80
 .lv canvas{width:76px;height:46px;flex:none}.lv.on{background:#fff1c4;box-shadow:inset 0 0 0 3px #ffb81f}
 .sum{display:grid;gap:6px;margin-bottom:12px;text-align:left}.sum div{display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:14px;background:#eef0fb;font-size:16px;line-height:1.2}.sum svg{flex:none;width:22px;fill:#c3c9e6}.sum .ok{background:#fff1c4}.sum .ok svg{fill:#ffb81f}
 .new{padding:8px 12px;margin-bottom:12px;border-radius:14px;background:#d8f5e8}
-.gold{background:#fff1c4}.sum b{margin-left:auto;font-weight:800}.sum span{flex:1}.sum small{display:block;font-size:13px}
+.gold{background:#fff1c4}.sum b{margin-left:auto;font-weight:800}.sum span{flex:1}#panel .sum{gap:4px}#panel .sum div{padding:4px 10px;font-size:15px}
 .how{margin:0 0 14px;padding:0;list-style:none;display:grid;gap:8px;text-align:left;font-size:16px;line-height:1.3}.how b{display:block;color:#b3152f;font-weight:800}
 #pads{position:fixed;inset:84px 0 0;pointer-events:none}
 #pads button{position:absolute;-webkit-tap-highlight-color:transparent;pointer-events:auto;touch-action:none;font-weight:800;line-height:1.1}
@@ -38,7 +38,7 @@ h1{font-size:clamp(30px,9vw,40px);line-height:1.05;margin:0 0 8px;font-weight:80
 #pads .side{top:0;bottom:0;width:50%;display:flex;flex-direction:column;justify-content:flex-end;padding:0 16px max(182px,calc(env(safe-area-inset-bottom) + 166px));border-radius:0;background:none;color:#1d1f5c;font-size:14px;text-align:center}
 #b-left{left:0;align-items:flex-start}#b-right{right:0;align-items:flex-end}
 #pads .side svg{width:60px;height:60px;margin:0 0 3px;padding:13px;border-radius:50%;background:#fff;color:#d9203a;box-shadow:0 4px 0 #a3acd6}#pads .side span{width:60px;padding:2px 0;border-radius:8px;background:#ffffffd0}
-#pads .side:active svg{transform:translateY(3px);box-shadow:0 1px 0 #a3acd6}#pads .side.dim{opacity:.45}
+#pads .side.on svg{background:#fff1c4;transform:translateY(3px);box-shadow:0 1px 0 #a3acd6}#pads .side.dim{opacity:.45}#pads .side.on{opacity:1}#pads .side.now svg{background:#ffd23f}#pads .side.now.on svg{background:#ffe892}
 #pads .twist{bottom:max(20px,env(safe-area-inset-bottom));width:min(92px,24vw);height:76px;padding:4px 0;border-radius:20px;background:#fff;color:#1d1f5c;font-size:16px;box-shadow:0 5px 0 #a3acd6}#b-tl{left:14px}#b-tr{right:14px}.twist svg{width:32px;height:32px;color:#d9203a}
 #pads .twist.dim{background:#ffffffb0;color:#1d1f5cb0}#pads .twist:active{transform:translateY(4px);box-shadow:0 1px 0 #a3acd6}
 #b-jump{left:50%;bottom:max(20px,env(safe-area-inset-bottom));width:min(140px,36vw);height:92px;margin-left:calc(min(140px,36vw)/-2);border-radius:28px;background:#d9203a;color:#fff;font-size:20px;box-shadow:0 6px 0 #8f1024}#b-jump svg{width:34px;height:34px}
@@ -63,38 +63,57 @@ h1{font-size:clamp(30px,9vw,40px);line-height:1.05;margin:0 0 8px;font-weight:80
 <script>
 {
 // ---- Säädöt ----
-const GRAV=900, TURN=.4, HOP=290, ZONE=170, POP=[70,230];   // painovoima, yhden voltin kesto (s), pikkuhypyn voima, ponnistusalue ennen hyppyrin nokkaa (px), ponnistuksen voima huonoimmasta parhaaseen
+const GRAV=900, FLIP=.5, HELP=2.6, TURN=.4, HOP=290, ZONE=170, POP=[70,230];   // painovoima, voltin kesto (s), suoristumisen nopeus reunan irrotuksen jälkeen (rad/s), kierteen kesto (s), pikkuhypyn voima, ponnistusalue ennen hyppyrin nokkaa (px), ponnistuksen voima huonoimmasta parhaaseen
 const CLEAN=.45, WOBBLE=1.1;                              // laskun kulmavirhe (rad): puhdas ja horjahdus, suurempi kaataa
 const POINTS=[30,100,250,450,700,1000], TWIST=[0,80,200,380,600,850], BOTH=1.25, EXACT=150, SWAP=50, PIP=25;   // pisteet volteista ja kierteistä, kerroin molemmista samassa hypyssä, bonus toiveesta, bonus volttisuunnan vaihdosta, pipari
-// jumps = hyppyrit: [toivotut voltit, vauhdinoton pituus, hyppyrin jyrkkyys, alastulorinteen pituus, toivotut kierteet]; two/three = tähtien pisterajat
+// jumps = hyppyrit: [toivotut voltit, vauhdinoton pituus, hyppyrin jyrkkyys, alastulorinteen pituus, toivotut kierteet, lisät: dir = toivottu suunta (-1 vasen, 1 oikea), wind = tuuli (plus on myötätuuli)]; two/three = tähtien pisterajat
+// radan lisät: grav = painovoiman kerroin, out = tasaisen osan pituus hyppyjen välissä, dark = pimeä, huts = mökkejä puiden seassa, aurora, moon = kuun koko
 const LEVELS=[
   {name:'Laakso',jumps:[[1,900,-.3,760],[1,1000,-.36,820],[2,1050,-.42,900]],two:700,three:1500,
    sky:['#1d1f5c','#4a4fa8','#c98ac0','#ffc9a0'],far:'#8a7ab8',mid:'#5d5fa0',tree:'#4a5a92',snow:'#eef3ff',
-   text:'Pukki löysi vintiltä vanhat sukset. Paina Hyppää hyppyrin nokalla. Tee ilmassa voltteja painamalla ruudun vasenta tai oikeaa reunaa. Lipussa lukee, montako volttia toivotaan!'},
+   text:'Pukki löysi vintiltä vanhat sukset. Paina Hyppää hyppyrin nokalla. Pidä ilmassa ruudun reunaa pohjassa, niin Pukki pyörii voltteja. Irrota, kun lipun toive on täynnä!'},
   {name:'Metsä',jumps:[[1,950,-.36,800],[1,1100,-.44,900,1],[2,900,-.4,900],[2,1250,-.5,1050,1]],two:1500,three:2700,
-   sky:['#0f1440','#1f3a7a','#2f7f8f','#8fd6b8'],far:'#3c7f94',mid:'#2b5f86',tree:'#235573',snow:'#e4f3f6',
+   sky:['#0f1440','#1f3a7a','#2f7f8f','#8fd6b8'],far:'#3c7f94',mid:'#2b5f86',aurora:1,tree:'#235573',snow:'#e4f3f6',
    text:'Lipun alareunassa on nyt kierteitä! Tee ne Kierre-napeilla. Kierteen ja voltin voi tehdä yhtä aikaa. Kyykky ennen hyppyriä tuo vauhtia, ja lento pitenee.'},
   {name:'Jäärinne',jumps:[[2,1100,-.44,900,1],[1,1250,-.5,1050,3],[2,850,-.42,900,2],[3,1400,-.56,1250,3]],two:2400,three:4300,
-   sky:['#0c0f33','#262763','#5a3f8c','#c57aa0'],far:'#453c80',mid:'#33306b',tree:'#3a3a7c',snow:'#d9d8f5',
-   text:'Täällä pyöritään kunnolla! Paina ruudun reunaa ja Kierre-nappia samalla lennolla, niin kaikki ehtii valmiiksi ennen laskua.'}];
+   sky:['#0c0f33','#262763','#5a3f8c','#c57aa0'],far:'#453c80',mid:'#33306b',aurora:1,tree:'#3a3a7c',snow:'#d9d8f5',
+   text:'Täällä pyöritään kunnolla! Pidä ruudun reunaa ja napauta Kierrettä samalla lennolla, niin kaikki ehtii valmiiksi ennen laskua.'},
+  {name:'Kylänmäki',jumps:[[1,620,-.36,640],[1,420,-.38,640,1],[2,460,-.4,680],[1,420,-.38,640,2],[2,460,-.4,680,1],[2,520,-.46,900,2]],out:260,huts:1,two:2600,three:4400,
+   sky:['#2a1f5e','#7a4a9a','#ee8f8f','#ffd9a0'],far:'#a874a4',mid:'#75558f',tree:'#5a4580',snow:'#fff3ea',
+   text:'Kuusi hyppyriä melkein peräkkäin, ja koko kylä katsoo! Ehdi lukea seuraava lippu heti laskun jälkeen.'},
+  {name:'Revontulirinne',jumps:[[1,950,-.4,850,0,{dir:-1}],[1,900,-.42,880,1,{dir:1}],[2,950,-.44,950,0,{dir:-1}],[2,1000,-.48,1000,1,{dir:1}],[2,1100,-.52,1100,2,{dir:-1}]],aurora:2,two:2500,three:4200,
+   sky:['#07112e','#0f3350','#1b7a70','#7ee0a8'],far:'#256b72',mid:'#1a4d62',tree:'#163f54',snow:'#dcf5ec',
+   text:'Nyt lipussa lukee myös voltin suunta. Pidä pohjassa keltaisena hohtavaa reunaa, niin toive täyttyy!'},
+  {name:'Tuulitunturi',jumps:[[2,950,-.42,1150,1,{wind:240}],[1,1000,-.46,900,1,{wind:-240}],[3,1000,-.46,1300,1,{wind:240}],[1,950,-.48,950,2,{wind:-240}],[3,1200,-.54,1500,3,{wind:240}]],two:3200,three:5600,
+   sky:['#33456e','#5f7fa6','#a5c4d6','#eef1ec'],far:'#8fadc4',mid:'#6d8cab',tree:'#4f6f92',snow:'#f4f8ff',
+   text:'Tunturilla tuulee! Myötätuuli venyttää lentoa, mutta vastatuulessa maa tulee vastaan nopeammin. Lue tuuli ennen hyppyriä.'},
+  {name:'Kuutamorinne',jumps:[[3,950,-.38,1350,1],[2,950,-.4,1400,3],[4,1000,-.42,1500,1],[4,1100,-.46,1750,3]],grav:.6,moon:78,two:3600,three:6200,
+   sky:['#0b0e35','#2b2f7c','#6a6fc4','#cfd0f5'],far:'#6165ae',mid:'#474a90',tree:'#393c7a',snow:'#e9ebff',
+   text:'Täysikuu vetää puoleensa, ja Pukki leijuu tavallista kauemmin. Aikaa on monelle voltille, mutta muista laskea ne!'},
+  {name:'Kaamos',jumps:[[1,1000,-.42,900,1],[2,950,-.44,950,1],[1,1000,-.46,950,3],[2,1050,-.5,1050,2],[3,1250,-.56,1250,2]],dark:1,two:3000,three:5300,
+   sky:['#04061c','#0b1038','#1a1f55','#343a7c'],far:'#20255c',mid:'#181c4a',tree:'#1f2456',snow:'#c4cbee',
+   text:'Aurinko ei nouse ollenkaan. Otsalamppu näyttää vain lähelle, mutta tontut ovat tuoneet lyhtyjä hyppyreille.'},
+  {name:'Jouluyön suurmäki',jumps:[[2,1000,-.44,950,1,{dir:-1}],[2,950,-.46,1250,2,{wind:240}],[1,950,-.46,950,2,{dir:1,wind:-200}],[3,1150,-.52,1200,1,{dir:-1}],[2,1000,-.5,1100,3,{dir:1}],[3,1400,-.6,1700,4,{wind:260}]],aurora:2,huts:1,two:4800,three:8200,
+   sky:['#120d3a','#40266f','#b0457a','#ffb27a'],far:'#6d3f78',mid:'#482f66',tree:'#3c2a5c',snow:'#ffeef0',
+   text:'Vuoden suurin mäki! Suuntia, tuulta ja pitkä viimeinen lento. Koko Korvatunturi on tullut katsomaan.'}];
 const num=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g,' ');
 
 const $=i=>document.getElementById(i), cv=$('c');
 let g=cv.getContext('2d');
 const H=960, X=118, T=Math.PI*2, INK='#1d1f3c', calm=matchMedia('(prefers-reduced-motion: reduce)').matches, inShell=window.name==='joulupeli', KEY='suksi-peli';
-let W=492, running=false, last=0, ac, muted=false, S, squat=false, save={stars:[],best:[],spins:0,rolls:0,twists:0};
+let W=492, running=false, last=0, ac, muted=false, S, squat=false, hold=0, save={stars:[],best:[],spins:0,rolls:0,twists:0};
 try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&typeof d==='object'){save={...save,...d};for(const k of['stars','best'])if(!Array.isArray(save[k]))save[k]=[];for(const k of['spins','rolls','twists'])save[k]=+save[k]||0}}catch{}
 const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(save))}catch{}};
 
 // ---- Rata: jyrkkyydet lasketaan korkeustaulukoksi, neljä pikseliä välein ----
 const Q=4, HILLS=LEVELS.map(l=>{const h=[0],lips=[],pips=[];let s=.3;const go=(len,to,ease=60)=>{for(let i=0;i<len/Q;i++){s+=(to-s)*Math.min(1,Q/ease);h.push(h.at(-1)+s*Q)}};
-  go(360,.3);for(const[goal,run,up,down,tw=0]of l.jumps){go(run,.46,120);const a=(h.length-1)*Q;pips.push({x:a-run*.45,h:92},{x:a-run*.45+60,h:104});go(190,up,55);const x=(h.length-1)*Q;lips.push({x,goal,tw,from:x-170});pips.push({x:x+240,h:190},{x:x+330,h:200});h.push(h.at(-1)+34);s=.4;go(down,.66,90);go(560,.14,130)}
+  go(360,.3);for(const[goal,run,up,down,tw=0,more]of l.jumps){go(run,.46,120);const a=(h.length-1)*Q;pips.push({x:a-run*.45,h:92},{x:a-run*.45+60,h:104});go(190,up,55);const x=(h.length-1)*Q;lips.push({x,goal,tw,dir:0,wind:0,...more,down,from:x-170});pips.push({x:x+240,h:190},{x:x+330,h:200});h.push(h.at(-1)+34);s=.4;go(down,.66,90);go(l.out||560,.14,130)}
   const len=(h.length-1)*Q-120;go(1200,.1);return{h,lips,pips,len}});
 const hill=()=>HILLS[S.lv];
 const ground=x=>{const h=hill().h,i=Math.max(0,Math.min(h.length-2,Math.floor(x/Q)));return h[i]+(h[i+1]-h[i])*(x/Q-i)};
 const slope=x=>(ground(x+6)-ground(x-6))/12;
 const nextLip=()=>hill().lips[S.n];
-const fresh=(lv=0)=>S={lv,t:0,x:40,y:HILLS[lv].h[10],v:140,vy:0,air:false,lip:-1,n:0,pop:-1,th:0,turns:0,tw:0,twists:0,down:0,wob:0,score:0,chain:0,log:[],ate:[],cheer:-9,bits:[],notes:[],over:false};
+const fresh=(lv=0)=>S={lv,t:0,x:40,y:HILLS[lv].h[10],v:140,vy:0,air:false,lip:-1,n:0,pop:-1,th:0,om:0,tw:0,twists:0,down:0,wob:0,score:0,chain:0,log:[],ate:[],cheer:-9,bits:[],notes:[],over:false};
 
 // ---- Ääni ja musiikki ----
 function wake(){try{ac??=new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch{}}
@@ -126,18 +145,17 @@ function hop(){if(!running||S.over||S.down>0)return;
   const l=nextLip();
   if(S.air){if(S.lip>=0&&S.pop<0&&S.t-S.left<.12){S.pop=.6;S.vy-=POP[0]+(POP[1]-POP[0])*.6;note('Ponnistus!');beep(330,620,.16)}return}
   if(l&&l.x-S.x<ZONE&&l.x>S.x){if(S.pop<0){S.pop=1-(l.x-S.x)/ZONE;beep(300+S.pop*200,480+S.pop*420,.12,.1)}return}     // hyppyrillä ponnistus varataan nokalle: mitä lähempänä, sitä voimakkaampi
-  S.air=true;S.lip=-1;S.left=S.t;S.th=S.turns=S.tw=S.twists=0;S.vy=S.v*slope(S.x)-HOP;beep(330,560,.12,.1)}
-// d = -1 vasemmalle, 1 oikealle. Vastakkainen painallus peruu yhden voltin
-function flip(d){if(!running||!S.air||S.down>0||Math.abs(S.turns+d)>=POINTS.length)return;S.turns+=d;const n=Math.abs(S.turns);beep(420+n*110,760+n*140,.14,.1)}
+  S.air=true;S.lip=-1;S.left=S.t;S.th=S.om=S.tw=S.twists=0;S.vy=S.v*slope(S.x)-HOP;beep(330,560,.12,.1)}
+const full=()=>Math.floor((Math.abs(S.th)+CLEAN)/T);                                    // valmiit voltit. hold = pohjassa oleva reuna: -1 vasen, 1 oikea
 // kierre pystyakselin ympäri, voltin kanssa yhtä aikaa
 function twist(d){if(!running||!S.air||S.down>0||Math.abs(S.twists+d)>=TWIST.length)return;S.twists+=d;const n=Math.abs(S.twists);beep(1000+n*120,560+n*90,.14,.08)}
 function fall(s){S.down=1.15;S.chain=0;S.v=130;S.wob=0;S.pop=-1;note(s,'#ff9aa8');burst(S.x,S.y,20,'#fff');beep(240,70,.4)}
 const off=a=>Math.abs(a-Math.round(a/T)*T), wordT=n=>n===1?'1 kierre':n+' kierrettä';
-const wish=(n,m)=>word1(n)+(m?' ja '+wordT(m):'');
-function touch(){const ef=off(S.th),et=off(S.tw),e=Math.max(ef,et),n=Math.abs(Math.round(S.th/T)),m=Math.abs(Math.round(S.tw/T)),dir=Math.sign(Math.round(S.th/T)),pop=S.pop,big=S.lip>=0,l=big?hill().lips[S.lip]:null;
-  S.y=ground(S.x);S.air=false;S.vy=0;S.pop=-1;S.th=S.turns=S.tw=S.twists=0;burst(S.x-10,S.y,7,'#fff');
+const wish=q=>word1(q.goal)+(q.dir?q.dir<0?' vasemmalle':' oikealle':'')+(q.tw?' ja '+wordT(q.tw):''), grav=()=>GRAV*(LEVELS[S.lv].grav||1), gust=()=>S.lip>=0?hill().lips[S.lip].wind:0;
+function touch(){const ef=off(S.th),et=off(S.tw),e=Math.max(ef,et),n=Math.min(POINTS.length-1,Math.abs(Math.round(S.th/T))),m=Math.abs(Math.round(S.tw/T)),dir=Math.sign(Math.round(S.th/T)),pop=S.pop,big=S.lip>=0,l=big?hill().lips[S.lip]:null;
+  S.y=ground(S.x);S.air=false;S.vy=0;S.pop=-1;S.th=S.om=S.tw=S.twists=0;burst(S.x-10,S.y,7,'#fff');
   if(e>(squat?WOBBLE*.7:WOBBLE))return fall(et>ef?'Kierre jäi kesken!':'Voltti jäi kesken!');
-  save.spins+=n;save.twists+=m;const hit=big&&n===l.goal&&m>=l.tw,tags=[];let p=(POINTS[n]+TWIST[m])*(big?1:.3);
+  save.spins+=n;save.twists+=m;const hit=big&&n===l.goal&&m>=l.tw&&(!l.dir||dir===l.dir),tags=[];let p=(POINTS[n]+TWIST[m])*(big?1:.3);
   if(n)tags.push(word1(n));if(m)tags.push(wordT(m));
   if(n&&m)p*=BOTH;
   if(hit){p+=EXACT;tags.push('toive täyttyi')}
@@ -148,24 +166,29 @@ function touch(){const ef=off(S.th),et=off(S.tw),e=Math.max(ef,et),n=Math.abs(Ma
   if(big){if(n+m&&e<CLEAN){p*=1+S.chain*.15;S.chain++}else S.chain=0}
   p=Math.round(p/5)*5;if(!n&&!m&&!big)return;S.score+=p;
   if(big){S.log[S.lip]={p,n,m,hit};S.cheer=S.t;S.last={p,tags:tags.join(', '),t:S.t};if(hit)[660,880,1100].forEach((f,i)=>setTimeout(()=>beep(f,f*1.02,.2,.1),i*90));else beep(520,780,.2)}else note('+'+p);hud()}
-function eta(){let y=S.y,vy=S.vy,x=S.x;for(let i=1;i<200;i++){vy+=GRAV/60;y+=vy/60;x+=S.v/60;if(y>=ground(x))return i/60}return 9}   // sekunteja laskuun
+const flow=(v,dt)=>Math.max(230,v+gust()*dt);
+function eta(){let y=S.y,vy=S.vy,x=S.x,v=S.v;for(let i=1;i<300;i++){vy+=grav()/60;y+=vy/60;v=flow(v,1/60);x+=v/60;if(y>=ground(x))return i/60}return 9}   // sekunteja laskuun
 function step(dt){S.t+=dt;const sl=slope(S.x),tuck=squat&&S.down<=0;
   if(S.down>0)S.down-=dt;if(S.wob>0)S.wob-=dt;
   if(!S.air){const goal=S.down>0?110:(260+430*Math.max(0,sl))*(tuck&&sl>-.05?1.24:1);S.v+=(goal-S.v)*Math.min(1,dt*(S.down>0?6:sl<0?.25:goal>S.v?1.100:.7))}
+  if(S.air&&S.lip>=0&&gust())S.v=flow(S.v,dt);
   const x0=S.x;S.x+=S.v*dt;const l=nextLip();
-  if(S.air){S.vy+=GRAV*dt;S.y+=S.vy*dt;S.th+=Math.max(-T/TURN*dt,Math.min(T/TURN*dt,S.turns*T-S.th));S.tw+=Math.max(-T/TURN*dt,Math.min(T/TURN*dt,S.twists*T-S.tw));if(l&&S.x>l.x){S.log[S.n]??={p:0,n:0};S.n++}if(S.y>=ground(S.x))touch()}
-  else{if(l&&S.x>=l.x){S.log[S.n]={p:0,n:0};if(S.down<=0){S.lip=S.n;S.air=true;S.left=S.t;S.th=S.turns=S.tw=S.twists=0;S.vy=S.v*slope(l.x-14)-(S.pop>=0?POP[0]+(POP[1]-POP[0])*S.pop:0);S.y=ground(l.x-2);
+  if(S.air){S.vy+=grav()*dt;S.y+=S.vy*dt;const f0=full();S.om+=(hold*T/FLIP-S.om)*Math.min(1,dt*16);S.th+=S.om*dt;
+    if(!hold){const d=Math.round(S.th/T)*T-S.th;S.th+=Math.max(-HELP*dt,Math.min(HELP*dt,d))}
+    if(full()>f0)beep(420+full()*110,760+full()*140,.14,.1);
+    S.tw+=Math.max(-T/TURN*dt,Math.min(T/TURN*dt,S.twists*T-S.tw));if(l&&S.x>l.x){S.log[S.n]??={p:0,n:0};S.n++}if(S.y>=ground(S.x))touch()}
+  else{if(l&&S.x>=l.x){S.log[S.n]={p:0,n:0};if(S.down<=0){S.lip=S.n;S.air=true;S.left=S.t;S.th=S.om=S.tw=S.twists=0;S.vy=S.v*slope(l.x-14)-(S.pop>=0?POP[0]+(POP[1]-POP[0])*S.pop:0);S.y=ground(l.x-2);
         if(S.pop>.8)note('Hyvä ponnistus!','#ffe45c');beep(200,520,.3,.1)}S.n++}
     if(!S.air)S.y=ground(S.x)}
   hill().pips.forEach((p,i)=>{if(!S.ate.includes(i)&&p.x>x0-26&&p.x<S.x+26&&Math.abs(ground(p.x)-p.h-(S.y-34))<48){S.ate.push(i);S.score+=PIP;burst(p.x,ground(p.x)-p.h,6,'#ffd23f');beep(760,1140,.12,.1);hud()}});
   S.bits=S.bits.filter(b=>S.t-b.t<.7);S.notes=S.notes.filter(n=>S.t-n.t<1.300);
   if(S.x>=hill().len&&!S.air)end()}
 const STAR='<svg viewBox="0 0 24 24"><path d="M12 1l3.300 7 7.700 1-5.600 5.300 1.400 7.700L12 18.300 5.200 22l1.400-7.700L1 9l7.700-1z"/></svg>';
-function end(){if(S.over)return;S.over=true;running=false;squat=false;hush();const lv=S.lv,l=LEVELS[lv],p=S.score,n=p>=l.three?3:p>=l.two?2:1,old=save.best[lv]||0,first=!save.stars[lv],fin=lv===LEVELS.length-1;
+function end(){if(S.over)return;S.over=true;running=false;loose();hush();const lv=S.lv,l=LEVELS[lv],p=S.score,n=p>=l.three?3:p>=l.two?2:1,old=save.best[lv]||0,first=!save.stars[lv],fin=lv===LEVELS.length-1;
   save.stars[lv]=Math.max(save.stars[lv]||0,n);save.best[lv]=Math.max(old,p);keep();draw();[660,880,1100,1320].forEach((f,i)=>setTimeout(()=>beep(f,f*1.01,.3),i*130));
-  panel(old&&p>old?'Uusi ennätys!':'Maalissa!',`${num(p)} pistettä. ${n<3?`${n<2?'Kaksi':'Kolme'} tähteä saat, kun keräät ${num(n<2?l.two:l.three)}.`:fin&&first?'Pukki on mäen kuningas!':'Pukki kumartaa yleisölle!'}`,
+  panel(old&&p>old?'Uusi ennätys!':'Maalissa!',`${num(p)} pistettä. ${n<3?`${n<2?'Kaksi':'Kolme'} tähteä saat, kun keräät ${num(n<2?l.two:l.three)}.`:fin&&first?'Pukki on mäen mestari!':'Pukki kumartaa yleisölle!'}`,
     [fin?['Radat',levels]:['Seuraava rata',()=>intro(lv+1)],['Pelaa uudelleen',()=>play(lv)],['Valikko',menu]],
-    starRow(n)+'<div class="sum">'+l.jumps.map(([goal,,,,tw],i)=>{const j=S.log[i]||{p:0,n:0};return`<div class="${j.hit?'ok':''}">${STAR}<span>${i+1}. hyppy: ${j.p?`${[j.n&&word1(j.n),j.m&&wordT(j.m)].filter(Boolean).join(' ja ')||'suora hyppy'}${j.hit?'':`<small>Toive: ${wish(goal,tw)}</small>`}`:'kaatui'}</span><b>${num(j.p)}</b></div>`}).join('')+'</div>')}
+    starRow(n)+'<div class="sum">'+HILLS[lv].lips.map((q,i)=>{const j=S.log[i]||{p:0,n:0};return`<div class="${j.hit?'ok':''}">${STAR}<span>${i+1}. ${j.p?[j.n&&word1(j.n),j.m&&wordT(j.m)].filter(Boolean).join(', ')||'suora hyppy':'kaatui'}</span><b>${num(j.p)}</b></div>`}).join('')+'</div>')}
 
 // ---- Piirto ----
 const poly=(c,...p)=>{g.fillStyle=c;g.beginPath();for(let i=0;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);g.closePath();g.fill()};
@@ -177,7 +200,7 @@ const both=f=>{f(-1);f(1)}, hash=i=>((Math.sin(i*127.1)*43758.5)%1+1)%1;
 const star=(c,x,y,a,b)=>{g.fillStyle=c;g.beginPath();for(let i=0;i<10;i++){const q=i*Math.PI/5-Math.PI/2,d=i%2?b:a;g.lineTo(x+Math.cos(q)*d,y+Math.sin(q)*d)}g.closePath();g.fill()};
 function hills(c,par,y,a,w,ph){g.fillStyle=c;g.beginPath();g.moveTo(0,H);for(let x=0;x<=W+12;x+=12){const u=(x+S.x*par)/w+ph;g.lineTo(x,y-a*(Math.sin(u)+.45*Math.sin(u*2.3+1)))}g.lineTo(W+12,H);g.fill()}
 function spruce(c,x,y,h){for(let i=0;i<3;i++){const b=y-h*i*.26,w=h*(.3-i*.06);poly(c,x-w,b,x,b-h*.48,x+w,b)}}
-function aurora(){for(const[c,o,p]of[['#4fe0b0',0,0],['#c58bff',40,2]]){const q=g.createLinearGradient(0,110+o,0,310+o);q.addColorStop(0,c+'00');q.addColorStop(.7,c+'55');q.addColorStop(1,c+'00');g.fillStyle=q;g.beginPath();const t=calm?0:S.t*.4;for(let x=0;x<=W+12;x+=12)g.lineTo(x,110+o+Math.sin(x/70+t+p)*18);for(let x=W+12;x>=-12;x-=12)g.lineTo(x,310+o+Math.sin(x/52+t*1.200+p)*18);g.fill()}}
+function aurora(){for(const[c,o,p]of[['#4fe0b0',0,0],['#c58bff',40,2]]){const q=g.createLinearGradient(0,130+o,0,290+o);q.addColorStop(0,c+'00');q.addColorStop(.7,c+'55');q.addColorStop(1,c+'00');g.fillStyle=q;g.beginPath();const t=calm?0:S.t*.4;for(let x=0;x<=W+12;x+=12)g.lineTo(x,110+o+Math.sin(x/70+t+p)*18);for(let x=W+12;x>=-12;x-=12)g.lineTo(x,310+o+Math.sin(x/52+t*1.200+p)*18);g.fill()}}
 function cookie(x,y){oval('#a4642c',x,y+1,12);oval('#c98545',x,y-1,12);for(let i=0;i<8;i++)oval('#fff',x+Math.cos(i/8*T)*8,y-1+Math.sin(i/8*T)*8,1.700);star('#fff',x,y-1,5,2.300)}
 function tonttu(x,y,i,up){g.save();g.translate(x,y-up);box('#3a2a55',-7,-8,6,9,2);box('#3a2a55',1,-8,6,9,2);const c=['#1f8f86','#7a4fc0','#e08a1e'][i%3];oval(c,0,-17,11,13);both(s=>line(c,5,s*8,-22,s*15,up>2?-36:-12));oval('#ffd9bf',0,-33,8.500);eyes2(3.500,-33,1.500);poly('#d9203a',-9,-37,9,-37,3,-58);oval('#fff',3,-58,3.500);g.restore()}
 const eyes2=(x,y,r)=>both(s=>oval(INK,s*x,y,r));
@@ -190,15 +213,18 @@ function pukki(x,y,a,o={}){let{th=0,k=0,tw=0,down=0,wob=0}=o;g.save();g.translat
   if(down>0){g.rotate(a);g.save();g.translate(26,-4);g.rotate(-.9);skiSide();g.restore();g.save();g.translate(-20,-3);g.rotate(.5);skiSide();g.restore();g.translate(-4,-10+Math.sin(down*9)*2);g.rotate(1.400);g.translate(0,24);front();for(let i=0;i<3;i++)star('#ffe45c',Math.cos(S.t*5+i*2.1)*17,-82+Math.sin(S.t*5+i*2.1)*6,5,2.300);g.restore();return}
   g.rotate(a+wob);
   if(th){g.translate(0,-34);g.rotate(th);g.translate(0,34);k=Math.max(k,Math.min(1,Math.abs(Math.sin(th/2))*1.5))}const c=Math.cos(tw),s=Math.sin(tw);skiSide(Math.abs(c)<.16?.16*Math.sign(c||1):c);if(Math.abs(s)>.72){g.scale(.82+.18*Math.abs(s),1);front(s<0)}else{g.scale(Math.sign(c)*Math.max(.55,Math.abs(c)),1);profile(k)}g.restore()}
-function curl(x,y,z){g.strokeStyle='#fff';g.lineWidth=4*z;g.lineCap='round';g.beginPath();g.arc(x,y,9*z,-.4,4.4);g.stroke();poly('#fff',x+4*z,y-14*z,x+14*z,y-4*z,x+2*z,y)}                     // voltin merkki
+function curl(x,y,z,d=0){g.save();g.translate(x,y);g.scale(d<0?-1:1,1);x=y=0;const c=d?'#ffe45c':'#fff';g.strokeStyle=c;g.lineWidth=4*z;g.lineCap='round';g.beginPath();g.arc(x,y,9*z,-.4,4.4);g.stroke();poly(c,x+4*z,y-14*z,x+14*z,y-4*z,x+2*z,y);g.restore()}                     // voltin merkki
 function screw(x,y){g.strokeStyle='#8de8ff';g.lineWidth=4;g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(x-8,y-9);g.bezierCurveTo(x+16,y-9,x+16,y+1,x,y+1);g.bezierCurveTo(x-16,y+1,x-14,y+11,x+6,y+10);g.stroke();poly('#8de8ff',x+3,y+4,x+13,y+10,x+3,y+16)}      // kierteen merkki
-function flag(x,y,q){const h=q.tw?88:46,top=y-(q.tw?162:120),f=calm?0:Math.sin(S.t*5)*4;line('#7d3f22',6,x,y+4,x,top);poly('#d9203a',x,top,x+78,top+6+f,x+78,top+h+f,x,top+h);word(String(q.goal),x+26,top+35+f*.4,30,0);curl(x+54,top+26+f*.7,1);if(q.tw){word(String(q.tw),x+26,top+76+f*.4,30,0);screw(x+55,top+64+f*.7)}}
+function hut(x,y,i){const c=['#b3453f','#3f7a8c','#c98a3a','#6a4fa0'][i%4];box(c,x-34,y-50,68,60,3);poly('#fff',x-46,y-46,x,y-88,x+46,y-46);poly('#6b4630',x-34,y-49,x,y-79,x+34,y-49);box('#ffd97a',x-24,y-38,18,18,2);box('#ffd97a',x+6,y-38,18,18,2);line(c,2,x-15,y-38,x-15,y-20);line(c,2,x+15,y-38,x+15,y-20);box('#8c5a3c',x+16,y-88,11,24,1)}
+function glow(x,y,z,o=.75){const q=g.createRadialGradient(x,y,0,x,y,z);q.addColorStop(0,`rgba(255,214,110,${o})`);q.addColorStop(1,'rgba(255,190,80,0)');g.fillStyle=q;g.fillRect(x-z,y-z,z*2,z*2)}
+function lamp(x,y){glow(x,y-26,90,.6);line('#7d3f22',5,x,y+4,x,y-34);box('#33264a',x-9,y-40,18,22,4);box('#ffe08a',x-6,y-37,12,16,3)}
+function flag(x,y,q){const h=q.tw?88:46,top=y-(q.tw?162:120),f=calm?0:Math.sin(S.t*5)*4;line('#7d3f22',6,x,y+4,x,top);poly('#d9203a',x,top,x+78,top+6+f,x+78,top+h+f,x,top+h);word(String(q.goal),x+26,top+35+f*.4,30,0);curl(x+54,top+26+f*.7,1,q.dir);if(q.tw){word(String(q.tw),x+26,top+76+f*.4,30,0);screw(x+55,top+64+f*.7)}}
 function draw(){const l=LEVELS[S.lv],hl=hill(),cx=S.x-X,gy=ground(S.x+90),cy=Math.min(gy-H*.66,S.y-H*.3)+(S.demo?H*.2:0),s=g.createLinearGradient(0,0,0,H*.85);
   l.sky.forEach((c,i)=>s.addColorStop(i/3,c));g.fillStyle=s;g.fillRect(0,0,W,H);for(let i=0;i<44;i++)oval('#ffffffb0',hash(i+.1)*W,hash(i+.4)*420,1+i%3*.4);
-  if(S.lv)aurora();oval('#fff1d6',W*.78,230,30);oval('#ead4b4',W*.78+9,222,5);oval('#ead4b4',W*.78-9,240,4);
+  for(let i=0;i<(l.aurora||0);i++)aurora();{const m=l.moon||30,z=m/30,x=W*.78-(z-1)*22;if(z>1)for(const i of[1.7,1.35])oval('#fff1d61c',x,230,m*i);oval('#fff1d6',x,230,m);oval('#ead4b4',x+9*z,230-8*z,5*z);oval('#ead4b4',x-9*z,230+10*z,4*z)}
   hills(l.far,.05,520,46,170,0);hills(l.mid,.12,600,28,110,2);for(let i=0,p=S.x*.25,q=Math.floor(p/56);i<W/56+3;i++){const j=q+i-1;spruce(l.mid,j*56-p+hash(j)*20,664,80+hash(j+9)*56)}g.fillStyle=l.mid;g.fillRect(0,660,W,H);
   g.save();g.translate(-cx,-cy);const a=cx-20,b=cx+W+20;
-  for(let j=Math.floor(a/86);j<=b/86+1;j++){const x=j*86+hash(j)*34;if(hash(j+3)>.4&&!hl.lips.some(q=>x>q.x-190&&x<q.x+70))spruce(l.tree,x,ground(x)+8,100+hash(j+5)*100)}
+  for(let j=Math.floor(a/86);j<=b/86+1;j++){const x=j*86+hash(j)*34;if(hash(j+3)>.4&&!hl.lips.some(q=>x>q.x-190&&x<q.x+70)){if(l.huts&&hash(j+7)>.55)hut(x,ground(x)+6,Math.floor(hash(j+2)*4));else spruce(l.tree,x,ground(x)+8,100+hash(j+5)*100)}}
   const land=(c,o)=>{g.fillStyle=c;g.beginPath();g.moveTo(a,cy+H+40);for(let x=a;x<=b;x+=4)g.lineTo(x,ground(x)+o);g.lineTo(b,cy+H+40);g.fill()};land('#fff',0);land(l.snow,10);
   hl.lips.forEach((q,i)=>{const d=l.jumps[i][3];if(q.x+d+700<a||q.x-900>b)return;const y=ground(q.x-3);
     g.strokeStyle='#d9203a';g.lineWidth=6;g.lineCap='butt';g.beginPath();for(let x=q.x-ZONE;x<=q.x-2;x+=6)g.lineTo(x,ground(x)+3);g.stroke();g.strokeStyle='#ffd23f';g.lineWidth=8;g.beginPath();for(let x=q.x-ZONE*.2;x<=q.x-2;x+=4)g.lineTo(x,ground(x)+3);g.stroke();   // ponnistusalue: keltainen kohta on paras
@@ -213,18 +239,22 @@ function draw(){const l=LEVELS[S.lv],hl=hill(),cx=S.x-X,gy=ground(S.x+90),cy=Mat
   const tuck=squat&&S.down<=0?1:0;S.k=(S.k||0)+(tuck-(S.k||0))*.3;
   pukki(S.x,S.y,tilt,{th:S.th,k:S.k,tw:S.tw,down:S.down,wob:S.wob>0?Math.sin(S.wob*26)*.22*S.wob/.6:0});
   for(const q of S.bits){const u=S.t-q.t;oval(q.c,q.x+q.vx*u,q.y+q.vy*u+300*u*u,6*Math.max(0,1-u/.7)+.1)}
+  if(l.dark){const x=S.x+70,y=S.y-30,q=g.createRadialGradient(x,y,70,x,y,330);q.addColorStop(0,'#04061c00');q.addColorStop(1,'#04061cd8');g.fillStyle=q;g.fillRect(a-40,cy-60,W+140,H+160);
+    for(const q of hl.lips)if(q.x>a-900&&q.x-400<b){for(const x of[q.x-300,q.x-12,q.x+q.down*.55,q.x+q.down*.62+290])lamp(x+(x===q.x-300?-14:0),ground(x));flag(q.x-300,ground(q.x-300),q)}if(hl.len<b+260)lamp(hl.len+80,ground(hl.len+80))}
   g.restore();
+  const near=nextLip(),blow=S.air&&S.lip>=0?gust():!S.air&&near&&near.x-S.x<900?near.wind:0;
+  if(blow&&!S.demo)for(let i=0;i<16;i++){const n=60+hash(i+.3)*110,k=calm?.5:S.t*(.9+hash(i)*.8)*Math.sign(blow),x=(((hash(i+.8)+k)%1)+1)%1*(W+300)-150,y=150+hash(i+.5)*430;g.globalAlpha=.55;line('#fff',3,x,y,x+n*Math.sign(blow),y-5);g.globalAlpha=1}      // tuulen viirut
   for(let i=0;i<46;i++){const z=.6+i%5*.25,x=(((hash(i+.2)*900-S.x*.3*z)%(W+20))+W+20)%(W+20)-10;oval('#ffffffd8',x,(((hash(i+.6)*H+(calm?0:S.t*50*z))%H)+H)%H,1.400+z)}
   if(S.demo)return;
-  const sy=S.y-cy;if(S.air){const q=S.lip>=0?hl.lips[S.lip]:null,a=[];if(S.turns)a.push('Voltti '+Math.abs(S.turns)+(q?'/'+q.goal:''));if(S.twists)a.push('Kierre '+Math.abs(S.twists)+(q?.tw?'/'+q.tw:''));a.forEach((t,i)=>word(t,X,sy-116-(a.length-1-i)*28,24))}
+  const sy=S.y-cy;if(S.air){const q=S.lip>=0?hl.lips[S.lip]:null,a=[];const f=full(),m=Math.abs(S.twists);if(f||Math.abs(S.th)>.6)a.push(['Voltti '+f+(q?'/'+q.goal:''),q&&f===q.goal&&(!q.dir||S.th*q.dir>0)]);if(m)a.push(['Kierre '+m+(q?.tw?'/'+q.tw:''),q?.tw&&m>=q.tw]);a.forEach(([t,ok],i)=>word(t,X,sy-116-(a.length-1-i)*28,24,6,ok?'#ffe45c':'#fff'))}
   S.notes.forEach((n,i)=>{g.globalAlpha=Math.min(1,(1.300-S.t+n.t)*3);const m=[...n.s].length*8;word(n.s,Math.max(m+8,X+20),Math.max(112,sy-168-(S.t-n.t)*30)-(S.notes.length-1-i)*34,28,6,n.c);g.globalAlpha=1});
-  if(S.last&&S.t-S.last.t<2.200){const u=S.t-S.last.t,z=calm?1:Math.min(1,u*7);g.save();g.globalAlpha=Math.min(1,(2.200-u)*3);g.translate(W/2,190);g.scale(z,z);word('+'+num(S.last.p),0,0,58,9,'#ffe45c');const t=S.last.tags.split(', ');for(let i=0;i<t.length;i+=2)word(t.slice(i,i+2).join(', '),0,34+i*13,21,5);g.restore()}
-  const q=nextLip();if(q&&!S.air&&q.x-S.x<1500&&!(S.last&&S.t-S.last.t<2)){const n=Math.max(0,Math.round((q.x-S.x)/20)),z=q.x-S.x<ZONE;box(z?'#d9203a':'#14164acc',W/2-122,128,244,z?42:64,13);if(z)word('Ponnista!',W/2,157,21,0);else{word(`Hyppyri ${n} m`,W/2,154,19,0);word(wish(q.goal,q.tw),W/2,180,21,0,'#ffe45c')}}}
+  if(S.last&&S.t-S.last.t<2.200){const u=S.t-S.last.t,z=calm?1:Math.min(1,u*7);g.save();g.globalAlpha=Math.min(1,(2.200-u)*3);const nq=nextLip();g.translate(W/2,nq&&!S.air&&nq.x-S.x<1500?nq.wind?300:276:190);g.scale(z,z);word('+'+num(S.last.p),0,0,58,9,'#ffe45c');const t=S.last.tags.split(', ');for(let i=0;i<t.length;i+=2)word(t.slice(i,i+2).join(', '),0,34+i*13,21,5);g.restore()}
+  const q=nextLip();if(q&&!S.air&&q.x-S.x<1500){const n=Math.max(0,Math.round((q.x-S.x)/20)),z=q.x-S.x<ZONE,t=wish(q),w=Math.min(W-24,Math.max(244,t.length*11+30));box(z?'#d9203a':'#14164acc',W/2-(z?122:w/2),128,z?244:w,z?42:q.wind?88:64,13);if(z)word('Ponnista!',W/2,157,21,0);else{word(`Hyppyri ${n} m`,W/2,154,19,0);word(t,W/2,180,21,0,'#ffe45c');if(q.wind)word(q.wind>0?'Myötätuuli':'Vastatuuli',W/2,205,19,0,'#8de8ff')}}}
 function size(){const d=Math.min(devicePixelRatio||1,2);cv.width=innerWidth*d;cv.height=innerHeight*d;const z=cv.height/H;W=cv.width/z;g.setTransform(z,0,0,z,0,0);draw()}
 function hud(){$('score').innerHTML=`${num(S.score)}<small>pistettä</small>`}
-// napit himmenevät, kun uusi voltti tai kierre ei enää ehdi valmiiksi ennen laskua
-function pads(){const air=S.air&&S.down<=0,e=air?eta()+.05:0,fits=(n,a)=>air&&(Math.abs(n*T-a)/T+1)*TURN<=e,q=nextLip(),f=fits(S.turns,S.th),w=fits(S.twists,S.tw);for(const i of['b-left','b-right'])$(i).classList.toggle('dim',!f);for(const i of['b-tl','b-tr'])$(i).classList.toggle('dim',!w);
-  $('b-jump').classList.toggle('dim',air);$('b-jump').classList.toggle('now',!S.air&&!!q&&q.x-S.x<ZONE&&S.pop<0);$('b-squat').classList.toggle('held',squat)}
+// Kierre himmenee, kun uusi ei enää ehdi valmiiksi ennen laskua
+function pads(){const air=S.air&&S.down<=0,e=air?eta()+.05:0,fits=(n,a)=>air&&(Math.abs(n*T-a)/T+1)*TURN<=e,q=nextLip(),w=fits(S.twists,S.tw);for(const i of['b-left','b-right'])$(i).classList.toggle('dim',!air);for(const i of['b-tl','b-tr'])$(i).classList.toggle('dim',!w);
+  $('b-jump').classList.toggle('dim',air);$('b-jump').classList.toggle('now',!S.air&&!!q&&q.x-S.x<ZONE&&S.pop<0);$('b-squat').classList.toggle('held',squat);const D=air&&S.lip>=0?hill().lips[S.lip].dir:0;for(const[i,d]of[['b-left',-1],['b-right',1]]){$(i).classList.toggle('on',hold===d);$(i).classList.toggle('now',D===d)}}
 function loop(n){if(!running)return;let dt=Math.min(.05,(n-last)/1000);last=n;while(dt>0&&running){step(Math.min(dt,1/60));dt-=1/60}
   if(!running)return;music();draw();pads();$('bar').style.width=S.x/hill().len*100+'%';requestAnimationFrame(loop)}
 
@@ -239,18 +269,21 @@ function menu(){const n=doneN(),all=n>=LEVELS.length;demo(Math.min(n,LEVELS.leng
 function levels(){demo(0);const n=doneN();
   panel('Radat','',[['Valikko',menu]],`<div class="list">${LEVELS.map((d,i)=>`<button class="lv" data-i="${i}" ${i>n?'disabled':''}><span>${i+1}. ${d.name}<small>${save.best[i]?`Ennätys ${num(+save.best[i]||0)} pistettä`:`${d.jumps.length} hyppyä`}</small></span>${i>n?'<small>Lukossa</small>':starRow(save.stars[i]||0)}</button>`).join('')}</div>`);
   $('ex').onclick=e=>{const b=e.target.closest('.lv');if(b)intro(+b.dataset.i)}}
-function help(){panel('Ohjaus','',[['Valikko',menu]],`<ul class="how"><li><b>Hyppää</b>Paras hetki on hyppyrin keltaisella nokalla.</li><li><b>Voltti</b>Paina ilmassa ruudun vasenta tai oikeaa reunaa. Yksi painallus on yksi voltti. Vaihda suuntaa joka hyppyrillä, niin saat lisäpisteitä.</li><li><b>Kierre</b>Pukki pyörii ilmassa itsensä ympäri kuin hyrrä. Kierteen ja voltin voi tehdä yhtä aikaa, ja siitä saa eniten pisteitä.</li><li><b>Kyykky</b>Pidä pohjassa alamäessä, niin vauhti kasvaa. Kyykkylasku on tarkempi mutta tuo lisäpisteitä.</li></ul>`)}
+function help(){panel('Ohjaus','',[['Valikko',menu]],`<ul class="how"><li><b>Hyppää</b>Paras hetki on hyppyrin keltaisella nokalla.</li><li><b>Voltti</b>Pidä ilmassa ruudun reunaa pohjassa, niin Pukki pyörii koko ajan. Irrota ennen laskua, niin Pukki suoristuu. Suunnan vaihto joka hyppyrillä tuo lisäpisteitä.</li><li><b>Kierre</b>Yksi napautus pyörittää Pukin kerran kuin hyrrän. Voltin kanssa yhtä aikaa saa eniten pisteitä.</li><li><b>Kyykky</b>Pidä pohjassa alamäessä, niin vauhti kasvaa. Kyykkylasku on tarkempi mutta tuo lisäpisteitä.</li></ul>`)}
 function intro(i){demo(i);panel(LEVELS[i].name,LEVELS[i].text,[['Matkaan',()=>play(i)],['Radat',levels]],`<div class="new gold">Kolme tähteä: ${num(LEVELS[i].three)} pistettä</div>`)}
 function play(lv){fresh(lv);song=lv%2;pos=0;resume()}
-function resume(){if(running)return;wake();squat=false;$('panel').hidden=true;$('home').hidden=true;for(const i of['pause','prog','pads'])$(i).hidden=false;document.activeElement?.blur();hud();running=true;last=performance.now();requestAnimationFrame(loop)}
-function pause(){if(!running)return;running=false;squat=false;hush();keep();paused()}
+function resume(){if(running)return;wake();loose();$('panel').hidden=true;$('home').hidden=true;for(const i of['pause','prog','pads'])$(i).hidden=false;document.activeElement?.blur();hud();running=true;last=performance.now();requestAnimationFrame(loop)}
+function pause(){if(!running)return;running=false;loose();hush();keep();paused()}
 function paused(){panel('Tauko',`${LEVELS[S.lv].name}: ${num(S.score)} pistettä, hyppyjä jäljellä ${hill().lips.length-S.n}.`,[['Jatka',resume],['Valikko',menu]])}
 $('pause').onclick=pause;$('mute').onclick=()=>{muted=!muted;if(out)out.gain.value=muted?0:1;$('mute').classList.toggle('off',muted);$('mute').setAttribute('aria-label',muted?'Ääni päälle':'Ääni pois');$('mute').blur()};
 $('home').onclick=()=>parent.postMessage('peli-valikko','*');
-for(const[i,f]of[['b-jump',hop],['b-left',()=>flip(-1)],['b-right',()=>flip(1)],['b-tl',()=>twist(-1)],['b-tr',()=>twist(1)]]){$(i).addEventListener('pointerdown',e=>{e.preventDefault();f()});$(i).onclick=e=>{if(e.detail===0)f()}}
+for(const[i,f]of[['b-jump',hop],['b-tl',()=>twist(-1)],['b-tr',()=>twist(1)]]){$(i).addEventListener('pointerdown',e=>{e.preventDefault();f()});$(i).onclick=e=>{if(e.detail===0)f()}}
+const edges=new Map();for(const[i,d]of[['b-left',-1],['b-right',1]])$(i).addEventListener('pointerdown',e=>{e.preventDefault();if(running){edges.set(e.pointerId,d);hold=d}});
+for(const q of['pointerup','pointercancel'])addEventListener(q,e=>{if(edges.delete(e.pointerId))hold=[...edges.values()].at(-1)||0});
+const loose=()=>{edges.clear();hold=0;squat=false};
 let thumb=null;$('b-squat').addEventListener('pointerdown',e=>{e.preventDefault();thumb=e.pointerId;squat=running});for(const q of['pointerup','pointercancel'])addEventListener(q,e=>{if(e.pointerId===thumb){thumb=null;squat=false}});
-const KEYS={' ':hop,ArrowUp:hop,ArrowRight:()=>flip(1),ArrowLeft:()=>flip(-1),a:()=>twist(-1),d:()=>twist(1)};addEventListener('keydown',e=>{if(!running)return;if(KEYS[e.key]){e.preventDefault();if(!e.repeat)KEYS[e.key]()}if(e.key==='ArrowDown'){e.preventDefault();squat=true}if(e.key==='Escape')pause()});addEventListener('keyup',e=>{if(e.key==='ArrowDown')squat=false});
-addEventListener('contextmenu',e=>e.preventDefault());document.addEventListener('visibilitychange',()=>document.hidden&&pause());addEventListener('blur',()=>squat=false);addEventListener('resize',size);
+const TILT={ArrowLeft:-1,ArrowRight:1}, KEYS={' ':hop,ArrowUp:hop,a:()=>twist(-1),d:()=>twist(1)};addEventListener('keydown',e=>{if(!running)return;if(KEYS[e.key]){e.preventDefault();if(!e.repeat)KEYS[e.key]()}if(e.key==='ArrowDown'){e.preventDefault();squat=true}if(TILT[e.key]){e.preventDefault();hold=TILT[e.key]}if(e.key==='Escape')pause()});addEventListener('keyup',e=>{if(e.key==='ArrowDown')squat=false;if(TILT[e.key]===hold)hold=0});
+addEventListener('contextmenu',e=>e.preventDefault());document.addEventListener('visibilitychange',()=>document.hidden&&pause());addEventListener('blur',loose);addEventListener('resize',size);
 
 function boot(d){fresh(0);size();const s=d?.S;if(s&&!s.over&&s.t>0&&LEVELS[s.lv]&&Array.isArray(s.log)){Object.assign(fresh(s.lv),s);hud();draw();return paused()}menu()}
 window.snap=()=>({S});
