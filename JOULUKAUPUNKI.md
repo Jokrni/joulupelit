@@ -101,15 +101,15 @@ Kylä voi tuoda toiminnallisuutta muihin peleihin. Toiminnot ovat aina vapaaehto
 ## Lore: tontut, jotka muuttavat kylään
 Jokainen tonttulistan tonttu asuu alun perin jossain muualla. Kun pelaaja voittaa pelin, tonttu muuttaa Joulupukin kylään. Tarina kertoo, mistä hän tuli ja miksi hän lähti.
 
-- **Pärtti, rakentaja:** asui pajan takana vanhassa työpajassa. Hän muutti kylään, kun pajan hihna jäi tyhjäksi.
-- **Aino, lentäjä:** asui tunturin laella ja lensi lahjoja ilmassa. Hän muutti kylään, kun Porolento palautti hänen reittinsä.
-- **Tuisku:** asui tehtaan vieressä kaukana kylästä. Hän muutti, kun tehdas tarvitsi häntä.
-- **Kolle, postitonttu:** asui savupiippujen takana, metsän reunalla. Hän muutti, kun paketit alkoivat tulla kylään.
-- **Kotiapulainen:** asui vanhan talon kellarissa. Hän muutti, kun Pukin talo sai ensimmäiset huonekalunsa.
-- **Opas:** asui tunturin rinteellä ja tunsi kaikki polut. Hän muutti, kun pelaaja löysi valon.
-- **Kokki:** asui leipomossa, jota ei ole enää. Hän muutti, kun piparit alkoivat tulla kylään.
-- **Hiihtäjä:** asui laskettelurinteellä, jossa ei ole enää lunta. Hän muutti, kun suksipeli tuli kylään.
-- **Kalenteritonttu:** asui kalenterissa, jonka luukut aukeavat joulukuussa. Hän muutti, kun kaikki luukut oli avattu.
-- **Vartija:** asui linnan muurilla, joka suojasi lahjoja. Hän muutti, kun lahjapiilo päättyi.
+- **Pärtti, rakentaja:** asui pajan takana yksin. Hän muutti kylään, kun pelaaja korjasi pajan hihnan ja rakensi sen uudelleen.
+- **Aino, lentäjä:** asui tunturin laella, eikä hän ollut lentänyt vuosiin. Hän muutti kylään, kun pelaaja lensi Porolennolla niin taitavasti, että Aino halusi lentää mukana.
+- **Tuisku:** asui tehtaan vieressä yksinäisenä. Hän muutti kylään, kun pelaaja rakensi tehtaasta toimivan ja näytti, miten sitä voi käyttää.
+- **Kolle, postitonttu:** asui metsän reunalla eikä ollut koskaan saanut yhtään kirjettä. Hän muutti kylään, kun pelaaja toimitti paketit piippuihin niin taitavasti, ettei yksikään jäänyt matkalle.
+- **Kotiapulainen:** asui vanhan talon kellarissa, ja hän oli kadottanut tapansa tehdä kotia. Hän muutti kylään, kun pelaaja sisusti Pukin talon niin lämpimäksi, että hän halusi asua siellä.
+- **Opas:** asui tunturin rinteellä ja tunsi kaikki polut, mutta hän ei ollut koskaan kertonut niistä kenellekään. Hän muutti kylään, kun pelaaja löysi valon ja osasi kulkea tunturissa niin hyvin, että Opas halusi näyttää muut polut.
+- **Kokki:** asui leipomossa, jota ei ole enää. Hän muutti kylään, kun pelaaja valmisti jouluruoat niin hyvin, että Kokki tunsi taas halun leipoa.
+- **Hiihtäjä:** asui laskettelurinteellä, jossa ei ole enää lunta. Hän muutti kylään, kun pelaaja hiihti rinteen niin taitavasti, että Hiihtäjä ihastui ja halusi oppia lisää.
+- **Kalenteritonttu:** asui kalenterissa, jonka luukut aukeavat joulukuussa. Hän muutti kylään, kun pelaaja avasi kaikki 24 luukkua ja jaksoi palata joka päivä.
+- **Vartija:** asui linnan muurilla ja suojeli lahjoja. Hän muutti kylään, kun pelaaja voitti lahjapiilon niin reilusti, että Vartija tunnusti pelaajan taitavaksi.
 
 Lorea kasvatetaan vähitellen, kun tontut muuttavat kylään.
