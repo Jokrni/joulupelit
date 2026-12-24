@@ -23,7 +23,8 @@
 - Kokeile ensimmäisenä: tuntuuko hihnojen vetäminen hyvältä pienellä näytöllä?
 
 ### 2. Muorin maatila (Hay Day -tyylinen)
-- [ ] Ensimmäinen versio (tee varmuuskopiokoodi ennen tätä, koska edistymistä kertyy viikkojen ajan)
+- [x] Ensimmäinen versio: 8 kasvia, 4 eläintä, 3 rakennusta, tilaukset ja joulupöytä
+- [ ] Varmuuskopiokoodi on tälle pelille tärkein, koska edistymistä kertyy pitkään
 - Muori hoitaa tilaa Korvatunturilla, lumen alla on lämmin kasvihuone
 - Kasvatetaan jäkälää, viljaa, perunoita ja joulukuusia
 - Eläimet: porot, lampaat, kanat, lehmä
