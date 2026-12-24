@@ -4,7 +4,7 @@
 - [ ] Pukin pajan vaikeuden viilaus pelikokemusten perusteella
 
 ## Valmiina
-- [x] Porolento, Pukin paja, Tonttutehdas, Piippuposti, Pukin talo, Muorin maatila, Tonttukaupunki, Tunturiretki, Joulukalenteri ja Kelkkamäki ovat valikossa.
+- [x] Porolento, Pukin paja, Tonttutehdas, Piippuposti, Pukin talo, Muorin maatila, Tonttukaupunki, Tunturiretki, Joulukalenteri, Kelkkamäki ja Joulukeittiö ovat valikossa.
 - [x] Varmuuskopiokoodi valikossa: edistyminen talteen ja toiseen laitteeseen
 - [x] Joulukalenteri: 24 luukkua, neljä minipeliä, tehtäviä muissa peleissä ja tarina
 - [x] Projektin ohjeet (CLAUDE.md) ja tämä lista ovat repossa.
@@ -23,6 +23,11 @@
 - [ ] Aikojen ja hintojen viilaus pelikokemusten perusteella
 - [ ] Vaakanäyttö: tila näkyy nyt hyvin pienenä
 - [ ] Avautuu laaksosta tunturiretkellä (ks. kohta 4)
+
+### Joulukeittiö (ruoanlaitto)
+- [x] Ensimmäinen versio: kuusi iltaa, Loputon ilta, yhdeksän reseptiä, keittokirja ja viisi parannusta
+- [ ] Vaikeuden viilaus pelikokemusten perusteella
+- [ ] Joulukeittiön tehtävä joulukalenteriin
 
 ### 3. Tonttukaupunki
 - [x] Ensimmäinen versio: mökit, neljä palvelua, kyläkuusi, 12 tonttua ja 14 tavoitetta
@@ -60,6 +65,7 @@ Maatila, Tonttukaupunki ja Kelkkamäki ovat jo valmiina omina peleinään. Seura
 - [x] 50 lahjaa Pukin pajassa avaa Matkanallen Porolentoon
 - [x] Pajan lahjat tuovat pipareita ja Porolennon paketit lahjoja Tonttukaupunkiin
 - [x] Joulukalenterin luukut tuovat pipareita Pukin taloon
+- [x] Maatilan sato tuo koreja ja Pukin talon uuni pipareita Joulukeittiöön
 - [ ] Porolennon edistymisestä jotain Pukin pajaan
 - [ ] Maatila tuottaa raaka-aineita Tonttutehtaalle
 - [ ] Tunturiretken esineet ja Piippupostin uusi kylä (valon löytäminen)

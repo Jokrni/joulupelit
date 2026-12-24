@@ -9,6 +9,7 @@ Suomenkielisiä joulupelejä puhelimen selaimeen. Käyttäjä kehittää projekt
 - `tonttutehdas.html`: Tonttutehdas, mini-Factorio 8 x 10 ruudukolla (viisi pulmakenttää `LEVELS`-listassa, niiden jälkeen vapaa rakentelu `FREE`: toiveet `WISHES`-listassa ja `wishAt()`-funktiossa).
 - `piippuposti.html`: Piippuposti, pakettien pudottelu savupiippuihin (viisi kylää, Loputon yö).
 - `maatila.html`: Muorin maatila, Hay Day -tyylinen tila (kasvit, eläimet, leipomo, keittiö, kutomo, tilaukset, joulupöytä). Kaikki sisältö on `ITEMS`-, `ANIMALS`-, `SHOPS`- ja `TABLE`-listoissa.
+- `joulukeittio.html`: Joulukeittiö, tilausten kokkausta (kuusi iltaa `LEVELS`-listassa, Loputon ilta, reseptit `DISHES`-listassa, parannukset `UPS`-listassa). Mikään resepti ei saa olla toisen alku. Ruokien ja hahmojen piirrokset ovat samat kuin maatilalla.
 - `pukintalo.html`: Pukin talo (`GAMES`-listassa `talo`), 2D-leikkauskuva talosta. Pukki käyttää huonekaluja, jotka ostetaan pipareilla. Sen tarpeet ovat nälkä, uni, viihde ja joulumieli.
 - `tonttukaupunki.html`: Tonttukaupunki, kylänrakennus (12 paikkaa, 12 tonttua, neljä tarvetta, 14 tavoitetta `GOALS`-listassa).
 - `tunturiretki.html`: Tunturiretki, selviytymispeli ylhäältä (lämpö, nälkä, nuotiot, pyry; laakso, metsä ja jäärinne samalla kartalla, yhdeksän tavoitetta `goals()`-funktiossa, kolme salaisuutta `SECRETS`-listassa).
@@ -33,6 +34,7 @@ Edistyminen on pelaajan localStoragessa. Älä muuta näitä avaimia äläkä ni
 - Tonttutehdas: `tonttutehdas-peli` (`stars`, `belts` = paras hihnamäärä, `lay` = kenttien rakennelmat, vapaan avain `vapaa`, `free` = täytetyt toiveet ja ennätysteho, `made`). Rakennelma viittaa ruutuihin ja koneiden id-arvoihin, joten kentän esteiden siirto voi pudottaa siitä osia.
 - Piippuposti: `piippuposti-peli` (`stars`, `best` = Loputtoman yön ennätys, `made`, `bull` = täysosumat)
 - Muorin maatila: `maatila-peli` (`inv`, `plots`, `animals`, `shops`, `orders`, `table`, `did`). Ajat ovat kellonaikoja sekunteina, joten sato kypsyy pelin ollessa kiinni. Valikon `stats()` toistaa `TABLE`-määrät: muuta molemmat.
+- Joulukeittiö: `joulukeittio-peli` (`stars`, `coins`, `up` = parannukset, `made` = annokset, `best` = Loputtoman illan ennätys, `dish` ja `perf` = tarjoillut ja juuri sopivat annokset ruoan id:n mukaan). Peli lukee maatilan `made`-luvun (korit) ja Pukin talon `it`-listan (uuni antaa lisää pipareita).
 - Pukin talo: `talo-peli` (`w` = piparit, `it` = kuusi paikkaa huonekaluille, `nd` = tarpeet, `kal` = kalenterin luukut, joista piparit on jo saatu)
 - Tonttukaupunki: `tonttukaupunki-peli` (koko kylän tila). Talojen ja tonttujen id-arvot sekä tonttien ja tavoitteiden järjestys ovat tallennuksessa. Kylä lukee pajan `made`-luvun (piparit) ja Porolennon `st.gifts`-luvun (lahjat), ja `seen` muistaa, mitä on jo tuotu.
 - Joulukalenteri: `kalenteri-peli` (`done` = avatut luukut, `base` = tehtävien lähtöluvut). Pukin talo lukee `done`-listan.

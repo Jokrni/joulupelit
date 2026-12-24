@@ -8,12 +8,13 @@ Selaimessa pelattavia joulupelejä puhelimelle.
 - `tonttutehdas.html`: Tonttutehdas, pieni tehtaanrakennuspulma ja vapaa rakentelu
 - `piippuposti.html`: Piippuposti, pakettien pudottelua savupiippuihin
 - `maatila.html`: Muorin maatila, jouluinen maatilapeli
+- `joulukeittio.html`: Joulukeittiö, jouluruokien kokkausta Muorin tiskillä
 - `pukintalo.html`: Pukin talo, Pukin arkea ja talon sisustamista
 - `tonttukaupunki.html`: Tonttukaupunki, leppoisa kylänrakennuspeli
 - `tunturiretki.html`: Tunturiretki, leppoisa selviytymispeli lumisella tunturilla
 - `kelkkamaki.html`: Kelkkamäki, mäenlaskua, hyppyjä ja voltteja yhdellä sormella
 - `kalenteri.html`: Joulukalenteri, 24 luukkua ja pieniä pelejä
-- `porolento.jpg`, `paja.jpg`, `tonttutehdas.jpg`, `piippuposti.jpg`, `maatila.jpg`, `pukintalo.jpg`, `tonttukaupunki.jpg`, `tunturiretki.jpg`, `kelkkamaki.jpg`, `kalenteri.jpg`: valikon kuvat
+- `porolento.jpg`, `paja.jpg`, `tonttutehdas.jpg`, `piippuposti.jpg`, `maatila.jpg`, `joulukeittio.jpg`, `pukintalo.jpg`, `tonttukaupunki.jpg`, `tunturiretki.jpg`, `kelkkamaki.jpg`, `kalenteri.jpg`: valikon kuvat
 
 Pelien säädöt ovat kunkin tiedoston alussa. Edistyminen tallentuu selaimen localStorageen. Valikon Varmuuskopio-napista sen saa koodina talteen ja toiseen laitteeseen.
 Valikko kannattaa avata paikallisen palvelimen kautta: `python3 -m http.server`.
