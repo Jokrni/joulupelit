@@ -48,4 +48,7 @@ Edistyminen on pelaajan localStoragessa. Älä muuta näitä avaimia äläkä ni
 ## Julkaisu
 - Vie muutokset `main`-haaraan pienin, suomenkielisin commitein.
 - Peli on myös Claude-artefaktina: https://claude.ai/artifact/3ZUFEUZtwuhZb1wA4C1oqq. Päivitä se samaan osoitteeseen, älä luo uutta.
+- Useampi keskustelu voi muokata projektia samaan aikaan. Hae `main` ennen aloitusta ja uudelleen ennen vientiä, ja säilytä yhdistäessä kaikkien pelien rivit (`index.html`: kortti, `GAMES` ja `stats()`).
+- Katso ennen artefaktin päivitystä, mikä versio siellä on nyt, ja lähetä vain muuttuneet tiedostot.
+- Kun peli valmistuu, päivitä samalla `README.md`, `IDEAT.md` ja tämän tiedoston rakenne- ja tallennuslistat.
 - Repo on julkinen: ei henkilötietoja eikä avaimia.

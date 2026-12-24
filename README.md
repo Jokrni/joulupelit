@@ -8,6 +8,7 @@ Selaimessa pelattavia joulupelejä puhelimelle.
 - `tonttutehdas.html`: Tonttutehdas, pieni tehtaanrakennuspulma
 - `piippuposti.html`: Piippuposti, pakettien pudottelua savupiippuihin
 - `maatila.html`: Muorin maatila, jouluinen maatilapeli
+- `pukintalo.html`: Pukin talo, Pukin tarpeiden hoitoa ja sisustamista
 - `tonttukaupunki.html`: Tonttukaupunki, leppoisa kylänrakennuspeli
 - `porolento.jpg`, `paja.jpg`, `tonttutehdas.jpg`, `piippuposti.jpg`, `maatila.jpg`, `pukintalo.jpg`, `tonttukaupunki.jpg`: valikon kuvat
 

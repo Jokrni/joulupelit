@@ -1,32 +1,25 @@
 # Ideat
 
 ## Seuraavaksi
-- [ ] Varmuuskopiokoodi: edistymisen siirto toiseen laitteeseen tai osoitteeseen
+- [ ] Varmuuskopiokoodi: edistymisen siirto toiseen laitteeseen tai osoitteeseen. Kiireellisin, koska maatilan, talon ja kaupungin edistyminen kertyy pitkään.
 - [ ] Pukin pajan vaikeuden viilaus pelikokemusten perusteella
 
 ## Valmiina
-- [x] Porolento, Pukin paja, Tonttutehdas, Piippuposti ja Pukin talo ovat valikossa.
+- [x] Porolento, Pukin paja, Tonttutehdas, Piippuposti, Muorin maatila, Pukin talo ja Tonttukaupunki ovat valikossa.
 - [x] Projektin ohjeet (CLAUDE.md) ja tämä lista ovat repossa.
 
 ## Uusia pelejä
 
 ### 2. Muorin maatila (Hay Day -tyylinen)
-- [ ] Ensimmäinen versio (tee varmuuskopiokoodi ennen tätä, koska edistymistä kertyy viikkojen ajan)
-- Muori hoitaa tilaa Korvatunturilla, lumen alla on lämmin kasvihuone
-- Kasvatetaan jäkälää, viljaa, perunoita ja joulukuusia
-- Eläimet: porot, lampaat, kanat, lehmä
-- Jalostus: vilja → jauhot → piparit, villa → lapaset
-- Tilaukset naapureille ja Pukin pajalle, tilaa laajennetaan
-- Sato kypsyy myös pelin ollessa kiinni (peli ei voi lähettää ilmoituksia)
-- Avautuu laaksosta tunturiretkellä (ks. kohta 4)
+- [x] Ensimmäinen versio: kahdeksan kasvia, neljä eläintä, leipomo, keittiö, kutomo, tilaukset ja joulupöytä
+- [x] Sato kypsyy myös pelin ollessa kiinni (peli ei voi lähettää ilmoituksia)
+- [ ] Porot ja jäkälä puuttuvat vielä alkuperäisestä ideasta
+- [ ] Avautuu laaksosta tunturiretkellä (ks. kohta 4)
 
 ### 3. Tonttukaupunki
 - [x] Ensimmäinen versio: mökit, neljä palvelua, kyläkuusi, 12 tonttua ja 14 tavoitetta
-- Tontuilla on nimi ja neljä tarvetta: lepo, ruoka, seura ja joulumieli. Jokainen tarve on yksi mittari.
-- Pelaaja rakentaa taloja ja palveluita, ja tontut reagoivat niihin. Palvelut ovat leipomo (piparit), sauna, kirjasto ja tanssilava.
-- Tapahtumat näkyvät muutamana rivinä kerrallaan, esim. "Pärtti löysi uuden ystävän" tai "Aino haluaa lämpimämmän talon".
+- [x] Piparit tulevat Pukin pajasta ja lahjat Porolennosta
 - Tontut voivat muuttaa pois tai saada ystävän, mutta eivät kuole eikä kylä tuhoudu.
-- Piparit tulevat Pukin pajasta ja lahjat Porolennosta.
 
 ### 4. Tunturiretki (selviytyminen, ylhäältä, avoin mutta karsittu)
 Juoni: Pukin talosta on kadonnut jouluvalo, tähti, joka valaisee tien kotiin. Se putosi tunturiin, ja Pukki lähtee etsimään sitä.
@@ -61,15 +54,15 @@ Yhteydet:
 
 ### 5. Minipelit, jotka aukeavat alueista
 Jokainen minipeli kestää noin minuutin tai pari, ei ole pakollinen ja antaa palkinnon (esine tai tarpeen täyttö).
-- **Laakso → Muorin maatila** (kohta 2)
+- **Laakso → Muorin maatila** (kohta 2, valmis)
 - **Metsä → Metsäeläinten ruokinta:** napauta kaksi samaa kuvaa, kun eläimet ovat hetken näkyvissä (pariutus).
 - **Jäärinne → Kelkkamäki:** napauta hypätäksesi kelkalla. Samankaltainen kuin Porolento, mutta eri maisema.
 - **Jääluola → Revontulirytmi:** napauta revontulien pulssin mukaan. Sama idea kuin Pukin pajan musiikki.
 - **Huippu → Tähden kokoaminen:** palapeli, jossa palat asetetaan paikoilleen. Kuuluu juoneen.
-- **Kylä → Tonttukaupunki** (kohta 3), kun Piippupostin uusi kylä on avattu.
+- **Kylä → Tonttukaupunki** (kohta 3, valmis), kun Piippupostin uusi kylä on avattu.
 - **Pukin talo → Kuusen koristelu** (valmis talo): napauta kuusen paikkaa ja valitse koriste.
 
-Järjestys: kelkkamäki ja revontulirytmi ensin, koska ne ovat helpoimmat ja käyttävät napautusta. Maatila ja tonttukaupunki myöhemmin.
+Järjestys: kelkkamäki ja revontulirytmi ensin, koska ne ovat helpoimmat ja käyttävät napautusta. Maatila ja tonttukaupunki ovat jo valmiina valikossa, joten niistä puuttuu vain avautuminen retkeltä.
 
 ## Pelien yhteydet
 - [x] 50 lahjaa Pukin pajassa avaa Matkanallen Porolentoon
