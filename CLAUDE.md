@@ -1,0 +1,41 @@
+# Joulupelit
+
+Suomenkielisiä joulupelejä puhelimen selaimeen. Käyttäjä kehittää projektia puhelimella: vastaa suomeksi, lyhyesti ja ilman turhaa jargonia.
+
+## Rakenne
+- `index.html`: pelivalikko. Avaa pelin iframeen, jonka nimi on `joulupeli`.
+- `porolento.html`: lentopeli (tarina, loputon lento, kokoelma, saavutukset, reen paja, takahuone, arvonimet, tilastot).
+- `paja.html`: Pukin paja, liukuhihnapeli (päivät 19.–24.12., ylityöt, parannukset).
+- `*.jpg`: valikon kuvat pelien omasta grafiikasta, 840 x 480.
+
+Jokainen peli on yksi itsenäinen HTML-tiedosto: ei koontivaihetta, kirjastoja eikä minifiointia. Säädöt ovat tiedoston alussa. Grafiikka piirretään canvasille ja äänet syntetisoidaan Web Audiolla.
+
+## Uusi peli
+1. Tee `peli.html` ja lisää se `index.html`:n `GAMES`-listaan sekä kortti ja kuva valikkoon.
+2. Kun `window.name === 'joulupeli'`, peli hakee keskeytyneen tilan kutsulla `parent.takeData?.()` ja lähettää sitten viestin `peli-valmis`. Talokuvake lähettää viestin `peli-valikko`.
+3. Peli tarjoaa `window.snap()`, joka palauttaa keskeneräisen tilan pelkkänä JSONina.
+4. Lisää korttiin edistymisteksti `stats()`-funktiossa.
+
+## Tallennukset: älä riko
+Edistyminen on pelaajan localStoragessa. Älä muuta näitä avaimia äläkä niissä olevia id-arvoja. Uudet kentät saavat oletusarvon, ja vanhan tallennuksen pitää aina latautua.
+- Porolento: `porolento-best`, `porolento-tarina`, `porolento-kokoelma`, `porolento-artefaktit`, `porolento-saavutukset` (myös tilastot), `porolento-paja` (myös varusteet)
+- Pukin paja: `paja-peli`. Porolento lukee siitä `made`-luvun Matkanallea varten.
+
+## Maailma ja tyyli
+- Nappi on poro, Tuisku tonttu. Pukki on juonessa mukana, mutta Muori ei saa tietää takahuoneesta ("Hys, Muori...").
+- Sävy on lämmin ja leikkisä. Älä arvaa hahmojen sukupuolta.
+- Fontti Grandstander, litteät muodot, valkoinen paneeli ja punainen pääpainike. Ei emojeja peleissä.
+- Vain vapaita sävelmiä, omat sovitukset.
+- Salaisuuksista annetaan pelissä vihje. Kerro ratkaisu käyttäjälle vasta, jos hän pyytää.
+
+## Testaus
+- Avaa palvelimen kautta (`python3 -m http.server`), sillä valikon iframe ei toimi `file://`-osoitteessa kunnolla.
+- Testaa Playwrightilla koot 390 x 760 ja 360 x 640: ei sivuttaista ylivuotoa, ei konsolivirheitä, valikko, peli ja paluu valikkoon.
+- Pelin muuttujat ovat lohkon sisällä. Simulointia varten tee väliaikainen kopio, johon lisäät `window`-funktion.
+- Aja tasapainomuutoksille automaattipelaaja ja varmista, että kentät pääsee läpi ja jokaisen saavutuksen voi saada.
+- Kokeile myös vanhalla tallennuksella.
+
+## Julkaisu
+- Vie muutokset `main`-haaraan pienin, suomenkielisin commitein.
+- Peli on myös Claude-artefaktina: https://claude.ai/artifact/3ZUFEUZtwuhZb1wA4C1oqq. Päivitä se samaan osoitteeseen, älä luo uutta.
+- Repo on julkinen: ei henkilötietoja eikä avaimia.
