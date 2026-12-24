@@ -41,3 +41,39 @@ Korttipeli, jossa kortit tekevät toimintoja. Kortit ja säännöt ovat omia, ei
 - **Kokoelma:** kortit avataan paketeista, kuten joulukalenterin luukuista.
 - **Yhteys muihin peleihin:** kortit tulevat Pukin pajasta ja Piippupostista, ja niitä voi käyttää Joulukaupungissa.
 - **Ensimmäinen versio:** 20 korttia, 3 kilpeä ja yksi vastustaja (tietokone).
+
+## Joulukaupunki: kylän perusta ja lore (kopio JOULUKAUPUNKI.md:stä)
+Päivitä ensisijaisesti JOULUKAUPUNKI.md, ja pidä tämä kopio samana.
+
+### Kylän perusta (seuraava vaihe)
+Kun tonttulista toimii, kylä rakennetaan sen päälle. Perusta on pieni ja pysyy samana, kun kylä kasvaa.
+
+- **Keskusaukio:** kylän keskellä on kuusi, johon tulevat kaikki kerätyt tontut.
+- **Talot:** jokainen kerätty tonttu saa oman talonsa. Talo näkyy kylässä, kun tonttu on muuttanut.
+- **Kylän koko:** alussa kolme taloa. Kun tonttuja tulee, kylä laajenee.
+- **Tapahtumat:** kylässä on lempeitä tapahtumia, esim. kuusen valaisu, kun viisi tonttua on muuttanut.
+- **Kylän mittari:** joulumieli, joka kasvaa, kun tontut ovat kylässä.
+
+### Pelien väliset toiminnot
+Kylä voi tuoda toiminnallisuutta muihin peleihin. Toiminnot ovat aina vapaaehtoisia, ja ne pysyvät pieninä.
+
+- **Mukavuus:** esim. Pukin talossa huonekalut voi ostaa kylän kauppiaalta, jolloin niitä ei tarvitse etsiä.
+- **Odottelun lyhentäminen:** esim. Tonttutehdas tuottaa pienen määrän, kun pelaaja ei ole paikalla.
+- **Kylän palvelut:** esim. leipomo tarjoaa pipareita, kun pelaaja käy kylässä.
+- **Ei vaikeuden muutoksia:** toiminnot eivät muuta pelien vaikeutta, joten tasapaino pysyy.
+
+### Lore: tontut, jotka muuttavat kylään
+Jokainen tonttulistan tonttu asuu alun perin jossain muualla. Kun pelaaja voittaa pelin, tonttu muuttaa Joulupukin kylään. Tarina kertoo, mistä hän tuli ja miksi hän lähti.
+
+- **Pärtti, rakentaja:** asui pajan takana yksin. Hän muutti kylään, kun pelaaja korjasi pajan hihnan ja rakensi sen uudelleen.
+- **Aino, lentäjä:** asui tunturin laella, eikä hän ollut lentänyt vuosiin. Hän muutti kylään, kun pelaaja lensi Porolennolla niin taitavasti, että Aino halusi lentää mukana.
+- **Tuisku:** asui tehtaan vieressä yksinäisenä. Hän muutti kylään, kun pelaaja rakensi tehtaasta toimivan ja näytti, miten sitä voi käyttää.
+- **Kolle, postitonttu:** asui metsän reunalla eikä ollut koskaan saanut yhtään kirjettä. Hän muutti kylään, kun pelaaja toimitti paketit piippuihin niin taitavasti, ettei yksikään jäänyt matkalle.
+- **Kotiapulainen:** asui vanhan talon kellarissa, ja hän oli kadottanut tapansa tehdä kotia. Hän muutti kylään, kun pelaaja sisusti Pukin talon niin lämpimäksi, että hän halusi asua siellä.
+- **Opas:** asui tunturin rinteellä ja tunsi kaikki polut, mutta hän ei ollut koskaan kertonut niistä kenellekään. Hän muutti kylään, kun pelaaja löysi valon ja osasi kulkea tunturissa niin hyvin, että Opas halusi näyttää muut polut.
+- **Kokki:** asui leipomossa, jota ei ole enää. Hän muutti kylään, kun pelaaja valmisti jouluruoat niin hyvin, että Kokki tunsi taas halun leipoa.
+- **Hiihtäjä:** asui laskettelurinteellä, jossa ei ole enää lunta. Hän muutti kylään, kun pelaaja hiihti rinteen niin taitavasti, että Hiihtäjä ihastui ja halusi oppia lisää.
+- **Kalenteritonttu:** asui kalenterissa, jonka luukut aukeavat joulukuussa. Hän muutti kylään, kun pelaaja avasi kaikki 24 luukkua ja jaksoi palata joka päivä.
+- **Vartija:** asui linnan muurilla ja suojeli lahjoja. Hän muutti kylään, kun pelaaja voitti lahjapiilon niin reilusti, että Vartija tunnusti pelaajan taitavaksi.
+
+Lorea kasvatetaan vähitellen, kun tontut muuttavat kylään.
