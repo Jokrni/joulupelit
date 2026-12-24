@@ -11,6 +11,7 @@ Suomenkielisiä joulupelejä puhelimen selaimeen. Käyttäjä kehittää projekt
 - `maatila.html`: Muorin maatila, Hay Day -tyylinen tila (kasvit, eläimet, leipomo, keittiö, kutomo, tilaukset, joulupöytä). Kaikki sisältö on `ITEMS`-, `ANIMALS`-, `SHOPS`- ja `TABLE`-listoissa.
 - `pukintalo.html`: Pukin talo (`GAMES`-listassa `talo`), 2D-leikkauskuva talosta. Pukki käyttää huonekaluja, jotka ostetaan pipareilla. Sen tarpeet ovat nälkä, uni, viihde ja joulumieli.
 - `tonttukaupunki.html`: Tonttukaupunki, kylänrakennus (12 paikkaa, 12 tonttua, neljä tarvetta, 14 tavoitetta `GOALS`-listassa).
+- `tunturiretki.html`: Tunturiretki, selviytymispeli ylhäältä (lämpö, nälkä, nuotiot, pyry; laakso, metsä ja jäärinne samalla kartalla, yhdeksän tavoitetta `goals()`-funktiossa, kolme salaisuutta `SECRETS`-listassa).
 - `*.jpg`: valikon kuvat pelien omasta grafiikasta, 840 x 480.
 
 Jokainen peli on yksi itsenäinen HTML-tiedosto: ei koontivaihetta, kirjastoja eikä minifiointia. Säädöt ovat tiedoston alussa. Grafiikka piirretään canvasille ja äänet syntetisoidaan Web Audiolla.
@@ -31,6 +32,7 @@ Edistyminen on pelaajan localStoragessa. Älä muuta näitä avaimia äläkä ni
 - Muorin maatila: `maatila-peli` (`inv`, `plots`, `animals`, `shops`, `orders`, `table`, `did`). Ajat ovat kellonaikoja sekunteina, joten sato kypsyy pelin ollessa kiinni. Valikon `stats()` toistaa `TABLE`-määrät: muuta molemmat.
 - Pukin talo: `talo-peli` (`w` = piparit, `it` = kuusi paikkaa huonekaluille, `nd` = tarpeet)
 - Tonttukaupunki: `tonttukaupunki-peli` (koko kylän tila). Talojen ja tonttujen id-arvot sekä tonttien ja tavoitteiden järjestys ovat tallennuksessa. Kylä lukee pajan `made`-luvun (piparit) ja Porolennon `st.gifts`-luvun (lahjat), ja `seen` muistaa, mitä on jo tuotu.
+- Tunturiretki: `tunturi-peli` (koko retken tila, `g` = tehdyt tavoitteet, `seen` = tutkittu kartta, `sec` = salaisuudet). Kartta syntyy siemenluvusta, ja tallennus viittaa sen ruutuihin ja tavaroiden järjestykseen (`picked`): älä muuta siementä, kokoa, `P`-paikkoja tai satunnaislukujen järjestystä. Uudet alueet lisätään niin, että vanha kartta pysyy samana.
 
 ## Maailma ja tyyli
 - Nappi on poro, Tuisku tonttu. Pukki on juonessa mukana, mutta Muori ei saa tietää takahuoneesta ("Hys, Muori...").

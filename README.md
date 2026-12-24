@@ -10,7 +10,8 @@ Selaimessa pelattavia joulupelejä puhelimelle.
 - `maatila.html`: Muorin maatila, jouluinen maatilapeli
 - `pukintalo.html`: Pukin talo, Pukin arkea ja talon sisustamista
 - `tonttukaupunki.html`: Tonttukaupunki, leppoisa kylänrakennuspeli
-- `porolento.jpg`, `paja.jpg`, `tonttutehdas.jpg`, `piippuposti.jpg`, `maatila.jpg`, `pukintalo.jpg`, `tonttukaupunki.jpg`: valikon kuvat
+- `tunturiretki.html`: Tunturiretki, leppoisa selviytymispeli lumisella tunturilla
+- `porolento.jpg`, `paja.jpg`, `tonttutehdas.jpg`, `piippuposti.jpg`, `maatila.jpg`, `pukintalo.jpg`, `tonttukaupunki.jpg`, `tunturiretki.jpg`: valikon kuvat
 
 Pelien säädöt ovat kunkin tiedoston alussa. Edistyminen tallentuu selaimen localStorageen.
 Valikko kannattaa avata paikallisen palvelimen kautta: `python3 -m http.server`.
