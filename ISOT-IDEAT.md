@@ -29,11 +29,14 @@ Nämä ovat isompia ideoita kuin IDEAT.md:n lyhyet pelit. Tiedosto on suunnitelm
 - Yhteys: kisa ja Porolento voivat jakaa porot ja tilastot.
 
 ## 5. Tonttujen lahjapiilo (keräilykorttipeli)
-Korttipeli, jossa kortit tekevät toimintoja. Pelin tavoite on lahjapiilo: pelaajat piilottavat lahjoja ja yrittävät ryöstää vastustajan piilotetut lahjat. Kortit ja säännöt ovat omia, eikä mitään kopioida olemassa olevista peleistä.
+Korttipeli, jossa kortit tekevät toimintoja. Kortit ja säännöt ovat omia, eikä mitään kopioida olemassa olevista peleistä.
 
-- **Tavoite:** ryöstä vastustajalta 3–5 piilotettua lahjaa (määrä valitaan ennen peliä).
-- **Kortit ovat toimintoja:** esim. "Piilota lahja", "Etsi taloa", "Vartioi taloa" tai "Häiritse": sekoita vastustajan lahjojen paikat tai peitä talo lumella.
-- **Ei taistelua:** tontut eivät vahingoita toisiaan. Jos vartija löytää hiiviskelijän, hiiviskelijä palaa kotiin ilman lahjaa.
+- **Resurssi:** joulumieli. Se kasvaa yhdellä joka vuorolla, ja sillä pelataan kortteja.
+- **Kilvet:** jokaisella pelaajalla on kolme kilpeä, jotka suojaavat taloja.
+- **Voitto (ensimmäinen versio):** Riko vastustajan kolme kilpeä ensin. Kilven rikkominen tarkoittaa lahjan ryöstämistä.
+- **Muutos myöhemmin:** voidaan vaihtaa lahjojen keräämiseen (3–5 lahjaa), jos kilpien rikkominen ei tunnu hauskalta.
+- **Kortit:** tontut (vartijat ja hiiviskelijät) sekä toimintokortit, kuten "Lumipeite", "Sekoitus" tai "Häiritse".
+- **Ei taistelua:** tontut eivät vahingoita toisiaan. Jos vartija voittaa hiiviskelijän, hiiviskelijä palaa kotiin.
 - **Kokoelma:** kortit avataan paketeista, kuten joulukalenterin luukuista.
 - **Yhteys muihin peleihin:** kortit tulevat Pukin pajasta ja Piippupostista, ja niitä voi käyttää Joulukaupungissa.
-- **Ensimmäinen versio:** 20 korttia, 3 lahjaa, yksi vastustaja (tietokone).
+- **Ensimmäinen versio:** 20 korttia, 3 kilpeä ja yksi vastustaja (tietokone).
