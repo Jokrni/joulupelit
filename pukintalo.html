@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="fi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pukin talo</title>
+<meta name="claude:search" content="A cosy 2D doll-house game in Finnish. Santa Claus walks through a cutaway house with kitchen, bedroom and living room, uses the fridge, oven, bed, bookshelf, fireplace and Christmas tree to keep his needs up, and buys furniture with gingerbread. Similar to The Sims in a small, gentle form.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;800&display=swap">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%;margin:0;overflow:hidden;background:#1d1f5c;color:#fff;font:600 16px/1.35 Grandstander,"Trebuchet MS",sans-serif}
+body{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#c{position:fixed;inset:0;width:100%;height:100%}
+button{font:inherit;color:#fff;border:0;border-radius:14px;min-height:40px;padding:6px 12px;background:#2a1238cc;cursor:pointer}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#top{position:fixed;inset:10px 12px auto;display:flex;gap:8px;align-items:center}
+#wallet{margin-right:auto;font-size:26px;font-weight:800;line-height:1;text-shadow:0 0 5px #14164a;display:flex;align-items:baseline;gap:6px}#wallet small{font-size:14px;font-weight:600}
+#top button{padding:0;width:42px;flex:none}#top svg{display:block;width:24px;margin:auto;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#top #edit{width:auto;padding:0 12px;font-size:15px;font-weight:800}#edit[aria-pressed=true]{background:#d9203a}
+.no,.off .on{display:none}.off .no{display:inline}
+#mood{position:fixed;left:12px;right:12px;bottom:118px;text-align:center;font-size:15px;text-shadow:0 0 5px #14164a;pointer-events:none}
+#needs{position:fixed;left:12px;right:12px;bottom:12px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;pointer-events:none}
+#needs div{padding:7px 8px 8px;border-radius:14px;background:#14164acc}#needs b{display:block;font-size:14px;line-height:1.1}
+#needs i{display:block;height:9px;margin-top:5px;border-radius:5px;background:#ffffff26;overflow:hidden}#needs u{display:block;height:100%;border-radius:5px;background:#ffd23f}
+#needs .low u{background:#ff5c6c}
+#panel{position:fixed;inset:auto 16px max(4vh,18px);margin:auto;max-width:400px;max-height:calc(100% - 120px);overflow-y:auto;touch-action:pan-y;padding:20px 22px;border-radius:26px;background:#fff;color:#3a1540;text-align:center}
+h1{font-size:clamp(28px,8vw,36px);line-height:1.05;margin:0 0 8px;font-weight:800}p{margin:0 0 12px}p:empty{display:none}
+#btns{display:grid;gap:8px}#btns button{background:#f3e6ee;color:#3a1540}#btns button:first-child{min-height:50px;font-size:20px;font-weight:800;background:#d9203a;color:#fff}
+#panel button:focus-visible{outline-color:#3a1540}
+.list{display:grid;gap:7px;margin:0 0 12px;max-height:44vh;overflow-y:auto;touch-action:pan-y;text-align:left}
+.row{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:14px;background:#f3e6ee}.row>div{flex:1}.row b,.row span{display:block;line-height:1.2}.row b{font-weight:800}.row span{font-size:14px}
+.row button{flex:none;width:84px;padding:6px 2px;background:#d9203a;font-size:14px;line-height:1.2}.row button.poor{background:#8b6d86}
+.purse{padding:7px;margin-bottom:8px;border-radius:14px;background:#fff1c4}.purse b{font-size:21px;font-weight:800}
+@media(max-height:560px){#mood{display:none}}
+</style></head><body>
+<canvas id="c" aria-label="Pukin talon leikkauskuva"></canvas>
+<div id="top"><div id="wallet"><span id="w">0</span><small>pipariä</small></div>
+<button id="edit" aria-pressed="false">Muokkaa</button>
+<button id="mute" aria-label="Ääni pois"><svg viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3z" fill="#fff"/><path class="on" d="M16 8.500q3 3.500 0 7M19 6q5 6 0 12"/><path class="no" d="M16 9l6 6M22 9l-6 6"/></svg></button>
+<button id="home" aria-label="Pelivalikko" hidden><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M6 9v11h12V9"/></svg></button></div>
+<div id="mood"></div>
+<div id="needs"></div>
+<div id="panel" hidden><h1 id="ti"></h1><p id="tx"></p><div id="ex"></div><div id="btns"></div></div>
+<script>
+{
+// ---- Säädöt ----
+const NEEDS=['Nälkä','Uni','Viihde','Joulumieli'], DECAY=[.35,.22,.3,.25];        // kuinka nopeasti tarpeet laskevat (yksikköä sekunnissa)
+const TYPES={
+  jaakaappi:{name:'Jääkaappi',cost:20,need:0,rate:30,dur:4,what:'Syöminen',say:'Mmm, hyvää!'},
+  uuni:{name:'Uuni',cost:30,earn:1,dur:6,what:'Tuottaa piparia',say:'Piparit valmistuvat!'},
+  sanky:{name:'Sänky',cost:25,need:1,rate:22,dur:8,what:'Uni',say:'Zzz...'},
+  hylly:{name:'Kirjahylly',cost:20,need:2,rate:20,dur:5,what:'Viihde',say:'Mielenkiintoinen kirja!'},
+  takka:{name:'Takka',cost:25,need:2,rate:16,dur:5,what:'Viihde',say:'Ihanan lämmin!'},
+  kuusi:{name:'Joulukuusi',cost:35,need:3,rate:16,dur:5,what:'Joulumieli',say:'Ihana joulu!'}};
+const ROOMS=['Keittiö','Makuuhuone','Olohuone'], SELL=.5;
+
+// ---- Talo ----
+const LW=360, LH=640, FLOOR=500, RW=112, X0=12, WALL=[ '#efcfa6','#c3d3f2','#eab0a6' ];
+const sx=i=>X0+Math.floor(i/2)*RW+(i%2?78:34);                                 // kuusi paikkaa: 2 kussakin huoneessa
+const $=i=>document.getElementById(i), cv=$('c');
+let g=cv.getContext('2d'), sc=1, offX=0, offY=0, dpr=1, ac, muted=false, panelOpen=false, curSlot=-1;
+const inShell=window.name==='joulupeli', T=Math.PI*2;
+
+// ---- Tila ----
+const DEFAULT=()=>({w:40,it:['jaakaappi',null,'sanky',null,null,null],nd:[80,80,80,80],ts:Date.now()});
+let S=DEFAULT();
+const P={x:90,tx:90,goal:null,act:false,slot:-1,t:0,ledger:0,face:1,ph:0,walk:false};
+let notes=[], clock=0, lastSave=0, lastMood=0;
+function load(){try{const d=JSON.parse(localStorage.getItem('talo-peli'));if(!d||!Array.isArray(d.it)||d.it.length!==6)return;
+  const away=Math.min(3600,Math.max(0,(Date.now()-(d.ts||Date.now()))/1000));      // tarpeet laskevat, kun peli on kiinni
+  S={w:+d.w||0,it:d.it.map(t=>TYPES[t]?t:null),nd:(d.nd||[80,80,80,80]).map((v,k)=>Math.max(0,Math.min(100,+v-DECAY[k]*away*.5))),ts:Date.now()}}catch{}}
+function save(){S.ts=Date.now();lastSave=clock;try{localStorage.setItem('talo-peli',JSON.stringify({w:S.w,it:S.it,nd:S.nd,ts:S.ts}))}catch{}}
+const note=(s,x,y)=>notes.push({s,x,y,t:clock});
+
+// ---- Ääni ----
+function wake(){try{ac??=new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch{}}
+function beep(f,to,len=.14,vol=.14){if(muted||!ac)return;const o=ac.createOscillator(),v=ac.createGain(),n=ac.currentTime;o.type='triangle';o.frequency.setValueAtTime(f,n);o.frequency.exponentialRampToValueAtTime(to,n+len);v.gain.setValueAtTime(vol,n);v.gain.exponentialRampToValueAtTime(.001,n+len);o.connect(v).connect(ac.destination);o.start();o.stop(n+len)}
+
+// ---- Toiminta ----
+function useSlot(i){if(!S.it[i])return;if(P.act&&P.slot===i)return;P.goal=i;P.act=false;P.tx=sx(i)}
+function walkTo(x){P.goal=null;P.act=false;P.slot=-1;P.tx=x}
+function startAct(i){P.act=true;P.slot=i;P.t=0;P.x=P.tx=sx(i);P.ledger=0;beep(520,700,.1,.08)}
+function endAct(say){const x=P.x;P.act=false;P.slot=-1;if(say)note(say,x,FLOOR-104);save()}
+function act(dt){const T2=TYPES[S.it[P.slot]];if(!T2){endAct();return}
+  P.t+=dt;let done=P.t>=T2.dur;
+  if(T2.need!=null){S.nd[T2.need]=Math.min(100,S.nd[T2.need]+T2.rate*dt);if(S.nd[T2.need]>=99)done=true}
+  if(T2.earn){P.ledger+=dt;while(P.ledger>=1){P.ledger-=1;S.w+=1;note('+1',P.x,FLOOR-104)}}
+  if(done)endAct(T2.say)}
+function move(dt){const d=P.tx-P.x;P.walk=Math.abs(d)>1.5;
+  if(P.walk){const s=Math.min(Math.abs(d),78*dt);P.x+=Math.sign(d)*s;P.face=Math.sign(d);P.ph+=dt*12}
+  else if(P.goal!=null){const i=P.goal;P.goal=null;if(S.it[i])startAct(i)}}
+function update(dt){clock+=dt;
+  if(P.act)act(dt);else move(dt);
+  for(let k=0;k<4;k++)if(!P.act||P.slot<0||TYPES[S.it[P.slot]]?.need!==k)S.nd[k]=Math.max(0,S.nd[k]-DECAY[k]*dt);
+  notes=notes.filter(n=>clock-n.t<1.4);
+  if(clock-lastSave>3)save();
+  if(clock-lastMood>7){const low=S.nd.indexOf(Math.min(...S.nd));if(S.nd[low]<25){note(NEEDS[low]+'!',P.x,FLOOR-104);lastMood=clock}}
+}
+
+// ---- Piirto ----
+const poly=(c,...p)=>{g.fillStyle=c;g.beginPath();for(let i=0;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);g.closePath();g.fill()};
+const oval=(c,x,y,a,b=a,r=0)=>{g.fillStyle=c;g.beginPath();g.ellipse(x,y,a,b,r,0,T);g.fill()};
+const box=(c,x,y,w,h,q=3)=>{g.fillStyle=c;g.beginPath();g.roundRect(x,y,w,h,q);g.fill()};
+const line=(c,w,...p)=>{g.strokeStyle=c;g.lineWidth=w;g.lineCap=g.lineJoin='round';g.beginPath();for(let i=0;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);g.stroke()};
+const star=(c,x,y,a,b)=>{g.fillStyle=c;g.beginPath();for(let i=0;i<10;i++){const q=i*Math.PI/5-Math.PI/2,d=i%2?b:a;g.lineTo(x+Math.cos(q)*d,y+Math.sin(q)*d)}g.closePath();g.fill()};
+
+function sky(){const s=g.createLinearGradient(0,0,0,LH);s.addColorStop(0,'#1d1f5c');s.addColorStop(.6,'#5b3f96');s.addColorStop(1,'#e2718f');g.fillStyle=s;g.fillRect(0,0,LW,LH);
+  for(let i=0;i<30;i++)oval('#ffffffaa',(i*97)%LW,(i*53)%300+10,i%4?1:1.800);
+  oval('#fff1d6',310,70,20);oval('#f1d9c4',316,64,4);
+  g.fillStyle='#f3f7ff';g.beginPath();g.moveTo(0,FLOOR+2);for(let x=0;x<=LW;x+=20)g.lineTo(x,FLOOR+8+Math.sin(x/37)*5);g.lineTo(LW,LH);g.lineTo(0,LH);g.fill()}
+function windowAt(x,y){box('#6b3f2b',x-3,y-3,46,46,4);const q=g.createLinearGradient(0,y,0,y+40);q.addColorStop(0,'#1d1f5c');q.addColorStop(1,'#8a5fb0');g.fillStyle=q;g.fillRect(x,y,40,40);
+  oval('#ffffffcc',x+8+(clock*9)%24,y+12,1.500);line('#6b3f2b',2,x+20,y,x+20,y+40);line('#6b3f2b',2,x,y+20,x+40,y+20)}
+function house(){
+  poly('#8f3048',X0-8,202,LW/2,128,LW-X0+8,202);poly('#a5304a',LW/2,128,LW-X0+8,202,LW/2+10,202);
+  box('#7d2039',268,140,22,44,2);                                                    // savupiippu
+  for(let r=0;r<3;r++){const x=X0+r*RW;g.fillStyle=WALL[r];g.fillRect(x,202,RW,FLOOR-202);
+    g.fillStyle='#00000012';g.fillRect(x,202,RW,12);
+    windowAt(x+36,236);}
+  for(let r=1;r<3;r++)g.fillStyle='#5b3040',g.fillRect(X0+r*RW-2,202,4,FLOOR-202);
+  g.fillStyle='#6b3f2b';g.fillRect(X0-8,FLOOR,LW-2*X0+16,10);
+  box('#5b3040',X0-10,198,LW-2*X0+20,6,2);
+  for(let r=0;r<3;r++)oval('#ffd66b',X0+r*RW+RW/2,190,1.300);
+}
+function jaakaappi(x){box('#e9eef9',x-20,FLOOR-70,40,70,4);g.fillStyle='#c9d3e6';g.fillRect(x-20,FLOOR-38,40,2);box('#aab6d0',x+12,FLOOR-62,4,16,2);box('#aab6d0',x+12,FLOOR-40,4,14,2);poly('#ffffffaa',x-14,FLOOR-64,x-8,FLOOR-64,x-14,FLOOR-46)}
+function uuni(x,on){box('#4a4a5c',x-23,FLOOR-64,46,64,4);box('#6b6b80',x-20,FLOOR-60,40,22,3);
+  const glow=on?'#ffd23f':'#ff8a2f';box('#2a1238',x-14,FLOOR-30,28,22,3);box(glow,x-11,FLOOR-27,22,16,2);
+  oval('#ffe9cf',x-6,FLOOR-53,3);oval('#ffe9cf',x+6,FLOOR-53,3);if(on)for(let i=0;i<3;i++)oval('#fff6dc',x-8+i*8,FLOOR-40-(clock*30+i*9)%26,2)}
+function sanky(x){box('#8a5527',x-28,FLOOR-22,56,22,3);box('#fff',x-24,FLOOR-34,48,14,5);box('#d9203a',x-24,FLOOR-34,30,14,5);
+  oval('#ffe9cf',x+18,FLOOR-36,8,5);box('#5a3420',x-30,FLOOR-46,5,30,2)}
+function hylly(x){box('#8a5527',x-22,FLOOR-74,44,74,3);g.fillStyle='#5a3420';g.fillRect(x-22,FLOOR-48,44,3);g.fillRect(x-22,FLOOR-24,44,3);
+  const c=['#d9203a','#27b6a4','#ffcb3a','#3f8df0','#ff8fb8'];for(let row=0;row<2;row++)for(let i=0;i<5;i++)box(c[(i+row*2)%5],x-17+i*7,FLOOR-(row?46:22)-(i%2?22:18),5,(i%2?22:18),1);}
+function takka(x){box('#5b5d74',x-28,FLOOR-56,56,8,2);box('#7d7f96',x-24,FLOOR-48,48,48,3);box('#2a1238',x-14,FLOOR-34,28,34,3);
+  const f=Math.sin(clock*11)*2;poly('#ff8a2f',x-9,FLOOR-2,x,FLOOR-24-f,x+9,FLOOR-2);poly('#ffd23f',x-4,FLOOR-2,x,FLOOR-14-f,x+4,FLOOR-2)}
+function kuusi(x){box('#a9743f',x-11,FLOOR-16,22,16,3);
+  poly('#1f8a5f',x-22,FLOOR-14,x,FLOOR-70,x+22,FLOOR-14);poly('#1f8a5f',x-17,FLOOR-30,x,FLOOR-80,x+17,FLOOR-30);poly('#1f8a5f',x-11,FLOOR-44,x,FLOOR-86,x+11,FLOOR-44);
+  star('#ffd23f',x,FLOOR-88,6,2.800);for(const[a,b]of[[-8,-22],[7,-28],[-3,-40],[9,-44],[-10,-52]])oval(['#ff5c6c','#ffd23f','#6fd3ff'][(a+b)%3<0?0:(a+b)%3],x+a,FLOOR+b,2.200)}
+const DRAW={jaakaappi,uuni:(x)=>uuni(x,P.act&&P.slot===S.it.indexOf('uuni')),sanky,hylly,takka,kuusi};
+function slots(){for(let i=0;i<6;i++){const x=sx(i);
+  if(!S.it[i]){g.save();g.setLineDash([5,5]);g.strokeStyle='#ffffff88';g.lineWidth=2;g.strokeRect(x-24,FLOOR-64,48,64);g.setLineDash([]);
+    line('#ffffffaa',3,x-7,FLOOR-32,x+7,FLOOR-32);line('#ffffffaa',3,x,FLOOR-39,x,FLOOR-25);g.restore();continue}
+  DRAW[S.it[i]](x);
+  if(S.edit){g.strokeStyle='#ffd23f';g.lineWidth=3;g.setLineDash([6,4]);g.strokeRect(x-28,FLOOR-80,56,86);g.setLineDash([])}}}
+function pukki(x,mode){
+  const dir=P.face||1, sleeping=mode==='sleep', walkB=P.walk?Math.sin(P.ph)*3:0;
+  g.save();
+  if(sleeping){g.translate(x,FLOOR-34);
+    oval('#d9203a',0,0,24,13);oval('#ffe9cf',-24*dir,-2,9);oval('#fff',-18*dir,4,8,6);poly('#fff',-28*dir,-6,-16*dir,-4,-24*dir,-18);
+    g.restore();return}
+  g.translate(x,FLOOR);
+  box('#2a1238',-7,-8,6,8+walkB,2);box('#2a1238',2,-8,6,8-walkB,2);
+  oval('#d9203a',0,-30,14,18);box('#1d1f3c',-14,-26,28,5,2);box('#ffd23f',-3,-27,6,4,1);
+  oval('#fff',0,-47,11,10);oval('#ffd9bf',0,-56,9,8);oval('#fff',0,-68,9,3);
+  oval('#1d1f3c',dir*3-2,-57,1.800);oval('#1d1f3c',dir*3+4,-57,1.800);oval('#ffb3bd',dir*6,-52,2);
+  poly('#d9203a',-10,-62,10,-62,dir*5,-88);oval('#fff',dir*5,-89,4.500);
+  g.restore()}
+function drawPukki(){const k=P.act?TYPES[S.it[P.slot]]:null;const mode=k&&k.need===1?'sleep':'stand';pukki(P.x,mode)}
+function draw(){
+  g.setTransform(1,0,0,1,0,0);g.fillStyle='#1d1f5c';g.fillRect(0,0,cv.width,cv.height);
+  g.setTransform(dpr*sc,0,0,dpr*sc,dpr*offX,dpr*offY);
+  sky();house();slots();drawPukki();
+  g.textAlign='center';g.lineJoin='round';g.font='800 20px Grandstander,sans-serif';
+  for(const n of notes){const y=n.y-(clock-n.t)*24;g.strokeStyle='#2a1238';g.lineWidth=5;g.strokeText(n.s,n.x,y);g.fillStyle='#fff';g.fillText(n.s,n.x,y)}
+  g.font='800 15px Grandstander,sans-serif';g.fillStyle='#3a1540';for(let i=0;i<3;i++)g.fillText(ROOMS[i],X0+i*RW+RW/2,222);
+}
+
+// ---- Näkymä ----
+function size(){dpr=Math.min(devicePixelRatio||1,2);cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;
+  sc=Math.min(innerWidth/LW,innerHeight/LH);offX=(innerWidth-LW*sc)/2;offY=(innerHeight-LH*sc)/2;draw()}
+function hud(){$('w').textContent=S.w;$('edit').textContent=S.edit?'Valmis':'Muokkaa';$('edit').setAttribute('aria-pressed',!!S.edit);
+  $('needs').innerHTML=NEEDS.map((n,k)=>`<div class="${S.nd[k]<25?'low':''}"><b>${n}</b><i><u style="width:${S.nd[k]}%"></u></i></div>`).join('');
+  const avg=S.nd.reduce((a,b)=>a+b,0)/4;$('mood').textContent=avg>70?'Pukki on hyvällä tuulella':avg>40?'Pukki on ihan okei':'Pukki tarvitsee apua!'}
+function show(title,text,btns,extra=''){panelOpen=true;$('ti').textContent=title;$('tx').textContent=text;$('ex').innerHTML=extra;
+  $('btns').replaceChildren(...btns.map(([a,f])=>{const b=document.createElement('button');b.textContent=a;b.onclick=()=>f();return b}));
+  $('panel').hidden=false;$('panel').scrollTop=0}
+function close(){panelOpen=false;$('panel').hidden=true}
+const closeBtn=['Sulje',close];
+function openShop(i){curSlot=i;const free=Object.keys(TYPES).filter(k=>!S.it.includes(k));
+  show(ROOMS[Math.floor(i/2)],free.length?'Valitse huonekalu tähän paikkaan.':'Kaikki huonekalut ovat jo talossa.',[closeBtn],
+    free.length?`<div class="purse"><b>${S.w}</b> piparia</div><div class="list">${free.map(k=>{const t=TYPES[k];return`<div class="row"><div><b>${t.name}</b><span>${t.what}</span></div><button data-buy="${k}" class="${S.w<t.cost?'poor':''}">Osta<br>${t.cost}</button></div>`}).join('')}</div>`:'')}
+function openSell(i){const k=S.it[i],t=TYPES[k],refund=Math.floor(t.cost*SELL);
+  show(t.name,`Myy takaisin ${refund} pipariä vastaan.`,[['Myy',()=>{S.w+=refund;S.it[i]=null;if(P.slot===i)endAct();save();beep(300,600,.15);close();note('+'+refund,sx(i),FLOOR-104)}],closeBtn])}
+function tapSlot(i){if(!S.it[i])return openShop(i);if(S.edit)return openSell(i);useSlot(i)}
+function pick(e){if(!e.isPrimary&&e.pointerType!=='mouse')return;wake();
+  const lx=(e.clientX-offX)/sc,ly=(e.clientY-offY)/sc;
+  for(let i=0;i<6;i++){if(Math.abs(lx-sx(i))<28&&ly>FLOOR-86&&ly<FLOOR+12){tapSlot(i);return}}
+  if(ly>380&&ly<FLOOR+10&&lx>=X0&&lx<=LW-X0)walkTo(Math.max(20,Math.min(LW-20,lx)))}
+
+// ---- Käynnistys ----
+addEventListener('pointerdown',e=>{if(panelOpen||e.target.closest('button'))return;pick(e)});
+$('ex').addEventListener('click',e=>{const b=e.target.closest('[data-buy]');if(!b||curSlot<0)return;
+  const k=b.dataset.buy,t=TYPES[k];
+  if(S.w<t.cost){$('tx').textContent=`Tarvitset vielä ${t.cost-S.w} ${t.cost-S.w===1?'pipari':'pipariä'}.`;beep(200,140,.15);return}
+  S.w-=t.cost;S.it[curSlot]=k;save();beep(520,780,.15);note('Uusi huonekalu!',sx(curSlot),FLOOR-104);close()});
+$('edit').onclick=()=>{S.edit=!S.edit;$('edit').blur();if(S.edit)note('Napauta myydäksesi',LW/2,160)};
+$('mute').onclick=()=>{muted=!muted;$('mute').classList.toggle('off',muted);$('mute').setAttribute('aria-label',muted?'Ääni päälle':'Ääni pois');$('mute').blur()};
+$('home').onclick=()=>{save();parent.postMessage('peli-valikko','*')};
+addEventListener('resize',size);
+document.addEventListener('visibilitychange',()=>document.hidden&&save());
+addEventListener('pagehide',save);
+window.snap=()=>({w:S.w,it:S.it,nd:S.nd});
+window.pukkiTest=()=>({S,P});
+
+load();size();hud();
+let last=performance.now();
+let hudAt=0;(function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;update(dt);draw();if(clock-hudAt>.15){hud();hudAt=clock}requestAnimationFrame(loop)})(last);
+if(inShell){$('home').hidden=false;parent.postMessage('peli-valmis','*')}
+}
+</script></body></html>

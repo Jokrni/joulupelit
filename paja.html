@@ -215,7 +215,7 @@ function draw(){
   // pudotusluukku oikealla
   box('#d9203a',W-20,BELT-74,40,82,8);box('#a81430',W-20,BELT-74,8,82,4);
   for(const b of S.fly){const p=(S.t-b.t0)/.6;g.save();g.translate(b.x0+(34-b.x0)*p,BELT+(40-BELT)*p-Math.sin(p*Math.PI)*50);g.scale(1-p*.7,1-p*.7);g.rotate(-p*2);parcel(b,L().steps);g.restore()}
-  for(const b of S.bits){const a=S.t-b.t;oval(['#ffe08a','#ff8fb8','#8de8ff','#fff'][b.c],b.x+Math.cos(b.a)*a*130,b.y+Math.sin(b.a)*a*130+a*a*120,4.500*(1-a/.6)+.1)}
+  for(const b of S.bits){const a=S.t-b.t;oval(['#ffe08a','#ff8fb8','#8de8ff','#fff'][b.c],b.x+Math.cos(b.a)*a*130,b.y+Math.sin(b.a)*a*130+a*a*120,4.500*Math.max(0,1-a/.6)+.1)}
   if(S.m&&S.t<S.m.look&&running){g.font='800 23px Grandstander,sans-serif';g.textAlign='center';const y=wy+42;box('#ffd23f',wx+1,y-24,98,56,12);g.fillStyle=INK;g.font='800 19px Grandstander,sans-serif';g.fillText('Muori',wx+50,y-2);g.fillText('tulee!',wx+50,y+20)}
   g.textAlign='center';g.lineJoin='round';g.font='800 24px Grandstander,sans-serif';for(const n of S.notes){const w=g.measureText(n.s).width/2+8,x=Math.max(w,Math.min(W-w,n.x)),y=n.y-(S.t-n.t)*34;g.strokeStyle=INK;g.lineWidth=6;g.strokeText(n.s,x,y);g.fillStyle='#fff';g.fillText(n.s,x,y)}
 }
