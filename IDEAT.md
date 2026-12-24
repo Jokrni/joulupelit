@@ -66,6 +66,7 @@ Maatila, Tonttukaupunki ja Kelkkamäki ovat jo valmiina omina peleinään. Seura
 - [x] Pajan lahjat tuovat pipareita ja Porolennon paketit lahjoja Tonttukaupunkiin
 - [x] Joulukalenterin luukut tuovat pipareita Pukin taloon
 - [x] Maatilan sato tuo koreja ja Pukin talon uuni pipareita Joulukeittiöön
+- [x] Kuusi peliä avaa omat korttinsa Tonttukortteihin
 - [ ] Porolennon edistymisestä jotain Pukin pajaan
 - [ ] Maatila tuottaa raaka-aineita Tonttutehtaalle
 - [ ] Tunturiretken esineet ja Piippupostin uusi kylä (valon löytäminen)
