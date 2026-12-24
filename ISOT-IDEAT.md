@@ -1,11 +1,11 @@
 # Isot minipeli-ideat
 
-Nämä ovat isompia ideoita kuin IDEAT.md:n lyhyet pelit. Tiedosto on suunnitelma, ei pelin koodi. Ideoita ei ole vielä valittu.
+Nämä ovat isompia ideoita kuin IDEAT.md:n lyhyet pelit. Tiedosto on suunnitelma, ei pelin koodi. Joulukalenteri on tehty, muita ei ole vielä valittu.
 
 ## Suositus
-Aloita **Joulukalenterista**. Se kokoaa jo tehdyt pelit yhteen ja antaa syyn palata joka päivä. Sen jälkeen valitse yksi isoista, mieluiten **Joulukeittiö** tai **Joulumarkkinat**, jotka hyödyntävät muita pelejä.
+**Joulukalenteri** on valmis. Valitse seuraavaksi yksi isoista, mieluiten **Joulukeittiö** tai **Joulumarkkinat**, jotka hyödyntävät muita pelejä.
 
-## 1. Joulukalenteri (kääre kaikille peleille)
+## 1. Joulukalenteri (valmis, `kalenteri.html`)
 - Joka päivä aukeaa yksi luukku, 1.–24. joulukuuta, ja sen takana on pieni peli.
 - Sisältö tulee olemassa olevista peleistä: Pukin paja, tonttutehdas, piippuposti ja minipelit.
 - Ei vaadi uutta mekaniikkaa, vaan järjestää olemassa olevan.

@@ -1,11 +1,12 @@
 # Ideat
 
 ## Seuraavaksi
-- [ ] Varmuuskopiokoodi: edistymisen siirto toiseen laitteeseen tai osoitteeseen. Kiireellisin, koska maatilan, talon ja kaupungin edistyminen kertyy pitkään.
 - [ ] Pukin pajan vaikeuden viilaus pelikokemusten perusteella
 
 ## Valmiina
-- [x] Porolento, Pukin paja, Tonttutehdas, Piippuposti, Pukin talo, Muorin maatila ja Tonttukaupunki ovat valikossa.
+- [x] Porolento, Pukin paja, Tonttutehdas, Piippuposti, Pukin talo, Muorin maatila, Tonttukaupunki ja Joulukalenteri ovat valikossa.
+- [x] Varmuuskopiokoodi valikossa: edistyminen talteen ja toiseen laitteeseen
+- [x] Joulukalenteri: 24 luukkua, neljä minipeliä, tehtäviä muissa peleissä ja tarina
 - [x] Projektin ohjeet (CLAUDE.md) ja tämä lista ovat repossa.
 
 ## Uusia pelejä ja jatkoa valmiille
@@ -18,7 +19,6 @@
 ### 2. Muorin maatila (Hay Day -tyylinen)
 - [x] Ensimmäinen versio: kahdeksan kasvia, neljä eläintä, leipomo, keittiö, kutomo, tilaukset ja joulupöytä
 - Sato kypsyy myös pelin ollessa kiinni (peli ei voi lähettää ilmoituksia)
-- [ ] Varmuuskopiokoodi pian, koska edistymistä kertyy pitkältä ajalta
 - [ ] Porot ja jäkälä puuttuvat vielä tilalta
 - [ ] Aikojen ja hintojen viilaus pelikokemusten perusteella
 - [ ] Vaakanäyttö: tila näkyy nyt hyvin pienenä
@@ -70,11 +70,14 @@ Jokainen minipeli kestää noin minuutin tai pari, ei ole pakollinen ja antaa pa
 - **Kylä → Tonttukaupunki** (kohta 3, valmis), kun Piippupostin uusi kylä on avattu.
 - **Pukin talo → Kuusen koristelu** (valmis talo): napauta kuusen paikkaa ja valitse koriste.
 
+Joulukalenterissa on jo ensimmäiset versiot metsäeläinten pareista, revontulirytmistä, tähden kokoamisesta ja kuusen koristelusta (`kalenteri.html`, `G`). Niitä voi käyttää pohjana tunturiretkellä.
+
 Järjestys: kelkkamäki ja revontulirytmi ensin, koska ne ovat helpoimmat ja käyttävät napautusta. Maatila ja Tonttukaupunki ovat jo valmiina omina peleinään.
 
 ## Pelien yhteydet
 - [x] 50 lahjaa Pukin pajassa avaa Matkanallen Porolentoon
 - [x] Pajan lahjat tuovat pipareita ja Porolennon paketit lahjoja Tonttukaupunkiin
+- [x] Joulukalenterin luukut tuovat pipareita Pukin taloon
 - [ ] Porolennon edistymisestä jotain Pukin pajaan
 - [ ] Maatila tuottaa raaka-aineita Tonttutehtaalle
 - [ ] Tunturiretken esineet ja Piippupostin uusi kylä (valon löytäminen)

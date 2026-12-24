@@ -11,6 +11,7 @@ Suomenkielisiä joulupelejä puhelimen selaimeen. Käyttäjä kehittää projekt
 - `maatila.html`: Muorin maatila, Hay Day -tyylinen tila (kasvit, eläimet, leipomo, keittiö, kutomo, tilaukset, joulupöytä). Kaikki sisältö on `ITEMS`-, `ANIMALS`-, `SHOPS`- ja `TABLE`-listoissa.
 - `pukintalo.html`: Pukin talo (`GAMES`-listassa `talo`), 2D-leikkauskuva talosta. Pukki käyttää huonekaluja, jotka ostetaan pipareilla. Sen tarpeet ovat nälkä, uni, viihde ja joulumieli.
 - `tonttukaupunki.html`: Tonttukaupunki, kylänrakennus (12 paikkaa, 12 tonttua, neljä tarvetta, 14 tavoitetta `GOALS`-listassa).
+- `kalenteri.html`: Joulukalenteri. 24 luukkua `DAYS`-listassa: eläinparit, kuvapalapeli, revontulirytmi, kuusen koristelu ja tehtävät muissa peleissä (`GOALS`). Avaa toisen pelin viestillä `avaa-<peli>`, ja valikko palaa siitä takaisin kalenteriin.
 - `*.jpg`: valikon kuvat pelien omasta grafiikasta, 840 x 480.
 
 Jokainen peli on yksi itsenäinen HTML-tiedosto: ei koontivaihetta, kirjastoja eikä minifiointia. Säädöt ovat tiedoston alussa. Grafiikka piirretään canvasille ja äänet syntetisoidaan Web Audiolla.
@@ -19,8 +20,9 @@ Jokainen peli on yksi itsenäinen HTML-tiedosto: ei koontivaihetta, kirjastoja e
 1. Tee `peli.html` ja lisää se `index.html`:n `GAMES`-listaan sekä kortti ja kuva valikkoon.
 2. Kun `window.name === 'joulupeli'`, peli hakee keskeytyneen tilan kutsulla `parent.takeData?.()` ja lähettää sitten viestin `peli-valmis`. Talokuvake lähettää viestin `peli-valikko`.
 3. Peli tarjoaa `window.snap()`, joka palauttaa keskeneräisen tilan pelkkänä JSONina.
-4. Lisää korttiin edistymisteksti `stats()`-funktiossa.
-5. Lisää peli README.md:hen, tämän tiedoston Rakenne- ja Tallennukset-kohtiin ja IDEAT.md:n Valmiina-listaan.
+4. Nimeä tallennus muotoon `<peli>-peli` ja lisää peli `index.html`:n `NAMES`-listaan, niin se tulee mukaan varmuuskopioon.
+5. Lisää korttiin edistymisteksti `stats()`-funktiossa.
+6. Lisää peli README.md:hen, tämän tiedoston Rakenne- ja Tallennukset-kohtiin ja IDEAT.md:n Valmiina-listaan.
 
 ## Tallennukset: älä riko
 Edistyminen on pelaajan localStoragessa. Älä muuta näitä avaimia äläkä niissä olevia id-arvoja. Uudet kentät saavat oletusarvon, ja vanhan tallennuksen pitää aina latautua.
@@ -29,11 +31,14 @@ Edistyminen on pelaajan localStoragessa. Älä muuta näitä avaimia äläkä ni
 - Tonttutehdas: `tonttutehdas-peli` (`stars`, `belts` = paras hihnamäärä, `lay` = kenttien rakennelmat, `made`). Rakennelma viittaa ruutuihin ja koneiden id-arvoihin, joten kentän esteiden siirto voi pudottaa siitä osia.
 - Piippuposti: `piippuposti-peli` (`stars`, `best` = Loputtoman yön ennätys, `made`, `bull` = täysosumat)
 - Muorin maatila: `maatila-peli` (`inv`, `plots`, `animals`, `shops`, `orders`, `table`, `did`). Ajat ovat kellonaikoja sekunteina, joten sato kypsyy pelin ollessa kiinni. Valikon `stats()` toistaa `TABLE`-määrät: muuta molemmat.
-- Pukin talo: `talo-peli` (`w` = piparit, `it` = kuusi paikkaa huonekaluille, `nd` = tarpeet)
+- Pukin talo: `talo-peli` (`w` = piparit, `it` = kuusi paikkaa huonekaluille, `nd` = tarpeet, `kal` = kalenterin luukut, joista piparit on jo saatu)
 - Tonttukaupunki: `tonttukaupunki-peli` (koko kylän tila). Talojen ja tonttujen id-arvot sekä tonttien ja tavoitteiden järjestys ovat tallennuksessa. Kylä lukee pajan `made`-luvun (piparit) ja Porolennon `st.gifts`-luvun (lahjat), ja `seen` muistaa, mitä on jo tuotu.
+- Joulukalenteri: `kalenteri-peli` (`done` = avatut luukut, `base` = tehtävien lähtöluvut). Pukin talo lukee `done`-listan.
+- Varmuuskopiokoodi (`JOULU1.<g|p>.<tarkiste>.<sisältö>`, `index.html`) sisältää kaikki yllä olevat avaimet. Vanhojen koodien pitää aina kelvata.
 
 ## Maailma ja tyyli
 - Nappi on poro, Tuisku tonttu. Pukki on juonessa mukana, mutta Muori ei saa tietää takahuoneesta ("Hys, Muori...").
+- Muru on hiiri, joka paljastuu vasta kalenterin viimeisestä luukusta. Älä mainitse sitä muualla ennen sitä.
 - Maatilan joulupossut ovat lemmikkejä: ne tonkivat manteleita, eikä niistä tehdä ruokaa.
 - Sävy on lämmin ja leikkisä. Älä arvaa hahmojen sukupuolta.
 - Fontti Grandstander, litteät muodot, valkoinen paneeli ja punainen pääpainike. Ei emojeja peleissä.

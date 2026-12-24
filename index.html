@@ -2,7 +2,7 @@
 <html lang="fi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Joulupelit</title>
-<meta name="claude:search" content="A small collection of Finnish Christmas games behind one illustrated menu: Porolento (one-touch flying with a reindeer), Pukin paja (a toy-factory rush), Tonttutehdas (a pocket-sized factory-building puzzle), Piippuposti (dropping presents down chimneys), Muorin maatila (a cosy Christmas farm), Pukin talo (a house to furnish for Santa) and Tonttukaupunki (a cosy village builder with named elves). Tap a picture to play; each game remembers its own progress. A Christmas arcade or minigame collection.">
+<meta name="claude:search" content="A small collection of Finnish Christmas games behind one illustrated menu: Porolento (one-touch flying with a reindeer), Pukin paja (a toy-factory rush), Tonttutehdas (a pocket-sized factory-building puzzle), Piippuposti (dropping presents down chimneys), Muorin maatila (a cosy Christmas farm), Pukin talo (a house to furnish for Santa), Tonttukaupunki (a cosy village builder with named elves) and Joulukalenteri (an advent calendar with a small game behind each of its 24 doors). Tap a picture to play; each game remembers its own progress, and a backup code moves it to another device. A Christmas arcade or minigame collection.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;800&display=swap">
 <style>
 :root{color-scheme:dark}*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
@@ -17,8 +17,14 @@ a div{padding:11px 18px 13px}h2{margin:0;font-size:25px;line-height:1.15;font-we
 #view{position:fixed;inset:0;z-index:5;background:#1d1f5c}iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 #wait{position:absolute;inset:0;display:grid;place-content:center;gap:14px;padding:24px;text-align:center;font-size:20px}
 button{font:inherit;min-height:48px;padding:8px 20px;border:0;border-radius:14px;background:#d9203a;color:#fff}
+#save{position:relative;z-index:1;display:block;margin:22px auto 0;background:#14164acc}button:focus-visible,textarea:focus-visible{outline:4px solid #ffd23f;outline-offset:2px}
+dialog{width:min(420px,calc(100% - 32px));max-height:calc(100% - 32px);padding:20px 22px;border:0;border-radius:26px;background:#fff;color:#1d1f5c;overflow-y:auto}dialog::backdrop{background:#14164acc}
+dialog p{margin:6px 0 12px;font-size:16px}dialog h3{margin:18px 0 0;font-size:19px;font-weight:800}
+textarea{display:block;width:100%;height:84px;margin-bottom:10px;padding:10px;border:2px solid #a3acd6;border-radius:14px;background:#f3f4fd;color:#1d1f5c;font:16px/1.35 monospace;resize:none;word-break:break-all}
+dialog button{display:block;width:100%;margin-top:8px}dialog .calm{background:#e8eafb;color:#1d1f5c}dialog button:disabled{opacity:.5}#msg{padding:10px 12px;border-radius:14px;background:#fff1c4}#msg:empty{display:none}
 </style></head><body>
 <main><h1>Joulupelit</h1><div id="games">
+<a href="#kalenteri"><img src="kalenteri.jpg" alt="Joulukalenteri, jonka luukkujen takaa paljastuu Pukin talo talviyössä"><div><h2>Joulukalenteri</h2><p id="s-kalenteri">24 luukkua ja jokaisen takana pieni peli.</p></div></a>
 <a href="#porolento"><img src="porolento.jpg" alt="Poro vetää rekeä revontulten alla"><div><h2>Porolento</h2><p id="s-porolento">Lennä, kerää paketit ja väistä kuuset.</p></div></a>
 <a href="#paja"><img src="paja.jpg" alt="Pukin pajan liukuhihna, leluja ja Muori ikkunassa"><div><h2>Pukin paja</h2><p id="s-paja">Tee toivotut lelut ennen kuin hihna loppuu.</p></div></a>
 <a href="#tonttutehdas"><img src="tonttutehdas.jpg" alt="Tehtaan lattia, jolla hihnat kuljettavat leluja koneelta toiselle"><div><h2>Tonttutehdas</h2><p id="s-tonttutehdas">Vedä hihnat ja rakenna toimiva lelutehdas.</p></div></a>
@@ -26,15 +32,23 @@ button{font:inherit;min-height:48px;padding:8px 20px;border:0;border-radius:14px
 <a href="#maatila"><img src="maatila.jpg" alt="Joulupossuja tonttulakeissaan, leipomo ja lämmin kasvihuone lumen keskellä"><div><h2>Muorin maatila</h2><p id="s-maatila">Kasvata jouluruokia ja hoida joulupossuja.</p></div></a>
 <a href="#talo"><img src="pukintalo.jpg" alt="Pukin talon leikkauskuva: keittiö, makuuhuone ja olohuone, joissa Pukki kävelee"><div><h2>Pukin talo</h2><p id="s-talo">Hoida Pukin tarpeet ja sisusta talo.</p></div></a>
 <a href="#tonttukaupunki"><img src="tonttukaupunki.jpg" alt="Luminen kylä, jossa tontut kävelevät talojen ja kyläkuusen välissä"><div><h2>Tonttukaupunki</h2><p id="s-tonttukaupunki">Rakenna kylä ja pidä tontuista huolta.</p></div></a>
-</div><svg viewBox="0 0 400 84" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40Q90 8 190 34T400 22V84H0Z" fill="#c9d2f7"/><path d="M0 62Q120 34 240 56T400 50V84H0Z" fill="#f3f7ff"/></svg></main>
+</div><button id="save">Varmuuskopio</button><svg viewBox="0 0 400 84" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40Q90 8 190 34T400 22V84H0Z" fill="#c9d2f7"/><path d="M0 62Q120 34 240 56T400 50V84H0Z" fill="#f3f7ff"/></svg></main>
+<dialog id="copy" aria-labelledby="ch"><h2 id="ch">Varmuuskopio</h2>
+<p id="msg" role="status"></p>
+<h3>Ota talteen</h3><p>Koodissa on kaikkien pelien edistyminen. Kopioi se ja tallenna vaikka muistiinpanoihin.</p>
+<textarea id="out" readonly aria-label="Oma varmuuskopiokoodi"></textarea><button id="take">Kopioi koodi</button>
+<h3>Palauta</h3><p>Liitä tähän aiemmin tallettamasi koodi. Käytä vain omaa koodiasi.</p>
+<textarea id="in" aria-label="Palautettava koodi" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea><button id="put">Tarkista koodi</button>
+<button id="undo" class="calm" hidden>Peru palautus</button><button id="shut" class="calm">Sulje</button></dialog>
 <div id="view" hidden><div id="wait"></div></div>
 <script>
 {
-const GAMES={porolento:'porolento.html',paja:'paja.html',tonttutehdas:'tonttutehdas.html',piippuposti:'piippuposti.html',talo:'pukintalo.html',maatila:'maatila.html',tonttukaupunki:'tonttukaupunki.html'};      // uusi peli: lisää tiedosto tähän ja kortti yllä
+const GAMES={porolento:'porolento.html',paja:'paja.html',tonttutehdas:'tonttutehdas.html',piippuposti:'piippuposti.html',talo:'pukintalo.html',maatila:'maatila.html',tonttukaupunki:'tonttukaupunki.html',kalenteri:'kalenteri.html'};      // uusi peli: lisää tiedosto tähän ja kortti yllä
 const $=i=>document.getElementById(i), read=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
-let now=null, frame=null, ready=false, data=null;
+let now=null, frame=null, ready=false, data=null, from=null;      // from = peli, johon palataan (kalenteri avaa muita pelejä)
 window.takeData=()=>{const d=data;data=null;return d};           // peli hakee tästä keskeytyneen tilansa
-function stats(){                                                // korttien tekstit pelien omista tallennuksista
+const PLAIN=Object.fromEntries([...document.querySelectorAll('#games p')].map(p=>[p.id,p.textContent]));
+function stats(){for(const i in PLAIN)$(i).textContent=PLAIN[i];                                                // korttien tekstit pelien omista tallennuksista
   const a=(read('porolento-tarina')||[]).reduce((x,y)=>x+(y||0),0),b=+read('porolento-best')||0,p=read('paja-peli'),u=read('tonttutehdas-peli'),q=read('piippuposti-peli'),v=read('tonttukaupunki-peli'),m=read('maatila-peli');
   if(a||b)$('s-porolento').innerHTML=[a&&`<b>${+a}/15</b> tähteä`,b&&`ennätys <b>${b}</b>`].filter(Boolean).join(', ');
   if(p?.made)$('s-paja').innerHTML=`<b>${+(p.stars||[]).reduce((x,y)=>x+(y||0),0)}/18</b> tähteä, <b>${+p.made}</b> lahjaa tehty`;
@@ -42,6 +56,8 @@ function stats(){                                                // korttien tek
   const t=read('talo-peli');if(t?.it)$('s-talo').innerHTML=`<b>${t.it.filter(Boolean).length}/6</b> huonekalua, <b>${+t.w||0}</b> pipariä`;
   if(q?.made)$('s-piippuposti').innerHTML=`<b>${+(q.stars||[]).reduce((x,y)=>x+(y||0),0)}/15</b> tähteä, <b>${+q.made}</b> pakettia perillä`;
   if(v?.t>1)$('s-tonttukaupunki').innerHTML=`<b>${+(v.elves||[]).length}/12</b> tonttua, <b>${+v.goal||0}/14</b> tavoitetta`;
+  const k=read('kalenteri-peli'),kd=Array.isArray(k?.done)?k.done:[],pv=new Date();
+  if(kd.length)$('s-kalenteri').innerHTML=`<b>${kd.length}/24</b> luukkua avattu`+(pv.getMonth()===11&&pv.getDate()<25&&!kd.includes(pv.getDate())?', päivän luukku odottaa':'');
   if(m?.made)$('s-maatila').innerHTML=`Joulupöytä <b>${m.party?10:Object.entries({limppu:3,pipari:4,porkkanalaatikko:2,lanttulaatikko:2,rosolli:2,puuro:3,torttu:3,glogi:3,kuusi:1,kranssi:1}).filter(([i,n])=>m.table?.[i]>=n).length}/10</b>, <b>${+m.sent||0}</b> tilausta viety`}   // samat määrät kuin maatilan TABLE
 function make(){frame?.remove();ready=false;frame=document.createElement('iframe');frame.name='joulupeli';frame.title=now;frame.allow='autoplay';return frame}
 function wait(t,retry){$('wait').replaceChildren(t);if(retry)for(const[n,f]of[['Yritä uudelleen',()=>start(now)],['Pelivalikko',close]]){const b=document.createElement('button');b.textContent=n;b.onclick=f;$('wait').append(b)}}
@@ -50,16 +66,48 @@ async function start(id){now=id;document.querySelector('main').inert=true;$('vie
   try{const r=await fetch(GAMES[id]);if(!r.ok)throw 0;const t=await r.text();if(ready||frame!==f)return;const q=make();q.srcdoc=t;$('view').append(q);   // varatapa, jos peli ei aukea suoraan
     await new Promise(r=>setTimeout(r,5000));if(ready||frame!==q)return;throw 0}
   catch{if(!ready&&now===id){frame?.remove();frame=null;wait('Peli ei auennut. Tarkista yhteys.',true)}}}
-function close(){frame?.remove();frame=null;now=null;data=null;document.querySelector('main').inert=false;$('view').hidden=true;stats();if(location.hash)history.replaceState(null,'',location.pathname+location.search)}
+function close(){from=null;frame?.remove();frame=null;now=null;data=null;document.querySelector('main').inert=false;$('view').hidden=true;stats();if(location.hash)history.replaceState(null,'',location.pathname+location.search)}
 function route(){const id=location.hash.slice(1);if(id===now)return;if(GAMES[id])start(id);else if(now)close()}
 addEventListener('message',e=>{if(!frame||e.source!==frame.contentWindow)return;
   if(e.data==='peli-valmis'){ready=true;$('wait').replaceChildren();frame.focus()}
-  if(e.data==='peli-valikko')close()});
+  if(e.data==='peli-valikko'){const b=from;from=null;if(b&&b!==now)go(b);else close()}
+  const o=typeof e.data==='string'&&e.data.startsWith('avaa-')?e.data.slice(5):'';if(now==='kalenteri'&&GAMES[o]&&o!==now){go(o);from='kalenteri'}});
+function go(id){data=null;start(id);try{location.hash=id}catch{}}
 $('games').onclick=e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();const id=a.hash.slice(1);try{location.hash=id}catch{}if(now!==id)start(id)};
 addEventListener('hashchange',route);
+
+// ---- Varmuuskopio: kaikkien pelien avaimet yhteen koodiin JOULU1.<g|p>.<tarkiste>.<sisältö> ----
+const OURS=/^(porolento-[a-z]+|[a-z]+-peli)$/, group=k=>k.split('-')[0], NAMES={porolento:'Porolento',paja:'Pukin paja',tonttutehdas:'Tonttutehdas',piippuposti:'Piippuposti',maatila:'Muorin maatila',talo:'Pukin talo',tonttukaupunki:'Tonttukaupunki',kalenteri:'Joulukalenteri'};
+const all=()=>{const o={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(OURS.test(k))o[k]=localStorage.getItem(k)}}catch{}return o};
+const names=o=>[...new Set(Object.keys(o).map(group))].map(q=>NAMES[q]||q).join(', ');
+const sum=s=>{let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h.toString(36)};
+const pipe=async(b,T)=>new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(T)).arrayBuffer());
+async function pack(o){let b=new TextEncoder().encode(JSON.stringify(o)),t='p';
+  try{b=await pipe(b,new CompressionStream('gzip'));t='g'}catch{}                       // vanha selain: pakkaamaton koodi
+  let s='';for(const x of b)s+=String.fromCharCode(x);s=btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');return`JOULU1.${t}.${sum(s)}.${s}`}
+async function unpack(c){const m=c.replace(/\s+/g,'').match(/JOULU1\.([gp])\.([a-z0-9]+)\.([\w-]+)/);if(!m||sum(m[3])!==m[2])throw Error('Koodi on vajaa tai siinä on virhe. Kopioi se uudelleen alusta loppuun.');
+  let b=Uint8Array.from(atob(m[3].replace(/-/g,'+').replace(/_/g,'/')),x=>x.charCodeAt(0));
+  if(m[1]==='g'){if(!window.DecompressionStream)throw Error('Tämä selain on liian vanha tälle koodille. Päivitä selain ja yritä uudelleen.');b=await pipe(b,new DecompressionStream('gzip'))}
+  const o=JSON.parse(new TextDecoder().decode(b)),r={};for(const k in o)if(OURS.test(k)&&typeof o[k]==='string'){JSON.parse(o[k]);r[k]=o[k]}
+  if(!Object.keys(r).length)throw Error('Koodissa ei ole pelien tallennuksia.');return r}
+function write(o,groups){for(const k of Object.keys(all()))if(groups.has(group(k)))localStorage.removeItem(k);for(const k in o)localStorage.setItem(k,o[k])}
+let found=null, before=null;                                        // tarkistettu koodi ja tila ennen palautusta
+const msg=(t,by='put')=>{$('msg').textContent=t;$(by).before($('msg'));if(t)$(by).scrollIntoView({block:'nearest'})};   // viesti tulee sen napin yläpuolelle, jota se koskee
+const unfound=()=>{found=null;$('put').textContent='Tarkista koodi'};
+async function mine(){const o=all(),any=Object.keys(o).length;$('take').disabled=true;$('out').value=any?'Tehdään koodia...':'Ei vielä mitään tallennettavaa.';if(any){$('out').value=await pack(o);$('take').disabled=false}}
+function backup(){msg('');unfound();$('undo').hidden=!before;if(!$('copy').open)$('copy').showModal();return mine()}
+$('save').onclick=backup;$('shut').onclick=()=>$('copy').close();$('in').oninput=unfound;$('out').onclick=()=>$('out').select();
+$('take').onclick=async()=>{try{await navigator.clipboard.writeText($('out').value);msg('Koodi on kopioitu. Liitä se nyt talteen.','take')}catch{$('out').focus();$('out').select();let ok=false;try{ok=document.execCommand('copy')}catch{}msg(ok?'Koodi on kopioitu. Liitä se nyt talteen.':'Kopiointi ei onnistunut. Koodi on valittuna: paina sitä pitkään ja valitse Kopioi.','take')}};
+$('put').onclick=async()=>{const v=$('in').value;
+  if(!found){try{const o=await unpack(v);if($('in').value!==v)return;found=o;$('put').textContent='Palauta edistyminen';msg(`Koodi kelpaa. Siinä on: ${names(o)}. Palautus korvaa näiden pelien nykyisen edistymisen tässä laitteessa.`)}catch(e){unfound();msg(/^[A-ZÄÖ].*\.$/.test(e.message)&&!(e instanceof SyntaxError)&&!(e instanceof TypeError)?e.message:'Koodia ei voi lukea. Kopioi se uudelleen alusta loppuun.')}return}
+  const o=found,gs=new Set(Object.keys(o).map(group)),old=all();
+  try{write(o,gs);before={old,gs};$('in').value='';msg('Edistyminen on palautettu!')}catch{try{write(Object.fromEntries(Object.entries(old).filter(([k])=>gs.has(group(k)))),gs)}catch{}msg('Palautus ei onnistunut, koska selain ei anna tallentaa. Vanha edistyminen on ennallaan.')}
+  unfound();$('undo').hidden=!before;stats();mine()};
+$('undo').onclick=()=>{const{old,gs}=before;try{write(Object.fromEntries(Object.entries(old).filter(([k])=>gs.has(group(k)))),gs);before=null;$('undo').hidden=true;msg('Palautus on peruttu.')}catch{msg('Peruminen ei onnistunut.')}stats();mine()};
+
 const hot=window.claude?.hot;
-hot?.snapshot(()=>{let s=null;try{s=frame?.contentWindow.snap?.()}catch{}return{now,s:s&&JSON.parse(JSON.stringify(s))}});
-function boot(d){stats();if(GAMES[d?.now]){data=d.s;start(d.now)}else route()}
+hot?.snapshot(()=>{let s=null;try{s=frame?.contentWindow.snap?.()}catch{}return{now,from,code:$('copy').open?$('in').value:null,s:s&&JSON.parse(JSON.stringify(s))}});
+function boot(d){stats();if(GAMES[d?.now]){data=d.s;start(d.now);from=d.from||null}else route();if(typeof d?.code==='string'){$('in').value=d.code;backup()}}
 hot?.ready?hot.ready(boot):boot(hot?.data);
 }
 </script></body></html>
