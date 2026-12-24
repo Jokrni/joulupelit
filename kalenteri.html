@@ -61,7 +61,8 @@ const GOALS={                                           // tehtävät muissa pel
   piippuposti:{file:'piippuposti.html',name:'Piippuposti',key:'piippuposti-peli',get:d=>d.made,ask:m=>`Pudota ${m} pakettia perille`},
   porolento:{file:'porolento.html',name:'Porolento',key:'porolento-saavutukset',get:d=>d.st?.gifts,ask:m=>`Kerää ${m} pakettia`},
   tonttutehdas:{file:'tonttutehdas.html',name:'Tonttutehdas',key:'tonttutehdas-peli',get:d=>d.made,ask:m=>`Lähetä rekeen ${m} tavaraa`},
-  maatila:{file:'maatila.html',name:'Muorin maatila',key:'maatila-peli',get:d=>d.sent,ask:()=>'Vie yksi tilaus'}};
+  maatila:{file:'maatila.html',name:'Muorin maatila',key:'maatila-peli',get:d=>d.sent,ask:()=>'Vie yksi tilaus'},
+  joulukeittio:{file:'joulukeittio.html',name:'Joulukeittiö',key:'joulukeittio-peli',get:d=>d.made,ask:m=>`Tarjoile ${m} annosta`}};
 // [peli, asetus, tarina]. pari = parien määrä, kuva = [kuva, ruutuja sivulla], revontuli = laulu, kuusi = oksarivejä, tehtava = [peli, määrä]
 const DAYS=[
   ['pari',4,'Tuisku ripusti kalenterin pajan seinälle. Illalla sen edessä oli lumisia jälkiä. Pieniä, hyvin pieniä.'],
@@ -73,7 +74,7 @@ const DAYS=[
   ['tehtava',['piippuposti',10],'Savupiippuun nojasivat tikapuut, jotka oli tehty tulitikuista.'],
   ['pari',6,'Kettu ja orava vannoivat, etteivät tiedä mitään. Orava punastui.'],
   ['revontuli','niklas','Tuisku kilautti kulkusta. Seinän takaa vastattiin kolmella pienellä kilahduksella.'],
-  ['kuusi',4,'Muori jätti lattialle sormustimellisen puuroa. Aamulla sormustin oli tyhjä ja tiskattu.'],
+  ['tehtava',['joulukeittio',5],'Muori jätti lattialle sormustimellisen puuroa. Aamulla sormustin oli tyhjä ja tiskattu.'],
   ['tehtava',['porolento',30],'Nappi lensi katon yli ja näki räystään alla ikkunan, jossa paloi valo.'],
   ['kuva',['talo',4],'Ikkunassa oli postimerkin kokoinen verho. Se heilahti.'],
   ['revontuli','jouluyo','Aamuyöllä käytävää pitkin kulki pikkuruinen valo, ja joku lauloi hyvin hiljaa.'],
