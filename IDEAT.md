@@ -5,15 +5,23 @@
 - [ ] Pukin pajan vaikeuden viilaus pelikokemusten perusteella
 
 ## Valmiina
-- [x] Porolento, Pukin paja, Tonttutehdas, Piippuposti, Muorin maatila, Pukin talo ja Tonttukaupunki ovat valikossa.
+- [x] Porolento, Pukin paja, Tonttutehdas, Piippuposti, Pukin talo, Muorin maatila ja Tonttukaupunki ovat valikossa.
 - [x] Projektin ohjeet (CLAUDE.md) ja tämä lista ovat repossa.
 
-## Uusia pelejä
+## Uusia pelejä ja jatkoa valmiille
+
+### 1. Tonttutehdas (mini-Factorio)
+- [x] Ensimmäinen versio: viisi pulmakenttää, neljä konetta, risteävät hihnat ja kumoaminen
+- [ ] Vapaa rakentelu, joka aukeaa kenttien jälkeen
+- [ ] Tuntuuko hihnojen vetäminen hyvältä oikealla puhelimella, ja onko vaikeus sopiva?
 
 ### 2. Muorin maatila (Hay Day -tyylinen)
 - [x] Ensimmäinen versio: kahdeksan kasvia, neljä eläintä, leipomo, keittiö, kutomo, tilaukset ja joulupöytä
-- [x] Sato kypsyy myös pelin ollessa kiinni (peli ei voi lähettää ilmoituksia)
-- [ ] Porot ja jäkälä puuttuvat vielä alkuperäisestä ideasta
+- Sato kypsyy myös pelin ollessa kiinni (peli ei voi lähettää ilmoituksia)
+- [ ] Varmuuskopiokoodi pian, koska edistymistä kertyy pitkältä ajalta
+- [ ] Porot ja jäkälä puuttuvat vielä tilalta
+- [ ] Aikojen ja hintojen viilaus pelikokemusten perusteella
+- [ ] Vaakanäyttö: tila näkyy nyt hyvin pienenä
 - [ ] Avautuu laaksosta tunturiretkellä (ks. kohta 4)
 
 ### 3. Tonttukaupunki
@@ -62,7 +70,7 @@ Jokainen minipeli kestää noin minuutin tai pari, ei ole pakollinen ja antaa pa
 - **Kylä → Tonttukaupunki** (kohta 3, valmis), kun Piippupostin uusi kylä on avattu.
 - **Pukin talo → Kuusen koristelu** (valmis talo): napauta kuusen paikkaa ja valitse koriste.
 
-Järjestys: kelkkamäki ja revontulirytmi ensin, koska ne ovat helpoimmat ja käyttävät napautusta. Maatila ja tonttukaupunki ovat jo valmiina valikossa, joten niistä puuttuu vain avautuminen retkeltä.
+Järjestys: kelkkamäki ja revontulirytmi ensin, koska ne ovat helpoimmat ja käyttävät napautusta. Maatila ja Tonttukaupunki ovat jo valmiina omina peleinään.
 
 ## Pelien yhteydet
 - [x] 50 lahjaa Pukin pajassa avaa Matkanallen Porolentoon
