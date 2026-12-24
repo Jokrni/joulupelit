@@ -27,3 +27,12 @@ Nämä ovat isompia ideoita kuin IDEAT.md:n lyhyet pelit. Tiedosto on suunnitelm
 - Pelaaja valmistelee porojaan ja reittiään ennen kisaa: ruokintaa, lepoa ja varusteita.
 - Kisa on lyhyt tapahtuma. Porolento on lähellä, joten uuden pitää olla reitin suunnittelussa.
 - Yhteys: kisa ja Porolento voivat jakaa porot ja tilastot.
+
+## 5. Tonttien keräilykorttipeli
+Korttipeli, joka muistuttaa keräilykorttipelejä. Kortit ja säännöt ovat omia, eikä mitään kopioida olemassa olevista peleistä.
+
+- **Kortit:** tontut, lahjat ja tapahtumat. Esim. "Pärtti, lämmittää kolme korttia" tai "Aino, löytää lahjan".
+- **Kokoelma:** pelaaja kerää kortteja napauttamalla avattavista paketeista, kuten joulukalenterin luukuista.
+- **Vuorot:** pelaaja ja tietokone pelaavat vuoroin. Tavoite voi olla saada tontuille kylä tai kerätä tietty määrä lahjoja.
+- **Yhteys muihin peleihin:** kortit voivat tulla Pukin pajasta ja Piippupostista. Kortteja voi käyttää Joulukaupungissa.
+- **Ensimmäinen versio:** 20 korttia, yksi kätesääntö ja yksi vastustaja.
