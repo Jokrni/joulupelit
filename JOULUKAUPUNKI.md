@@ -98,12 +98,18 @@ Kylä voi tuoda toiminnallisuutta muihin peleihin. Toiminnot ovat aina vapaaehto
 - **Kylän palvelut:** esim. leipomo tarjoaa pipareita, kun pelaaja käy kylässä.
 - **Ei vaikeuden muutoksia:** toiminnot eivät muuta pelien vaikeutta, joten tasapaino pysyy.
 
-## Lore (kylän tarina)
-Lore on kylän taustatarina. Se pysyy lyhyenä, ja se kerrotaan kylässä, ei pelien päälle.
+## Lore: tontut, jotka muuttavat kylään
+Jokainen tonttulistan tonttu asuu alun perin jossain muualla. Kun pelaaja voittaa pelin, tonttu muuttaa Joulupukin kylään. Tarina kertoo, mistä hän tuli ja miksi hän lähti.
 
-- **Joulukaupunki:** kylä perustettiin, kun Pukki kutsui tontut asumaan lähelle pajaa. Tontut halusivat paikan, jossa on lämmintä ja joulumieltä.
-- **Muori:** hän kertoo kylän vanhoja tarinoita, mutta ei tiedä takahuoneesta.
-- **Valo:** tunturissa kadonnut valo on kylän muisto. Kun se löytyy, kylä muistaa, mistä se tuli.
-- **Tontut:** jokaisella tontulla on oma pieni tarina, joka kertoo, miksi hän muutti kylään.
+- **Pärtti, rakentaja:** asui pajan takana vanhassa työpajassa. Hän muutti kylään, kun pajan hihna jäi tyhjäksi.
+- **Aino, lentäjä:** asui tunturin laella ja lensi lahjoja ilmassa. Hän muutti kylään, kun Porolento palautti hänen reittinsä.
+- **Tuisku:** asui tehtaan vieressä kaukana kylästä. Hän muutti, kun tehdas tarvitsi häntä.
+- **Kolle, postitonttu:** asui savupiippujen takana, metsän reunalla. Hän muutti, kun paketit alkoivat tulla kylään.
+- **Kotiapulainen:** asui vanhan talon kellarissa. Hän muutti, kun Pukin talo sai ensimmäiset huonekalunsa.
+- **Opas:** asui tunturin rinteellä ja tunsi kaikki polut. Hän muutti, kun pelaaja löysi valon.
+- **Kokki:** asui leipomossa, jota ei ole enää. Hän muutti, kun piparit alkoivat tulla kylään.
+- **Hiihtäjä:** asui laskettelurinteellä, jossa ei ole enää lunta. Hän muutti, kun suksipeli tuli kylään.
+- **Kalenteritonttu:** asui kalenterissa, jonka luukut aukeavat joulukuussa. Hän muutti, kun kaikki luukut oli avattu.
+- **Vartija:** asui linnan muurilla, joka suojasi lahjoja. Hän muutti, kun lahjapiilo päättyi.
 
-Lorea voi kasvattaa vähitellen, kun tontut muuttavat kylään.
+Lorea kasvatetaan vähitellen, kun tontut muuttavat kylään.
