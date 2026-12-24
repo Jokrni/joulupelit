@@ -1,0 +1,42 @@
+# Peli-ideat
+
+Tämä tiedosto kokoaa ideoita valmiisiin peleihin sekä uusia avoimen maailman ideoita. Tiedosto on suunnitelma, ei pelin koodi.
+
+## Valmiisiin peleihin
+
+### Porolento
+- Revontuli, joka antaa lyhyen tehostuksen, kun pelaaja lentää sen läpi.
+- Sää, joka vaihtuu: tuuli työntää porota sivulle, ja pakkanen hidastaa.
+- Joulupukin kanssa lentävä tonttu, jota pelaaja voi auttaa.
+
+### Pukin paja
+- Uusi lelu joka päivä, jolloin tuotanto vaihtuu.
+- Tonttujen toivomukset, joihin voi vastata bonuksella.
+- Pajan musiikki vaihtuu päivittäin.
+
+### Tonttutehdas
+- Uusi kone, joka tekee koristeita, ja sen rakentaminen on oma tehtävänsä.
+- Vähemmän aikarajoja ja enemmän tilaa ajatella.
+- Lahjapaketin kuvio, joka täytyy toistaa tietyllä järjestyksellä.
+
+### Piippuposti
+- Tuuli, joka siirtää paketteja, ja pelaaja korjaa sen ajoitusta.
+- Kyläläisten kiitokset, jotka näkyvät kylässä.
+- Yövuoro, jossa on tähtiä ja hiljaisempi tunnelma.
+
+### Pukin talo
+- Joulukalenteri-näkymä, joka näyttää, kuinka monta päivää joulusta on jäljellä.
+- Huonekalu, joka vaihtuu kausittain.
+- Pukin oma kissa tai poro, joka kulkee talossa.
+
+## Avoimen maailman ideat (tunturi)
+Nämä sopivat tunturiretken avoimeen maailmaan, jossa liikutaan napauttamalla.
+
+- **Tonttujen retkiseura:** tontut kulkevat maailmassa omia polkujaan. Pelaaja voi seurata niitä ja auttaa löytämään lahjoja.
+- **Porojen laidun:** porot syövät jäkälää, ja pelaaja huolehtii laitumesta. Poroja voi kasvattaa ja nimetä.
+- **Revontulien metsästys:** yöllinen tutkimus, jossa etsitään revontulia ja otetaan kuvia kokoelmaan.
+- **Kuusen kasvatus:** istutettu kuusi kasvaa, kun peli on kiinni. Sama idea kuin Muorin maatila, mutta metsässä.
+- **Lumilinnan rakennus:** hiekkalaatikkomainen paikka, jossa lumipalloja asetetaan ja rakennetaan.
+- **Tontun kirjeiden kanto:** kirjeet viedään eri alueille. Tämä on kuin Piippuposti, mutta avoimessa maailmassa.
+- **Eläinystävät:** metsän eläimet seuraavat Pukkia, kun niitä ruokitaan. Kaveri antaa bonuksen retkelle.
+- **Kokoelmakirja:** kaikki maisemat, eläimet ja löydöt täyttävät kirjan, joka näyttää pelaajan edistymisen.
