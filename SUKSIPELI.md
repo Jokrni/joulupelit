@@ -5,22 +5,21 @@ Oma peli, ei kelkkamäen laajennus. Tiedosto on suunnitelma, ei pelin koodi.
 ## Idea
 Pukki laskee mäkeä suksilla ja tekee temppuja. Pisteet tulevat temppujen laadusta ja laskeutumisen tarkkuudesta. Sopii joulukalenterin luukkuihin: yksi rata per luukku.
 
-## Temppumekaniikka (ehdotukset)
+## Ohjaus: hyppy ja kolme painiketta
 
-**A. Ajoitus-temput (suositus)**
-- Napautus hyppää, ja ilmassa napautus tekee tempun. Ajoitus ratkaisee, mikä tempun tekee.
-- Pystyy vain yksinkertaisiin temppuihin, mutta opittavuus on hyvä.
-- Vaikeus tulee ajoituksesta, joten se sopii myös hitaammin pelaavalle.
+**Hyppy:** napauta missä tahansa tyhjässä kohdassa näyttöä. Ei nappia, joten oikea peukku on vapaa.
 
-**B. Pyörimiskulma (vedä ja pidä)**
-- Pelaaja pitää sormea painettuna, ja ilmassa oleva pyörimiskulma kertyy. Vapauttamalla laskeutuu.
-- Tarkka hallinta, mutta vaikeampi napautusnäytöllä, koska sormi peittää näkymää.
+**Kolme painiketta** alareunassa, sormen ulottuvilla:
+- **Kyykky:** pidä pohjassa, niin pysyt kyykyssä. Kyykyssä nopeus kasvaa alamäessä ja lasku on tiukempi.
+- **Kieriminen:** kun laskeudut, napauta, niin kierrät kyljelleen. Väärä ajoitus kaataa.
+- **Pyöriminen:** ilmassa napauta, niin kierrät. Kierrokset kertyvät ja laskeutuminen tarvitsee oikean määrän.
 
-**C. Tempun valinta (valikko)**
-- Ennen hyppyä pelaaja valitsee tempun pienestä valikosta, ja hyppy tekee sen.
-- Helppo ymmärtää, mutta kuulostaa enemmän valitsemiselta kuin taidolta.
+**Miksi tämä toimii:**
+- Kolme painiketta on helppo muistaa, eikä näytöllä ole liikaa.
+- Hyppy ja painikkeet eivät mene päällekkäin, joten yksi peukku voi napauttaa hyppyä ja toinen painikkeita.
+- Pelaaja näkee, mitä tekee, ja taito näkyy suorituksessa.
 
-**Suositus:** A, koska se sopii napautukseen, ja se on helpoin oppia.
+**Huomio:** painikkeet peittävät osan näkymästä. Ne kannattaa pitää pieninä alareunassa, jotta rata näkyy.
 
 ## Yksi hyppy vai monta per rata?
 
