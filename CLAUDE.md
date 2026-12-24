@@ -14,7 +14,7 @@ Suomenkielisiä joulupelejä puhelimen selaimeen. Käyttäjä kehittää projekt
 - `tonttukaupunki.html`: Tonttukaupunki, kylänrakennus (12 paikkaa, 12 tonttua, neljä tarvetta, 14 tavoitetta `GOALS`-listassa).
 - `tunturiretki.html`: Tunturiretki, selviytymispeli ylhäältä (lämpö, nälkä, nuotiot, pyry; laakso, metsä ja jäärinne samalla kartalla, yhdeksän tavoitetta `goals()`-funktiossa, kolme salaisuutta `SECRETS`-listassa).
 - `kelkkamaki.html`: Kelkkamäki, yhden napautuksen mäenlasku (viisi mäkeä `LEVELS`-listassa, loputon mäki, kymmenen kelkkaa `SLEDS`-listassa: kertoimet vauhdille, hypylle ja volteille sekä avautumisehto). Mäki syntyy siemenluvusta, joten säätöjen muutos muuttaa myös esteiden paikkoja: aja botti uudelleen.
-- `suksipeli.html`: Suksipeli, temppuhyppyjä sivusta (kolme rataa `LEVELS`-listassa: hyppyrit ja toivotut kierrokset). Hyppy napauttamalla, painikkeet Kyykky, Pyöri ja Kieri. Suunnitelma ja jatkoideat: `SUKSIPELI.md`.
+- `suksipeli.html`: Suksipeli, temppuhyppyjä sivusta (kolme rataa `LEVELS`-listassa: hyppyrit ja toivotut kierrokset). Iso Hyppää-nappi keskellä, pieni Kyykky vasemmalla. Ruudun vasen ja oikea puoli pyörittävät siihen suuntaan, ja laskun hetkellä sama painallus on kieriminen. Suunnitelma ja jatkoideat: `SUKSIPELI.md`.
 - `kalenteri.html`: Joulukalenteri. 24 luukkua `DAYS`-listassa: eläinparit, kuvapalapeli, revontulirytmi, kuusen koristelu ja tehtävät muissa peleissä (`GOALS`). Avaa toisen pelin viestillä `avaa-<peli>`, ja valikko palaa siitä takaisin kalenteriin.
 - `*.jpg`: valikon kuvat pelien omasta grafiikasta, 840 x 480.
 
