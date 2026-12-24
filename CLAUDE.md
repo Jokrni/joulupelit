@@ -9,7 +9,7 @@ Suomenkielisiä joulupelejä puhelimen selaimeen. Käyttäjä kehittää projekt
 - `tonttutehdas.html`: Tonttutehdas, mini-Factorio 8 x 10 ruudukolla (viisi pulmakenttää `LEVELS`-listassa).
 - `piippuposti.html`: Piippuposti, pakettien pudottelu savupiippuihin (viisi kylää, Loputon yö).
 - `maatila.html`: Muorin maatila, Hay Day -tyylinen tila (kasvit, eläimet, leipomo, keittiö, kutomo, tilaukset, joulupöytä). Kaikki sisältö on `ITEMS`-, `ANIMALS`-, `SHOPS`- ja `TABLE`-listoissa.
-- `pukintalo.html`: Pukin talo, 2D-leikkauskuva talosta. Pukki käyttää huonekaluja, jotka ostetaan pipareilla. Sen tarpeet ovat nälkä, uni, viihde ja joulumieli.
+- `pukintalo.html`: Pukin talo (`GAMES`-listassa `talo`), 2D-leikkauskuva talosta. Pukki käyttää huonekaluja, jotka ostetaan pipareilla. Sen tarpeet ovat nälkä, uni, viihde ja joulumieli.
 - `tonttukaupunki.html`: Tonttukaupunki, kylänrakennus (12 paikkaa, 12 tonttua, neljä tarvetta, 14 tavoitetta `GOALS`-listassa).
 - `*.jpg`: valikon kuvat pelien omasta grafiikasta, 840 x 480.
 
@@ -20,13 +20,14 @@ Jokainen peli on yksi itsenäinen HTML-tiedosto: ei koontivaihetta, kirjastoja e
 2. Kun `window.name === 'joulupeli'`, peli hakee keskeytyneen tilan kutsulla `parent.takeData?.()` ja lähettää sitten viestin `peli-valmis`. Talokuvake lähettää viestin `peli-valikko`.
 3. Peli tarjoaa `window.snap()`, joka palauttaa keskeneräisen tilan pelkkänä JSONina.
 4. Lisää korttiin edistymisteksti `stats()`-funktiossa.
+5. Lisää peli README.md:hen, tämän tiedoston Rakenne- ja Tallennukset-kohtiin ja IDEAT.md:n Valmiina-listaan.
 
 ## Tallennukset: älä riko
 Edistyminen on pelaajan localStoragessa. Älä muuta näitä avaimia äläkä niissä olevia id-arvoja. Uudet kentät saavat oletusarvon, ja vanhan tallennuksen pitää aina latautua.
 - Porolento: `porolento-best`, `porolento-tarina`, `porolento-kokoelma`, `porolento-artefaktit`, `porolento-saavutukset` (myös tilastot), `porolento-paja` (myös varusteet)
 - Pukin paja: `paja-peli`. Porolento lukee siitä `made`-luvun Matkanallea varten.
 - Tonttutehdas: `tonttutehdas-peli` (`stars`, `belts` = paras hihnamäärä, `lay` = kenttien rakennelmat, `made`). Rakennelma viittaa ruutuihin ja koneiden id-arvoihin, joten kentän esteiden siirto voi pudottaa siitä osia.
-- Piippuposti: `piippuposti-peli`
+- Piippuposti: `piippuposti-peli` (`stars`, `best` = Loputtoman yön ennätys, `made`, `bull` = täysosumat)
 - Muorin maatila: `maatila-peli` (`inv`, `plots`, `animals`, `shops`, `orders`, `table`, `did`). Ajat ovat kellonaikoja sekunteina, joten sato kypsyy pelin ollessa kiinni. Valikon `stats()` toistaa `TABLE`-määrät: muuta molemmat.
 - Pukin talo: `talo-peli` (`w` = piparit, `it` = kuusi paikkaa huonekaluille, `nd` = tarpeet)
 - Tonttukaupunki: `tonttukaupunki-peli` (koko kylän tila). Talojen ja tonttujen id-arvot sekä tonttien ja tavoitteiden järjestys ovat tallennuksessa. Kylä lukee pajan `made`-luvun (piparit) ja Porolennon `st.gifts`-luvun (lahjat), ja `seen` muistaa, mitä on jo tuotu.
@@ -46,6 +47,7 @@ Edistyminen on pelaajan localStoragessa. Älä muuta näitä avaimia äläkä ni
 - Kokeile myös vanhalla tallennuksella.
 
 ## Julkaisu
+- Pelejä tehdään useassa keskustelussa yhtä aikaa. Hae uusin `main` ennen aloitusta ja uudelleen ennen vientiä, ja säilytä muiden muutokset.
 - Vie muutokset `main`-haaraan pienin, suomenkielisin commitein.
-- Peli on myös Claude-artefaktina: https://claude.ai/artifact/3ZUFEUZtwuhZb1wA4C1oqq. Päivitä se samaan osoitteeseen, älä luo uutta.
+- Peli on myös Claude-artefaktina: https://claude.ai/artifact/3ZUFEUZtwuhZb1wA4C1oqq. Päivitä se samaan osoitteeseen, älä luo uutta. Lähetä vain muuttuneet tiedostot. MD-tiedostoja ei viedä sinne.
 - Repo on julkinen: ei henkilötietoja eikä avaimia.
