@@ -40,3 +40,15 @@ Nämä sopivat tunturiretken avoimeen maailmaan, jossa liikutaan napauttamalla.
 - **Tontun kirjeiden kanto:** kirjeet viedään eri alueille. Tämä on kuin Piippuposti, mutta avoimessa maailmassa.
 - **Eläinystävät:** metsän eläimet seuraavat Pukkia, kun niitä ruokitaan. Kaveri antaa bonuksen retkelle.
 - **Kokoelmakirja:** kaikki maisemat, eläimet ja löydöt täyttävät kirjan, joka näyttää pelaajan edistymisen.
+
+## Uudet pelit (kokeiltavaksi)
+Pieniä ideoita, joita voi kokeilla ensin lyhyesti, ennen kuin tehdään isommin.
+
+- **Lahjapaperin käärintä:** pelaaja kääri lahjan oikein, kuten kuviot ja nauhat. Sopii joulukalenteriin. Ehdotettu kokeilu: ensimmäinen.
+- **Lumihiutaleet:** hiutaleet putoavat, ja pelaaja napauttaa niitä keräten pisteitä. Rauhallinen ja kaunis.
+- **Tonttujen tanssi:** rytmipeli, jossa tontut tanssivat ja pelaaja napauttaa niiden tahtiin. Samankaltainen kuin revontulirytmi.
+- **Pukin reitti:** lahjojen jakelureitin suunnittelu kartalla. Reitti muuttuu sään ja tien mukaan. Piippupostin jatkoksi.
+- **Joulupuutarha:** kasvit ja puut kasvavat ajan mukana. Muorin maatilan pienempi versio.
+- **Kuusen koristelu:** vapaa koristelu koristeilla ja valoilla. Pukin talon jatkoksi.
+- **Joulumuistipeli:** kortit ovat joulun hahmoja ja tapahtumia. Helppo ja hauska.
+- **Lumiukkojen kisa:** lumiukkojen rakentaminen ja koristelu kilpailussa. Isompi, koska siinä on useita vaiheita.
