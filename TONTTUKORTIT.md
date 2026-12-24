@@ -2,7 +2,7 @@
 
 Tonttujen lahjapiilo (ISOT-IDEAT.md, kohta 5) tarkennettuna. Kortit ja säännöt ovat omia.
 
-**Tilanne:** ensimmäinen versio on valmis (`tonttukortit.html`): 15 peruskorttia, kuusi korttia muista peleistä, viisi vastustajaa, pakan muokkaus ja vapaa peli arvottua vastustajaa vastaan.
+**Tilanne:** ensimmäinen versio on valmis (`tonttukortit.html`): 15 peruskorttia, yhdeksän korttia muista peleistä, viisi vastustajaa, pakan muokkaus ja vapaa peli arvottua vastustajaa vastaan.
 
 ## Idea
 Kaksi tonttuporukkaa leikkii lahjapiiloa. Molemmilla on kolme lahjaa ja jokaisen edessä kilpi. Hiiviskelijät yrittävät ohi, vartijat pysäyttävät. Kukaan ei satu, ja lahjat palautetaan leikin jälkeen.
@@ -69,6 +69,9 @@ Kortti jää pysyvästi omaksi, kun ehto on kerran täyttynyt.
 | **Riisipuuro** | toiminto | 1 | | Omat tontut poluilla saavat +1 voimaa. Nosta kortti. | Joulukeittiö: 30 annosta |
 | **Revontulet** | toiminto | 1 | | Vastustajan vartijoiden voima laskee kahdella. | Porolento: 100 pakettia |
 | **Kanerva** | hiiviskelijä | 2 | 1 | Tullessaan +1 voimaa jokaisesta muusta omasta tontusta. | Tonttukaupunki: 6 tonttua |
+| **Susi** | vartija | 4 | 4 | Vahtii myös viereisiä polkuja, joilla ei ole omaa vartijaa. | Tunturiretki: 4 tavoitetta |
+| **Kelkkakyyti** | toiminto | 4 | | Oma hiiviskelijä lähtee hiipimään heti. | Kelkkamäki: 40 lyhtyä |
+| **Suksitonttu** | hiiviskelijä | 3 | 3 | Pääsee aina ohi vartijasta, jonka voima on vähintään 5. | Suksipeli: 25 volttia |
 
 ## Pakka
 Valitse 10 korttia omistamistasi. Jokaista tulee pakkaan kaksi, eli pakassa on 20 korttia. Mukana pitää olla vähintään kaksi hiiviskelijää, muuten voittaminen on lähes mahdotonta.
@@ -107,5 +110,5 @@ Melko huolellinen konepelaaja (joka kahdeksas siirto umpimähkään) voittaa Kan
 
 ## Myöhemmin
 - Vaikeuden viilaus pelikokemusten perusteella
-- Uusia kortteja: Lumi on vielä vapaana, samoin Tunturiretki, Kelkkamäki ja Suksipeli
+- Uusia kortteja: Lumi on vielä vapaana
 - Lahjojen kerääminen kilpien rikkomisen tilalle, jos se tuntuu hauskemmalta
