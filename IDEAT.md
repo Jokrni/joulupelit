@@ -44,7 +44,7 @@ Pukki etsii tunturiin pudonnutta ja särkynyttä joulun tähteä.
 Jokainen minipeli kestää noin minuutin tai pari, ei ole pakollinen ja antaa palkinnon (esine tai tarpeen täyttö).
 - **Laakso → Muorin maatila** (kohta 2, valmis)
 - **Metsä → Metsäeläinten ruokinta:** napauta kaksi samaa kuvaa, kun eläimet ovat hetken näkyvissä (pariutus).
-- **Jäärinne → Kelkkamäki** (valmis omana pelinään): hyppyjä, voltteja ja lyhtyjen sytyttämistä, viisi mäkeä ja loputon mäki.
+- **Jäärinne → Kelkkamäki** (valmis omana pelinään): hyppyjä, voltteja ja lyhtyjen sytyttämistä, viisi mäkeä, loputon mäki ja kymmenen erilaista kelkkaa, jotka avataan saavutuksilla.
   - [ ] Avautuu jäärinteeltä tunturiretkellä
   - [ ] Vauhdin ja vaikeuden viilaus pelikokemusten perusteella
 - **Jääluola → Revontulirytmi:** napauta revontulien pulssin mukaan. Sama idea kuin Pukin pajan musiikki.

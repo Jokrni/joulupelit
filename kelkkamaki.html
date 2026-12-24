@@ -2,7 +2,7 @@
 <html lang="fi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kelkkamäki</title>
-<meta name="claude:search" content="A one-touch sledding game in Finnish. An elf and a reindeer ride a sled down snowy fells; tap to jump over rocks and streams, hold in the air for a somersault, and light the trail lanterns on the way. Five slopes with stars, an endless hill and sleds to unlock. A side-scrolling downhill runner in the spirit of snowboarding and tobogganing arcade games.">
+<meta name="claude:search" content="A one-touch sledding game in Finnish. An elf and a reindeer ride a sled down snowy fells; tap to jump over rocks and streams, hold in the air for a somersault, and light the trail lanterns on the way. Five slopes with stars, an endless hill and ten sleds to unlock, each with its own speed, jump and spin. A side-scrolling downhill runner in the spirit of snowboarding and tobogganing arcade games.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;800&display=swap">
 <style>
 :root{color-scheme:dark}
@@ -26,6 +26,7 @@ h1{font-size:clamp(30px,9vw,40px);line-height:1.05;margin:0 0 8px;font-weight:80
 .stars{display:flex;justify-content:center;gap:4px;margin-bottom:10px}.stars svg{width:46px;fill:#ffb81f}.stars .off{fill:#d5d9ee}
 .list{display:grid;gap:7px;margin:0 0 12px;max-height:50vh;overflow-y:auto;touch-action:pan-y}
 .lv{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;background:#e8eafb;color:#1d1f5c;text-align:left}.lv:disabled{opacity:.7}.lv span{flex:1}.lv small{display:block;font-size:14px;line-height:1.2;opacity:.85}.lv .stars{margin:0;gap:1px;flex:none}.lv .stars svg{width:19px}
+.pips{display:flex;gap:9px;margin-top:5px}.pips i{display:block;font-style:normal;font-size:13px;line-height:1.2}.pips b{display:flex;gap:2px;margin-top:2px}.pips u{width:9px;height:7px;border-radius:2px;background:#b9c0e4}.pips .f{background:#d9203a}
 .lv canvas{width:76px;height:46px;flex:none}.lv.on{background:#fff1c4;box-shadow:inset 0 0 0 3px #ffb81f}
 .sum{display:grid;gap:6px;margin-bottom:12px;text-align:left}.sum div{display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:14px;background:#eef0fb;font-size:16px;line-height:1.2}.sum svg{flex:none;width:22px;fill:#c3c9e6}.sum .ok{background:#fff1c4}.sum .ok svg{fill:#ffb81f}
 .new{padding:8px 12px;margin-bottom:12px;border-radius:14px;background:#d8f5e8}
@@ -60,21 +61,28 @@ const LEVELS=[
    text:'Tunturin pisin mäki, ja kylän valot näkyvät jo alhaalla. Sytytä viimeiset lyhdyt, niin kaikki löytävät jouluksi kotiin.'}];
 const ENDLESS={name:'Loputon mäki',mix:['kivi','kivi','kaksi','puro','oksa','hyppyri','hyppyri','korkea','lyhdyt'],steep:.26,hill:24,sky:['#14164a','#3d3a8c','#8a5fb0','#f0a0a8'],far:'#7a69ae',mid:'#565499',tree:'#46508e',snow:'#e8ecff'};
 const num=n=>String(n).replace(/\B(?=(\d{3})+$)/g,' ');
-const SLEDS=[                                           // kelkat ovat vain ulkonäköä; id on tallennuksessa
-  {id:'puu',name:'Puukelkka',how:'Mukana alusta asti',have:()=>1,need:1},
-  {id:'pulkka',name:'Punainen pulkka',how:'Sytytä 120 lyhtyä',have:()=>save.lit,need:120},
-  {id:'liukuri',name:'Donitsiliukuri',how:'Tee 40 volttia',have:()=>save.flips,need:40},
-  {id:'laatikko',name:'Pahvilaatikko',how:'Tee tuplavoltti',have:()=>save.dbl,need:1},
-  {id:'amme',name:'Muorin kylpyamme',how:'Laske loputtomassa 1 500 metriä',have:()=>save.best,need:1500},
-  {id:'kulta',name:'Kultakelkka',how:'Kerää kaikki 15 tähteä',have:()=>save.stars.reduce((a,b)=>a+(b||0),0),need:15}];
+const total=()=>save.stars.reduce((a,b)=>a+(b||0),0);
+// speed, jump, spin = kertoimia puukelkkaan verrattuna, reach = lyhtyjen syttymismatka, lives = elämät, trait = erikoisuus. id on tallennuksessa
+const SLEDS=[
+  {id:'puu',name:'Puukelkka',how:'Mukana alusta asti',have:()=>1,need:1,trait:'Tasainen ja tuttu'},
+  {id:'pulkka',name:'Punainen pulkka',how:'Sytytä 120 lyhtyä',have:()=>save.lit,need:120,speed:1.09,spin:.9,trait:'Liukas ja vauhdikas'},
+  {id:'liukuri',name:'Donitsiliukuri',how:'Tee 40 volttia',have:()=>save.flips,need:40,speed:.95,spin:1.3,trait:'Pyörii kuin hyrrä'},
+  {id:'laatikko',name:'Pahvilaatikko',how:'Tee tuplavoltti',have:()=>save.dbl,need:1,speed:.93,jump:1.1,spin:1.12,trait:'Kevyt kuin höyhen'},
+  {id:'potkuri',name:'Potkukelkka',how:'Laske 3 mäkeä kaatumatta',have:()=>LEVELS.filter((_,i)=>save.clean[i]||save.stars[i]===3).length,need:3,jump:1.16,trait:'Ponnistaa korkealle'},
+  {id:'lyhty',name:'Lyhtykelkka',how:'Sytytä jonkin mäen kaikki lyhdyt',have:()=>save.full,need:1,speed:.97,reach:1.7,trait:'Sytyttää lyhdyt kauempaa'},
+  {id:'amme',name:'Muorin kylpyamme',how:'Laske loputtomassa 1 500 metriä',have:()=>save.best,need:1500,speed:.95,spin:.86,lives:4,trait:'Tukeva: yksi elämä enemmän'},
+  {id:'revontuli',name:'Revontulikelkka',how:'Tee 10 tuplavolttia',have:()=>save.dbl,need:10,jump:1.05,spin:1.45,trait:'Volttien mestari'},
+  {id:'raketti',name:'Rakettikelkka',how:'Laske loputtomassa 3 000 metriä',have:()=>save.best,need:3000,speed:1.18,spin:1.1,trait:'Vain rohkeille!'},
+  {id:'kulta',name:'Kultakelkka',how:'Kerää kaikki 15 tähteä',have:total,need:15,speed:1.05,jump:1.06,spin:1.15,reach:1.25,trait:'Hyvä kaikessa'}];
 
 const $=i=>document.getElementById(i), cv=$('c');
 let g=cv.getContext('2d');
 const H=800, X=78, T=Math.PI*2, calm=matchMedia('(prefers-reduced-motion: reduce)').matches, inShell=window.name==='joulupeli', KEY='kelkka-peli';
-let W=410, running=false, last=0, ac, muted=false, S, hold=false, save={stars:[],best:0,lit:0,flips:0,dbl:0,sled:'puu',seen:['puu']};
-try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&typeof d==='object'){save={...save,...d};if(!Array.isArray(save.stars))save.stars=[];if(!Array.isArray(save.seen))save.seen=['puu'];for(const k of['best','lit','flips','dbl'])save[k]=+save[k]||0}}catch{}
+let W=410, running=false, last=0, ac, muted=false, S, hold=false, save={stars:[],best:0,lit:0,flips:0,dbl:0,full:0,clean:[],sled:'puu',seen:['puu']};
+try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&typeof d==='object'){save={...save,...d};if(!Array.isArray(save.stars))save.stars=[];if(!Array.isArray(save.seen))save.seen=['puu'];if(!Array.isArray(save.clean))save.clean=[];for(const k of['best','lit','flips','dbl','full'])save[k]=+save[k]||0}}catch{}
 const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(save))}catch{}};
 const got=s=>s.have()>=s.need, sled=()=>{const s=SLEDS.find(s=>s.id===save.sled);return s&&got(s)?s.id:'puu'};
+const kit=()=>({speed:1,jump:1,spin:1,reach:1,lives:LIVES,...SLEDS.find(s=>s.id===S.sled)});   // laskussa olevan kelkan ominaisuudet
 const seeded=a=>()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 
 // ---- Mäki: sama siemenluku antaa aina saman mäen ----
@@ -83,7 +91,7 @@ const base=x=>{const l=S.lv<LEVELS.length?LEVELS[S.lv]:ENDLESS;return l.steep*x+
 const ramp=x=>{for(const r of S.ramps)if(x>=r.x&&x<r.x+r.w)return r.h*((x-r.x)/r.w)**2;return 0};
 const inGap=x=>S.gaps.find(q=>x>q.a&&x<q.b);
 const ground=x=>base(x)-ramp(x), slope=x=>(base(x+2)-base(x-2))/4;
-function fresh(lv=0){S={lv,t:0,x:0,y:0,v:120,vy:0,air:false,jumped:false,want:-9,spin:0,turn:0,boost:0,down:0,safe:0,lives:LIVES,lit:0,all:0,flips:0,dbl:0,falls:0,combo:0,things:[],ramps:[],gaps:[],bits:[],notes:[],next:560,over:false};S.y=base(0);
+function fresh(lv=0){S={lv,sled:sled(),t:0,x:0,y:0,v:120,vy:0,air:false,jumped:false,want:-9,spin:0,turn:0,boost:0,down:0,safe:0,lives:LIVES,lit:0,all:0,flips:0,dbl:0,falls:0,combo:0,things:[],ramps:[],gaps:[],bits:[],notes:[],next:560,over:false};S.y=base(0);S.lives=kit().lives;
   if(lv<LEVELS.length){const r=seeded(LEVELS[lv].seed);while(S.next<LEVELS[lv].len-420)feature(r);S.all=S.things.filter(t=>t.k==='lyhty').length}return S}
 function feature(r){const l=L(), x=S.next, v=l.speed, add=(k,x,h=0)=>S.things.push({k,x,h}), k=S.n0===undefined?'lyhdyt':l.mix[r()*l.mix.length|0];S.n0=1;let w=0;
   if(k==='kivi'){add(r()<.5?'kivi':'kanto',x);if(r()<.75)add('lyhty',x+10,104)}
@@ -121,7 +129,7 @@ const burst=(x,y,n,c)=>{for(let i=0;i<n;i++)S.bits.push({x,y,vx:(Math.random()-.
 const HIGH=26;                                          // kelkan keskikohta maasta
 function jump(){                                        // yksi hyppy ilmalentoa kohti: kelkka voi hypätä myös kummun tai hyppyrin heitettyä sen ilmaan
   if(S.over||S.down>0)return;const gy=ground(S.x);
-  if(!S.air||!S.jumped||S.y>gy-14&&S.vy>=0&&!inGap(S.x)){S.vy=(S.air?Math.min(S.vy,S.v*slope(S.x)):S.vy)-JUMP;if(!S.air)S.spin=0;S.air=S.jumped=true;S.want=-9;S.held=0;beep(330,620,.14,.1)}else S.want=S.t}
+  if(!S.air||!S.jumped||S.y>gy-14&&S.vy>=0&&!inGap(S.x)){S.vy=(S.air?Math.min(S.vy,S.v*slope(S.x)):S.vy)-JUMP*kit().jump;if(!S.air)S.spin=0;S.air=S.jumped=true;S.want=-9;S.held=0;beep(330,620,.14,.1)}else S.want=S.t}
 function fall(water){if(S.over)return;S.falls++;S.lives--;S.combo=0;S.air=false;S.spin=0;S.vy=0;S.boost=0;S.down=.8;S.safe=S.t+2.6;burst(S.x,S.y,water?22:16,water?'#8fd0ff':'#fff');
   if(water){S.x=water.b+24;S.wet=S.t}S.y=ground(S.x);note(water?'Hyi, kylmää!':'Muks!');beep(water?500:240,70,.4);hud();if(S.lives<=0)end(false)}
 function landed(){const gy=ground(S.x),n=Math.floor((S.spin+SLACK)/T),over=Math.abs(S.spin-n*T);S.y=gy;S.air=false;
@@ -129,32 +137,32 @@ function landed(){const gy=ground(S.x),n=Math.floor((S.spin+SLACK)/T),over=Math.
   S.spin-=n*T;S.vy=0;
   if(n>0){S.flips+=n;save.flips+=n;S.boost=Math.min(90,S.boost+45*n);burst(S.x,S.y,12,'#ffe08a');if(n>1){S.dbl++;save.dbl++}note(n>2?'Uskomatonta!':n>1?'Tuplavoltti!':'Voltti!');beep(520,1040,.2);setTimeout(()=>beep(780,1560,.2,.1),90)}else burst(S.x-10,S.y,4,'#fff');
   if(S.t-S.want<.13)jump()}
-function step(dt){const l=L();S.t+=dt;
+function step(dt){const l=L(),K=kit();S.t+=dt;
   if(S.lv>=LEVELS.length){while(S.next<S.x+W+500)feature(Math.random);S.ramps=S.ramps.filter(r=>r.x+r.w>S.x-300);S.gaps=S.gaps.filter(q=>q.b>S.x-300);S.things=S.things.filter(t=>t.x>S.x-300)}
   if(S.down>0)S.down-=dt;S.boost=Math.max(0,S.boost-dt*22);
-  const goal=S.down>0?110:(l.speed+S.boost)*(1+Math.max(-.12,Math.min(.14,(slope(S.x)-l.steep)*.45)));S.v+=(goal-S.v)*Math.min(1,dt*(S.down>0?9:2.600));
+  const goal=S.down>0?110:(l.speed*K.speed+S.boost)*(1+Math.max(-.12,Math.min(.14,(slope(S.x)-l.steep)*.45)));S.v+=(goal-S.v)*Math.min(1,dt*(S.down>0?9:2.600));
   S.x+=S.v*dt;const gap=S.t>S.safe&&inGap(S.x),gy=gap?Infinity:ground(S.x);
   if(S.air){S.vy+=GRAV*dt;S.y+=S.vy*dt;S.held=hold?(S.held||0)+dt:0;
-    if(hold&&S.held>HOLD)S.spin+=SPIN[S.held>.6?1:0]*dt;else{const to=S.spin>Math.PI*.85?Math.ceil((S.spin-Math.PI*.85)/T)*T:0;S.spin+=Math.max(-6*dt,Math.min(7*dt,to-S.spin))}   // irti päästäessä kelkka oikenee itse
+    if(hold&&S.held>HOLD)S.spin+=SPIN[S.held>.6?1:0]*K.spin*dt;else{const to=S.spin>Math.PI*.85?Math.ceil((S.spin-Math.PI*.85)/T)*T:0;S.spin+=Math.max(-6*dt,Math.min(7*dt,to-S.spin))}   // irti päästäessä kelkka oikenee itse
     if(gap){if(S.y>base(S.x)+26)return fall(gap)}else if(S.y>=gy)S.y>gy+60&&S.t>S.safe?fall():landed()}
   else{const free=S.y+S.vy*dt+.5*GRAV*dt*dt;S.spin*=1-Math.min(1,dt*10);
     if(gy>free+1.2){S.air=true;S.jumped=false;S.held=0;S.y=free;S.vy+=GRAV*dt}else{S.vy=Math.max(-420,(gy-S.y)/dt);S.y=gy}}
   if(S.over)return;
   const up=ground(S.x)-S.y;                             // korkeus maasta
-  for(const t of S.things){if(t.x<S.x-60||t.hit)continue;if(t.x>S.x+60)break;const d=Math.abs(t.x-S.x);
-    if(t.k==='lyhty'){if(d<44&&Math.abs(base(t.x)-t.h-(S.y-HIGH))<50){t.hit=S.t||.01;S.lit++;save.lit++;S.combo++;burst(t.x,base(t.x)-t.h,7,'#ffd23f');beep(660+Math.min(8,S.combo)*50,1320,.14,.1);
-        if(S.lv>=LEVELS.length&&S.lit%EXTRA===0&&S.lives<LIVES){S.lives++;note('Elämä takaisin!')}hud()}}
+  for(const t of S.things){if(t.x<S.x-90||t.hit)continue;if(t.x>S.x+90)break;const d=Math.abs(t.x-S.x);
+    if(t.k==='lyhty'){if(d<44*K.reach&&Math.abs(base(t.x)-t.h-(S.y-HIGH))<50*K.reach){t.hit=S.t||.01;S.lit++;save.lit++;S.combo++;burst(t.x,base(t.x)-t.h,7,'#ffd23f');beep(660+Math.min(8,S.combo)*50,1320,.14,.1);
+        if(S.lv>=LEVELS.length&&S.lit%EXTRA===0&&S.lives<K.lives){S.lives++;note('Elämä takaisin!')}hud()}}
     else if(S.t>S.safe&&(t.k==='oksa'?d<26&&up>32&&up<170:d<21&&up<19)){t.hit=S.t;return fall()}}
   S.bits=S.bits.filter(b=>S.t-b.t<.7);S.notes=S.notes.filter(n=>S.t-n.t<1.200);
   if(S.x>=l.len)end(true)}
 const meters=()=>Math.floor(S.x/M);
-function news(){const n=SLEDS.filter(s=>got(s)&&!save.seen.includes(s.id));save.seen.push(...n.map(s=>s.id));return n.length?`<div class="new">Uusi kelkka: <b>${n.map(s=>s.name).join(' ja ')}</b></div>`:''}
+function news(){const n=SLEDS.filter(s=>got(s)&&!save.seen.includes(s.id));save.seen.push(...n.map(s=>s.id));return n.length?`<div class="new">${n.length>1?'Uudet kelkat':'Uusi kelkka'}: <b>${n.map(s=>s.name).join(' ja ')}</b></div>`:''}
 const STAR='<svg viewBox="0 0 24 24"><path d="M12 1l3.300 7 7.700 1-5.600 5.300 1.400 7.700L12 18.300 5.200 22l1.400-7.700L1 9l7.700-1z"/></svg>';
 const rows=a=>'<div class="sum">'+a.map(([ok,t])=>`<div class="${ok?'ok':''}">${STAR}<span>${t}</span></div>`).join('')+'</div>';
 function end(ok){S.over=true;running=false;hold=false;wind?.gain.setTargetAtTime(0,ac.currentTime,.05);const lv=S.lv,m=meters();
   if(lv>=LEVELS.length){const rec=m>save.best;save.best=Math.max(save.best,m);const n=news();keep();return panel(rec?'Uusi ennätys!':'Hankeen meni!',`Laskit ${num(m)} metriä ja sytytit ${S.lit} lyhtyä. Ennätys on ${num(save.best)} metriä.`,[['Uudestaan',()=>play(lv)],...(n?[['Kelkat',sleds]]:[]),['Valikko',menu]],n)}
   if(!ok){const n=news();keep();return panel('Hankeen meni!',`Olit jo ${Math.floor(S.x/LEVELS[lv].len*100)} prosentissa mäestä. Lumi alta ja uusi lasku!`,[['Yritä uudelleen',()=>play(lv)],['Mäet',levels],['Valikko',menu]],n)}
-  const a=S.lit/S.all>=NEED,b=!S.falls,n=1+a+b,fin=lv===LEVELS.length-1;save.stars[lv]=Math.max(save.stars[lv]||0,n);const nw=news();keep();
+  const a=S.lit/S.all>=NEED,b=!S.falls,n=1+a+b,fin=lv===LEVELS.length-1;save.stars[lv]=Math.max(save.stars[lv]||0,n);if(b)save.clean[lv]=1;if(S.lit===S.all)save.full++;const nw=news();keep();
   [660,880,1100,1320].forEach((f,i)=>setTimeout(()=>beep(f,f*1.01,.3),i*130));
   panel(fin?'Kotona!':'Mäki laskettu!',fin?'Lyhdyt palavat huipulta kylään asti. Loputon mäki aukesi!':'',
     [fin?['Mäet',levels]:['Seuraava mäki',()=>intro(lv+1)],['Pelaa uudelleen',()=>play(lv)],['Valikko',menu]],rows([[1,'Perille asti'],[a,`Lyhtyjä ${S.lit}/${S.all} (tähteen ${Math.ceil(S.all*NEED)})`],[b,b?'Ei yhtään kaatumista':`Kaatumisia ${S.falls}`]])+nw)}
@@ -173,6 +181,10 @@ const SLED={                                            // istuin noin y = -12, 
   pulkka(){poly('#d9203a',-38,-20,40,-20,34,-2,22,0,-28,0);poly('#a81430',-32,-7,36,-7,34,-2,22,0,-28,0);line('#ffd23f',3,-38,-20,40,-20);line('#fff',2.500,40,-18,50,-27)},
   liukuri(){oval('#f2b46b',0,-9,42,10);oval('#ff8fb8',0,-13,40,8);for(let i=0;i<8;i++)box(['#fff','#ffd23f','#6fd3ff'][i%3],-32+i*8.500,-15+i%3*2,5,2.500,1)},
   laatikko(){box('#c99a63',-34,-28,68,28,2);poly('#b58450',-34,-28,-46,-20,-44,-17,-34,-22);poly('#b58450',34,-28,46,-36,48,-32,34,-22);line('#a5753f',2,-34,-14,34,-14);box('#d9203a',14,-12,12,8,1);line('#8a5f32',2,-24,-7,-6,-7)},
+  potkuri(){line('#33264a',3.500,-40,0,32,0,40,-5);line('#33264a',3,-10,0,-10,-12);line('#33264a',3,22,0,22,-12);box('#1f8f86',-18,-16,50,7,3);line('#1f8f86',4,-24,0,-34,-44);line('#ffd23f',5,-41,-45,-28,-43)},
+  lyhty(){line('#5b4636',4,-34,0,34,0,42,-8);box('#7a4fc0',-36,-17,70,12,5);box('#5f3aa0',-36,-9,70,3,1);line('#5b4636',3.500,34,-12,48,-34,56,-34);oval('#ffd23f40',56,-21,19);box('#ffe9a0',50,-29,12,15,3);poly('#ff9a3c',53,-16,56,-26,59,-16);line('#33264a',3,49,-30,63,-30);line('#33264a',3,49,-13,63,-13)},
+  revontuli(){const q=g.createLinearGradient(-38,0,42,0);q.addColorStop(0,'#c58bff');q.addColorStop(.5,'#7fd0ff');q.addColorStop(1,'#4fe0b0');line(q,5,-38,0,28,0,42,-6,44,-18);line(q,4,-20,0,-20,-10);line(q,4,16,0,16,-10);box(q,-38,-18,72,10,5);for(const x of[-26,-8,10])oval('#fff',x,-13,2)},
+  raketti(){const f=calm?0:Math.sin((S?.t||0)*40)*5;poly('#ff9a3c',-40,-19,-64-f,-12,-40,-5);poly('#ffe45c',-40,-16,-53-f,-12,-40,-8);poly('#2f7fd0',-26,-14,-46,-32,-38,-6);box('#eef1fb',-42,-22,72,18,7);poly('#d9203a',28,-22,50,-12,28,-4);box('#d9203a',-32,-22,6,18,1);oval('#2f7fd0',18,-13,4);line('#5f6488',3.500,-30,0,30,0,38,-4);line('#5f6488',3,-16,0,-16,-5);line('#5f6488',3,16,0,16,-5)},
   amme(){poly('#fff',-42,-28,44,-28,34,-6,24,-3,-26,-3,-36,-8);poly('#d3dcf2',-38,-14,38,-14,34,-6,24,-3,-26,-3,-36,-8);line('#eef3ff',5,-44,-28,46,-28);oval('#e0a83a',-24,-1,5,4);oval('#e0a83a',22,-1,5,4);for(let i=0;i<5;i++)oval('#ffffffee',-34+i*15,-31-i%2*4,7)},
   kulta(){line('#d99a12',4.500,-34,0,30,0,42,-7,42,-18,35,-20);line('#d99a12',4,-20,0,-20,-10);line('#d99a12',4,16,0,16,-10);box('#ffd23f',-36,-17,68,9,4);box('#fff0a8',-32,-16,40,2.500,1);oval('#ff5c6c',20,-12.500,3)}};
 function riders(t,air,down){const w=calm?0:Math.sin(t*14)*4,up=air?-5:0;
@@ -182,7 +194,7 @@ function riders(t,air,down){const w=calm?0:Math.sin(t*14)*4,up=air?-5:0;
   line('#1f8f86',6,-2,-32,12,-30);line('#2fb3a4',6,-2,-32,-16,-34+w,-26,-30-w);g.restore();
   // Tuisku ohjaa edessä
   g.save();g.translate(17,-13);line('#3a2a55',7,-2,-3,12,-3);oval('#d9203a',-2,-13,10,14);line('#ffd66b',2.500,-3,-6,8,-8);line('#d9203a',6,0,-18,air?14:13,air?-28:-12);oval('#ffd9bf',2,-31,9);oval(INK,6,-32,1.700);oval('#ff9d8a',7,-27,2);poly('#1f8f86',-8,-36,11,-36,-4,-50,-18,-54+w);oval('#fff',-18,-54+w,4);box('#fff',-9,-39,21,5,2.500);g.restore()}
-function team(x,y,a,t,air,down,id=sled(),z=1){g.save();g.translate(x,y);g.rotate(a);g.translate(0,HIGH);g.scale(z,z);if(id==='laatikko'||id==='amme'){riders(t,air,down);SLED[id]()}else{SLED[id]();riders(t,air,down)}g.restore()}
+function team(x,y,a,t,air,down,id=S.sled,z=1){g.save();g.translate(x,y);g.rotate(a);g.translate(0,HIGH);g.scale(z,z);if(id==='laatikko'||id==='amme'){riders(t,air,down);SLED[id]()}else{SLED[id]();riders(t,air,down)}g.restore()}
 function lantern(t){const x=t.x,by=base(x),y=by-t.h,on=t.hit;
   if(t.h>60){line('#5b4636',5,x+16,by+4,x+16,y-22,x,y-22);line('#5b4636',2.500,x,y-22,x,y-13)}else line('#5b4636',5,x,by+4,x,y+12);
   if(on){const q=calm?1:1+Math.sin(S.t*7+x)*.05;oval('#ffd23f30',x,y,34*q);oval('#ffd23f50',x,y,22*q)}
@@ -224,7 +236,7 @@ function draw(){const l=L(), s=g.createLinearGradient(0,0,0,H*.85), cx=S.x-X, cy
 }
 function size(){const d=Math.min(devicePixelRatio||1,2);cv.width=innerWidth*d;cv.height=innerHeight*d;const z=cv.height/H;W=cv.width/z;g.setTransform(z,0,0,z,0,0);draw()}
 function hud(){const e=S.lv>=LEVELS.length;$('score').innerHTML=e?`${num(meters())} m<small>${S.lit} lyhtyä</small>`:`${S.lit}/${S.all}<small>lyhtyä</small>`;
-  $('lives').innerHTML=Array.from({length:LIVES},(_,i)=>`<svg viewBox="0 0 24 22" class="${i<S.lives?'':'off'}"><path d="M12 21C5 15 1 11 1 6.500A5.500 5.500 0 0 1 12 4a5.500 5.500 0 0 1 11 2.500C23 11 19 15 12 21Z"/></svg>`).join('');$('lives').setAttribute('aria-label',`Elämiä ${S.lives}`)}
+  $('lives').innerHTML=Array.from({length:Math.max(S.lives,kit().lives)},(_,i)=>`<svg viewBox="0 0 24 22" class="${i<S.lives?'':'off'}"><path d="M12 21C5 15 1 11 1 6.500A5.500 5.500 0 0 1 12 4a5.500 5.500 0 0 1 11 2.500C23 11 19 15 12 21Z"/></svg>`).join('');$('lives').setAttribute('aria-label',`Elämiä ${S.lives}`)}
 let shown=0;
 function loop(n){if(!running)return;let dt=Math.min(.05,(n-last)/1000);last=n;while(dt>0&&running){step(Math.min(dt,1/60));dt-=1/60}
   music();draw();if(S.lv<LEVELS.length)$('bar').style.width=S.x/L().len*100+'%';else if(running&&n-shown>200){shown=n;hud()}requestAnimationFrame(loop)}
@@ -242,11 +254,12 @@ function levels(){demo(0);const n=doneN();
   panel('Mäet','',[['Valikko',menu]],`<div class="list">${LEVELS.map((d,i)=>`<button class="lv" data-i="${i}" ${i>n?'disabled':''}><span>${i+1}. ${d.name}</span>${i>n?'<small>Lukossa</small>':starRow(save.stars[i]||0)}</button>`).join('')}
     <button class="lv" data-i="${LEVELS.length}" ${n<LEVELS.length?'disabled':''}><span>Loputon mäki<small>${n<LEVELS.length?'Aukeaa viimeisen mäen jälkeen':save.best?`Ennätys ${num(save.best)} metriä`:'Laske niin pitkälle kuin pääset'}</small></span></button></div>`);
   $('ex').onclick=e=>{const b=e.target.closest('.lv');if(b)+b.dataset.i<LEVELS.length?intro(+b.dataset.i):play(LEVELS.length)}}
-function sleds(){const top=$('ex').querySelector('.list')?.scrollTop||0,now=sled();
-  panel('Kelkat','',[['Valikko',menu]],`<div class="list">${SLEDS.map(s=>`<button class="lv ${s.id===now?'on':''}" data-s="${s.id}" ${got(s)?'':'disabled'}><canvas width="228" height="138"></canvas><span>${s.name}<small>${s.id===now?'Käytössä':got(s)?'Napauta ja ota käyttöön':s.how+(s.need>1?` (${num(Math.min(s.have(),s.need))}/${num(s.need)})`:'')}</small></span></button>`).join('')}</div>`);
-  const o=g;$('ex').querySelectorAll('.lv').forEach((b,i)=>{const c=b.querySelector('canvas');g=c.getContext('2d');g.setTransform(2,0,0,2,112,90);if(!got(SLEDS[i]))c.style.filter='brightness(0) opacity(.35)';SLED[SLEDS[i].id]()});g=o;$('ex').querySelector('.list').scrollTop=top;
-  $('ex').onclick=e=>{const b=e.target.closest('.lv');if(!b)return;wake();save.sled=b.dataset.s;keep();beep(440,660,.12);draw();sleds()}}
-function intro(i){demo(i);panel(LEVELS[i].name,LEVELS[i].text,[['Matkaan',()=>play(i)],['Mäet',levels]])}
+const pips=(n,m,d)=>{const k=Math.max(1,Math.min(5,Math.round(3+((m||1)-1)/d)));return`<div><i>${n}</i><b role="img" aria-label="${k}/5">${[1,2,3,4,5].map(i=>`<u class="${i<=k?'f':''}"></u>`).join('')}</b></div>`};
+function sleds(back=menu){const top=$('ex').querySelector('.list')?.scrollTop||0,now=sled();
+  panel('Kelkat','',[[back===menu?'Valikko':'Valmis',back]],`<div class="list">${SLEDS.map(s=>`<button class="lv ${s.id===now?'on':''}" ${s.id===now?'aria-current="true"':''} data-s="${s.id}" ${got(s)?'':'disabled'}><canvas width="228" height="138"></canvas><span>${s.name}<small>${got(s)?s.trait:s.how+(s.need>1?` (${num(Math.min(s.have(),s.need))}/${num(s.need)})`:'')}</small><div class="pips">${pips('Vauhti',s.speed,.07)}${pips('Hyppy',s.jump,.07)}${pips('Voltti',s.spin,.16)}</div></span></button>`).join('')}</div>`);
+  const o=g;$('ex').querySelectorAll('.lv').forEach((b,i)=>{const c=b.querySelector('canvas');g=c.getContext('2d');g.setTransform(2,0,0,2,112,90);if(!got(SLEDS[i]))c.style.filter='grayscale(1) opacity(.55)';SLED[SLEDS[i].id]()});g=o;$('ex').querySelector('.list').scrollTop=top;
+  $('ex').onclick=e=>{const b=e.target.closest('.lv');if(!b)return;wake();save.sled=S.sled=b.dataset.s;keep();beep(440,660,.12);draw();sleds(back)}}
+function intro(i){demo(i);panel(LEVELS[i].name,LEVELS[i].text,[['Matkaan',()=>play(i)],[`Kelkka: ${SLEDS.find(s=>s.id===sled()).name}`,()=>sleds(()=>intro(i))],['Mäet',levels]])}
 function play(lv){fresh(lv);song=lv%2;pos=0;resume()}
 function resume(){if(running)return;wake();hold=false;$('panel').hidden=true;$('home').hidden=true;$('pause').hidden=false;$('prog').hidden=S.lv>=LEVELS.length;document.activeElement?.blur();hud();running=true;last=performance.now();requestAnimationFrame(loop)}
 function pause(){if(!running)return;running=false;hold=false;wind?.gain.setTargetAtTime(0,ac.currentTime,.05);keep();paused()}
