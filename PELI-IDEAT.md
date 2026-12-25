@@ -59,3 +59,10 @@ Pieniä ideoita, joita voi kokeilla ensin lyhyesti, ennen kuin tehdään isommin
 - **Sanapeli:** pelaaja muodostaa joulusanoja kirjaimista, esim. PORO, KUUSI ja TONTTU.
 - **Tonttujen ohjelmointi:** pelaaja antaa tontulle ohjeita palasilla: askel eteen, käänny, nosta lahja. Tavoitteena on saada tontut perille. Opettaa perusajattelua.
 - **Tonttien keräilykorttipeli:** korttipeli, joka muistuttaa keräilykorttipelejä. Pelaaja kokoaa kortteja tonteista, lahjoista ja tapahtumista, ja pelataan vuoroin. Kortit voisivat olla tonttuja, joilla on voima, esim. "Pärtti, lämmittää kolme korttia" tai "Aino, löytää lahjan". Tärkeää: kortit ja mekaniikka ovat omia, ei kopioita olemassa olevista peleistä. Tämä on isompi idea, joten se kuuluu ISOT-IDEAT.md:hen, jos päätät tehdä sen.
+
+## Mäkihyppy (oma peli, ei Suksipelin laajennus)
+- **Idea:** pelaaja hyppää suurelta mäkihypyltä, ja tavoitteena on pitkä lento ja tyylikäs lasku.
+- **Ohjaus:** ponnistus ajoitetaan napauttamalla oikeaan kohtaan mäen ramppia. Ilmassa tyylit tehdään kolmella painikkeella, kuten Suksipelissä, mutta tyyli ei ole pääpalkinto.
+- **Pisteet:** pituus ratkaisee pääosin. Tyyli antaa lisäpisteitä, ja laskeutuminen tuo viimeiset.
+- **Erot Suksipeliin:** Suksipeli on temppuja rinteessä, mäkihyppy on yksi pitkä lento. Mäkihypyssä on ponnistus ja lento, ei jatkuva lasku.
+- **Ensimmäinen versio:** yksi mäki, kolme hyppyä, pituus ja yksi tyylilaji.
