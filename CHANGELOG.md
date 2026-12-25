@@ -63,6 +63,7 @@ Kaikki muutokset tehtiin 23.–24.12.2026.
 - **Valikko:** pelit avautuvat iframeen, ja jokaisen pelin edistyminen tallentuu omaan tallennukseensa.
 - **Ohjeet:** CLAUDE.md kertoo rakenteen, tallennukset, tyylin, testauksen ja julkaisun.
 - **Ideat:** IDEAT.md, ISOT-IDEAT.md, PELI-IDEAT.md, JOULUKAUPUNKI.md ja SUKSIPELI.md kokoavat ideat ja suunnitelmat.
+- **Uudet ideat (ei vielä toteutettu):** Mäkihyppy (pituus ja ponnistus napautuksella) ja Big air (yksi ramppi, temppupisteet). Molemmat ovat PELI-IDEAT.md:ssä.
 - **Joulukaupunki:** tonttulista (kerätyt tontut kevyillä bonuksilla), kylän perusta, pelien väliset toiminnot ja lore. Voittoehdot on kirjattu.
 - **README:** päivitetty kuvaamaan valmiit pelit.
 
