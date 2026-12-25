@@ -66,3 +66,10 @@ Pieniä ideoita, joita voi kokeilla ensin lyhyesti, ennen kuin tehdään isommin
 - **Pisteet:** pituus ratkaisee pääosin. Tyyli antaa lisäpisteitä, ja laskeutuminen tuo viimeiset.
 - **Erot Suksipeliin:** Suksipeli on temppuja rinteessä, mäkihyppy on yksi pitkä lento. Mäkihypyssä on ponnistus ja lento, ei jatkuva lasku.
 - **Ensimmäinen versio:** yksi mäki, kolme hyppyä, pituus ja yksi tyylilaji.
+
+## Big air (oma peli)
+- **Idea:** pelaaja ajaa rampille ja tekee yhden suuren hypyn, jossa tehdään mahdollisimman vaikeita temppuja ilmassa.
+- **Ohjaus:** sama kuin Suksipelissä: napautus hyppää, ja kolme painiketta tekevät temput. Tämä on tuttu ja helppo oppia.
+- **Pisteet:** pelkkä tempun vaikeus ja puhtaus. Laskeutuminen ratkaisee, saako tempun täysin pisteet.
+- **Erot:** mäkihypyssä pituus on pääpalkinto, Suksipelissä temput ovat rinteellä, ja big airissa on yksi ramppi, jossa tehdään yksi huippusuoritus.
+- **Ensimmäinen versio:** yksi ramppi, kolme yritystä ja yksi tempun tyyppi (kierto).
