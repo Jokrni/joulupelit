@@ -46,7 +46,8 @@ h1{font-size:clamp(30px,9vw,40px);line-height:1.05;margin:0 0 8px;font-weight:80
 <script>
 {
 // ---- Säädöt ----
-const M=18, GRAV=265, PULL=205, ZONE=190, SWEET=34, CUE=115, POP=[15,85];     // pikseliä metrissä, painovoima, vauhdin kasvu vauhtimäessä, ponnistusalue ennen nokkaa (px), sen paras loppupää, kehotuksen paikka (jää aikaa reagoida), ponnistuksen voima huonoimmasta parhaaseen
+const M=18, GRAV=265, PULL=205, ZONE=230, SWEET=62, CUE=125, POP=[15,85];     // pikseliä metrissä, painovoima, vauhdin kasvu vauhtimäessä, ponnistusalue ennen nokkaa (px), sen paras loppupää, kehotuksen paikka (jää aikaa reagoida), ponnistuksen voima huonoimmasta parhaaseen
+const RATE=.8, SLOW=.52;                                             // pelin nopeus ja hidastus hyppyrin nokalla (1 = täysi vauhti)
 const LIFT=.47, DRAG=[14,95], TELE=[.24,1.1], DROP=.5;               // ilman kantavuus hyvässä asennossa, jarrutus hyvässä ja huonossa asennossa, telemarkin aikaikkuna ennen laskua (s), kantavuudesta jää telemarkin jälkeen
 const TIP=2.8, PUSH=4.6, DAMP=2.4, FALL=.72;                          // asennon epävakaus, nojauksen voima, vaimennus, asentovirhe jolla lasku kaatuu (1 = ääriasento)
 const PERM=1.8;                    // pisteitä metriltä K-pisteestä lukien (K-pisteestä saa 60), tuomarit antavat 0–20
@@ -108,7 +109,7 @@ const jumpOff=p=>{S.pop=p;if(p>.93)note('Täydellinen ponnistus!','#ffe45c');els
 function press(){if(!running)return;
   if(S.ph==='gate'){S.ph='run';S.t=0;S.v=60;beep(300,220,.2,.1)}
   else if(S.ph==='run'){const d=-S.x;if(S.pop<0&&d<ZONE)jumpOff(d<SWEET?1:1-(d-SWEET)/(ZONE-SWEET))}
-  else if(S.ph==='air'){if(S.pop<0&&S.t<.12){S.vy-=POP[1]*.7;S.a=-.1;jumpOff(.7)}else if(S.t>.7&&S.tl<0){S.tl=S.t;beep(620,880,.14,.1)}}}
+  else if(S.ph==='air'){if(S.pop<0&&S.t<.16){S.vy-=POP[1]*.8;S.a=-.05;jumpOff(.8)}else if(S.t>.7&&S.tl<0){S.tl=S.t;beep(620,880,.14,.1)}}}
 const teleK=()=>S.tl<0?0:Math.min(1,(S.t-S.tl)/TELE[0]);
 // ilmassa: a = asentovirhe, -1 liikaa takana, 0 hyvä, 1 liikaa edessä
 function fly(o,dt){const q=1-o.a*o.a,k=o.tl<0?0:Math.min(1,(o.t-o.tl)/TELE[0]),lift=(LIFT+round().wind)*q*(1-(1-DROP)*k);
@@ -200,7 +201,9 @@ const FACE={gate:['Lähde','M12 3v17M5 13l7 7 7-7'],run:['Ponnista','M12 21V4M5 
 function pads(){const air=S.ph==='air',f=FACE[S.ph]?S.ph:'gate',e=air?eta().t:9;$('pads').hidden=S.ph==='out'||S.ph==='done';if(face!==f){face=f;$('go-t').textContent=FACE[f][0];$('go-i').setAttribute('d',FACE[f][1])}
   for(const[i,d]of[['b-back',-1],['b-fwd',1]]){$(i).classList.toggle('dim',!air);$(i).classList.toggle('held',air&&hold===d)}
   $('b-go').classList.toggle('dim',S.ph==='run'&&(S.pop>=0||-S.x>ZONE)||air&&(S.tl>=0||S.t<.7));$('b-go').classList.toggle('now',S.ph==='gate'||S.ph==='run'&&S.pop<0&&-S.x<CUE||air&&S.tl<0&&e>TELE[0]&&e<TELE[1]*.7)}
-function loop(n){if(!running)return;let dt=Math.min(.05,(n-last)/1000);last=n;while(dt>0&&running){step(Math.min(dt,1/60));dt-=1/60}
+// hidastuu pehmeästi ennen nokkaa, jotta ponnistuksen ehtii ajoittaa
+const pace=()=>S.ph==='run'?SLOW+(RATE-SLOW)*Math.min(1,Math.max(0,(-S.x-ZONE)/160)):S.ph==='air'?SLOW+(RATE-SLOW)*Math.min(1,S.t/.35):RATE;
+function loop(n){if(!running)return;let dt=Math.min(.05,(n-last)/1000)*pace();last=n;while(dt>0&&running){step(Math.min(dt,1/60));dt-=1/60}
   if(!running)return;music();draw();pads();requestAnimationFrame(loop)}
 
 // ---- Valikot ----
