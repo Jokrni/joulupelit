@@ -69,6 +69,7 @@ Pieniä ideoita, joita voi kokeilla ensin lyhyesti, ennen kuin tehdään isommin
 - **Ensimmäinen versio:** yksi mäki, kolme hyppyä, pituus ja yksi tyylilaji.
 
 ## Big air (oma peli)
+**Valmis:** `bigair.html`. Kierron lisäksi mukana ovat voltit ja ote.
 - **Idea:** pelaaja ajaa rampille ja tekee yhden suuren hypyn, jossa tehdään mahdollisimman vaikeita temppuja ilmassa.
 - **Ohjaus:** sama kuin Suksipelissä: napautus hyppää, ja kolme painiketta tekevät temput. Tämä on tuttu ja helppo oppia.
 - **Pisteet:** pelkkä tempun vaikeus ja puhtaus. Laskeutuminen ratkaisee, saako tempun täysin pisteet.
