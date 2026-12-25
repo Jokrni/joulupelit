@@ -73,3 +73,13 @@ Pieniä ideoita, joita voi kokeilla ensin lyhyesti, ennen kuin tehdään isommin
 - **Pisteet:** pelkkä tempun vaikeus ja puhtaus. Laskeutuminen ratkaisee, saako tempun täysin pisteet.
 - **Erot:** mäkihypyssä pituus on pääpalkinto, Suksipelissä temput ovat rinteellä, ja big airissa on yksi ramppi, jossa tehdään yksi huippusuoritus.
 - **Ensimmäinen versio:** yksi ramppi, kolme yritystä ja yksi tempun tyyppi (kierto).
+
+## Lumipallolinko (oma peli)
+- **Idea:** pelaaja ampuu lumipalloja linkosta kohteisiin, kuten lumilinnoihin tai jäätyneisiin lahjalaatikoihin.
+- **Ohjaus:** pelaaja vetää jousta ja vapauttaa. Lumipallo lentää fysiikan mukaan.
+- **Tavoite:** jäädyttää tai sulattaa jää ja avata lahjat. Kohteita ei tarvitse tuhota.
+- **Pisteet:** rajattu määrä palloja tasolla, ja kolme tähteä riippuu siitä, kuinka vähällä pallolla pääsee.
+- **Juoni:** jäätynyt laatikko voi sisältää tonttuja tai lahjoja, joten tasot kertovat tarinaa.
+- **Erot muihin:** tämä on fysiikkapeli yksinpelinä, kun taas lumisota on tonttujen välinen kilpailu.
+- **Ensimmäinen versio:** viisi lyhyttä tasoa, yksi kohdetyyppi (lumilinna) ja kolme tähteä.
+- **Huom.:** mekaniikka on yleinen fysiikkapelien idea, mutta hahmot, nimet ja kuvitus ovat omia.
