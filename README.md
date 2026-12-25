@@ -16,8 +16,9 @@ Selaimessa pelattavia joulupelejä puhelimelle.
 - `tunturiretki.html`: Tunturiretki, leppoisa selviytymispeli lumisella tunturilla
 - `kelkkamaki.html`: Kelkkamäki, mäenlaskua, hyppyjä ja voltteja yhdellä sormella
 - `suksipeli.html`: Suksipeli, temppuhyppyjä suksilla yhdeksällä radalla
+- `makihyppy.html`: Mäkihyppy, kolme pitkää hyppyä suurmäestä
 - `kalenteri.html`: Joulukalenteri, 24 luukkua ja pieniä pelejä
-- `porolento.jpg`, `paja.jpg`, `tonttutehdas.jpg`, `piippuposti.jpg`, `maatila.jpg`, `joulukeittio.jpg`, `joulumarkkinat.jpg`, `tonttukortit.jpg`, `pukintalo.jpg`, `tonttukaupunki.jpg`, `tunturiretki.jpg`, `kelkkamaki.jpg`, `suksipeli.jpg`, `kalenteri.jpg`: valikon kuvat
+- `porolento.jpg`, `paja.jpg`, `tonttutehdas.jpg`, `piippuposti.jpg`, `maatila.jpg`, `joulukeittio.jpg`, `joulumarkkinat.jpg`, `tonttukortit.jpg`, `pukintalo.jpg`, `tonttukaupunki.jpg`, `tunturiretki.jpg`, `kelkkamaki.jpg`, `suksipeli.jpg`, `makihyppy.jpg`, `kalenteri.jpg`: valikon kuvat
 
 Pelien säädöt ovat kunkin tiedoston alussa. Edistyminen tallentuu selaimen localStorageen. Valikon Varmuuskopio-napista sen saa koodina talteen ja toiseen laitteeseen.
 Valikko kannattaa avata paikallisen palvelimen kautta: `python3 -m http.server`.

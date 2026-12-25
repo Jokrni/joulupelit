@@ -4,7 +4,7 @@
 - [ ] Pukin pajan vaikeuden viilaus pelikokemusten perusteella
 
 ## Valmiina
-- [x] Porolento, Pukin paja, Tonttutehdas, Piippuposti, Pukin talo, Muorin maatila, Tonttukaupunki, Tunturiretki, Joulukalenteri, Kelkkamäki, Suksipeli, Joulukeittiö, Tonttukortit ja Joulumarkkinat ovat valikossa.
+- [x] Porolento, Pukin paja, Tonttutehdas, Piippuposti, Pukin talo, Muorin maatila, Tonttukaupunki, Tunturiretki, Joulukalenteri, Kelkkamäki, Suksipeli, Mäkihyppy, Joulukeittiö, Tonttukortit ja Joulumarkkinat ovat valikossa.
 - [x] Varmuuskopiokoodi valikossa: edistyminen talteen ja toiseen laitteeseen
 - [x] Joulukalenteri: 24 luukkua, neljä minipeliä, tehtäviä muissa peleissä ja tarina
 - [x] Projektin ohjeet (CLAUDE.md) ja tämä lista ovat repossa.
@@ -33,6 +33,11 @@
 - [x] Ensimmäinen versio: viisi toria, kahdeksan tavaraa, viisi viikkoa, Suurmarkkinat, huhut, pyynnöt ja kasvava soittokunta
 - [ ] Tähtirajojen viilaus pelikokemusten perusteella
 - [ ] Joulumarkkinoiden tehtävä joulukalenteriin
+
+### Mäkihyppy
+- [x] Ensimmäinen versio: yksi mäki, kolme hyppyä, ponnistus, nojaus tuulessa, telemark ja kolme tuomaria
+- [ ] Ponnistuksen ja tähtirajojen viilaus pelikokemusten perusteella
+- [ ] Lisää mäkiä (pieni harjoitusmäki, lentomäki)
 
 ### 3. Tonttukaupunki
 - [x] Ensimmäinen versio: mökit, neljä palvelua, kyläkuusi, 12 tonttua ja 14 tavoitetta

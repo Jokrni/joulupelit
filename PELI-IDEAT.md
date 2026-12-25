@@ -61,6 +61,7 @@ Pieniä ideoita, joita voi kokeilla ensin lyhyesti, ennen kuin tehdään isommin
 - **Tonttien keräilykorttipeli:** korttipeli, joka muistuttaa keräilykorttipelejä. Pelaaja kokoaa kortteja tonteista, lahjoista ja tapahtumista, ja pelataan vuoroin. Kortit voisivat olla tonttuja, joilla on voima, esim. "Pärtti, lämmittää kolme korttia" tai "Aino, löytää lahjan". Tärkeää: kortit ja mekaniikka ovat omia, ei kopioita olemassa olevista peleistä. Tämä on isompi idea, joten se kuuluu ISOT-IDEAT.md:hen, jos päätät tehdä sen.
 
 ## Mäkihyppy (oma peli, ei Suksipelin laajennus)
+**Valmis:** `makihyppy.html`. Kolme nappia ilmassa: taakse, telemark ja eteen.
 - **Idea:** pelaaja hyppää suurelta mäkihypyltä, ja tavoitteena on pitkä lento ja tyylikäs lasku.
 - **Ohjaus:** ponnistus ajoitetaan napauttamalla oikeaan kohtaan mäen ramppia. Ilmassa tyylit tehdään kolmella painikkeella, kuten Suksipelissä, mutta tyyli ei ole pääpalkinto.
 - **Pisteet:** pituus ratkaisee pääosin. Tyyli antaa lisäpisteitä, ja laskeutuminen tuo viimeiset.

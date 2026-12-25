@@ -2,7 +2,7 @@
 <html lang="fi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Joulupelit</title>
-<meta name="claude:search" content="A small collection of Finnish Christmas games behind one illustrated menu: Porolento (one-touch flying with a reindeer), Pukin paja (a toy-factory rush), Tonttutehdas (a pocket-sized factory-building puzzle), Piippuposti (dropping presents down chimneys), Muorin maatila (a cosy Christmas farm), Joulukeittiö (a cooking rush at Mrs Claus's counter), Tonttukortit (a small elf card game with deck building), Joulumarkkinat (a gentle trading trip between Christmas markets), Pukin talo (a house to furnish for Santa), Tonttukaupunki (a cosy village builder with named elves), Tunturiretki (a gentle winter survival walk seen from above), Kelkkamäki (one-touch sledding with somersaults), Suksipeli (ski jumps with somersaults and stylish landings) and Joulukalenteri (an advent calendar with a small game behind each of its 24 doors). Tap a picture to play; each game remembers its own progress, and a backup code moves it to another device. A Christmas arcade or minigame collection.">
+<meta name="claude:search" content="A small collection of Finnish Christmas games behind one illustrated menu: Porolento (one-touch flying with a reindeer), Pukin paja (a toy-factory rush), Tonttutehdas (a pocket-sized factory-building puzzle), Piippuposti (dropping presents down chimneys), Muorin maatila (a cosy Christmas farm), Joulukeittiö (a cooking rush at Mrs Claus's counter), Tonttukortit (a small elf card game with deck building), Joulumarkkinat (a gentle trading trip between Christmas markets), Pukin talo (a house to furnish for Santa), Tonttukaupunki (a cosy village builder with named elves), Tunturiretki (a gentle winter survival walk seen from above), Kelkkamäki (one-touch sledding with somersaults), Suksipeli (ski jumps with somersaults and stylish landings), Mäkihyppy (one long ski jump for distance, with a well-timed takeoff) and Joulukalenteri (an advent calendar with a small game behind each of its 24 doors). Tap a picture to play; each game remembers its own progress, and a backup code moves it to another device. A Christmas arcade or minigame collection.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;800&display=swap">
 <style>
 :root{color-scheme:dark}*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
@@ -38,6 +38,7 @@ dialog button{display:block;width:100%;margin-top:8px}dialog .calm{background:#e
 <a href="#tunturiretki"><img src="tunturiretki.jpg" alt="Pukki ja susi nuotion lämmössä lumisessa metsässä"><div><h2>Tunturiretki</h2><p id="s-tunturiretki">Etsi kadonnut valo ja pysy lämpimänä.</p></div></a>
 <a href="#kelkkamaki"><img src="kelkkamaki.jpg" alt="Tuisku ja Nappi hyppäävät kelkalla puron yli lyhtyjen valossa"><div><h2>Kelkkamäki</h2><p id="s-kelkkamaki">Laske mäkeä, tee voltteja ja sytytä lyhdyt.</p></div></a>
 <a href="#suksipeli"><img src="suksipeli.jpg" alt="Pukki tekee voltin suksilla hyppyrin jälkeen, tontut hurraavat"><div><h2>Suksipeli</h2><p id="s-suksipeli">Ponnista hyppyristä, tee voltteja ja laskeudu tyylillä.</p></div></a>
+<a href="#makihyppy"><img src="makihyppy.jpg" alt="Pukki lentää suksilla suuresta hyppyrimäestä tonttujen hurratessa"><div><h2>Mäkihyppy</h2><p id="s-makihyppy">Ponnista nokalta ja lennä mahdollisimman pitkälle.</p></div></a>
 </div><button id="save">Varmuuskopio</button><svg viewBox="0 0 400 84" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40Q90 8 190 34T400 22V84H0Z" fill="#c9d2f7"/><path d="M0 62Q120 34 240 56T400 50V84H0Z" fill="#f3f7ff"/></svg></main>
 <dialog id="copy" aria-labelledby="ch"><h2 id="ch">Varmuuskopio</h2>
 <p id="msg" role="status"></p>
@@ -49,7 +50,7 @@ dialog button{display:block;width:100%;margin-top:8px}dialog .calm{background:#e
 <div id="view" hidden><div id="wait"></div></div>
 <script>
 {
-const GAMES={porolento:'porolento.html',paja:'paja.html',tonttutehdas:'tonttutehdas.html',piippuposti:'piippuposti.html',talo:'pukintalo.html',maatila:'maatila.html',joulukeittio:'joulukeittio.html',joulumarkkinat:'joulumarkkinat.html',tonttukortit:'tonttukortit.html',tonttukaupunki:'tonttukaupunki.html',tunturiretki:'tunturiretki.html',kelkkamaki:'kelkkamaki.html',suksipeli:'suksipeli.html',kalenteri:'kalenteri.html'};      // uusi peli: lisää tiedosto tähän ja kortti yllä
+const GAMES={porolento:'porolento.html',paja:'paja.html',tonttutehdas:'tonttutehdas.html',piippuposti:'piippuposti.html',talo:'pukintalo.html',maatila:'maatila.html',joulukeittio:'joulukeittio.html',joulumarkkinat:'joulumarkkinat.html',tonttukortit:'tonttukortit.html',tonttukaupunki:'tonttukaupunki.html',tunturiretki:'tunturiretki.html',kelkkamaki:'kelkkamaki.html',suksipeli:'suksipeli.html',makihyppy:'makihyppy.html',kalenteri:'kalenteri.html'};      // uusi peli: lisää tiedosto tähän ja kortti yllä
 const $=i=>document.getElementById(i), read=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
 let now=null, frame=null, ready=false, data=null, from=null;      // from = peli, johon palataan (kalenteri avaa muita pelejä)
 window.takeData=()=>{const d=data;data=null;return d};           // peli hakee tästä keskeytyneen tilansa
@@ -60,6 +61,7 @@ function stats(){for(const i in PLAIN)$(i).textContent=PLAIN[i];                
   const c=read('joulukeittio-peli');if(c?.made)$('s-joulukeittio').innerHTML=`<b>${+(c.stars||[]).reduce((x,y)=>x+(y||0),0)}/18</b> tähteä, <b>${+c.made}</b> annosta tarjoiltu`;
   const tk=read('tonttukortit-peli');if(tk?.wins)$('s-tonttukortit').innerHTML=`<b>${[].concat(tk.stars||[]).filter(Boolean).length}/5</b> vastustajaa voitettu, <b>${[].concat(tk.stars||[]).reduce((x,y)=>x+(+y||0),0)}/15</b> tähteä`;
   const su=read('suksi-peli');if(su?.stars?.length)$('s-suksipeli').innerHTML=`<b>${su.stars.reduce((x,y)=>x+(+y||0),0)}/27</b> tähteä, paras rata <b>${Math.max(0,...(su.best||[]).map(x=>+x||0))}</b> pistettä`;
+  const mh=read('makihyppy-peli');if(mh?.made)$('s-makihyppy').innerHTML=`<b>${[].concat(mh.stars||[]).reduce((x,y)=>x+(+y||0),0)}/3</b> tähteä`+(+mh.far?.[0]?`, pisin lento <b>${String(+mh.far[0]).replace('.',',')}</b> m`:'');
   const n=read('joulumarkkinat-peli');if(n?.made)$('s-joulumarkkinat').innerHTML=`<b>${+(n.stars||[]).reduce((x,y)=>x+(+y||0),0)}/15</b> tähteä, `+(n.best?`ennätys <b>${+n.best}</b> kolikkoa`:`<b>${+n.made}</b> tavaraa myyty`);
   const e=read('tunturi-peli');if(e?.t>1)$('s-tunturiretki').innerHTML=`<b>${+e.g||0}/9</b> tavoitetta, <b>${+(e.sec||[]).length}/3</b> salaisuutta`;
   if(a||b)$('s-porolento').innerHTML=[a&&`<b>${+a}/15</b> tähteä`,b&&`ennätys <b>${b}</b>`].filter(Boolean).join(', ');
@@ -89,7 +91,7 @@ $('games').onclick=e=>{const a=e.target.closest('a');if(!a)return;e.preventDefau
 addEventListener('hashchange',route);
 
 // ---- Varmuuskopio: kaikkien pelien avaimet yhteen koodiin JOULU1.<g|p>.<tarkiste>.<sisältö> ----
-const OURS=/^(porolento-[a-z]+|[a-z]+-peli)$/, group=k=>k.split('-')[0], NAMES={porolento:'Porolento',paja:'Pukin paja',tonttutehdas:'Tonttutehdas',piippuposti:'Piippuposti',maatila:'Muorin maatila',joulukeittio:'Joulukeittiö',joulumarkkinat:'Joulumarkkinat',tonttukortit:'Tonttukortit',talo:'Pukin talo',tonttukaupunki:'Tonttukaupunki',tunturi:'Tunturiretki',kelkka:'Kelkkamäki',suksi:'Suksipeli',kalenteri:'Joulukalenteri'};
+const OURS=/^(porolento-[a-z]+|[a-z]+-peli)$/, group=k=>k.split('-')[0], NAMES={porolento:'Porolento',paja:'Pukin paja',tonttutehdas:'Tonttutehdas',piippuposti:'Piippuposti',maatila:'Muorin maatila',joulukeittio:'Joulukeittiö',joulumarkkinat:'Joulumarkkinat',tonttukortit:'Tonttukortit',talo:'Pukin talo',tonttukaupunki:'Tonttukaupunki',tunturi:'Tunturiretki',kelkka:'Kelkkamäki',suksi:'Suksipeli',makihyppy:'Mäkihyppy',kalenteri:'Joulukalenteri'};
 const all=()=>{const o={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(OURS.test(k))o[k]=localStorage.getItem(k)}}catch{}return o};
 const names=o=>[...new Set(Object.keys(o).map(group))].map(q=>NAMES[q]||q).join(', ');
 const sum=s=>{let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h.toString(36)};

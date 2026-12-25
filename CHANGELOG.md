@@ -1,7 +1,7 @@
 # Muutosloki
 
 Yhteenveto repon muutoksista. Tarkat muutokset löytyvät commit-historiasta (`git log`).
-Kaikki muutokset tehtiin 23.–24.12.2026.
+Kaikki muutokset tehtiin 23.–25.12.2026.
 
 ## Pelit valikossa
 
@@ -44,6 +44,10 @@ Kaikki muutokset tehtiin 23.–24.12.2026.
 - Hyppy napautuksella ja kolme painiketta (kyykky, kieriminen, pyöriminen).
 - Kuusi rataa, tuuli, suunnat, kuutamo ja kaamos. Loivempi vaikeuskäyrä alussa.
 
+**Mäkihyppy** (25.12.)
+- Yksi suurmäki ja kolme hyppyä. Ponnistus ajoitetaan nokalle, ilmassa pidetään tasapaino ja lasku viimeistellään telemarkilla.
+- Tuisku, Nappi ja Muori antavat tyylipisteet, mutta pituus ratkaisee.
+
 **Joulukeittiö** (24.12.)
 - Tilausten kokkaus Muorin tiskillä.
 
@@ -63,7 +67,7 @@ Kaikki muutokset tehtiin 23.–24.12.2026.
 - **Valikko:** pelit avautuvat iframeen, ja jokaisen pelin edistyminen tallentuu omaan tallennukseensa.
 - **Ohjeet:** CLAUDE.md kertoo rakenteen, tallennukset, tyylin, testauksen ja julkaisun.
 - **Ideat:** IDEAT.md, ISOT-IDEAT.md, PELI-IDEAT.md, JOULUKAUPUNKI.md ja SUKSIPELI.md kokoavat ideat ja suunnitelmat.
-- **Uudet ideat (ei vielä toteutettu):** Mäkihyppy (pituus ja ponnistus napautuksella) ja Big air (yksi ramppi, temppupisteet). Molemmat ovat PELI-IDEAT.md:ssä.
+- **Uudet ideat (ei vielä toteutettu):** Big air (yksi ramppi, temppupisteet), kuvattu PELI-IDEAT.md:ssä.
 - **Joulukaupunki:** tonttulista (kerätyt tontut kevyillä bonuksilla), kylän perusta, pelien väliset toiminnot ja lore. Voittoehdot on kirjattu.
 - **README:** päivitetty kuvaamaan valmiit pelit.
 
