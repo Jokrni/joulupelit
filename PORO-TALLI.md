@@ -1,0 +1,99 @@
+# Porotalli: porokilpailut, hoito ja kokoelma
+
+Tämä on suunnitelma isommasta porotallipelistä. Porojen hankinta tapahtuu porojen hakupelissä, shard-systeemissä ja arpajaisissa. Tiedosto on suunnitelma, ei pelin koodi.
+
+## Ydin
+- Pelaaja johtaa porotallia. Tallissa valitaan yksi poro edustajaksi.
+- **Kisa on automaattinen.** Pelaaja ei ohjaa poroa kisan aikana. Tulos riippuu valmistelusta: hoidosta, harjoittelusta ja varusteista.
+- **Tavoite:** voittaa kausi ja saada mestaruus edustajalla.
+- **Semi-reaaliaikaisuus:** valmistelu jatkuu, vaikka peli on kiinni. Porot kasvavat ja väsyvät ajan mukana.
+
+## Porot
+- Jokaisella porolla on nimi, vahvuus, nopeus, kestävyys ja mieliala.
+- Kaksi poroa voi yhdistyä uudeksi porovasaksi, jolla on osia molemmista.
+- Edustajan voi vaihtaa kauden aikana.
+
+## Hoito
+**Päivittäinen hoitosilmukka:** pelaaja valitsee 2–3 toimintoa päivässä, ja loput tehdään automaattisesti.
+- **Ruokinta:** jäkälä ja vilja Muorin maatilalta. Ruoka täyttää nälkää ja antaa kestävyyttä.
+- **Lepo:** tallin sänky palauttaa mielialaa ja väsymystä.
+- **Lämpö:** tallin takka pitää porot lämpimänä pakkasella. Ilman lämpöä kestävyys laskee.
+- **Harjoitus:** lyhyt tehtävä, kuten ylämäkijuoksu. Harjoitus kasvattaa yhtä ominaisuutta kerrallaan.
+- **Viihde:** lelu tai kello nostaa mielialaa.
+- **Keittiö:** kokin ruoat antavat hetkellisen lisävoiman ennen kisaa. Sen voi käyttää kerran.
+
+**Esimerkkejä**
+- Tuulipoika on nuori ja nälkäinen. Jäkälä nostaa sen kestävyyttä, ja ilman ruokaa se on väsyneempi seuraavassa kisassa.
+- Hiljainen Hilma on väsynyt harjoituksesta. Sänky palauttaa mielialan, ja se on valmis kisaan seuraavana päivänä.
+- Tallin takka sammuu pakkasyönä. Pelaaja sytyttää sen uudelleen, ja kestävyys palautuu.
+- Vanha Korppi juoksee ylämäkeä: nopeus nousee, mutta väsymys kasvaa, joten seuraavaksi kannattaa levätä.
+
+**Tallin tila**
+- Talli paranee pipareilla tai kerätyillä tavaroilla: parempi lepopaikka, lämpimämpi takka tai laajempi laidun.
+- Tallin tila ei muuta kisan sääntöjä, vaan antaa paremmat lähtöehdot.
+
+**Kasvu ja väsymys**
+- Nuoret porot oppivat nopeammin.
+- Väsymys kertyy kisoista ja harjoituksista ja palautuu levossa.
+- Porot eivät kuole. Liian väsynyt poro vain lepää eikä ole valmis kisaan.
+
+**Hoitajat**
+- Kylään muuttanut tonttu voi hoitaa tallin osan päivän hoidosta automaattisesti. Jokaisella hoitajalla on oma taitonsa.
+
+## Porojen lähteet
+- **Porojen haku (oma peli):** porot vaeltavat laitumella tai tunturissa. Pelaaja ohjaa ne napauttamalla aidatulle alueelle. Jokainen onnistunut haku tuo poron tai palasen. Ei vihollisia eikä kisaa.
+- **Shard-systeemi:** jokaisella porolla on oma palanen, esim. "Tuulipojan kaulakello". Kymmenen palasta kokoaa poron talliin.
+  - Duplikaatti muuttuu palaksi, joten mikään ei mene hukkaan.
+  - Pelaaja valitsee, mihin palasia käyttää.
+- **Arpajaiset:** katso alla.
+
+## Arpajaiset
+Arpajaiset ovat monivaiheinen arvonta, jossa käytetään kertyneitä lippuja. Lippuja ei voi ostaa rahalla, eikä niitä voi menettää.
+
+- **Lipputyypit:** peruslippu jokaisesta voitetusta pelistä, hopealippu vaikeista tavoitteista ja kultalippu joulukalenterin luukusta.
+- **Arvontatyypit:** peruslipun arpa (yleiset palkinnot), hopealipun arpa (harvinaiset korvat ja kellot) ja kultalipun arpa (vuoristoporo tai taikaporo).
+- **Useammin:** lippuja voi käyttää yksi kerrallaan tai useita kerralla. Päivittäistä rajaa ei ole.
+- **Palasten yhteys:** shard-systeemi takaa edistyksen, joten arpajaisiin ei tarvita erillistä takuuta.
+
+## Kilpailut
+Kaksi kisatyyppiä. Molemmat ovat automaattisia.
+
+**Live-kisa (aikaikkuna)**
+- Alkaa kiinteään aikaan, esim. klo 18, ja kestää pari minuuttia.
+- Pelaaja voi seurata kisaa. Jos ei ehdi, tulos ilmestyy myöhemmin, eikä mitään menetetä. Uusinnan voi katsoa.
+- Palkinto on hieman suurempi, mutta sitä ei saa ilman osallistumista.
+
+**Ajaton kisa**
+- Voi pelata milloin tahansa. Tulos tulee heti.
+- Lyhyempi ja nopeampi, ja palkinto on pienempi. Useita kisoja voi pelata päivässä, kunhan porot jaksavat.
+
+## Liigat
+Molemmissa kisatyypeissä on omat liigansa, ja pelaaja nousee ylöspäin rajatta.
+
+- **Liigatasot:** Lumiliiga, Huippuliiga ja Revontuliliiga, joilla kullakin on oma vaikeusaste.
+- **Ikuinen liiga:** ylimmän nimetyn liigan jälkeen. Vaikeus kasvaa hitaasti joka kauden jälkeen, eikä huippua saavuteta.
+- **Nousu:** live-kisoissa viikoittain, ajattomissa kauden lopussa. Paras neljännes nousee.
+- **Lempeä pudotus:** heikoin neljännes siirtyy lepotasolle, josta pääsee takaisin. Mitään ei menetetä.
+- **Palkinnot:** korkeammat liigat antavat parempia palkintoja, mutta eivät muuta sääntöjä.
+- Live- ja ajattomien kisojen liigat ovat erillisiä.
+
+## Kausi ja turnaukset
+- Kausi koostuu kisoista eri maisemissa: laakso, metsä, jäärinne ja huippu.
+- Sarjataulukko ja mestaruus kauden lopussa.
+- Turnaus on lyhyt ja vaativa tapahtuma, jossa on vain parhaat porot.
+
+## Yhteydet muihin peleihin
+- Porot tulevat porojen hausta ja arpajaisista. Porolento voi tuoda Napin kaverin.
+- Muorin maatila tuottaa ruokaa ja varusteita.
+- Tonttukortit voivat kuvata porojen ominaisuuksia.
+- Kylän tontut voivat hoitaa tallia.
+
+## Lempeys
+- Mitään ei osteta rahalla, eikä mitään menetetä.
+- Kisat ja arpa ovat lempeitä: myöhästyminen ei haittaa, ja jokainen tavoite voidaan saavuttaa.
+- Porot eivät kuole, eikä kisaan pakoteta.
+
+## Ensimmäinen versio
+- Kolme poroa, yksi tali, yksi rata ja kolme kisaa.
+- Hoito: ruokinta, lepo ja lämpö.
+- Yksi lähde: porojen haku. Shard-systeemi ja arpajaiset tulevat myöhemmin.
