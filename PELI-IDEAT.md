@@ -96,3 +96,12 @@ Pieniä ideoita, joita voi kokeilla ensin lyhyesti, ennen kuin tehdään isommin
 - **Yhteys muihin:** radat voivat olla tunturin alueilla, ja Hiihtäjä-tontun tarinassa hän oppii hiihtämään.
 - **Erot:** Suksipeli on temppuja laskussa, mäkihyppy ja big air ovat yksittäisiä hyppyjä. Maastohiihto on rytmi ja kilpailu.
 - **Ensimmäinen versio:** yksi lyhyt rata, nousu ja lasku, yksi väsymysmittari.
+
+## Porokilpailumanageri (semi-reaaliaikainen, oma peli)
+- **Idea:** pelaaja johtaa porojoukkuetta kilpailuihin. Valmistelu tapahtuu omassa tahdissa, ja itse kisa etenee reaaliajassa.
+- **Valmistelu:** porot ruokitaan, levätään ja varustetaan. Jokaisella porolla on nimi, vahvuus ja väsymys.
+- **Kisa:** porot juoksevat rinnalla, ja napautus antaa vauhtia tai ottaa vauhtia pois, kun porot väsyvät.
+- **Semi-reaaliaikaisuus:** valmistelu jatkuu, vaikka peli on kiinni. Porot kasvavat ja väsyvät ajan mukana.
+- **Tavoite:** voittaa kisoja ja kerätä porojoukko, joka pystyy kilpailemaan mestaruudesta.
+- **Yhteys muihin:** porot tulevat Porolennosta, ja Napin kaverit voivat olla kilpailijoita. Muorin maatila voi tuottaa ruokaa.
+- **Ensimmäinen versio:** kolme poroa, yksi rata ja kolme kisaa.
