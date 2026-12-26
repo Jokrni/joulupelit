@@ -40,8 +40,13 @@ Kaikki muutokset tehtiin 23.–26.12.2026.
 - Vielä tekemättä: vaakanäyttö (tila näkyy pienenä), porot ja jäkälä sekä aikojen ja hintojen viilaus.
 
 **Tunturiretki** (24.12.)
-- Selviytymispeli tunturilla: avoin mutta karsittu kartta, leiri, reseptit ja sää.
-- Sisältösuunnitelma on omassa tiedostossaan (TUNTURI-SISALTO.md).
+- Leppoisa selviytymispeli ylhäältä: Pukki etsii tunturiin pudonnutta valoa. Laakso, metsä ja jäärinne ovat samalla kartalla, joka paljastuu sumusta.
+- Käyttäjän päätökset: kun lämpö loppuu, Nappi hakee Pukin viimeiselle nuotiolle ja osa tavaroista jää hankeen. Kartta on aina sama. Peli on leppoisa, mutta pyry voi yllättää.
+- Lämpö ja nälkä, nuotiot, laavut, jäkälätee ja kuuden paikan reppu. Lapaset, lyhty ja lumikengät auttavat eteenpäin. Vihollisia ei ole, ja susi on ystävä.
+- Yhdeksän tavoitetta, viisi kirjettä, ensimmäinen valon palanen ja kolme salaisuutta.
+- Ensimmäinen versio oli liian lyhyt: automaattipelaaja pääsi sen läpi kolmessa minuutissa. Siksi jäärinteelle lisättiin kolme merkkitulta, susi tarvitsee enemmän puolukoita ja kävelyä hidastettiin.
+- Testattu 390 ja 360 px leveillä näytöillä, vaakanäytöllä sekä vajailla ja rikkinäisillä tallennuksilla. Automaattipelaaja pääsi läpi joka kerralla, noin 7–9 minuutissa. Ihmisen peliaika (arvio 15–20 min) on vielä kokeilematta.
+- Vielä tekemättä: jääluola, huippu ja loput valon palaset, yhteydet muihin peleihin sekä kävelyvauhdin ja kylmyyden viilaus. Jatkon sisältöideat ovat TUNTURI-SISALTO.md:ssä, joka eroaa valmiista pelistä joissain kohdissa.
 
 **Kelkkamäki** (24.12.)
 - Mäenlaskua, voltteja ja lyhtyjä. Kymmenen kelkkaa omilla ominaisuuksilla.
