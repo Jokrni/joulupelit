@@ -37,3 +37,22 @@ Tämä on suunnitelma moninpelin ensimmäisestä vaiheesta. Tiedosto on suunnite
 ## Myöhemmin
 - Ystävien kilpailu useammalla pelillä.
 - Kyläliitto ja vierailut, jos tulostaulu toimii hyvin.
+
+## Vaihe 2: Joulukaupunki ja vierailut ryhmässä
+Tämä tehdään vasta, kun tulostaulu toimii.
+
+**Tulostaulu Joulukaupungille**
+- Näkyy vain yhteenvetoluvut: tonttujen määrä, suoritetut tavoitteet ja vierailujen määrä.
+- Kylän koko ei ole mukana, koska se muistuttaisi kilpailua.
+- Tietomäärä pysyy pienenä, koska kylää ei tallenneta kokonaan.
+
+**Vierailu toisen kylässä**
+- Pelaaja voi katsoa toisen ryhmän jäsenen kylää. Vierailu on vain katselua: kylään ei voi tehdä muutoksia.
+- Vierailija voi jättää kylään lahjan tai kortin, jonka omistaja näkee seuraavalla avauksellaan. Lahjat ovat vain tunnelmaa, eivät resursseja.
+- Kylän jäsen päättää, näkyykö hänen kylänsä vierailuille. Oletus on, että ei näy.
+- Vierailu tallentaa vain kylän tilannekuvan, esim. talot ja tontut. Tilannekuva päivittyy, kun omistaja avaa pelin.
+
+**Tietosuoja ja rajat**
+- Vierailu on mahdollinen vain saman ryhmän sisällä, eikä vierailijaa näy muille kuin omistajalle.
+- Lahjoissa on vain valmiita lauseita, ei vapaata tekstiä.
+- Omistaja voi poistaa vierailun tai lahjan, ja sen voi tehdä milloin tahansa.
