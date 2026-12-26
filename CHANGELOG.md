@@ -105,3 +105,4 @@ Kaikki muutokset tehtiin 23.–26.12.2026.
 - **MONINPELI.md:** ensimmäinen vaihe on tulostaulu perheelle ja ystäville. Ei tilejä, ei chattia, kutsukoodilla liityttävä ryhmä.
 - **Firebase valittu:** toimii GitHub Pages -sivulta ilman erillistä palvelinta.
 - **FIREBASE-SUUNNITELMA.md:** projektin vaiheet, tietomalli, sääntöluonnos ja testit. Projektin luo pelaaja itse omalla Google-tilillä.
+- **Moninpelin vaihe 2 (suunnitelma):** Joulukaupungin tulostaulu yhteenvetoluvuilla ja vierailut toisen ryhmän kylässä. Vierailu on vain katselua, ja lahjat ovat tunnelmaa. Kylä näkyy vierailuille vain, jos omistaja sallii. MONINPELI.md:ssä.
