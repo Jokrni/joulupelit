@@ -97,3 +97,29 @@ Molemmissa kisatyypeissä on omat liigansa, ja pelaaja nousee ylöspäin rajatta
 - Kolme poroa, yksi tali, yksi rata ja kolme kisaa.
 - Hoito: ruokinta, lepo ja lämpö.
 - Yksi lähde: porojen haku. Shard-systeemi ja arpajaiset tulevat myöhemmin.
+
+## Seuraava vaihe: kokoaminen toisessa keskustelussa
+Tämä jakso kokoaa seuraavan vaiheen. Porot tulevat kohdasta 3, ei tästä.
+
+**1. Porotalli muista peleistä (ei poroja)**
+- Muista peleistä tulee tallille tavaroita ja hoitoa, ei poroja.
+- Esimerkkejä: Muorin maatilan ruoka, Pukin talon sänky ja takka, Joulukeittiön ruoat.
+- Porot tulevat kohdasta 3, eivät tästä.
+
+**1b. Valmennusohjelma**
+- Valmentajat ovat tontteja, ja he tuovat shardeja tai valmennusta.
+- Valmennuksia ovat esim. lenkit (kestävyys), ruokavalio (kasvu) ja voimaharjoittelu (vahvuus).
+- Valmennus on valittava päivittäin, kuten hoitosilmukka, ja se näkyy porojen ominaisuuksissa.
+
+**2. Porokilpailut 100 % autonomisia**
+- Kisa etenee kokonaan ilman pelaajan toimintaa. Tulos riippuu vain valmistelusta.
+- Live- ja ajattomat kisat sekä liigat pysyvät ennallaan.
+
+**3. Arpajaislippuja ja shardeja eri peleistä**
+- Eri pelit antavat arpajaislippuja, ja osa antaa suoraan shardeja.
+- Arpoja on useita, kuten peruslipun, hopealipun ja kultalipun arpa.
+- Shardit ovat tärkein poroihin johtava tie.
+
+**4. Arpajaispelit (yksi ensin)**
+- Erillinen minipeli, josta saa shardeja. Ensimmäinen versio on yksi peli.
+- Peli sopii arpojen väliin, ja se on lyhyt, esim. yksi minuutti.
