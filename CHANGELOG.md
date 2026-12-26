@@ -100,3 +100,8 @@ Kaikki muutokset tehtiin 23.–26.12.2026.
 - Jokainen peli avautuu valikosta, lähettää valmis-viestin ja palaa kotinapista valikkoon.
 - Tunturiretkeen lisättiin kotinappi pelin aikaiseen yläpalkkiin, kuten muissa peleissä.
 - Tasapainon arvioitiin tuntuvan hyvältä pelatessa.
+
+## Moninpeli (suunnitelma, 26.12.)
+- **MONINPELI.md:** ensimmäinen vaihe on tulostaulu perheelle ja ystäville. Ei tilejä, ei chattia, kutsukoodilla liityttävä ryhmä.
+- **Firebase valittu:** toimii GitHub Pages -sivulta ilman erillistä palvelinta.
+- **FIREBASE-SUUNNITELMA.md:** projektin vaiheet, tietomalli, sääntöluonnos ja testit. Projektin luo pelaaja itse omalla Google-tilillä.
