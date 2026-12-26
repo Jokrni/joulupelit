@@ -123,3 +123,16 @@ Tämä jakso kokoaa seuraavan vaiheen. Porot tulevat kohdasta 3, ei tästä.
 **4. Arpajaispelit (yksi ensin)**
 - Erillinen minipeli, josta saa shardeja. Ensimmäinen versio on yksi peli.
 - Peli sopii arpojen väliin, ja se on lyhyt, esim. yksi minuutti.
+
+## Myöhemmin: moninpeli
+Moninpeli on suunniteltu myöhempään vaiheeseen. Yksinpelin versio pysyy ennallaan.
+- **Porokisat pelaajia vastaan:** pelaajan poro kilpailee toisten pelaajien porojen kanssa. Kisa on edelleen automaattinen, joten kilpailu on valmistelun vertailua.
+- **Liigat pelaajien välillä:** samat liigatasot, mutta sijoitukset tulevat oikeista pelaajista.
+- **Tallikilpailu:** pelaajat voivat näyttää tallinsa, ja vertailu perustuu porojen ominaisuuksiin, ei rahaan.
+- **Vaatimukset:** palvelin, tilit, tulosten tallennus ja moderointi. Kisojen pitää pysyä lempeinä, eikä pelaajia saa pakottaa kilpailemaan.
+
+## Moninpelin vaatimukset (molemmat pelit)
+- **Palvelin:** GitHub Pages toimii vain staattisille sivuille. Moninpeli tarvitsee tallennuksen ja tilit, joten se vaatii erillisen palvelun.
+- **Tilit ja tietosuoja:** käyttäjät ja lapset on suojattava. Ei henkilötietoja ilman selkeää syytä, ja tilit voivat olla anonyymejä.
+- **Moderointi:** lempeät säännöt ja tapa ilmoittaa ongelmista.
+- **Yksinpelin pohja:** kaikki pelin tiedot pitää pystyä säilyttämään myös ilman verkkoa.

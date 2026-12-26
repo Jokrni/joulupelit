@@ -135,3 +135,9 @@ Moninpeliä ei ole vielä tässä versiossa, koska se vaatii palvelimen, tilit j
 - **Vierailu oikeisiin kyliin:** tonttujoukot voivat vierailla toisten pelaajien kylissä, ei vain tekoälykylissä.
 - **Vaatimukset:** palvelin, tilit, lempeä moderointi ja selkeät säännöt siitä, mitä vierailu tekee.
 Yksinpelin versio pysyy ennallaan, eikä moninpeli muuta sitä.
+
+## Moninpelin vaatimukset (molemmat pelit)
+- **Palvelin:** GitHub Pages toimii vain staattisille sivuille. Moninpeli tarvitsee tallennuksen ja tilit, joten se vaatii erillisen palvelun.
+- **Tilit ja tietosuoja:** käyttäjät ja lapset on suojattava. Ei henkilötietoja ilman selkeää syytä, ja tilit voivat olla anonyymejä.
+- **Moderointi:** lempeät säännöt ja tapa ilmoittaa ongelmista.
+- **Yksinpelin pohja:** kaikki pelin tiedot pitää pystyä säilyttämään myös ilman verkkoa.
