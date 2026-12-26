@@ -172,3 +172,4 @@ Kaikki muutokset tehtiin 23.–26.12.2026.
 
 ## Uudet ideat (26.12.)
 - **Pakkasmetsä (idea, ei vielä toteutettu):** keräilypeli tunturin maastossa. Pelaaja tutustuu otuksiin ruokinnalla, eikä taistelua ole. Otukset ovat omia, eivätkä ne kopioi olemassa olevia pelejä. PELI-IDEAT.md:ssä.
+- **Pakkasmetsä (suunnitelma):** PAKKASMETSA.md kokoaa alueet, otukset, tutustumisen, päivän kierron ja yhteydet muihin peleihin. Ensimmäinen versio on yksi alue ja kolme otusta. Ei taistelua.
