@@ -94,3 +94,9 @@ Kaikki muutokset tehtiin 23.–26.12.2026.
 - Tunturiretken, Joulukaupungin ja Lahjapiilon (Tonttukortit-pelin) jatkokehitys.
 - Varmuuskopiokoodin tuki kaikille peleille, ei vain joulukalenterille.
 - GitHub Pages -julkaisu: tarkistettava puhelimella.
+
+## Hionta (26.12.)
+- Kaikki minipelit testattiin automaattisesti 360 ja 390 px leveillä näytöillä: ei virheitä, ei vaakasuuntaista ylivuotoa.
+- Jokainen peli avautuu valikosta, lähettää valmis-viestin ja palaa kotinapista valikkoon.
+- Tunturiretkeen lisättiin kotinappi pelin aikaiseen yläpalkkiin, kuten muissa peleissä.
+- Tasapainon arvioitiin tuntuvan hyvältä pelatessa.

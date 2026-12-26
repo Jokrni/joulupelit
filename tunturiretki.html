@@ -41,7 +41,8 @@ h1{font-size:clamp(28px,8vw,36px);line-height:1.05;margin:0 0 8px;font-weight:80
 <div id="top"><div id="bars"><div id="b0">Lämpö<i><u></u></i></div><div id="b1">Vatsa<i><u></u></i></div></div>
 <button id="mapb" aria-label="Kartta"><svg viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg></button>
 <button id="mute" aria-label="Ääni pois"><svg viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3z" fill="#fff"/><path class="on" d="M16 8.500q3 3.500 0 7M19 6q5 6 0 12"/><path class="no" d="M16 9l6 6M22 9l-6 6"/></svg></button>
-<button id="pause" aria-label="Tauko"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" style="stroke-width:4"/></svg></button></div>
+<button id="pause" aria-label="Tauko"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" style="stroke-width:4"/></svg></button>
+<button id="home" aria-label="Pelivalikko" hidden><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M6 9v11h12V9"/></svg></button></div>
 <button id="goal" aria-label="Retkikirja"><svg viewBox="0 0 24 24" id="needle"><path d="M12 2l7 19-7-5-7 5z"/></svg><span id="gt"></span></button>
 <div id="low"><div id="acts"></div><div id="bag"></div></div></div>
 <div id="toast" role="status" hidden></div><div id="fade"></div>
@@ -372,6 +373,7 @@ function item(i){const k=S.bag[i];if(!k)return;const eat=()=>{S.bag.splice(i,1);
 function panel(t,x,btns,extra=''){running=false;$('toast').hidden=true;$('ti').textContent=t;$('tx').textContent=x;$('ex').innerHTML=extra;$('btns').replaceChildren(...btns.map(([a,f])=>{const b=document.createElement('button');b.textContent=a;b.onclick=()=>f();return b}));$('panel').hidden=false;$('panel').scrollTop=0;$('btns').firstChild.focus({preventScroll:true});music()}
 function resume(){wake();held=null;$('panel').hidden=true;$('hud').hidden=false;if(running)return;running=true;last=performance.now();hud();requestAnimationFrame(loop)}
 const quit=()=>{keep();parent.postMessage('peli-valikko','*')};
+$('home').hidden=!inShell;$('home').onclick=quit;
 function menu(){keep();$('hud').hidden=true;camx=S.x;camy=S.y+VH*.17;draw();const old=S.t>1;
   panel('Tunturiretki',old?(S.done?'Ensimmäinen valon palanen on löytynyt.':goal()[1]+'.'):'Joulun tähti on pudonnut tunturiin ja särkynyt. Pukki sanoo Muorille lähtevänsä vain pienelle kävelylle.',
     [[old?'Jatka retkeä':'Lähde retkelle',old?resume:help],...(old?[['Retkikirja',()=>book(menu)],['Aloita alusta',()=>panel('Aloitetaanko alusta?','Kartta, varusteet ja kirjeet häviävät.',[['Pidä retki',menu],['Aloita alusta',()=>{adopt(fresh());keep();menu()}]])]]:[]),...(inShell?[['Pelivalikko',quit]]:[])])}
