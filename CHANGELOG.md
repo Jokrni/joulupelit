@@ -60,7 +60,7 @@ Kaikki muutokset tehtiin 23.–26.12.2026.
 **Porotalli** (26.12.)
 - Ensimmäinen versio: Tuulipoika, Hilma ja Korppi, talli ja päivittäinen hoito (ruoka, lepo ja lämpö).
 - Porojen haku: napautukset ohjaavat porot aitaukseen. Ensimmäinen haku tuo poron, seuraavat palasia. Kymmenen palasta tuo uuden poron.
-- Yksi rata ja kolme automaattista kisaa: Naapurikisa, Pyrykisa ja Revontulikisa. Tulos riippuu valmistelusta.
+- Kolme rataa ja viisi automaattista kisaa: Naapurikisa, Pyrykisa, Revontulikisa, mäkinen Tunturikisa ja pitkä Järvikisa. Tulos riippuu valmistelusta.
 - Viisi ominaisuutta (nopeus, ylämäki, kestävyys, alamäki, loppukiri) ja päivän harjoitus. Hoito täyttää nyt vain mittareita.
 - Jokaisella porolla on luonne: karkuri, peesaaja, keulija tai sisupussi. Toisen takana säästää voimia, ja alamäki palauttaa niitä.
 - Radan profiili ja vastustajien luonteet näkyvät ennen kisaa.

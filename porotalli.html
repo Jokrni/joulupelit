@@ -56,7 +56,7 @@ const PACE=10, GAIN=.025, COND=.18, LUCK=.07, SPENT=.8, RANGE=[60,19];   // kisa
 const DRAFT=.9, DOWN=[.55,.05], KIRI=[90,.028,.015];                 // peesin säästö kaikille, alamäen voimankulutus (pohja, vähennys alamäkipisteestä: alle nollan palauttaa), loppukiri: matka (m), vauhti pistettä kohti voimissaan ja väsyneenä
 // luonne on porolla pysyvä. Id-arvot ovat vain koodissa
 const NATURE={karkuri:['Karkuri','kiihtyy, kun joku on kannoilla'],peesaaja:['Peesaaja','säästää voimia toisen takana'],keulija:['Keulija','innostuu, kun on johdossa'],sisu:['Sisupussi','jaksaa puskea väsyneenäkin']};
-const EDGE={karkuri:1.02,keulija:1.035,peesaaja:.7,sisu:.87};         // karkurin ja keulijan vauhti, peesaajan voimankulutus peesissä, sisupussin vauhti väsyneenä
+const EDGE={karkuri:1.02,keulija:1.035,peesaaja:.7,sisu:.84};         // karkurin ja keulijan vauhti, peesaajan voimankulutus peesissä, sisupussin vauhti väsyneenä
 const HUNT=60, HERD=5, SCARE=175, PUSH=290;                          // haun kesto (s), porojen määrä, kuinka kaukaa ja kuinka kovaa napautus vaikuttaa
 const PRIZE=[3,2,1,1];                                               // palaset sijoituksen mukaan
 // Porojen id-arvot ovat tallennuksessa: älä muuta. s = lähtöarvot [nopeus, ylämäki, kestävyys, alamäki, loppukiri], n = luonne. Uudet porot listan loppuun
@@ -68,15 +68,23 @@ const DEER=[
 const CARE=[{id:'food',name:'Kylläisyys',act:'Ruoki',say:'Rouskis!'},{id:'rest',name:'Virkeys',act:'Lepuuta',say:'Zzz...'},{id:'warm',name:'Lämpö',act:'Lämmitä',say:'Ihanan lämmin!'}];
 const STATS=['Nopeus','Ylämäki','Kestävyys','Alamäki','Loppukiri'], USE=['Tasaiset osuudet','Nousut ja umpihanki','Voimien riittävyys','Laskut ja palautuminen',`Viimeiset ${KIRI[0]} metriä`];
 // radan osuudet: [metrejä, laji], lajit: 0 tasainen (nopeus), 1 nousu (ylämäki), 2 lasku (alamäki), 3 umpihanki (ylämäki ja kestävyys)
-const LAP=[[70,0],[50,1],[45,3],[50,2],[45,0],[30,1],[30,2],[50,0]], SLOPE=[0,.17,-.17,0], EASE=[1,.72,1.15,.8], KIND=['Tasainen','Nousu','Lasku','Umpihanki'];
-// tähdet: voitto 3, toinen 2, kolmas 1. Uudet kisat listan loppuun
+// nousuja ja laskuja pitää olla yhtä monta metriä, jotta kierros päättyy samalle korkeudelle
+const TRACKS={kyla:[[70,0],[50,1],[45,3],[50,2],[45,0],[30,1],[30,2],[50,0]],
+  tunturi:[[40,0],[60,1],[25,3],[35,1],[95,2],[30,0],[45,1],[45,2],[50,1],[30,3],[50,2],[35,0]],
+  jarvi:[[160,0],[40,1],[40,2],[140,0],[60,3],[120,0],[50,1],[50,2],[50,3],[190,0]]};
+const SLOPE=[0,.17,-.17,0], EASE=[1,.72,1.15,.8], KIND=['Tasainen','Nousu','Lasku','Umpihanki'];
+// tähdet: voitto 3, toinen 2, kolmas 1. need = kisa, jossa pitää olla kolmen joukossa ennen kuin tämä aukeaa. Uudet kisat listan loppuun
 const RACES=[
-  {name:'Naapurikisa',laps:1,key:'Nopeus auttaa.',text:'Kylän porot juoksevat kierroksen kirkkaassa kuutamossa. Tasaiset osuudet suosivat nopeaa.',sky:['#1d1f5c','#4a4fa8','#c98ac0','#ffc9a0'],
+  {name:'Naapurikisa',track:'kyla',laps:1,key:'Nopeus auttaa.',text:'Kylän porot juoksevat kierroksen kirkkaassa kuutamossa. Tasaiset osuudet suosivat nopeaa.',sky:['#1d1f5c','#4a4fa8','#c98ac0','#ffc9a0'],
    foes:[['Lumikki',[5,5,5,5,5],{b:'#e6e1ee',d:'#c4bdd2',l:'#8c84a0',u:'#fff'},'sisu'],['Pilkku',[7,5,6,6,5],{b:'#c9925a',d:'#a87443',l:'#6b4426',u:'#f0cda0'},'karkuri'],['Harmo',[7,6,7,6,7],{b:'#8d8a9c',d:'#716e82',l:'#514e62',u:'#b5b2c4'},'peesaaja']]},
-  {name:'Pyrykisa',laps:1,storm:1,key:'Ylämäkikunto auttaa.',text:'Lunta tupruttaa niin, että rata menee umpeen. Vahva poro puskee läpi. Pyry myös viilentää poroa.',sky:['#3a4770','#5c6b98','#8c9bc2','#c3cee6'],
+  {name:'Pyrykisa',track:'kyla',need:0,laps:1,storm:1,key:'Ylämäkikunto auttaa.',text:'Lunta tupruttaa niin, että rata menee umpeen. Vahva poro puskee läpi. Pyry myös viilentää poroa.',sky:['#3a4770','#5c6b98','#8c9bc2','#c3cee6'],
    foes:[['Halla',[6,7,6,6,6],{b:'#a9bccf',d:'#8a9eb4',l:'#5f7189',u:'#dbe6f0'},'peesaaja'],['Rusko',[7,9,7,7,6],{b:'#a5502f',d:'#843c22',l:'#5a2918',u:'#d48a62'},'keulija'],['Myrsky',[8,10,8,8,7],{b:'#4e5470',d:'#3d425a',l:'#2a2e42',u:'#7a819f'},'sisu']]},
-  {name:'Revontulikisa',laps:2,aurora:1,key:'Kestävyys auttaa.',text:'Kaksi kierrosta revontulten alla. Nappi on päässyt lentovuorosta ja juoksee mukana. Säästeliäs ja sitkeä poro jaksaa loppuun asti.',sky:['#0f1440','#1f3a7a','#2f7f8f','#8fd6b8'],
-   foes:[['Kuura',[7,7,9,7,7],{b:'#dfe8f5',d:'#b9c6da',l:'#7e8ca6',u:'#fff'},'peesaaja'],['Tähti',[9,8,10,8,9],{b:'#8a5a3a',d:'#6e452b',l:'#4a2d1c',u:'#c0926c'},'karkuri'],['Nappi',[10,9,11,10,9],{b:'#a56a45',d:'#8b573a',l:'#6b3f2b',u:'#c98f66',nose:'#ff3344'},'keulija']]}];
+  {name:'Revontulikisa',track:'kyla',need:1,laps:2,aurora:1,key:'Kestävyys auttaa.',text:'Kaksi kierrosta revontulten alla. Nappi on päässyt lentovuorosta ja juoksee mukana. Säästeliäs ja sitkeä poro jaksaa loppuun asti.',sky:['#0f1440','#1f3a7a','#2f7f8f','#8fd6b8'],
+   foes:[['Kuura',[7,7,9,7,7],{b:'#dfe8f5',d:'#b9c6da',l:'#7e8ca6',u:'#fff'},'peesaaja'],['Tähti',[9,8,10,8,9],{b:'#8a5a3a',d:'#6e452b',l:'#4a2d1c',u:'#c0926c'},'karkuri'],['Nappi',[10,9,11,10,9],{b:'#a56a45',d:'#8b573a',l:'#6b3f2b',u:'#c98f66',nose:'#ff3344'},'keulija']]},
+  {name:'Tunturikisa',track:'tunturi',need:0,laps:1,key:'Mäet ratkaisevat.',text:'Rata kiipeää kolmesti tunturiin ja syöksyy alas. Vahva kiipeää, ja hyvä laskija lepää alamäissä.',sky:['#2a2560','#7a4a94','#e58a8f','#ffd7a0'],
+   foes:[['Saana',[6,8,7,7,6],{b:'#b98a6a',d:'#996c4e',l:'#6b4833',u:'#e6c4a6'},'keulija'],['Ukkonen',[7,10,8,8,6],{b:'#59606f',d:'#454b58',l:'#2f343f',u:'#878fa1'},'sisu'],['Halti',[7,11,9,11,8],{b:'#d9d2c4',d:'#b8af9d',l:'#857c6b',u:'#f6f1e6'},'karkuri']]},
+  {name:'Järvikisa',track:'jarvi',need:1,laps:1,ice:1,key:'Nopeus ja kestävyys auttavat.',text:'Yhdeksänsataa metriä järven yli, lähes koko matka tasaista. Täällä kannattaa olla nopea, mutta voimien pitää riittää loppusuoralle.',sky:['#16305e','#3a6b9a','#8fbfd0','#ffe2b8'],
+   foes:[['Usva',[8,7,9,7,7],{b:'#c5ccd6',d:'#a3acba',l:'#747e8e',u:'#eef2f7'},'peesaaja'],['Viima',[11,7,9,8,9],{b:'#9c6b4a',d:'#7e5236',l:'#543521',u:'#cc9d7a'},'keulija'],['Inari',[11,8,13,8,10],{b:'#6d4a58',d:'#553744',l:'#38222d',u:'#9d7584'},'karkuri']]}];
 
 const $=i=>document.getElementById(i), cv=$('c');
 let g=cv.getContext('2d');
@@ -130,15 +138,15 @@ function music(){const s=SONGS[view];if(!s||!running||!ac||ac.state!=='running')
     if(q%4===0)tone(48+c[q?2:0],nextT,e*2.5,.07,'triangle');else if(q%2===0)for(const x of c)tone(60+x,nextT,e*1.5,.014,'triangle');nextT+=e}}
 
 // ---- Kisa: lasketaan kokonaan valmiiksi, ja ruutu näyttää sen kuin tallenteen ----
-const LEN=LAP.reduce((a,s)=>a+s[0],0), HILL=(()=>{const p=[0];let y=0;for(const[n,k]of LAP)for(let i=0;i<n;i++)p.push(y+=SLOPE[k]);for(let q=0;q<5;q++)for(let i=1;i<p.length-1;i++)p[i]=(p[i-1]+p[i]*2+p[i+1])/4;return p})();
-const height=x=>{x=((x%LEN)+LEN)%LEN;const i=Math.floor(x);return HILL[i]+(HILL[i+1]-HILL[i])*(x-i)};
-const kindAt=x=>{x=((x%LEN)+LEN)%LEN;for(let i=0;i<LAP.length;i++){if(x<LAP[i][0])return[LAP[i][1],i];x-=LAP[i][0]}return[0,LAP.length-1]};
+for(const l of RACES){const lap=TRACKS[l.track],p=[0];let y=0;for(const[n,k]of lap)for(let i=0;i<n;i++)p.push(y+=SLOPE[k]);for(let q=0;q<5;q++)for(let i=1;i<p.length-1;i++)p[i]=(p[i-1]+p[i]*2+p[i+1])/4;l.lap=lap;l.len=p.length-1;l.hill=p}
+const height=(x,l=RACES[R?.i??0])=>{x=((x%l.len)+l.len)%l.len;const i=Math.floor(x);return l.hill[i]+(l.hill[i+1]-l.hill[i])*(x-i)};
+const kindAt=(x,l=RACES[R?.i??0])=>{x=((x%l.len)+l.len)%l.len;for(let i=0;i<l.lap.length;i++){if(x<l.lap[i][0])return[l.lap[i][1],i];x-=l.lap[i][0]}return[0,l.lap.length-1]};
 const rng=a=>()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const statFor=(s,k,storm)=>{const v=k===0?s[0]:k===1?s[1]:k===2?s[3]:(s[1]+s[2])/2;return storm&&k!==2?(v+s[1])/2:v};
 // team = [{s,c,n}], viimeinen on oma poro. Palauttaa ajat, paikat 0,1 sekunnin välein ja hetket, jolloin luonne tai kiri vaikuttaa (fx)
-function sim(i,team,seed){const l=RACES[i],goal=LEN*l.laps,r=rng(seed),luck=team.map(()=>Array.from({length:LAP.length*l.laps+1},()=>1+(r()*2-1)*LUCK)),o=team.map(()=>({x:0,v:0,t:0,use:0,xs:[0],fx:['']}));
-  let after=0;for(let n=1;n<3000&&after<45;n++){const at=o.map(q=>q.x);for(let j=0;j<o.length;j++){const q=o[j],{s,n:nat}=team[j],[k,m]=kindAt(q.x),lap=Math.floor(q.x/LEN),near=(a,b)=>at.some((x,h)=>h!==j&&x-at[j]>a&&x-at[j]<b);
-      let v=PACE*EASE[k]*(l.storm&&k!==2?.88:1)*(.8+GAIN*statFor(s,k,l.storm))*team[j].c*luck[j][Math.min(luck[j].length-1,lap*LAP.length+m)],f='';
+function sim(i,team,seed){const l=RACES[i],goal=l.len*l.laps,r=rng(seed),luck=team.map(()=>Array.from({length:l.lap.length*l.laps+1},()=>1+(r()*2-1)*LUCK)),o=team.map(()=>({x:0,v:0,t:0,use:0,xs:[0],fx:['']}));
+  let after=0;for(let n=1;n<3000&&after<45;n++){const at=o.map(q=>q.x);for(let j=0;j<o.length;j++){const q=o[j],{s,n:nat}=team[j],[k,m]=kindAt(q.x,l),lap=Math.floor(q.x/l.len),near=(a,b)=>at.some((x,h)=>h!==j&&x-at[j]>a&&x-at[j]<b);
+      let v=PACE*EASE[k]*(l.storm&&k!==2?.88:1)*(.8+GAIN*statFor(s,k,l.storm))*team[j].c*luck[j][Math.min(luck[j].length-1,lap*l.lap.length+m)],f='';
       const tail=near(1,7),worn=Math.min(1,Math.max(0,q.use-RANGE[0]-RANGE[1]*s[2])/150),tired=worn>.5;
       if(q.x>15){if(nat==='karkuri'&&near(-6,-.5)){v*=EDGE.karkuri;f='Karkuun!'}if(nat==='keulija'&&!near(0,1e9)){v*=EDGE.keulija;f='Keulassa!'}if(tail&&nat==='peesaaja')f='Peesissä'}
       v*=1-(1-(nat==='sisu'?EDGE.sisu:SPENT))*worn;if(tired){f=nat==='sisu'?'Sisulla!':'Väsyttää'}if(q.x>goal-KIRI[0]){v*=1+(KIRI[1]+(KIRI[2]-KIRI[1])*worn)*s[4];if(!tired)f='Loppukiri!'}if(q.t){v*=.6;f=''}
@@ -151,12 +159,12 @@ const placeOf=o=>1+o.slice(0,-1).filter(q=>q.t<o.at(-1).t).length;
 function odds(i,d){let w=0,p=0;const m=teamOf(i,d);for(let n=0;n<40;n++){const q=placeOf(sim(i,m,n*7919+13));w+=q===1;p+=q}return{w:w/40,p:p/40}}
 const guess=o=>o.w>=.6?'Suosikki':o.w>=.2?'Mukana kärjessä':o.p<3.3?'Tiukka paikka':'Altavastaaja';
 // montako poroa oma poro ohitti loppukirissä
-function sprint(i,o){const x=LEN*RACES[i].laps-KIRI[0],n=o[3].xs.findIndex(v=>v>=x);return o.slice(0,3).filter(q=>q.xs[n]>o[3].xs[n]).length+1-placeOf(o)}
+function sprint(i,o){const x=RACES[i].len*RACES[i].laps-KIRI[0],n=o[3].xs.findIndex(v=>v>=x);return o.slice(0,3).filter(q=>q.xs[n]>o[3].xs[n]).length+1-placeOf(o)}
 function race(i){pass();const d=me();if(!d||d.rest<TIRED)return talli();
   const seed=Math.floor(Math.random()*1e9),team=teamOf(i,d),o=sim(i,team,seed),p=placeOf(o),names=[...RACES[i].foes.map(f=>f[0]),def(save.pick).name];
   d.rest=Math.max(0,d.rest-COST.rest);d.food=Math.max(FLOOR/2,d.food-COST.food);if(RACES[i].storm)d.warm=Math.max(FLOOR/2,d.warm-12);
   const old=save.stars[i]||0,champ=RACES.every((_,j)=>save.stars[j]===3);save.stars[i]=Math.max(old,4-p);save.made++;if(p===1)save.wins++;
-  save.last={i,p,who:save.pick,list:o.map((q,j)=>[names[j],Math.round(q.t*10)/10,j===3?1:0]).sort((a,b)=>a[1]-b[1]),up:sprint(i,o),got:gain(PRIZE[p-1]),open:!old&&i+1<RACES.length?1:0,champ:!champ&&RACES.every((_,j)=>save.stars[j]===3)?1:0};
+  save.last={i,p,who:save.pick,list:o.map((q,j)=>[names[j],Math.round(q.t*10)/10,j===3?1:0]).sort((a,b)=>a[1]-b[1]),up:sprint(i,o),got:gain(PRIZE[p-1]),open:!old&&p<4&&RACES.some(l=>l.need===i)?1:0,champ:!champ&&RACES.every((_,j)=>save.stars[j]===3)?1:0};
   keep();watch({i,seed,team,who:save.last.who,t:-2.4})}                 // tulos on jo tallessa, joten kesken jäänyt katselu ei vie mitään
 function watch(r){R={...r,o:sim(r.i,r.team,r.seed),fast:false};view='kisa';step8=0;nextT=0;$('fast').textContent='Nopeuta';play();$('pads').hidden=false}
 const posAt=(j,t)=>{const a=R.o[j].xs,q=Math.max(0,t)*10,n=Math.min(a.length-2,Math.floor(q));return a[n]+(a[n+1]-a[n])*Math.min(1,q-n)};
@@ -226,7 +234,8 @@ function drawStable(){const r=region(),z=Math.min(r.w/360,r.h/176),bw=360*z,ox=r
   // ikkuna ja revontulet
   box('#5a2d22',196,-4,72,50,6);const q=g.createLinearGradient(0,0,0,44);q.addColorStop(0,'#1d1f5c');q.addColorStop(1,'#3b7f9a');g.fillStyle=q;g.fillRect(200,0,64,42);g.save();g.beginPath();g.rect(200,0,64,42);g.clip();for(let i=0;i<3;i++)line(['#4fe0b066','#c58bff55','#4fe0b044'][i],7,196,16+i*7+Math.sin(clock*.5+i)*3,222,10+i*7,246,18+i*7,270,9+i*7);for(let i=0;i<9;i++)oval('#fff',200+hash(i)*64,(hash(i+.5)*42+(calm?0:clock*7))%42,1.2);poly('#e8eefc',200,42,200,36,230,31,264,37,264,42);g.restore();line('#5a2d22',3,232,0,232,42);line('#5a2d22',3,200,21,264,21);
   // palkintohylly: yksi pokaali jokaisesta kisasta
-  box('#5a2d22',98,36,82,6,2);RACES.forEach((_,i)=>{const s=save.stars[i]||0,x=114+i*25,c=['#5a2d2288','#d08a4a','#d9deee','#ffd23f'][s];if(!s){oval(c,x,33,8,2.5);return}line(c,2.5,x-7,14,x-11,19,x-6,24);line(c,2.5,x+7,14,x+11,19,x+6,24);g.fillStyle=c;g.beginPath();g.moveTo(x-8,11);g.lineTo(x+8,11);g.quadraticCurveTo(x+7,27,x,28);g.quadraticCurveTo(x-7,27,x-8,11);g.fill();box(c,x-1.5,26,3,6,1);box(c,x-6,31,12,5,1.5);if(s===3)star('#fff6d0',x,18,4.5,2)});
+  box('#5a2d22',98,36,82,6,2);RACES.forEach((_,i)=>{const s=save.stars[i]||0,x=0,c=['#5a2d2288','#d08a4a','#d9deee','#ffd23f'][s];at(107+i*16,36,.68,()=>{g.translate(0,-36);if(!s){oval(c,x,33,8,2.5);return}line(c,2.5,x-7,14,x-11,19,x-6,24);line(c,2.5,x+7,14,x+11,19,x+6,24);g.fillStyle=c;g.beginPath();g.moveTo(x-8,11);g.lineTo(x+8,11);g.quadraticCurveTo(x+7,27,x,28);g.quadraticCurveTo(x-7,27,x-8,11);g.fill();box(c,x-1.5,26,3,6,1);box(c,x-6,31,12,5,1.5);if(s===3)star('#fff6d0',x,18,4.5,2)})});
+
   // valosarja
   for(let x=Math.floor(L/30)*30,i=0;x<Q;x+=30,i++){line('#4a2419',1.5,x,-14,x+15,-8,x+30,-14);oval(['#ffd23f','#ff8fa3','#8fe0ff'][((x/30)%3+3)%3],x+15,-5,3.4)}
   // lattia ja olki
@@ -262,18 +271,19 @@ function drawHunt(){const p=pen(),b=field(),q=g.createLinearGradient(0,0,0,H);q.
 
 const M=26, LANE=[-6,22,50,80], gy=x=>-height(x/M)*M;
 const hills=(c,par,y,a,w,ph,cx)=>{g.fillStyle=c;g.beginPath();g.moveTo(0,H);for(let x=0;x<=W+12;x+=12){const u=(x+cx*par)/w+ph;g.lineTo(x,y-a*(Math.sin(u)+.45*Math.sin(u*2.3+1)))}g.lineTo(W+12,H);g.fill()};
-function drawRace(){const l=RACES[R.i],goal=LEN*l.laps,xs=R.o.map((_,j)=>posAt(j,R.t)),wide=W>H*1.2,z=wide?1.35:1.08,px=xs[3]*M,cx=px-W*(wide?.4:.36)/z,cy=(gy(px-120)+gy(px)*2+gy(px+200))/4-H*(wide?.62:.55)/z,A=cx-90,B=cx+W/z+90,bot=cy+H/z+20,sky=g.createLinearGradient(0,0,0,H*.8);
+function drawRace(){const l=RACES[R.i],goal=l.len*l.laps,xs=R.o.map((_,j)=>posAt(j,R.t)),wide=W>H*1.2,z=wide?1.35:1.08,px=xs[3]*M,cx=px-W*(wide?.4:.36)/z,cy=(gy(px-120)+gy(px)*2+gy(px+200))/4-H*(wide?.62:.55)/z,A=cx-90,B=cx+W/z+90,bot=cy+H/z+20,sky=g.createLinearGradient(0,0,0,H*.8);
   l.sky.forEach((q,i)=>sky.addColorStop(i/3,q));g.fillStyle=sky;g.fillRect(0,0,W,H);if(!l.storm){for(let i=0;i<50;i++)oval('#ffffffb0',hash(i+.1)*W,hash(i+.4)*420,1+i%3*.4);oval('#fff1d6',W*.8,250,28);oval('#ead4b4',W*.8+9,243,5)}if(l.aurora)aurora(230);
   hills(l.storm?'#8492ba':'#6a6bb0',.05,500,46,170,0,cx);hills(l.storm?'#6a79a5':'#50528f',.12,570,30,110,2,cx);
   g.save();g.scale(z,z);g.translate(-cx,-cy);
   for(let j=Math.floor(A/88)-1;j<=B/88+1;j++){const x=j*88+hash(j)*40;if(hash(j+3)>.35)spruce(l.storm?'#566896':'#3f4a86',x,gy(x)-14,100+hash(j+5)*110)}
   const land=(q,o)=>{g.fillStyle=q;g.beginPath();g.moveTo(A,bot);for(let x=A;x<=B;x+=10)g.lineTo(x,gy(x)+o);g.lineTo(B,bot);g.fill()};land('#fff',-24);land('#e6ecfb',-14);land('#fff',96);land('#eef3ff',106);
   for(let j=Math.floor(A/120)-1;j<=B/120+1;j++){const x=j*120+hash(j+7)*80;oval('#d5def5',x,gy(x)+150+hash(j+1)*150,30+hash(j)*30,6)}
+  if(l.ice)for(let j=Math.floor(A/170)-1;j<=B/170+1;j++){const x=j*170+hash(j)*90;for(const o of[30,74,190,260])line('#bcd3ee',3,x+o,gy(x+o)+o,x+o+44,gy(x+o+44)+o-7)}
   // osuudet: hangessa kinoksia, liput reunassa
-  const seen=(x,w=120)=>x>A-w&&x<B+w;let m=0;for(let q=0;q<=l.laps;q++)for(const[n,k]of LAP){const x=m*M;if(q<l.laps){if(k===3)for(let u=x;u<x+n*M;u+=46)if(seen(u))for(const o of[4,38,72])oval('#fff',u+o*.5,gy(u)+o,30,9);
+  const seen=(x,w=120)=>x>A-w&&x<B+w;let m=0;for(let q=0;q<=l.laps;q++)for(const[n,k]of l.lap){const x=m*M;if(q<l.laps){if(k===3)for(let u=x;u<x+n*M;u+=46)if(seen(u))for(const o of[4,38,72])oval('#fff',u+o*.5,gy(u)+o,30,9);
       if(seen(x)&&k&&m){const y=gy(x)-20;box('#7d3f22',x-3,y-62,7,64,2);g.font='800 18px Grandstander,sans-serif';const w=g.measureText(KIND[k]).width+22;box(['','#5b3f96','#1f8f86','#3a6ab0'][k],x-w/2,y-90,w,31,7);word(KIND[k],x,y-68,18,0)}}m+=n}
   const arch=(x,s,c)=>{const y=gy(x)-18;box('#7d3f22',x-4,y-150,9,156,3);box(c,x-62,y-178,132,40,8);word(s,x+4,y-149,26,0);for(let i=0;i<7;i++)box(i%2?'#fff':c,x-5,y+18+i*14,10,14,0)};
-  if(seen(0))arch(0,'Lähtö','#1f8f86');if(l.laps>1&&seen(LEN*M))arch(LEN*M,'2. kierros','#5b3f96');if(seen(goal*M))arch(goal*M,'Maali','#d9203a');
+  if(seen(0))arch(0,'Lähtö','#1f8f86');if(l.laps>1&&seen(l.len*M))arch(l.len*M,'2. kierros','#5b3f96');if(seen(goal*M))arch(goal*M,'Maali','#d9203a');
   const crowd=(x,i)=>{const y=gy(x)-20-(calm?0:Math.abs(Math.sin(clock*7+i))*10);at(x,y,1.1,()=>{oval(['#1f8f86','#7a4fc0','#e08a1e'][i%3],0,-15,11,14);oval('#ffd9bf',0,-32,8.5);oval(INK,-3,-32,1.5);oval(INK,3,-32,1.5);poly('#d9203a',-9,-36,9,-36,3,-57);oval('#fff',3,-57,3.5)})};
   for(let i=0;i<8;i++)for(const x of[-200+i*48+(i>3?90:0),goal*M-230+i*50+(i>3?130:0)])if(seen(x))crowd(x,i);
   R.team.forEach((d,j)=>{const x=xs[j]*M+(1.5-j)*20;if(!seen(x))return;const v=(posAt(j,R.t+.1)-posAt(j,R.t))*10,s=kindAt(xs[j])[0],y=gy(x)+LANE[j]-(s===3?0:3),run=R.t>0?Math.min(1,v/7):0,f=j<3?l.foes[j]:null;oval('#1d1f5c22',x,y+2,40,6);
@@ -292,7 +302,7 @@ function draw(){const d=Math.min(devicePixelRatio||1,2);
   if(view==='talli'){g.setTransform(d,0,0,d,0,0);drawStable()}else{const z=cv.height/H;g.setTransform(z,0,0,z,0,0);view==='haku'?U&&drawHunt():R&&drawRace()}}
 function size(){const d=Math.min(devicePixelRatio||1,2),old=W;cv.width=innerWidth*d;cv.height=innerHeight*d;W=cv.width/(cv.height/H);if(U&&old!==W)for(const q of U.d)q.x+=(W-old)/2;draw()}
 let shown='';
-function hud(){const s=view==='haku'&&U?`${U.got}/${HERD}<small>${Math.ceil(U.t)} s jäljellä</small>`:view==='kisa'&&R?`${RACES[R.i].name}<small>${Math.max(0,Math.ceil(LEN*RACES[R.i].laps-posAt(3,R.t)))} m maaliin</small>`:'Porotalli'+(mine().length?`<small>${mine().length}/${DEER.length} poroa kotona</small>`:'');if(s!==shown)$('score').innerHTML=shown=s}
+function hud(){const s=view==='haku'&&U?`${U.got}/${HERD}<small>${Math.ceil(U.t)} s jäljellä</small>`:view==='kisa'&&R?`${RACES[R.i].name}<small>${Math.max(0,Math.ceil(RACES[R.i].len*RACES[R.i].laps-posAt(3,R.t)))} m maaliin</small>`:'Porotalli'+(mine().length?`<small>${mine().length}/${DEER.length} poroa kotona</small>`:'');if(s!==shown)$('score').innerHTML=shown=s}
 let tick=0;
 function loop(n){const dt=Math.min(.05,Math.max(0,(n-last)/1000));last=n;clock+=dt;
   if(running){if(view==='haku')for(let i=0;i<2&&running;i++)stepHunt(dt/2);else if(view==='kisa')stepRace(dt)}
@@ -324,20 +334,20 @@ function choose(k){if(!save.deer[k])return tracks(k);save.pick=k;keep();beep(520
 function tracks(k){const d=def(k),n=save.bits[k]||0,on=save.aim===k;if(!mine().length)return;
   panel(d.name,on?'Seuraat jo näitä jälkiä: haun ja kisojen palaset tulevat tälle porolle.':'Palaset tulevat sille porolle, jonka jälkiä seuraat. Muiden palaset pysyvät tallessa.',[on?['Porojen haku',hunt]:['Seuraa jälkiä',()=>{save.aim=k;keep();beep(520,780,.15);tracks(k)}],['Talliin',talli]],
     `<div class="sum">${row(d.bit,`${n}/${NEED}`,1)}${STATS.map((s,i)=>row(s,d.s[i])).join('')}</div><div class="new">${nature(d.n)}.</div>`)}
-const openTo=()=>{let n=0;while(n<RACES.length&&save.stars[n])n++;return n};
-function races(){pass();const d=me(),n=openTo();
-  panel('Kisat','',[['Talliin',talli]],chips()+`<div class="list">${RACES.map((l,i)=>`<button class="lv" data-i="${i}" ${i>n?'disabled':''}><span>${i+1}. ${l.name}<small>${i>n?'Aukeaa, kun olet edellisessä kolmen parhaan joukossa.':`${l.key} ${guess(odds(i,d))}.`}</small></span>${i>n?'':starRow(save.stars[i]||0)}</button>`).join('')}</div>`);
+const isOpen=i=>RACES[i].need===undefined||save.stars[RACES[i].need]>0;
+function races(){pass();const d=me();
+  panel('Kisat','',[['Talliin',talli]],chips()+`<div class="list">${RACES.map((l,i)=>`<button class="lv" data-i="${i}" ${isOpen(i)?'':'disabled'}><span>${i+1}. ${l.name}<small>${!isOpen(i)?`Aukeaa, kun ${RACES[l.need].name} menee kolmen parhaan joukkoon.`:`${l.key} ${guess(odds(i,d))}.`}</small></span>${!isOpen(i)?'':starRow(save.stars[i]||0)}</button>`).join('')}</div>`);
   $('ex').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.d){if(save.deer[b.dataset.d]){save.pick=b.dataset.d;keep();races()}else tracks(b.dataset.d)}else intro(+b.dataset.i)}}
 // radan profiili: väri kertoo osuuden lajin
-function profile(l){const C=['#a3acd6','#5b3f96','#1f9d78','#3a6ab0'],lo=Math.min(...HILL),k=34/(Math.max(...HILL)-lo),y=x=>(42-(height(x)-lo)*k).toFixed(1);let m=0,p='';for(const[n,q]of LAP){let a=`M${m} 52`;for(let x=m;x<=m+n;x+=5)a+=`L${x} ${y(Math.min(x,LEN-.01))}`;p+=`<path d="${a}L${m+n} 52Z" fill="${C[q]}"/>`;m+=n}
-  return`<svg class="map" viewBox="0 0 ${LEN} 52" preserveAspectRatio="none" role="img" aria-label="Radan profiili">${p}</svg><div class="key">${KIND.map((n,i)=>`<span><i style="background:${C[i]}"></i>${n}</span>`).join('')}</div><div class="tip">${LEN*l.laps} metriä${l.laps>1?`, ${l.laps} kierrosta`:''}</div>`}
+function profile(l){const C=['#a3acd6','#5b3f96','#1f9d78','#3a6ab0'],lo=Math.min(...l.hill),k=34/(Math.max(...l.hill)-lo),y=x=>(42-(height(x,l)-lo)*k).toFixed(1);let m=0,p='';for(const[n,q]of l.lap){let a=`M${m} 52`;for(let x=m;x<=m+n;x+=5)a+=`L${x} ${y(Math.min(x,l.len-.01))}`;p+=`<path d="${a}L${m+n} 52Z" fill="${C[q]}"/>`;m+=n}
+  return`<svg class="map" viewBox="0 0 ${l.len} 52" preserveAspectRatio="none" role="img" aria-label="Radan profiili">${p}</svg><div class="key">${KIND.map((n,i)=>`<span><i style="background:${C[i]}"></i>${n}</span>`).join('')}</div><div class="tip">${l.len*l.laps} metriä${l.laps>1?`, ${l.laps} kierrosta`:''}</div>`}
 function intro(i){pass();const l=RACES[i],d=me(),ok=d.rest>=TIRED,h=Math.ceil((TIRED-d.rest)/REST);
   panel(l.name,ok?l.text:`${def(save.pick).name} on väsynyt ja jää lepäämään. Voimat riittävät kisaan noin ${h===1?'tunnin':`${h} tunnin`} päästä. Lepuuta, anna evästä tai valitse toinen poro.`,[ok?['Kisaan',()=>race(i)]:['Talliin',talli],['Kisat',races]],
     chips()+profile(l)+`<div class="sum">${l.foes.map(f=>row(f[0],NATURE[f[3]][0])).join('')}${row(`Ennuste (virkeys ${Math.round(d.rest)})`,guess(odds(i,d)),1)}</div>`);
   $('ex').onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;if(save.deer[b.dataset.d]){save.pick=b.dataset.d;keep();intro(i)}else tracks(b.dataset.d)}}
 function result(){const q=save.last;running=false;R=null;view='talli';if(!q)return talli();
-  const n=def(q.who)?.name||'',more=q.open&&RACES[q.i+1];
-  panel(q.champ?'Tallin mestaruus!':q.p===1?'Voitto!':q.p<4?`${q.p}. sija!`:'Maalissa!',q.champ?'Kaikki kolme kultaista pokaalia ovat hyllyssä. Koko kylä hurraa, ja Nappi tuo onnittelujäkälää!':more?`${more.name} on nyt auki.`:num(q.up)>0?`${n} ohitti loppukirissä ${num(q.up)===1?'yhden poron':`${num(q.up)} poroa`}!`:q.p===1?`${n} juoksi hienosti!`:'Hoito ja sopiva poro tuovat lisää vauhtia. Huominen on uusi päivä.',
+  const n=def(q.who)?.name||'',more=q.open?RACES.filter(l=>l.need===q.i).map(l=>l.name):[];
+  panel(q.champ?'Tallin mestaruus!':q.p===1?'Voitto!':q.p<4?`${q.p}. sija!`:'Maalissa!',q.champ?'Kaikki viisi kultaista pokaalia ovat hyllyssä. Koko kylä hurraa, ja Nappi tuo onnittelujäkälää!':more.length?`${more.join(' ja ')} ${more.length>1?'ovat':'on'} nyt auki.`:num(q.up)>0?`${n} ohitti loppukirissä ${num(q.up)===1?'yhden poron':`${num(q.up)} poroa`}!`:q.p===1?`${n} juoksi hienosti!`:'Hoito ja sopiva poro tuovat lisää vauhtia. Huominen on uusi päivä.',
     [['Talliin',()=>{save.last=null;talli()}],['Kisat',()=>{save.last=null;keep();races()}]],starRow(4-q.p)+`<div class="sum">${q.list.map(([a,t,m],i)=>row(`${i+1}. ${esc(a)}`,`${(+t).toFixed(1).replace('.',',')} s`,m)).join('')}</div>`+prize(okPrize(q.got)));if(q.p===1)chime(660,880,1100,1320)}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>`&#${c.charCodeAt(0)};`);
 const okPrize=o=>({bits:(o?.bits||[]).filter(b=>def(b[0])).map(b=>[b[0],num(b[1])]),join:(o?.join||[]).filter(def),moss:num(o?.moss)});

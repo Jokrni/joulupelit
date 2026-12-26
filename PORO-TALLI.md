@@ -110,7 +110,7 @@ Molemmissa kisatyypeissä on omat liigansa, ja pelaaja nousee ylöspäin rajatta
 - Tavallinen poro vaatii 10 palasta, harvinainen 20 ja tarunhohtoinen 30.
 - Kotona olevan poron palaset nostavat sen tasoa (1–5), ja taso nostaa ominaisuuksien kattoa.
 - Vasa perii toiselta vahvuuden ja toiselta luonteen.
-- Järjestys: ensin mäkinen ja pitkä rata, sitten lisää poroja kolme kerrallaan.
+- Mäkinen ja pitkä rata ovat valmiit (Tunturikisa ja Järvikisa). Seuraavaksi lisää poroja, kolme kerrallaan.
 
 ## Seuraava vaihe: kokoaminen toisessa keskustelussa
 Tämä jakso kokoaa seuraavan vaiheen. Porot tulevat kohdasta 3, ei tästä.
