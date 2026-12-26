@@ -95,11 +95,22 @@ Molemmissa kisatyypeissä on omat liigansa, ja pelaaja nousee ylöspäin rajatta
 
 ## Ensimmäinen versio (valmis 26.12.)
 - Kolme poroa, yksi talli, yksi rata ja kolme kisaa: Naapurikisa, Pyrykisa ja Revontulikisa.
-- Hoito: ruokinta (kestävyys), lepo (nopeus) ja lämpö (voima). Kaksi hoitoa poroa kohti päivässä.
+- Hoito: ruokinta, lepo ja lämpö täyttävät mittareita. Kaksi hoitoa poroa kohti päivässä.
+- Harjoitus: yksi poroa kohti päivässä. Ominaisuudet ovat nopeus, ylämäki, kestävyys, alamäki ja loppukiri.
+- Luonteet: Tuulipoika on karkuri, Hilma peesaaja ja Korppi sisupussi. Vastustajissa on myös keulijoita.
+- Rytmin valintaa ennen kisaa harkittiin, mutta se jätettiin pois: se voisi olla ylivoimainen tai turha.
 - Porojen haku: ensimmäinen onnistunut haku tuo Tuulipojan. Sen jälkeen haku ja kisat tuovat palasia, ja kymmenellä palasella Hilma tai Korppi muuttaa talliin. Pelaaja valitsee, kumman palasia kerää.
 - Kun kaikki porot ovat kotona, palkinto on eväsjäkälää, joka virkistää väsyneen poron.
 - Kisat ovat ajattomia, ja tulos riippuu ominaisuuksista, voinnista ja pienestä onnesta.
 - Ei vielä: arpajaiset ja liput, live-kisat, liigat, valmentajat, porovasat ja tavarat muista peleistä.
+
+## Idea: isompi porojoukko
+- 12 poroa neljässä tokassa: Laakso (nopeus, porojen haku), Metsä (kestävyys, vaikeampi haku), Tunturi (mäet, kisat) ja Revontuli (erikoiset luonteet, arpajaiset ja vaikeat tavoitteet).
+- Tallissa on ensin kolme karsinaa, myöhemmin kuusi. Muut porot odottavat laitumella.
+- Tavallinen poro vaatii 10 palasta, harvinainen 20 ja tarunhohtoinen 30.
+- Kotona olevan poron palaset nostavat sen tasoa (1–5), ja taso nostaa ominaisuuksien kattoa.
+- Vasa perii toiselta vahvuuden ja toiselta luonteen.
+- Järjestys: ensin mäkinen ja pitkä rata, sitten lisää poroja kolme kerrallaan.
 
 ## Seuraava vaihe: kokoaminen toisessa keskustelussa
 Tämä jakso kokoaa seuraavan vaiheen. Porot tulevat kohdasta 3, ei tästä.

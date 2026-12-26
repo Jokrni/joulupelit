@@ -50,6 +50,8 @@
 
 ### Porotalli
 - [x] Ensimmäinen versio: kolme poroa, porojen haku, palaset, päivittäinen hoito, yksi rata ja kolme automaattista kisaa
+- [x] Viisi ominaisuutta, luonteet ja päivän harjoitus
+- [ ] Uusia ratoja (mäkinen ja pitkä) ja sen jälkeen lisää poroja
 - [ ] Kisojen ja haun vaikeuden viilaus pelikokemusten perusteella
 - [ ] Jatko: valmentajat, tavarat muista peleistä, liigat ja arpajaiset (PORO-TALLI.md)
 
