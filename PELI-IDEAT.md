@@ -156,3 +156,16 @@ Jokaisella porolla on päivittäinen hoitolista. Pelaaja valitsee 2–3 toiminto
 **Yhteydet:** porot tulevat Porolennosta, ja Napin kaverit voivat olla kilpailijoita. Tonttukortit voivat kuvata porojen ominaisuuksia.
 
 **Ensimmäinen versio:** kolme poroa, yksi tali, yksi rata ja kolme kisaa. Ruokinta ja lepo ovat mukana, mutta muut hoidot tulevat myöhemmin.
+
+## Porojen haku (oma peli)
+- **Idea:** porot vaeltavat laitumella tai tunturissa. Pelaaja ohjaa ne napauttamalla aidatulle alueelle.
+- **Palkinto:** jokainen onnistunut haku tuo poron talliin. Harvinaisemmat porot ovat vaikeampia.
+- **Ei vihollisia eikä kisaa.** Tavoite on rauhallinen ja lyhyt keräys.
+- **Joulukalenteri:** jokainen päivä voi tuoda yhden lauman.
+- **Ensimmäinen versio:** yksi laidun, kolme poroa ja yksi harvinainen poro.
+
+## Arpajaiset (porotallin palkinnot)
+- **Arpalippu:** jokainen voitettu peli antaa yhden lipun. Lippuja voi kerätä.
+- **Arvonta:** kerran päivässä tai viikossa. Palkintona on poro, harvinaisempi poro tai varuste.
+- **Lempeys:** lippu ei vanhene, eikä arvontaa voi menettää. Kiirettä ei ole.
+- **Ensimmäinen versio:** yksi arvonta päivässä ja kolme palkintotasoa.
