@@ -1,57 +1,54 @@
-# Joulukaupunki: kaupunkirakentelu (Theotown / Cities Skylines -tyylinen)
+# Joulukaupunki: yksinpelattava kylärakentelu
 
-Tämä on suunnitelma isommasta kaupunkipelistä. Tonttukaupunki (IDEAT.md, kohta 3) on tämän pienin versio, ja sen tarpeet ja palvelut ovat tässä mukana. Tiedosto on suunnitelma, ei pelin koodi.
+Tämä on uudistettu suunnitelma. Pelaaja rakentaa yksin joulukylää, koulutta tonttujoukkoja ja lähettää ne vierailemaan tekoälykylissä. Moninpeliä ei ole, joten klaaneja ja kilpailua ei ole. Tiedosto on suunnitelma, ei pelin koodi.
 
 ## Idea
-Pukki perustaa kaupungin, johon tontut tulevat asumaan. Pelaaja rakentaa tiet, asuinalueet, palvelut ja työpaikat, ja kaupunki kasvaa. Tavoite on saada tontut viihtymään ja kaupunki juhlimaan joulua.
+Pelaaja rakentaa kylää, jossa on rakennuksia, tontteja ja tonttujoukkoja. Rakennukset valmistuvat ajan kuluessa, joten pelaaja tekee muuta välillä. Joukkoja lähetetään vierailuille kyliin, joita tietokone pyörittää, ja vierailut tuovat lahjoja ja tarinoita.
 
 ## Pelin rakenne
-- **Ruudukko:** kaupunki on ruudukko, joka alkaa 8 x 8 ruudusta ja laajenee, kun asukkaita tulee. Maksimikoko on 16 x 16.
-- **Tiet:** vedetään sormella, kuten Tonttutehtaan hihnat. Tiet yhdistävät alueet.
-- **Vyöhykkeet:** asuin-, palvelu- ja teollisuusalue. Alue täyttyy, kun tie on yhteydessä ja palvelut riittävät.
-- **Rakennukset:** talot, kauppa, leipomo, kirjasto, sauna, kuusi ja kehräämö. Jokainen palvelu vaikuttaa ympäröiviin ruutuihin.
-- **Kolme mittaria:** tyytyväisyys, rahat (piparit) ja joulumieli. Kun joulumieli on täynnä, kaupungissa on juhla.
+- **Ruudukko:** kylä alkaa 8 x 8 ruudusta ja laajenee 16 x 16 asti.
+- **Rakennukset:** asuinrakennukset, leipomo, kirjasto, sauna, kehräämö ja tallin, johon porot tulevat.
+- **Ajastus:** rakennus valmistuu tietyn ajan kuluttua. Pelaaja voi tehdä muuta välissä. Maksullisia pikakäyttöjä ei ole.
+- **Tonttujoukot:** tontut koulutetaan tehtäviin. Lahjojen kerääjä, vartija ja hoitaja ovat roolit, joilla on omat taitonsa.
 
-## Tontut
-- Jokaisella tontulla on nimi, neljä tarvetta (lepo, ruoka, seura, joulumieli) ja työpaikka.
-- Tontut muuttavat kaupunkiin, kun asuntoja ja palveluita on tarpeeksi. Jos tarpeet eivät täyty, tontut lähtevät. Kukaan ei kuole.
-- Tapahtumat näkyvät muutamana rivinä kerrallaan, esim. "Pärtti löysi työpaikan leipomosta".
+## Vierailut
+- Joukko lähtee vierailulle tekoälykylään, ja vierailu kestää tietyn ajan.
+- Vierailun tulokset: lahjoja, vaihtokauppaa tai kylän auttamista rakentamisessa.
+- Kukaan ei tuhoudu eikä vierailu rankaise. Pahin lopputulos on, että joukko palaa tyhjin käsin.
+- Tekoälykylät kasvavat ja muuttuvat juonen mukana.
 
 ## Talous ja resurssit
 - **Piparit** tulevat leipomosta ja kaupasta. Niillä rakennetaan.
-- **Lahjat** tulevat Pukin pajasta ja Porolennosta, kuten nyt.
-- **Puu ja kivi** tulevat tunturiretkeltä, jos pelaaja on käynyt siellä. Tämä yhdistää pelit.
-- Ei konkurssia. Jos rahat loppuvat, rakentaminen hidastuu.
+- **Lahjat** tulevat Pukin pajasta ja Porolennosta.
+- **Puu ja kivi** tulevat tunturiretkeltä.
+- **Vierailut** tuovat lisää resursseja.
+- Ei konkurssia. Jos rahat loppuvat, rakentaminen vain hidastuu.
 
 ## Tapahtumat
-Pieniä, lempeitä tapahtumia, joita pelaaja voi vastata.
-- **Lumimyrsky:** tiet peittyvät, ja työpaikat hidastuvat. Lapiotaan napauttamalla.
+- **Lumimyrsky:** tiet peittyvät, ja vierailut hidastuvat.
 - **Pakkasyö:** lämmitys vie enemmän pipareita.
-- **Tonttujuhla:** kun joulumieli on täynnä, kaupunki järjestää juhlan, joka antaa bonuksen.
-- **Muuttajat:** uusia tontuja saapuu, kun kaupunki on houkutteleva.
+- **Tonttujuhla:** kun joulumieli on täynnä, kylä järjestää juhlan.
+- **Muuttajat:** uusia tontuja saapuu, kun kylä on houkutteleva.
 
 ## Tavoitteet
-Tavoitteet ovat listana, ja jokainen antaa tähden.
-1. Ensimmäinen tie ja ensimmäiset viisi tonttua.
+Tavoitteet näkyvät listana, ja jokainen antaa tähden.
+1. Ensimmäinen tie ja viisi tonttua.
 2. Leipomo ja kirjasto.
-3. 20 tonttua ja joulukuusi keskustorille.
-4. Kaupungin koko ja tyytyväisyys yli 80 prosenttia.
+3. Ensimmäinen vierailu tekoälykylään.
+4. 20 tonttua ja joulukuusi keskustorille.
 5. Tonttujuhla, johon kutsutaan Pukki ja Muori.
 
-Takahuonetta tai tarinan vihjeitä ei tarvitse käsitellä tässä.
-
-## Yhteydet
-- **Tonttukaupunki** on tämän pienin versio. Jos tämä tehdään, Tonttukaupunki-idea voi jäädä pois.
-- **Pukin talo:** huonekaluja voi ostaa kaupungin piparit.
-- **Tunturiretki:** puu ja kivi tulevat retkeltä. Kaupungin rakentaminen tekee retkestä mielekkäämpää.
-- **Piippuposti:** paketit voivat tuoda tontuille muuttajia.
-
 ## Rajaus ensimmäiseen versioon
-- 8 x 8 ruudukko, kaksi vyöhykettä (asuin ja palvelu), tie ja kolme palvelua.
-- Tontut ja yksi tyytyväisyysmittari.
+- 8 x 8 ruudukko, kaksi rakennusta (asuin ja leipomo) ja yksi tekoälykylä.
+- Tontut, yksi tonttujoukko ja yksi vierailu.
+- Ajastettu rakentaminen ilman pikakäyttöjä.
 - Viisi tavoitetta.
 
-Tämä on noin kaksi–kolme kertaa enemmän työtä kuin Tonttukaupunki. Lisäykset, kuten teollisuus, laajeneva kartta ja useampi tapahtuma, tehdään vasta, kun ensimmäinen versio toimii.
+## Yhteydet
+- **Tonttulista:** tontut tulevat kylään pelien voitoista.
+- **Porotalli:** tallin rakennus on mukana, ja tontut voivat hoitaa poroja.
+- **Pukin talo:** huonekalut voi ostaa kylän kauppiaalta.
+- **Tunturiretki:** puu ja kivi tulevat retkeltä.
 
 ## Tonttulista (kokoelma)
 Ensimmäinen versio on pelkkä lista kerätyistä tonteista. Kylää ei rakenneta vielä.
@@ -131,3 +128,10 @@ Jokaisella pelillä on yksi selvä voittoehto. Kun se täyttyy, tonttu muuttaa k
 | Lahjapiilo | Kaikki kolme kilpeä rikottu | Vartija |
 
 **Miksi näin:** voittoehto on yksi lause, jonka pelaaja tuntee. Tonttu on palkinto siitä, mitä pelaaja on tehnyt, eikä pelkkä pisteiden määrä.
+
+## Myöhemmin: moninpeli
+Moninpeliä ei ole vielä tässä versiossa, koska se vaatii palvelimen, tilit ja turvallisuuden. Kun se tehdään, ideat ovat:
+- **Kyläliitto:** pelaajat voivat liittyä yhteisiin tavoitteisiin, kuten kuusen valaisuun.
+- **Vierailu oikeisiin kyliin:** tonttujoukot voivat vierailla toisten pelaajien kylissä, ei vain tekoälykylissä.
+- **Vaatimukset:** palvelin, tilit, lempeä moderointi ja selkeät säännöt siitä, mitä vierailu tekee.
+Yksinpelin versio pysyy ennallaan, eikä moninpeli muuta sitä.

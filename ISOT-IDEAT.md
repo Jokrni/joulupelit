@@ -42,8 +42,36 @@ Korttipeli, jossa kortit tekevät toimintoja. Kortit ja säännöt ovat omia, ei
 - **Yhteys muihin peleihin:** kortit tulevat Pukin pajasta ja Piippupostista, ja niitä voi käyttää Joulukaupungissa.
 - **Ensimmäinen versio:** 20 korttia, 3 kilpeä ja yksi vastustaja (tietokone).
 
-## Joulukaupunki: kylän perusta ja lore (kopio JOULUKAUPUNKI.md:stä)
+## Joulukaupunki (kopio JOULUKAUPUNKI.md:stä)
 Päivitä ensisijaisesti JOULUKAUPUNKI.md, ja pidä tämä kopio samana.
+
+### Tonttulista (kokoelma)
+Ensimmäinen versio on pelkkä lista kerätyistä tonteista. Kylää ei rakenneta vielä.
+
+- Jokainen peli tuo yhden tontun, kun se on voitettu.
+- Tonttu näkyy listassa kortilla: nimi, kuva, peli, josta hän tuli, ja lyhyt kuvaus.
+- Lista näkyy valikossa, ja se on helppo lisätä myöhemmin kylän pohjaksi.
+
+**Bonukset pidetään kevyinä**, jotta tasapaino ei hajoa:
+- Bonukset eivät muuta vaikeutta, eivätkä ne koske pelien tuloksia.
+- Bonus on ulkoasua (esim. tontun hattu näkyy kylässä), tai se nopeuttaa odottelua, esim. tehdas ei jää tyhjäksi.
+- Yhden tontun bonus ei ylitä toista. Maksimi on yksi bonus per tonttu.
+- Bonukset kerätään listassa, ja niitä voi tarkistaa myöhemmin ennen kuin ne tulevat peleihin.
+
+**Tontut ja pelit:**
+
+| Peli | Tonttu | Kevyt bonus |
+|---|---|---|
+| Pukin paja | Pärtti, rakentaja | Uusi työkalu kuvana |
+| Porolento | Aino, lentäjä | Lentopelin tausta vaihtuu |
+| Tonttutehdas | Tuisku | Tehtaan kone saa uuden ulkoasun |
+| Piippuposti | Kolle, postitonttu | Pakettien ääni vaihtuu |
+| Pukin talo | Kotiapulainen | Uusi huonekalun kuva |
+| Tunturiretki | Opas | Kartan kuvitus |
+| Joulukeittiö | Kokki | Uusi esiliina |
+| Suksipeli | Hiihtäjä | Uusi suksien väri |
+| Joulukalenteri | Kalenteritonttu | Luukun kuva vaihtuu |
+| Lahjapiilo | Vartija | Kilven kuva |
 
 ### Kylän perusta (seuraava vaihe)
 Kun tonttulista toimii, kylä rakennetaan sen päälle. Perusta on pieni ja pysyy samana, kun kylä kasvaa.
@@ -77,3 +105,28 @@ Jokainen tonttulistan tonttu asuu alun perin jossain muualla. Kun pelaaja voitta
 - **Vartija:** asui linnan muurilla ja suojeli lahjoja. Hän muutti kylään, kun pelaaja voitti lahjapiilon niin reilusti, että Vartija tunnusti pelaajan taitavaksi.
 
 Lorea kasvatetaan vähitellen, kun tontut muuttavat kylään.
+
+### Voittoehdot: mikä tuo tontun
+Jokaisella pelillä on yksi selvä voittoehto. Kun se täyttyy, tonttu muuttaa kylään. Ehdot ovat ehdotuksia, ja ne sovitetaan pelien nykyiseen tilanteeseen.
+
+| Peli | Voittoehto | Tonttu |
+|---|---|---|
+| Porolento | Kaikki viisi tarinan kenttää läpi | Aino, lentäjä |
+| Pukin paja | Kuusi työpäivää suoritettu | Pärtti, rakentaja |
+| Tonttutehdas | Viisi pulmakenttää ratkaistu | Tuisku |
+| Piippuposti | Viisi kylää kierretty | Kolle, postitonttu |
+| Pukin talo | Kaikki kuusi paikkaa täytetty huonekaluilla | Kotiapulainen |
+| Tunturiretki | Huippu saavutettu ja valo löydetty | Opas |
+| Joulukeittiö | Kaikki tilaukset toimitettu yhdessä päivässä | Kokki |
+| Suksipeli | Kaikki kolme rataa läpi | Hiihtäjä |
+| Joulukalenteri | Kaikki 24 luukkua avattu | Kalenteritonttu |
+| Lahjapiilo | Kaikki kolme kilpeä rikottu | Vartija |
+
+**Miksi näin:** voittoehto on yksi lause, jonka pelaaja tuntee. Tonttu on palkinto siitä, mitä pelaaja on tehnyt, eikä pelkkä pisteiden määrä.
+
+### Myöhemmin: moninpeli
+Moninpeliä ei ole vielä tässä versiossa, koska se vaatii palvelimen, tilit ja turvallisuuden. Kun se tehdään, ideat ovat:
+- **Kyläliitto:** pelaajat voivat liittyä yhteisiin tavoitteisiin, kuten kuusen valaisuun.
+- **Vierailu oikeisiin kyliin:** tonttujoukot voivat vierailla toisten pelaajien kylissä, ei vain tekoälykylissä.
+- **Vaatimukset:** palvelin, tilit, lempeä moderointi ja selkeät säännöt siitä, mitä vierailu tekee.
+Yksinpelin versio pysyy ennallaan, eikä moninpeli muuta sitä.
