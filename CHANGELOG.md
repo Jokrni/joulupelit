@@ -53,6 +53,10 @@ Kaikki muutokset tehtiin 23.–26.12.2026.
 - Yksi iso hyppyri ja kolme yritystä. Voltit, kierteet ja ote pitämällä nappia pohjassa.
 - Temppukirja, johon mahtuu 24 temppua.
 
+**Maastohiihto** (26.12.)
+- Hiihtokisa musiikin tahdissa: vasen ja oikea vuorotellen, ylämäki väsyttää ja alamäessä levätään.
+- Viisi latua, Tuisku ja Nappi kilpakumppaneina.
+
 **Joulukeittiö** (24.12.)
 - Tilausten kokkaus Muorin tiskillä.
 

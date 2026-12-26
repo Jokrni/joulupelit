@@ -19,6 +19,7 @@ Suomenkielisiä joulupelejä puhelimen selaimeen. Käyttäjä kehittää projekt
 - `suksipeli.html`: Suksipeli, temppuhyppyjä sivusta (yhdeksän rataa `LEVELS`-listassa: hyppyrit, toivotut voltit ja kierteet, voltin suunta, tuuli, painovoima, pimeys). Iso Hyppää-nappi keskellä, pieni Kyykky vasemmalla. Ruudun reuna pohjassa pyörittää voltteja jatkuvasti siihen suuntaan, ja irrotuksen jälkeen Pukki suoristuu hitaasti (`HELP`). Kaksi Kierre-nappia tekevät kierteen pystyakselin ympäri, myös voltin aikana. Yksi nappi, yksi tehtävä. Suunnitelma ja jatkoideat: `SUKSIPELI.md`.
 - `makihyppy.html`: Mäkihyppy, kolme hyppyä suurmäestä, pituus ratkaisee (mäet `HILLS`-listassa: K-piste, koko, tuuli ja puuskat kierroksittain, tähtirajat). Iso nappi on vuorollaan Lähde, Ponnista ja Telemark, sivunapit nojaavat eteen ja taakse. Lennon kaava on `fly()`-funktiossa, ja sama koodi ennustaa laskukohdan (`eta()`). `RATE` on pelin nopeus ja `SLOW` hidastus hyppyrin nokalla.
 - `bigair.html`: Big air, kolme temppuhyppyä yhdestä isosta hyppyristä (`HILLS`-lista). Voltti ja Kierre pyörivät nappi pohjassa, iso nappi on Lähde, Ponnista ja Ote. Tuisku antaa pisteet volteista, Nappi kierteistä ja Muori laskusta ja otteesta. Sama temppu uudestaan antaa puolet. Temppukirjassa on 24 yhdistelmää (0–4 volttia ja 0–4 kierrettä).
+- `maastohiihto.html`: Maastohiihto, rytmipeli ja kilpailu (viisi latua `LEVELS`-listassa: tahti `bpm`, maasto ja mutkat `seg`, mehupisteet, Tuiskun aika `two` ja Napin aika `three`). Vasen ja Oikea vuorotellen musiikin tahdissa, laskuissa levätään. Tahtikello `S.b` ohjaa myös musiikkia, `S.t` on kisa-aika, ja `S.off` tottuu pelaajan viiveeseen. Liike on `glide()`- ja `kick()`-funktioissa, ja Tuisku ja Nappi käyttävät samoja.
 - `kalenteri.html`: Joulukalenteri. 24 luukkua `DAYS`-listassa: eläinparit, kuvapalapeli, revontulirytmi, kuusen koristelu ja tehtävät muissa peleissä (`GOALS`). Avaa toisen pelin viestillä `avaa-<peli>`, ja valikko palaa siitä takaisin kalenteriin.
 - `*.jpg`: valikon kuvat pelien omasta grafiikasta, 840 x 480.
 
@@ -50,6 +51,7 @@ Edistyminen on pelaajan localStoragessa. Älä muuta näitä avaimia äläkä ni
 - Suksipeli: `suksi-peli` (`stars` ja `best` ratojen järjestyksessä, `spins` = voltit, `twists` = kierteet, `rolls` = vanha, ei käytössä). Uudet radat lisätään listan loppuun.
 - Mäkihyppy: `makihyppy-peli` (`stars`, `best` = paras kisa pisteinä ja `far` = pisin pystyssä pysynyt lento metreinä, kaikki mäkien järjestyksessä; `made` = hypyt, `tele` = onnistuneet telemarkit). Uudet mäet lisätään listan loppuun.
 - Big air: `bigair-peli` (`stars`, `best` = paras kisa ja `top` = paras hyppy hyppyrien järjestyksessä, `made` = hypyt, `book` = tehdyt temput muodossa `v2k1`).
+- Maastohiihto: `hiihto-peli` (`stars` ja `best` = paras aika sekunteina latujen järjestyksessä, `made` = kisat, `perf` = täydelliset potkut, `far` = hiihdetyt metrit). Uudet ladut lisätään listan loppuun.
 - Varmuuskopiokoodi (`JOULU1.<g|p>.<tarkiste>.<sisältö>`, `index.html`) sisältää kaikki yllä olevat avaimet. Vanhojen koodien pitää aina kelvata.
 
 ## Maailma ja tyyli

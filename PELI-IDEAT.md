@@ -87,6 +87,7 @@ Pieniä ideoita, joita voi kokeilla ensin lyhyesti, ennen kuin tehdään isommin
 - **Huom.:** mekaniikka on yleinen fysiikkapelien idea, mutta hahmot, nimet ja kuvitus ovat omia.
 
 ## Maastohiihto (oma peli)
+**Valmis:** `maastohiihto.html`. Ratoja on viisi, ja Tuisku ja Nappi hiihtävät kilpaa.
 - **Idea:** maastohiihtokilpailu, jossa tärkeintä on rytmi ja jaksaminen.
 - **Ohjaus:** napautus vuorotellen vasemmalle ja oikealle, kuten sauvat ja potkut. Oikea rytmi antaa vauhtia, väärä hidastaa.
 - **Jaksaminen:** väsymysmittari laskee nousuissa. Lasku palauttaa sitä.
