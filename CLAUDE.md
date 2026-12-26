@@ -44,7 +44,7 @@ Edistyminen on pelaajan localStoragessa. Älä muuta näitä avaimia äläkä ni
 - Joulukeittiö: `joulukeittio-peli` (`stars`, `coins`, `up` = parannukset, `made` = annokset, `best` = Loputtoman illan ennätys, `dish` ja `perf` = tarjoillut ja juuri sopivat annokset ruoan id:n mukaan). Peli lukee maatilan `made`-luvun (korit) ja Pukin talon `it`-listan (uuni antaa lisää pipareita).
 - Tonttukortit: `tonttukortit-peli` (`stars` = tähdet vastustajien järjestyksessä, avaavat myös kortit; `deck` = pakan kymmenen kortin id-arvot, `wins`, `stops` = pysäytetyt hiiviskelijät, `streak` ja `best` = vapaan pelin putki, `own` = muista peleistä saadut kortit, jotka jäävät pysyvästi). Peli lukee pajan, Piippupostin ja Joulukeittiön `made`-luvut, maatilan `sent`-luvun, Porolennon `st.gifts`-luvun, Tonttukaupungin `elves`-listan, Tunturiretken `g`-, Kelkkamäen `lit`- ja Suksipelin `spins`-luvun. Uudet kortit ja vastustajat lisätään listojen loppuun.
 - Joulumarkkinat: `joulumarkkinat-peli` (`stars`, `best` = Suurmarkkinoiden ennätys, `made` = myydyt tavarat, `earn` = tienatut kolikot, `run` = kesken oleva viikko, jossa on torien ja tavaroiden id-arvoja). Peli lukee maatilan `made`-luvun ja Tonttukaupungin `elves`-listan (tuliaisia rekeen).
-- Pukin talo: `talo-peli` (`w` = piparit, `it` = kuusi paikkaa huonekaluille, `nd` = tarpeet, `kal` = kalenterin luukut, joista piparit on jo saatu)
+- Pukin talo: `talo-peli` (`w` = piparit, `it` = kuusi paikkaa huonekaluille, `nd` = tarpeet, `kal` = kalenterin luukut, joista piparit on jo saatu, `ts` = tallennushetki)
 - Tonttukaupunki: `tonttukaupunki-peli` (koko kylän tila). Talojen ja tonttujen id-arvot sekä tonttien ja tavoitteiden järjestys ovat tallennuksessa. Kylä lukee pajan `made`-luvun (piparit) ja Porolennon `st.gifts`-luvun (lahjat), ja `seen` muistaa, mitä on jo tuotu.
 - Joulukalenteri: `kalenteri-peli` (`done` = avatut luukut, `base` = tehtävien lähtöluvut). Pukin talo lukee `done`-listan.
 - Tunturiretki: `tunturi-peli` (koko retken tila, `g` = tehdyt tavoitteet, `seen` = tutkittu kartta, `sec` = salaisuudet). Kartta syntyy siemenluvusta, ja tallennus viittaa sen ruutuihin ja tavaroiden järjestykseen (`picked`): älä muuta siementä, kokoa, `P`-paikkoja tai satunnaislukujen järjestystä. Uudet alueet lisätään niin, että vanha kartta pysyy samana.
@@ -71,6 +71,7 @@ Edistyminen on pelaajan localStoragessa. Älä muuta näitä avaimia äläkä ni
 - Pelin muuttujat ovat lohkon sisällä. Simulointia varten tee väliaikainen kopio, johon lisäät `window`-funktion.
 - Aja tasapainomuutoksille automaattipelaaja ja varmista, että kentät pääsee läpi ja jokaisen saavutuksen voi saada.
 - Kokeile myös vanhalla tallennuksella.
+- Kokeile myös pelin päättymistä kesken tehosteen. Rajaa kutistuvien ympyröiden säde nollaan (`Math.max(0, ...)`), sillä negatiivinen säde kaataa piirron.
 
 ## Julkaisu
 - Pelejä tehdään useassa keskustelussa yhtä aikaa. Hae uusin `main` ennen aloitusta ja uudelleen ennen vientiä, ja säilytä muiden muutokset.

@@ -5,7 +5,7 @@ Kaikki muutokset tehtiin 23.–26.12.2026.
 
 ## Pelit valikossa
 
-**Porolento** (23.12.)
+**Porolento** (23.12., korjattu 24.12.)
 - Lentopeli, jossa on viisi tarinakenttää, loputon lento ja oma musiikki kentittäin.
 - Keräilyesineet, saavutukset (myös salaiset), tilastot ja satunnaiset salaiset artefaktit.
 - Reen paja ja arvonimet, joiden kautta kerätyt paketit avaavat sisältöä.
@@ -19,8 +19,10 @@ Kaikki muutokset tehtiin 23.–26.12.2026.
 **Tonttutehdas** (24.12.)
 - Mini-Factorio 8 x 10 ruudukolla, viisi pulmakenttää ja vapaa rakentelu.
 
-**Piippuposti** (24.12.)
+**Piippuposti** (23.12.)
 - Pakettien pudottelu savupiippuihin, viisi kylää ja Loputon yö.
+- Kylät tuovat uutta yksi kerrallaan: tähtäin, toivotut paketit, tuuli, takkatulet ja kerrostalot.
+- Tähdet, täysosumat, putket ja ennätys tallentuvat. Paketit erottaa myös kuviosta.
 
 **Pukin talo** (24.12.)
 - 2D-talo, jossa Pukki käyttää huonekaluja. Tarpeet ovat nälkä, uni, viihde ja joulumieli.
@@ -134,6 +136,12 @@ Kaikki muutokset tehtiin 23.–26.12.2026.
 - Varmuuskopiokoodin kokeilu oikealla puhelimella. Koodi ottaa mukaan kaikki pelit automaattisesti tallennuksen nimen perusteella.
 - Kelkkamäen ja Suksipelin ajoituksen tuntuma eri puhelimilla, ja näkyykö Kaamos-radalla tarpeeksi.
 - GitHub Pages -julkaisu: tarkistettava puhelimella.
+
+## Piirtovirheen korjaus (23.–24.12.)
+- Kuva jäi kesken, jos peli päättyi juuri kimalteen sammuessa. Botti löysi virheen Piippupostia testatessa.
+- Korjattu Piippupostiin, Pukin pajaan ja Porolentoon. Virhe toistettiin pajan ja Porolennon vanhoilla versioilla, eikä se enää tule korjatuilla.
+- CLAUDE.md:n testausohjeeseen lisättiin kohta samasta virheestä.
+- Vielä tarkistettava: Piippupostin vaikeus oikealla pelaajalla ja musiikki kuuntelemalla.
 
 ## Hionta (26.12.)
 - Kaikki minipelit testattiin automaattisesti 360 ja 390 px leveillä näytöillä: ei virheitä, ei vaakasuuntaista ylivuotoa.

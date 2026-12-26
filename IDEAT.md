@@ -2,6 +2,7 @@
 
 ## Seuraavaksi
 - [ ] Pukin pajan vaikeuden viilaus pelikokemusten perusteella
+- [ ] Piippupostin vaikeus oikealla pelaajalla ja musiikin kuuntelu (Jolly Old Saint Nicholas on kirjoitettu muistista)
 
 ## Valmiina
 - [x] Porolento, Pukin paja, Tonttutehdas, Piippuposti, Pukin talo, Muorin maatila, Tonttukaupunki, Tunturiretki, Joulukalenteri, Kelkkamäki, Suksipeli, Mäkihyppy, Big air, Maastohiihto, Porotalli, Joulukeittiö, Tonttukortit ja Joulumarkkinat ovat valikossa.
