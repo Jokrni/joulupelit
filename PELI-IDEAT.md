@@ -85,3 +85,13 @@ Pieniä ideoita, joita voi kokeilla ensin lyhyesti, ennen kuin tehdään isommin
 - **Erot muihin:** tämä on fysiikkapeli yksinpelinä, kun taas lumisota on tonttujen välinen kilpailu.
 - **Ensimmäinen versio:** viisi lyhyttä tasoa, yksi kohdetyyppi (lumilinna) ja kolme tähteä.
 - **Huom.:** mekaniikka on yleinen fysiikkapelien idea, mutta hahmot, nimet ja kuvitus ovat omia.
+
+## Maastohiihto (oma peli)
+- **Idea:** maastohiihtokilpailu, jossa tärkeintä on rytmi ja jaksaminen.
+- **Ohjaus:** napautus vuorotellen vasemmalle ja oikealle, kuten sauvat ja potkut. Oikea rytmi antaa vauhtia, väärä hidastaa.
+- **Jaksaminen:** väsymysmittari laskee nousuissa. Lasku palauttaa sitä.
+- **Maasto:** nousut, laskut, tasaiset osuudet ja mutkat vaihtelevat. Mutkissa rytmi pitää olla vakaa.
+- **Tavoite:** kilpailu aikaa vastaan maaliin. Ratoja on useita eri maisemissa.
+- **Yhteys muihin:** radat voivat olla tunturin alueilla, ja Hiihtäjä-tontun tarinassa hän oppii hiihtämään.
+- **Erot:** Suksipeli on temppuja laskussa, mäkihyppy ja big air ovat yksittäisiä hyppyjä. Maastohiihto on rytmi ja kilpailu.
+- **Ensimmäinen versio:** yksi lyhyt rata, nousu ja lasku, yksi väsymysmittari.
