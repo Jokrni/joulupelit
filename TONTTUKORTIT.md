@@ -92,7 +92,7 @@ Tähdet: voitto, voitto vähintään kahdella ehjällä kilvellä ja voitto viim
 ## Puhelimella
 - Ylhäällä vastustajan kilvet ja käden koko, keskellä kolme polkua, alhaalla omat kilvet, joulumieli ja käsi.
 - Napauta korttia, niin se suurenee ja sallitut paikat hehkuvat. Napauta paikkaa, niin kortti pelataan.
-- Polulla näkyy valmiiksi merkki: "pääsee ohi" tai "pysähtyy".
+- Polulla näkyy valmiiksi merkki: "ohi" tai "seis".
 - Ensimmäinen peli Kanervaa vastaan opettaa säännöt yksi kerrallaan.
 
 ## Mitä simulaatio kertoi

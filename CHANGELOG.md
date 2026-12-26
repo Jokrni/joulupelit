@@ -27,22 +27,49 @@ Kaikki muutokset tehtiin 23.–26.12.2026.
 - Huonekalut ostetaan pipareilla ja myydään takaisin puolella hinnasta.
 
 **Tonttukaupunki** (24.12.)
-- Tontut, talot ja neljä palvelua. Tapahtumat näkyvät muutamana rivinä kerrallaan.
-- Kyläkuusi ja 12 tonttua tavoitteineen.
+- Mökit ja neljä palvelua (leipomo, sauna, kirjasto ja tanssilava), kolme tasoa kussakin. Tapahtumat näkyvät muutamana rivinä kerrallaan.
+- Kyläkuusi, 12 tonttua ja 14 tavoitetta. Jokaisella tontulla on neljä tarvetta ja lempipaikka.
+- Tontut ystävystyvät, ja tyytymätön tonttu voi muuttaa pois ja palata myöhemmin.
+- Pukin pajan lahjat tuovat kylään pipareita ja Porolennon paketit lahjoja tontuille. Pipareita kertyy vähän myös pelin ollessa kiinni.
+- Yksi salaisuus, josta peli antaa vihjeen.
+- Musiikkina oma sovitus sävelmästä O Tannenbaum.
+- Tasapaino säädettiin automaattipelaajalla: kaikki tavoitteet veivät noin 24 minuuttia ilman pikakelausta. Oikea pelikokemus ja äänet ovat vielä kokeilematta.
 
 **Muorin maatila** (24.12.)
-- Kasvatus, eläimet ja jalostus Korvatunturilla.
+- Hay Day -tyylinen tila Korvatunturilla: kahdeksan kasvia ja neljä eläintä. Kylvö ja sadonkorjuu tehdään pyyhkäisemällä.
+- Leipomo, keittiö ja kutomo, joissa syntyy kymmenen jouluruokaa ja käsityötä. Tilaukset kylän väeltä tuovat kolikoita.
+- Tavoitteena kymmenen herkun ja koristeen joulupöytä. Lopussa on yllätys.
+- Joulupossut ovat lemmikkejä: ne tonkivat manteleita riisipuuroon, eikä niistä tehdä ruokaa.
+- Sato kypsyy, vaikka peli olisi kiinni. Alussa keltaiset vihjeet neuvovat ensimmäiset vaiheet.
+- Testattu 390 ja 360 px leveillä näytöillä, vajailla ja rikkinäisillä tallennuksilla sekä automaattipelaajalla, joka sai pöydän valmiiksi noin 1,5 tunnissa.
+- Vielä tekemättä: vaakanäyttö (tila näkyy pienenä), porot ja jäkälä sekä aikojen ja hintojen viilaus.
 
 **Tunturiretki** (24.12.)
-- Selviytymispeli tunturilla: avoin mutta karsittu kartta, leiri, reseptit ja sää.
-- Sisältösuunnitelma on omassa tiedostossaan (TUNTURI-SISALTO.md).
+- Leppoisa selviytymispeli ylhäältä: Pukki etsii tunturiin pudonnutta valoa. Laakso, metsä ja jäärinne ovat samalla kartalla, joka paljastuu sumusta.
+- Käyttäjän päätökset: kun lämpö loppuu, Nappi hakee Pukin viimeiselle nuotiolle ja osa tavaroista jää hankeen. Kartta on aina sama. Peli on leppoisa, mutta pyry voi yllättää.
+- Lämpö ja nälkä, nuotiot, laavut, jäkälätee ja kuuden paikan reppu. Lapaset, lyhty ja lumikengät auttavat eteenpäin. Vihollisia ei ole, ja susi on ystävä.
+- Yhdeksän tavoitetta, viisi kirjettä, ensimmäinen valon palanen ja kolme salaisuutta.
+- Ensimmäinen versio oli liian lyhyt: automaattipelaaja pääsi sen läpi kolmessa minuutissa. Siksi jäärinteelle lisättiin kolme merkkitulta, susi tarvitsee enemmän puolukoita ja kävelyä hidastettiin.
+- Testattu 390 ja 360 px leveillä näytöillä, vaakanäytöllä sekä vajailla ja rikkinäisillä tallennuksilla. Automaattipelaaja pääsi läpi joka kerralla, noin 7–9 minuutissa. Ihmisen peliaika (arvio 15–20 min) on vielä kokeilematta.
+- Vielä tekemättä: jääluola, huippu ja loput valon palaset, yhteydet muihin peleihin sekä kävelyvauhdin ja kylmyyden viilaus. Jatkon sisältöideat ovat TUNTURI-SISALTO.md:ssä, joka eroaa valmiista pelistä joissain kohdissa.
 
 **Kelkkamäki** (24.12.)
-- Mäenlaskua, voltteja ja lyhtyjä. Kymmenen kelkkaa omilla ominaisuuksilla.
+- Yhden sormen mäenlaskua: napautus hyppää, pohjassa pitäminen tekee voltteja. Matkalla sytytetään lyhtyjä.
+- Viisi mäkeä ja loputon mäki.
+- Kymmenen kelkkaa, joilla on eri vauhti, hyppy ja pyörimisnopeus. Ne avautuvat saavutuksilla.
+- Automaattipelaaja laski kaikki viisi mäkeä kaatumatta ja sytytti kaikki lyhdyt.
 
 **Suksipeli** (24.12.)
-- Hyppy napautuksella ja kolme painiketta (kyykky, kieriminen, pyöriminen).
-- Kuusi rataa, tuuli, suunnat, kuutamo ja kaamos. Loivempi vaikeuskäyrä alussa.
+- Temppuhyppyjä hyppyreistä. Lippu kertoo, montako volttia ja kierrettä toivotaan, ja pisteet tulevat tempuista ja laskusta.
+- Yhdeksän rataa. Radoilla 4–9 on kullakin oma juju: peräkkäiset hyppyrit, voltin suunta, tuuli, kuutamon leijunta, kaamoksen pimeys ja suurmäki.
+- Ohjaus muuttui pelikokemuksen perusteella:
+  1. Ensin hyppy napauttamalla ja painikkeet Kyykky, Pyöri ja Kieri.
+  2. Sitten iso Hyppää-nappi keskelle ja pyöriminen ruudun sivuilta. Sama painallus teki kahta asiaa, mikä oli sekavaa.
+  3. Lumessa kieriminen vaihtui ilmassa tehtävään kierteeseen, jolle tuli omat napit.
+  4. Lopuksi voltit jatkuviksi: Pukki pyörii niin kauan kuin reunaa pidetään pohjassa ja suoristuu, kun sormi irrotetaan.
+- Vaikeus kasvaa hiljalleen: radat 1–5 pyytävät yhden tempun kerrallaan, ja voltti ja kierre yhdistetään ensimmäisen kerran radan 6 lopussa. Tähtirajat laskivat, ja vanhat ennätykset voivat tuoda lisää tähtiä.
+- Automaattipelaaja pääsi kaikki radat läpi, myös tahallaan huonolla ajoituksella.
+- Vielä tekemättä: loput 24 radasta ja yhteys joulukalenteriin.
 
 **Mäkihyppy** (25.12.)
 - Yksi suurmäki ja kolme hyppyä. Ponnistus ajoitetaan nokalle, ilmassa pidetään tasapaino ja lasku viimeistellään telemarkilla.
@@ -75,26 +102,37 @@ Kaikki muutokset tehtiin 23.–26.12.2026.
 - Ostaminen ja myyminen, hinnat vaihtelevat kysynnän mukaan.
 
 **Joulukalenteri** (24.12.)
-- 24 luukkua, joista jokainen on pieni peli. Luukku 10 sisältää Joulukeittiön tehtävän.
-- Varmuuskopiokoodi valikossa.
+- 24 luukkua. Neljä omaa minipeliä (eläinparit, kuvapalapeli, revontulirytmi ja kuusen koristelu), tehtäviä muissa peleissä ja tarina, joka etenee luukku kerrallaan.
+- Tehtäväluukku avaa toisen pelin, ja sieltä palataan suoraan kalenteriin. Luukun 10 tehtävä on Joulukeittiössä.
+- Avatut luukut tuovat pipareita Pukin taloon.
 
 **Tonttukortit** (24.12.)
-- Korttipeli, jossa on 15 korttia, viisi vastustajaa ja pakan muokkaus.
-- Kuusi korttia, jotka avautuvat muista peleistä.
+- Säännöt ja 15 korttia suunniteltiin ensin ja kokeiltiin simulaatiolla: kaksi konepelaajaa pelasi tuhansia pelejä. Suunnitelma on TONTTUKORTIT.md:ssä.
+- Korttipeli kolmella polulla: hiiviskelijät, vartijat ja toiminnot. Kolme rikottua kilpeä voittaa.
+- Viisi vastustajaa (Kanerva, Lumi, Nappi, Muori ja Pukki), joista jokainen avaa kortin. Lisäksi tähdet, pakan muokkaus ja vapaa peli.
+- Yhdeksän korttia, jotka avautuvat muista peleistä: Nallevahti, Postitonttu, Joulupossu, Riisipuuro, Revontulet, Kanerva, Susi, Kelkkakyyti ja Suksitonttu. Kortteja on yhteensä 24.
+- Tasapainotus: Pyryn hinta nousi neljästä viiteen ja Kelkkakyydin kolmesta neljään. Impi ei enää hiivi heti, koska se oli ylivoimainen.
+- Korjattu jumi, joka tuli pakalla ilman halpoja tonttuja, ja lyhennetty polkujen merkki muotoon "ohi", jotta kaksi merkkiä mahtuu vierekkäin.
+- Testattu 390 ja 360 px leveillä näytöillä, rikkinäisillä tallennuksilla ja automaattipelaajalla. Kanerva on helpoin (noin 93 % voittoja) ja Pukki vaikein (noin 40–45 %).
+- Vielä tekemättä: vaikeuden viilaus pelikokemusten perusteella ja oma kortti Lumille.
 
 ## Muu projekti
 
 - **Valikko:** pelit avautuvat iframeen, ja jokaisen pelin edistyminen tallentuu omaan tallennukseensa.
+- **Varmuuskopiokoodi (24.12.):** valikosta saa koodin, jolla kaikkien pelien edistymisen voi siirtää toiseen laitteeseen. Palautuksen voi perua, ja vajaasta koodista tulee selvä ilmoitus.
 - **Ohjeet:** CLAUDE.md kertoo rakenteen, tallennukset, tyylin, testauksen ja julkaisun.
+- **Yhtäaikaiset keskustelut (24.12.):** CLAUDE.md neuvoo hakemaan uusimman `main`-haaran ja lukemaan artefaktin nykyisen valikon ennen päivitystä, jotta muiden pelit eivät jää alle.
 - **Ideat:** IDEAT.md, ISOT-IDEAT.md, PELI-IDEAT.md, JOULUKAUPUNKI.md ja SUKSIPELI.md kokoavat ideat ja suunnitelmat.
 - **Porotallin jatko (ideat, ei vielä toteutettu):** kokoelma PORO-TALLI.md:ssä. Sisältää arpajaiset, live-kisat, liigat ilman kattoa, valmentajat ja tavarat muista peleistä.
 - **Arpajaiset (idea):** kolme lipputyyppiä, kolme arpaa ja useampia arpomiskertoja. Lippuja ei voi ostaa rahalla. Shard-systeemi korvaa takuun.
 - **Joulukaupunki:** tonttulista (kerätyt tontut kevyillä bonuksilla), kylän perusta, pelien väliset toiminnot ja lore. Voittoehdot on kirjattu.
 - **README:** päivitetty kuvaamaan valmiit pelit.
+- **Yhdistäminen (24.12.):** Tonttukaupunki, Pukin talo ja Muorin maatila valmistuivat eri keskusteluissa samaan aikaan. Ne yhdistettiin samaan valikkoon, ja ohjeisiin kirjattiin, miten rinnakkaiset muutokset säilytetään.
 
 ## Avoimet asiat
 - Tunturiretken, Joulukaupungin ja Lahjapiilon (Tonttukortit-pelin) jatkokehitys.
-- Varmuuskopiokoodin tuki kaikille peleille, ei vain joulukalenterille.
+- Varmuuskopiokoodin kokeilu oikealla puhelimella. Koodi ottaa mukaan kaikki pelit automaattisesti tallennuksen nimen perusteella.
+- Kelkkamäen ja Suksipelin ajoituksen tuntuma eri puhelimilla, ja näkyykö Kaamos-radalla tarpeeksi.
 - GitHub Pages -julkaisu: tarkistettava puhelimella.
 
 ## Hionta (26.12.)
