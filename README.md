@@ -5,12 +5,23 @@ Selaimessa pelattavia joulupelejä puhelimelle.
 - `index.html`: pelivalikko, joka avaa pelit kehykseen
 - `porolento.html`: Porolento, lentopeli yhdellä sormella
 - `paja.html`: Pukin paja, liukuhihnapeli
-- `tonttutehdas.html`: Tonttutehdas, pieni tehtaanrakennuspulma
+- `tonttutehdas.html`: Tonttutehdas, pieni tehtaanrakennuspulma ja vapaa rakentelu
 - `piippuposti.html`: Piippuposti, pakettien pudottelua savupiippuihin
 - `maatila.html`: Muorin maatila, jouluinen maatilapeli
+- `joulukeittio.html`: Joulukeittiö, jouluruokien kokkausta Muorin tiskillä
+- `tonttukortit.html`: Tonttukortit, vuoropohjainen korttipeli ja oma tonttupakka
+- `joulumarkkinat.html`: Joulumarkkinat, rauhallinen kauppapeli viiden torin välillä
 - `pukintalo.html`: Pukin talo, Pukin arkea ja talon sisustamista
 - `tonttukaupunki.html`: Tonttukaupunki, leppoisa kylänrakennuspeli
-- `porolento.jpg`, `paja.jpg`, `tonttutehdas.jpg`, `piippuposti.jpg`, `maatila.jpg`, `pukintalo.jpg`, `tonttukaupunki.jpg`: valikon kuvat
+- `tunturiretki.html`: Tunturiretki, leppoisa selviytymispeli lumisella tunturilla
+- `kelkkamaki.html`: Kelkkamäki, mäenlaskua, hyppyjä ja voltteja yhdellä sormella
+- `suksipeli.html`: Suksipeli, temppuhyppyjä suksilla yhdeksällä radalla
+- `makihyppy.html`: Mäkihyppy, kolme pitkää hyppyä suurmäestä
+- `bigair.html`: Big air, kolme temppuhyppyä yhdestä isosta hyppyristä
+- `maastohiihto.html`: Maastohiihto, hiihtokisa musiikin tahdissa viidellä ladulla
+- `porotalli.html`: Porotalli, porojen hakua, päivittäistä hoitoa ja automaattisia kisoja
+- `kalenteri.html`: Joulukalenteri, 24 luukkua ja pieniä pelejä
+- `porolento.jpg`, `paja.jpg`, `tonttutehdas.jpg`, `piippuposti.jpg`, `maatila.jpg`, `joulukeittio.jpg`, `joulumarkkinat.jpg`, `tonttukortit.jpg`, `pukintalo.jpg`, `tonttukaupunki.jpg`, `tunturiretki.jpg`, `kelkkamaki.jpg`, `suksipeli.jpg`, `makihyppy.jpg`, `bigair.jpg`, `maastohiihto.jpg`, `porotalli.jpg`, `kalenteri.jpg`: valikon kuvat
 
-Pelien säädöt ovat kunkin tiedoston alussa. Edistyminen tallentuu selaimen localStorageen.
+Pelien säädöt ovat kunkin tiedoston alussa. Edistyminen tallentuu selaimen localStorageen. Valikon Varmuuskopio-napista sen saa koodina talteen ja toiseen laitteeseen.
 Valikko kannattaa avata paikallisen palvelimen kautta: `python3 -m http.server`.

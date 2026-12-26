@@ -50,7 +50,7 @@ const TYPES={
   hylly:{name:'Kirjahylly',cost:20,need:2,rate:20,dur:5,what:'Viihde',say:'Mielenkiintoinen kirja!'},
   takka:{name:'Takka',cost:25,need:2,rate:16,dur:5,what:'Viihde',say:'Ihanan lämmin!'},
   kuusi:{name:'Joulukuusi',cost:35,need:3,rate:16,dur:5,what:'Joulumieli',say:'Ihana joulu!'}};
-const ROOMS=['Keittiö','Makuuhuone','Olohuone'], SELL=.5;
+const ROOMS=['Keittiö','Makuuhuone','Olohuone'], SELL=.5, DOOR=5;       // DOOR = pipareita jokaisesta joulukalenterin luukusta
 
 // ---- Talo ----
 const LW=360, LH=640, FLOOR=500, RW=112, X0=12, WALL=[ '#efcfa6','#c3d3f2','#eab0a6' ];
@@ -60,14 +60,16 @@ let g=cv.getContext('2d'), sc=1, offX=0, offY=0, dpr=1, ac, muted=false, panelOp
 const inShell=window.name==='joulupeli', T=Math.PI*2;
 
 // ---- Tila ----
-const DEFAULT=()=>({w:40,it:['jaakaappi',null,'sanky',null,null,null],nd:[80,80,80,80],ts:Date.now()});
+const DEFAULT=()=>({w:40,it:['jaakaappi',null,'sanky',null,null,null],nd:[80,80,80,80],ts:Date.now(),kal:0});       // kal = kalenterin luukut, joista piparit on jo saatu
 let S=DEFAULT();
 const P={x:90,tx:90,goal:null,act:false,slot:-1,t:0,ledger:0,face:1,ph:0,walk:false};
 let notes=[], clock=0, lastSave=0, lastMood=0;
 function load(){try{const d=JSON.parse(localStorage.getItem('talo-peli'));if(!d||!Array.isArray(d.it)||d.it.length!==6)return;
   const away=Math.min(3600,Math.max(0,(Date.now()-(d.ts||Date.now()))/1000));      // tarpeet laskevat, kun peli on kiinni
-  S={w:+d.w||0,it:d.it.map(t=>TYPES[t]?t:null),nd:(d.nd||[80,80,80,80]).map((v,k)=>Math.max(0,Math.min(100,+v-DECAY[k]*away*.5))),ts:Date.now()}}catch{}}
-function save(){S.ts=Date.now();lastSave=clock;try{localStorage.setItem('talo-peli',JSON.stringify({w:S.w,it:S.it,nd:S.nd,ts:S.ts}))}catch{}}
+  S={w:+d.w||0,it:d.it.map(t=>TYPES[t]?t:null),nd:(d.nd||[80,80,80,80]).map((v,k)=>Math.max(0,Math.min(100,+v-DECAY[k]*away*.5))),ts:Date.now(),kal:+d.kal||0}}catch{}}
+function calendar(){let n=0;try{n=new Set(JSON.parse(localStorage.getItem('kalenteri-peli'))?.done).size}catch{}
+  const p=Math.max(0,n-S.kal)*DOOR;S.kal=Math.max(S.kal,n);if(p){S.w+=p;save();note(`Kalenterista +${p} piparia`,LW/2,160)}}
+function save(){S.ts=Date.now();lastSave=clock;try{localStorage.setItem('talo-peli',JSON.stringify({w:S.w,it:S.it,nd:S.nd,ts:S.ts,kal:S.kal}))}catch{}}
 const note=(s,x,y)=>notes.push({s,x,y,t:clock});
 
 // ---- Ääni ----
@@ -198,7 +200,7 @@ addEventListener('pagehide',save);
 window.snap=()=>({w:S.w,it:S.it,nd:S.nd});
 window.pukkiTest=()=>({S,P});
 
-load();size();hud();
+load();calendar();size();hud();
 let last=performance.now();
 let hudAt=0;(function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;update(dt);draw();if(clock-hudAt>.15){hud();hudAt=clock}requestAnimationFrame(loop)})(last);
 if(inShell){$('home').hidden=false;parent.postMessage('peli-valmis','*')}

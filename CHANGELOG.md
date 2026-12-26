@@ -1,0 +1,116 @@
+# Muutosloki
+
+Yhteenveto repon muutoksista. Tarkat muutokset löytyvät commit-historiasta (`git log`).
+Kaikki muutokset tehtiin 23.–26.12.2026.
+
+## Pelit valikossa
+
+**Porolento** (23.12., korjattu 24.12.)
+- Lentopeli, jossa on viisi tarinakenttää, loputon lento ja oma musiikki kentittäin.
+- Keräilyesineet, saavutukset (myös salaiset), tilastot ja satunnaiset salaiset artefaktit.
+- Reen paja ja arvonimet, joiden kautta kerätyt paketit avaavat sisältöä.
+- Takahuone, joka aukeaa tarinan läpäisystä. Varaosat kerätään lennoilta.
+
+**Pukin paja** (23.12., korjattu 24.12.)
+- Liukuhihnapeli, jossa on kuusi työpäivää ja ylityöt.
+- Pipareilla ostettavat parannukset ja Muorin ovi.
+- Pelin tallennus ja tapa, jolla lahjat tuovat pipareita muihin peleihin.
+
+**Tonttutehdas** (24.12.)
+- Mini-Factorio 8 x 10 ruudukolla, viisi pulmakenttää ja vapaa rakentelu.
+
+**Piippuposti** (23.12.)
+- Pakettien pudottelu savupiippuihin, viisi kylää ja Loputon yö.
+- Kylät tuovat uutta yksi kerrallaan: tähtäin, toivotut paketit, tuuli, takkatulet ja kerrostalot.
+- Tähdet, täysosumat, putket ja ennätys tallentuvat. Paketit erottaa myös kuviosta.
+
+**Pukin talo** (24.12.)
+- 2D-talo, jossa Pukki käyttää huonekaluja. Tarpeet ovat nälkä, uni, viihde ja joulumieli.
+- Huonekalut ostetaan pipareilla ja myydään takaisin puolella hinnasta.
+
+**Tonttukaupunki** (24.12.)
+- Tontut, talot ja neljä palvelua. Tapahtumat näkyvät muutamana rivinä kerrallaan.
+- Kyläkuusi ja 12 tonttua tavoitteineen.
+
+**Muorin maatila** (24.12.)
+- Kasvatus, eläimet ja jalostus Korvatunturilla.
+
+**Tunturiretki** (24.12.)
+- Selviytymispeli tunturilla: avoin mutta karsittu kartta, leiri, reseptit ja sää.
+- Sisältösuunnitelma on omassa tiedostossaan (TUNTURI-SISALTO.md).
+
+**Kelkkamäki** (24.12.)
+- Mäenlaskua, voltteja ja lyhtyjä. Kymmenen kelkkaa omilla ominaisuuksilla.
+
+**Suksipeli** (24.12.)
+- Hyppy napautuksella ja kolme painiketta (kyykky, kieriminen, pyöriminen).
+- Kuusi rataa, tuuli, suunnat, kuutamo ja kaamos. Loivempi vaikeuskäyrä alussa.
+
+**Mäkihyppy** (25.12.)
+- Yksi suurmäki ja kolme hyppyä. Ponnistus ajoitetaan nokalle, ilmassa pidetään tasapaino ja lasku viimeistellään telemarkilla.
+- Vauhtia rauhoitettiin ja ponnistusta helpotettiin pelikokemuksen perusteella (26.12.).
+- Tuisku, Nappi ja Muori antavat tyylipisteet, mutta pituus ratkaisee.
+
+**Big air** (26.12.)
+- Yksi iso hyppyri ja kolme yritystä. Voltit, kierteet ja ote pitämällä nappia pohjassa.
+- Temppukirja, johon mahtuu 24 temppua.
+
+**Maastohiihto** (26.12.)
+- Hiihtokisa musiikin tahdissa: vasen ja oikea vuorotellen, ylämäki väsyttää ja alamäessä levätään.
+- Viisi latua, Tuisku ja Nappi kilpakumppaneina.
+
+**Porotalli** (26.12.)
+- Ensimmäinen versio: Tuulipoika, Hilma ja Korppi, talli ja päivittäinen hoito (ruoka, lepo ja lämpö).
+- Porojen haku: napautukset ohjaavat porot aitaukseen. Ensimmäinen haku tuo poron, seuraavat palasia. Kymmenen palasta tuo uuden poron.
+- Kolme rataa ja viisi automaattista kisaa: Naapurikisa, Pyrykisa, Revontulikisa, mäkinen Tunturikisa ja pitkä Järvikisa. Tulos riippuu valmistelusta.
+- Viisi ominaisuutta (nopeus, ylämäki, kestävyys, alamäki, loppukiri) ja päivän harjoitus. Hoito täyttää nyt vain mittareita.
+- Jokaisella porolla on luonne: karkuri, peesaaja, keulija tai sisupussi. Toisen takana säästää voimia, ja alamäki palauttaa niitä.
+- Radan profiili ja vastustajien luonteet näkyvät ennen kisaa.
+- Ei lippuja eikä mitään rahalla ostettavaa.
+
+**Joulukeittiö** (24.12.)
+- Tilausten kokkaus Muorin tiskillä.
+
+**Joulumarkkinat** (24.12.)
+- Ostaminen ja myyminen, hinnat vaihtelevat kysynnän mukaan.
+
+**Joulukalenteri** (24.12.)
+- 24 luukkua, joista jokainen on pieni peli. Luukku 10 sisältää Joulukeittiön tehtävän.
+- Varmuuskopiokoodi valikossa.
+
+**Tonttukortit** (24.12.)
+- Korttipeli, jossa on 15 korttia, viisi vastustajaa ja pakan muokkaus.
+- Kuusi korttia, jotka avautuvat muista peleistä.
+
+## Muu projekti
+
+- **Valikko:** pelit avautuvat iframeen, ja jokaisen pelin edistyminen tallentuu omaan tallennukseensa.
+- **Ohjeet:** CLAUDE.md kertoo rakenteen, tallennukset, tyylin, testauksen ja julkaisun.
+- **Ideat:** IDEAT.md, ISOT-IDEAT.md, PELI-IDEAT.md, JOULUKAUPUNKI.md ja SUKSIPELI.md kokoavat ideat ja suunnitelmat.
+- **Porotallin jatko (ideat, ei vielä toteutettu):** kokoelma PORO-TALLI.md:ssä. Sisältää arpajaiset, live-kisat, liigat ilman kattoa, valmentajat ja tavarat muista peleistä.
+- **Arpajaiset (idea):** kolme lipputyyppiä, kolme arpaa ja useampia arpomiskertoja. Lippuja ei voi ostaa rahalla. Shard-systeemi korvaa takuun.
+- **Joulukaupunki:** tonttulista (kerätyt tontut kevyillä bonuksilla), kylän perusta, pelien väliset toiminnot ja lore. Voittoehdot on kirjattu.
+- **README:** päivitetty kuvaamaan valmiit pelit.
+
+## Avoimet asiat
+- Tunturiretken, Joulukaupungin ja Lahjapiilon (Tonttukortit-pelin) jatkokehitys.
+- Varmuuskopiokoodin tuki kaikille peleille, ei vain joulukalenterille.
+- GitHub Pages -julkaisu: tarkistettava puhelimella.
+
+## Piirtovirheen korjaus (23.–24.12.)
+- Kuva jäi kesken, jos peli päättyi juuri kimalteen sammuessa. Botti löysi virheen Piippupostia testatessa.
+- Korjattu Piippupostiin, Pukin pajaan ja Porolentoon. Virhe toistettiin pajan ja Porolennon vanhoilla versioilla, eikä se enää tule korjatuilla.
+- CLAUDE.md:n testausohjeeseen lisättiin kohta samasta virheestä.
+- Vielä tarkistettava: Piippupostin vaikeus oikealla pelaajalla ja musiikki kuuntelemalla.
+
+## Hionta (26.12.)
+- Kaikki minipelit testattiin automaattisesti 360 ja 390 px leveillä näytöillä: ei virheitä, ei vaakasuuntaista ylivuotoa.
+- Jokainen peli avautuu valikosta, lähettää valmis-viestin ja palaa kotinapista valikkoon.
+- Tunturiretkeen lisättiin kotinappi pelin aikaiseen yläpalkkiin, kuten muissa peleissä.
+- Tasapainon arvioitiin tuntuvan hyvältä pelatessa.
+
+## Moninpeli (suunnitelma, 26.12.)
+- **MONINPELI.md:** ensimmäinen vaihe on tulostaulu perheelle ja ystäville. Ei tilejä, ei chattia, kutsukoodilla liityttävä ryhmä.
+- **Firebase valittu:** toimii GitHub Pages -sivulta ilman erillistä palvelinta.
+- **FIREBASE-SUUNNITELMA.md:** projektin vaiheet, tietomalli, sääntöluonnos ja testit. Projektin luo pelaaja itse omalla Google-tilillä.
+- **Moninpelin vaihe 2 (suunnitelma):** Joulukaupungin tulostaulu yhteenvetoluvuilla ja vierailut toisen ryhmän kylässä. Vierailu on vain katselua, ja lahjat ovat tunnelmaa. Kylä näkyy vierailuille vain, jos omistaja sallii. MONINPELI.md:ssä.
