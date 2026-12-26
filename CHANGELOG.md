@@ -83,8 +83,14 @@ Kaikki muutokset tehtiin 23.–26.12.2026.
 - Varmuuskopiokoodi valikossa.
 
 **Tonttukortit** (24.12.)
-- Korttipeli, jossa on 15 korttia, viisi vastustajaa ja pakan muokkaus.
-- Kuusi korttia, jotka avautuvat muista peleistä.
+- Säännöt ja 15 korttia suunniteltiin ensin ja kokeiltiin simulaatiolla: kaksi konepelaajaa pelasi tuhansia pelejä. Suunnitelma on TONTTUKORTIT.md:ssä.
+- Korttipeli kolmella polulla: hiiviskelijät, vartijat ja toiminnot. Kolme rikottua kilpeä voittaa.
+- Viisi vastustajaa (Kanerva, Lumi, Nappi, Muori ja Pukki), joista jokainen avaa kortin. Lisäksi tähdet, pakan muokkaus ja vapaa peli.
+- Yhdeksän korttia, jotka avautuvat muista peleistä: Nallevahti, Postitonttu, Joulupossu, Riisipuuro, Revontulet, Kanerva, Susi, Kelkkakyyti ja Suksitonttu. Kortteja on yhteensä 24.
+- Tasapainotus: Pyryn hinta nousi neljästä viiteen ja Kelkkakyydin kolmesta neljään. Impi ei enää hiivi heti, koska se oli ylivoimainen.
+- Korjattu jumi, joka tuli pakalla ilman halpoja tonttuja, ja lyhennetty polkujen merkki muotoon "ohi", jotta kaksi merkkiä mahtuu vierekkäin.
+- Testattu 390 ja 360 px leveillä näytöillä, rikkinäisillä tallennuksilla ja automaattipelaajalla. Kanerva on helpoin (noin 93 % voittoja) ja Pukki vaikein (noin 40–45 %).
+- Vielä tekemättä: vaikeuden viilaus pelikokemusten perusteella ja oma kortti Lumille.
 
 ## Muu projekti
 
