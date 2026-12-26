@@ -24,7 +24,10 @@ Tämä on suunnitelma moninpelin ensimmäisestä vaiheesta. Tiedosto on suunnite
 
 ## Teknisesti
 - GitHub Pages ei riitä, koska se ei tallenna tietoja. Tarvitaan erillinen palvelu, joka tallentaa tulokset.
-- Palvelun valinta on seuraava päätös. Sen pitää olla ilmainen tai halpa, ja tietosuoja on tärkein kriteeri.
+- **Valittu palvelu: Firebase (Firestore).** Se toimii suoraan selaimesta, joten GitHub Pages -sivu riittää, eikä erillistä palvelinkoodia tarvita.
+- **Anonyymi kirjautuminen:** pelaaja saa tunnuksen laitteelle ilman sähköpostia.
+- **Tietoturvasäännöt ovat kriittiset:** ilman niitä kuka tahansa voisi muokata tuloksia. Sääntöjen pitää sallia vain oman ryhmän lukeminen ja kirjoittaminen, ja vain sallitut kentät.
+- **Riskit:** Googlen ilmaisia rajoja voi muuttaa, ja tietojen sijainti pitää tarkistaa EU:hun ennen käyttöönottoa.
 
 ## Ensimmäinen versio
 - Yksi peli (porokisat tai Porolento) ja yksi ryhmä.
