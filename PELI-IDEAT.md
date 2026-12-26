@@ -100,3 +100,14 @@ Pieniä ideoita, joita voi kokeilla ensin lyhyesti, ennen kuin tehdään isommin
 
 ## Porotalli
 Porotallin ideat on koottu omaan tiedostoonsa: [PORO-TALLI.md](PORO-TALLI.md).
+
+## Pakkasmetsä (keräily-idea, ei Pokémon-kopio)
+- **Idea:** pelaaja kiertelee tunturin maastossa ja tutustuu pieniin otuksiin. Taistelua ei ole.
+- **Alueet:** kolme pientä maastoa, esim. havumetsä, jäävuori ja lumipuro. Jokaisella on omat otuksensa.
+- **Otukset (esimerkkejä):** Lumi-otus (asuu lumen alla), Kuusikko-tuli (löytyy illalla kuusen oksalta), Jäänyt kello (liikkuu vain jään päällä) ja Revontulilintu (näkyy vain yöllä).
+- **Tutustuminen:** otus kiinnostuu, kun sille tarjoaa sopivaa ruokaa, kuten jäkälää, marjaa tai pipareita.
+- **Seura:** tyytyväinen otus liittyy seuraan ja muuttaa pieneen tallilaan.
+- **Taito:** jokaisella otuksella on yksi taito, esim. kuusi-otus lämmittää kylmää polkua ja auttaa löytämään uusia paikkoja.
+- **Yhteydet:** porot ja otukset voivat asua samassa tallissa. Ruoka tulee Muorin maatilalta ja Joulukeittiöstä. Otukset voivat avata tunturiretken uusia alueita.
+- **Huom.:** mekaniikka on yleinen keräilypelien idea, mutta otukset, nimet ja kuvitus ovat omia.
+- **Ensimmäinen versio:** yksi alue ja kolme otusta.
