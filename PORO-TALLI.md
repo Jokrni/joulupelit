@@ -1,6 +1,6 @@
 # Porotalli: porokilpailut, hoito ja kokoelma
 
-Tämä on suunnitelma isommasta porotallipelistä. Porojen hankinta tapahtuu porojen hakupelissä, shard-systeemissä ja arpajaisissa. Tiedosto on suunnitelma, ei pelin koodi.
+Tämä on suunnitelma isommasta porotallipelistä. Porojen hankinta tapahtuu porojen hakupelissä, shard-systeemissä ja arpajaisissa. Tiedosto on suunnitelma, ei pelin koodi. Ensimmäinen versio on valmis (`porotalli.html`).
 
 ## Ydin
 - Pelaaja johtaa porotallia. Tallissa valitaan yksi poro edustajaksi.
@@ -93,10 +93,13 @@ Molemmissa kisatyypeissä on omat liigansa, ja pelaaja nousee ylöspäin rajatta
 - Kisat ja arpa ovat lempeitä: myöhästyminen ei haittaa, ja jokainen tavoite voidaan saavuttaa.
 - Porot eivät kuole, eikä kisaan pakoteta.
 
-## Ensimmäinen versio
-- Kolme poroa, yksi tali, yksi rata ja kolme kisaa.
-- Hoito: ruokinta, lepo ja lämpö.
-- Yksi lähde: porojen haku. Shard-systeemi ja arpajaiset tulevat myöhemmin.
+## Ensimmäinen versio (valmis 26.12.)
+- Kolme poroa, yksi talli, yksi rata ja kolme kisaa: Naapurikisa, Pyrykisa ja Revontulikisa.
+- Hoito: ruokinta (kestävyys), lepo (nopeus) ja lämpö (voima). Kaksi hoitoa poroa kohti päivässä.
+- Porojen haku: ensimmäinen onnistunut haku tuo Tuulipojan. Sen jälkeen haku ja kisat tuovat palasia, ja kymmenellä palasella Hilma tai Korppi muuttaa talliin. Pelaaja valitsee, kumman palasia kerää.
+- Kun kaikki porot ovat kotona, palkinto on eväsjäkälää, joka virkistää väsyneen poron.
+- Kisat ovat ajattomia, ja tulos riippuu ominaisuuksista, voinnista ja pienestä onnesta.
+- Ei vielä: arpajaiset ja liput, live-kisat, liigat, valmentajat, porovasat ja tavarat muista peleistä.
 
 ## Seuraava vaihe: kokoaminen toisessa keskustelussa
 Tämä jakso kokoaa seuraavan vaiheen. Porot tulevat kohdasta 3, ei tästä.

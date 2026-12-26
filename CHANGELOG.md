@@ -57,6 +57,12 @@ Kaikki muutokset tehtiin 23.–26.12.2026.
 - Hiihtokisa musiikin tahdissa: vasen ja oikea vuorotellen, ylämäki väsyttää ja alamäessä levätään.
 - Viisi latua, Tuisku ja Nappi kilpakumppaneina.
 
+**Porotalli** (26.12.)
+- Ensimmäinen versio: Tuulipoika, Hilma ja Korppi, talli ja päivittäinen hoito (ruoka, lepo ja lämpö).
+- Porojen haku: napautukset ohjaavat porot aitaukseen. Ensimmäinen haku tuo poron, seuraavat palasia. Kymmenen palasta tuo uuden poron.
+- Yksi rata ja kolme automaattista kisaa: Naapurikisa, Pyrykisa ja Revontulikisa. Tulos riippuu valmistelusta.
+- Ei lippuja eikä mitään rahalla ostettavaa.
+
 **Joulukeittiö** (24.12.)
 - Tilausten kokkaus Muorin tiskillä.
 
@@ -76,7 +82,7 @@ Kaikki muutokset tehtiin 23.–26.12.2026.
 - **Valikko:** pelit avautuvat iframeen, ja jokaisen pelin edistyminen tallentuu omaan tallennukseensa.
 - **Ohjeet:** CLAUDE.md kertoo rakenteen, tallennukset, tyylin, testauksen ja julkaisun.
 - **Ideat:** IDEAT.md, ISOT-IDEAT.md, PELI-IDEAT.md, JOULUKAUPUNKI.md ja SUKSIPELI.md kokoavat ideat ja suunnitelmat.
-- **Porotalli (ideat, ei vielä toteutettu):** kokoelma PORO-TALLI.md:ssä. Sisältää automaattiset porokisat, päivittäisen hoidon, shard-systeemin, arpajaiset, live- ja ajattomat kisat sekä liigat ilman kattoa. Porojen haku on oma idea.
+- **Porotallin jatko (ideat, ei vielä toteutettu):** kokoelma PORO-TALLI.md:ssä. Sisältää arpajaiset, live-kisat, liigat ilman kattoa, valmentajat ja tavarat muista peleistä.
 - **Arpajaiset (idea):** kolme lipputyyppiä, kolme arpaa ja useampia arpomiskertoja. Lippuja ei voi ostaa rahalla. Shard-systeemi korvaa takuun.
 - **Joulukaupunki:** tonttulista (kerätyt tontut kevyillä bonuksilla), kylän perusta, pelien väliset toiminnot ja lore. Voittoehdot on kirjattu.
 - **README:** päivitetty kuvaamaan valmiit pelit.
