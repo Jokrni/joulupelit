@@ -98,32 +98,37 @@ Pieniä ideoita, joita voi kokeilla ensin lyhyesti, ennen kuin tehdään isommin
 - **Ensimmäinen versio:** yksi lyhyt rata, nousu ja lasku, yksi väsymysmittari.
 
 ## Porokilpailumanageri (semi-reaaliaikainen, iso oma peli)
-- **Idea:** pelaaja johtaa porotallia ja kilpailee kautta, jossa on useita kisoja. Valmistelu on omaa tahtia, ja kisa etenee reaaliajassa.
+- **Idea:** pelaaja johtaa porotallia. Tallissa valitaan yksi poro, joka edustaa pelaajaa kisassa.
+- **Kisa on automaattinen:** pelaaja ei ohjaa poroa kisan aikana. Kisan tulos riippuu valmistelusta, kuten ruokinnasta, harjoittelusta ja varusteista.
+- **Tavoite:** voittaa kausi ja saada mestaruus omalla edustajalla.
 
-**Tallit ja porot**
+**Porot**
 - Jokaisella porolla on nimi, vahvuus, nopeus, kestävyys ja mieliala.
-- Porot syntyvät tallissa, ja niitä voi kasvattaa yhdistämällä kaksi poroa. Tuloksena on uusi poro, jolla on osia molemmista.
-- Tallissa on tila, jossa porot lepäävät, ja tonttu hoitaa niitä.
+- Kaksi poroa voi yhdistyä uudeksi porovasaksi, jolla on osia molemmista.
+- Edustajan voi vaihtaa kauden aikana. Jokainen poro tuntuu omalta.
+
+**Hoito ja ruokinta (muista peleistä)**
+- **Ruokinta:** jäkälä ja vilja Muorin maatilalta. Porot syövät, kun pelaaja antaa ruokaa.
+- **Lepo:** tallin sänky palauttaa mielialaa, kuten Pukin talon sänky palauttaa unta.
+- **Lämpö:** tallin takka pitää porot lämpimänä, kun on pakkasta, kuten tunturiretkellä.
+- **Viihde ja joulumieli:** poroille voi hankkia lelun tai kellon, kuten kotitalon huonekalut.
+- **Keittiö:** kokin ruoat antavat porolle lisävoimaa, mutta vain tietyllä määrällä.
 
 **Valmistelu (semi-reaaliaikainen)**
-- Harjoittelu: poro saa harjoitusta, kun pelaaja antaa sille tehtävän, esim. ylämäkijuoksun.
-- Ruokinta ja lepo: kun pelaaja ei ole paikalla, porot syövät ja palautuvat.
-- Varustus: kuolaimet, satulat ja kelloja, jotka antavat lisäbonuksen.
+- Porot harjoittelevat, kun pelaaja antaa tehtävän, kuten ylämäkijuoksun.
+- Porot palautuvat ja syövät, kun pelaaja ei ole paikalla.
+- Varusteet, kuten kuolaimet ja kellot, antavat bonuksia.
 
-**Kisa (reaaliaikainen)**
-- Porot juoksevat rinnalla, ja napautus säätää vauhtia.
-- Väsyminen näkyy mittarista. Liian kova vauhti kuluttaa, ja liian hidas vauhti häviää.
+**Kisa (automaattinen)**
+- Porot juoksevat radan ja väsyvät. Kisan tulos perustuu tilaan ennen lähtöä.
 - Radalla on mäkiä, mutkia ja lumimyrskyjä, jotka muuttavat tilannetta.
+- Pelaaja näkee kisan tuloksen, ei sen aikana tehtyjä valintoja.
 
-**Kausi ja turnaukset**
-- Kausi koostuu useista kisoista eri maisemissa: laakso, metsä, jäärinne ja huippu.
-- Sarjataulukko näyttää pelaajan sijoituksen. Mestaruus voittaa kauden.
+**Kausi**
+- Useita kisoja eri maisemissa: laakso, metsä, jäärinne ja huippu.
+- Sarjataulukko ja mestaruus kauden lopussa.
 - Turnaus on lyhyt ja vaativa tapahtuma, jossa on vain parhaat porot.
 
-**Maine ja yhteys muihin peleihin**
-- Porot tulevat Porolennosta, ja Napin kaverit voivat olla kilpailijoita.
-- Muorin maatila tuottaa ruokaa ja varusteita.
-- Tonttukortit voivat kuvata porojen ominaisuuksia.
-- Kylässä on kilpailu, ja tontut kannustavat omia poroja.
+**Yhteydet:** porot tulevat Porolennosta, ja Napin kaverit voivat olla kilpailijoita. Tonttukortit voivat kuvata porojen ominaisuuksia.
 
-**Ensimmäinen versio:** kolme poroa, yksi tali, yksi rata ja kolme kisaa. Harjoittelu ja väsymys ovat mukana, mutta maine ja turnaukset tulevat myöhemmin.
+**Ensimmäinen versio:** kolme poroa, yksi tali, yksi rata ja kolme kisaa. Ruokinta ja lepo ovat mukana, mutta muut hoidot tulevat myöhemmin.
