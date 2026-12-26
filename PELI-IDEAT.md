@@ -215,3 +215,27 @@ Molemmat kisat ovat automaattisia, eikä pelaaja ohjaa poroa kisan aikana. Ero o
 - Ensimmäinen versio: kolme ajatonta kisaa päivässä ja yksi palkintotaso.
 
 **Lempeys:** live-kisa on tapahtuma, jota ei tarvitse ehtiä. Ajaton kisa on aina käytettävissä, joten kiirettä ei ole.
+
+## Liigat (molemmissa kisoissa)
+Sekä live-kisoissa että ajattomissa kisoissa on liigoja. Pelaaja nousee tasolta toiselle, eikä katto tule vastaan.
+
+**Liigatasot**
+- Liigoja on nimettyinä tasoina, esim. Lumiliiga, Huippuliiga ja Revontuliliiga. Jokaisella on oma tunnelma ja vaikeusaste.
+- Ylin nimetty liiga ei ole loppu: sen jälkeen aukeaa **Ikuinen liiga**, jossa vaikeus kasvaa hitaasti joka kauden jälkeen.
+- Ikuisessa liigassa on aina uusi haaste, eikä huippua saavuteta.
+
+**Nousu ja pudotus**
+- Kauden lopussa paras neljännes nousee seuraavaan liigaan.
+- Heikoin neljännes ei putoa kokonaan, vaan siirtyy **lepotasolle**, josta pääsee takaisin nousemaan. Mitään ei menetetä.
+- Lepotaso näyttää, miten nousu on mahdollinen, ja porot palautuvat siellä.
+
+**Liigan vaikutus palkintoihin**
+- Korkeampi liiga antaa parempia palkintoja, esim. enemmän palasia tai harvinaisempia arpalippuja.
+- Liigan ei pidä muuttaa pelin sääntöjä, vaan vain palkintoja.
+
+**Live- ja ajaton kisa**
+- Live-kisoissa on omat liigansa, ja niissä nousu tapahtuu viikon jälkeen.
+- Ajattomissa kisoissa on omat liigansa, ja nousu tapahtuu kauden lopussa.
+- Molempien liigojen tasot ovat erillisiä, joten pelaaja voi olla eri tasolla kumpikin.
+
+**Ensimmäinen versio:** kolme liigatasoa (Lumiliiga, Huippuliiga ja Ikuinen liiga) ja yksi lepotaso.
