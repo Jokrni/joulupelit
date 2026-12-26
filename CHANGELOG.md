@@ -45,8 +45,13 @@ Kaikki muutokset tehtiin 23.–26.12.2026.
 - Vielä tekemättä: vaakanäyttö (tila näkyy pienenä), porot ja jäkälä sekä aikojen ja hintojen viilaus.
 
 **Tunturiretki** (24.12.)
-- Selviytymispeli tunturilla: avoin mutta karsittu kartta, leiri, reseptit ja sää.
-- Sisältösuunnitelma on omassa tiedostossaan (TUNTURI-SISALTO.md).
+- Leppoisa selviytymispeli ylhäältä: Pukki etsii tunturiin pudonnutta valoa. Laakso, metsä ja jäärinne ovat samalla kartalla, joka paljastuu sumusta.
+- Käyttäjän päätökset: kun lämpö loppuu, Nappi hakee Pukin viimeiselle nuotiolle ja osa tavaroista jää hankeen. Kartta on aina sama. Peli on leppoisa, mutta pyry voi yllättää.
+- Lämpö ja nälkä, nuotiot, laavut, jäkälätee ja kuuden paikan reppu. Lapaset, lyhty ja lumikengät auttavat eteenpäin. Vihollisia ei ole, ja susi on ystävä.
+- Yhdeksän tavoitetta, viisi kirjettä, ensimmäinen valon palanen ja kolme salaisuutta.
+- Ensimmäinen versio oli liian lyhyt: automaattipelaaja pääsi sen läpi kolmessa minuutissa. Siksi jäärinteelle lisättiin kolme merkkitulta, susi tarvitsee enemmän puolukoita ja kävelyä hidastettiin.
+- Testattu 390 ja 360 px leveillä näytöillä, vaakanäytöllä sekä vajailla ja rikkinäisillä tallennuksilla. Automaattipelaaja pääsi läpi joka kerralla, noin 7–9 minuutissa. Ihmisen peliaika (arvio 15–20 min) on vielä kokeilematta.
+- Vielä tekemättä: jääluola, huippu ja loput valon palaset, yhteydet muihin peleihin sekä kävelyvauhdin ja kylmyyden viilaus. Jatkon sisältöideat ovat TUNTURI-SISALTO.md:ssä, joka eroaa valmiista pelistä joissain kohdissa.
 
 **Kelkkamäki** (24.12.)
 - Yhden sormen mäenlaskua: napautus hyppää, pohjassa pitäminen tekee voltteja. Matkalla sytytetään lyhtyjä.
@@ -100,8 +105,14 @@ Kaikki muutokset tehtiin 23.–26.12.2026.
 - Avatut luukut tuovat pipareita Pukin taloon.
 
 **Tonttukortit** (24.12.)
-- Korttipeli, jossa on 15 korttia, viisi vastustajaa ja pakan muokkaus.
-- Kuusi korttia, jotka avautuvat muista peleistä.
+- Säännöt ja 15 korttia suunniteltiin ensin ja kokeiltiin simulaatiolla: kaksi konepelaajaa pelasi tuhansia pelejä. Suunnitelma on TONTTUKORTIT.md:ssä.
+- Korttipeli kolmella polulla: hiiviskelijät, vartijat ja toiminnot. Kolme rikottua kilpeä voittaa.
+- Viisi vastustajaa (Kanerva, Lumi, Nappi, Muori ja Pukki), joista jokainen avaa kortin. Lisäksi tähdet, pakan muokkaus ja vapaa peli.
+- Yhdeksän korttia, jotka avautuvat muista peleistä: Nallevahti, Postitonttu, Joulupossu, Riisipuuro, Revontulet, Kanerva, Susi, Kelkkakyyti ja Suksitonttu. Kortteja on yhteensä 24.
+- Tasapainotus: Pyryn hinta nousi neljästä viiteen ja Kelkkakyydin kolmesta neljään. Impi ei enää hiivi heti, koska se oli ylivoimainen.
+- Korjattu jumi, joka tuli pakalla ilman halpoja tonttuja, ja lyhennetty polkujen merkki muotoon "ohi", jotta kaksi merkkiä mahtuu vierekkäin.
+- Testattu 390 ja 360 px leveillä näytöillä, rikkinäisillä tallennuksilla ja automaattipelaajalla. Kanerva on helpoin (noin 93 % voittoja) ja Pukki vaikein (noin 40–45 %).
+- Vielä tekemättä: vaikeuden viilaus pelikokemusten perusteella ja oma kortti Lumille.
 
 ## Muu projekti
 
