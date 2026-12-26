@@ -57,7 +57,7 @@ Pieniä ideoita, joita voi kokeilla ensin lyhyesti, ennen kuin tehdään isommin
 
 - **Joulutietovisa:** kysymyksiä joulun perinteistä eri maissa ja Lapin luonnosta. Oikeat vastaukset keräävät tähtiä. Helppo lisätä kalenteriin.
 - **Sanapeli:** pelaaja muodostaa joulusanoja kirjaimista, esim. PORO, KUUSI ja TONTTU.
-- **Tonttujen ohjelmointi:** pelaaja antaa tontulle ohjeita palasilla: askel eteen, käänny, nosta lahja. Tavoitteena on saada tontut perille. Opettaa perusajattelua.
+- **Tonttujen ohjelmointi:** (**Valmis:** `tonttukoodi.html`, nimellä Tonttukoodi) pelaaja antaa tontulle ohjeita palasilla: askel eteen, käänny, nosta lahja. Tavoitteena on saada tontut perille. Opettaa perusajattelua.
 - **Tonttien keräilykorttipeli:** korttipeli, joka muistuttaa keräilykorttipelejä. Pelaaja kokoaa kortteja tonteista, lahjoista ja tapahtumista, ja pelataan vuoroin. Kortit voisivat olla tonttuja, joilla on voima, esim. "Pärtti, lämmittää kolme korttia" tai "Aino, löytää lahjan". Tärkeää: kortit ja mekaniikka ovat omia, ei kopioita olemassa olevista peleistä. Tämä on isompi idea, joten se kuuluu ISOT-IDEAT.md:hen, jos päätät tehdä sen.
 
 ## Mäkihyppy (oma peli, ei Suksipelin laajennus)
@@ -77,6 +77,7 @@ Pieniä ideoita, joita voi kokeilla ensin lyhyesti, ennen kuin tehdään isommin
 - **Ensimmäinen versio:** yksi ramppi, kolme yritystä ja yksi tempun tyyppi (kierto).
 
 ## Lumipallolinko (oma peli)
+**Valmis:** `lumipallolinko.html`. Linnoja on kymmenen ja palloja kolmea lajia.
 - **Idea:** pelaaja ampuu lumipalloja linkosta kohteisiin, kuten lumilinnoihin tai jäätyneisiin lahjalaatikoihin.
 - **Ohjaus:** pelaaja vetää jousta ja vapauttaa. Lumipallo lentää fysiikan mukaan.
 - **Tavoite:** jäädyttää tai sulattaa jää ja avata lahjat. Kohteita ei tarvitse tuhota.

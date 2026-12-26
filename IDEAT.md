@@ -5,7 +5,7 @@
 - [ ] Piippupostin vaikeus oikealla pelaajalla ja musiikin kuuntelu (Jolly Old Saint Nicholas on kirjoitettu muistista)
 
 ## Valmiina
-- [x] Porolento, Pukin paja, Tonttutehdas, Piippuposti, Pukin talo, Muorin maatila, Tonttukaupunki, Tunturiretki, Joulukalenteri, Kelkkamäki, Suksipeli, Mäkihyppy, Big air, Maastohiihto, Porotalli, Joulukeittiö, Tonttukortit ja Joulumarkkinat ovat valikossa.
+- [x] Porolento, Pukin paja, Tonttutehdas, Piippuposti, Pukin talo, Muorin maatila, Tonttukaupunki, Tunturiretki, Joulukalenteri, Kelkkamäki, Suksipeli, Mäkihyppy, Big air, Maastohiihto, Porotalli, Lumipallolinko, Tonttukoodi, Joulukeittiö, Tonttukortit ja Joulumarkkinat ovat valikossa.
 - [x] Varmuuskopiokoodi valikossa: edistyminen talteen ja toiseen laitteeseen
 - [x] Joulukalenteri: 24 luukkua, neljä minipeliä, tehtäviä muissa peleissä ja tarina
 - [x] Projektin ohjeet (CLAUDE.md) ja tämä lista ovat repossa.
@@ -57,6 +57,16 @@
 - [ ] Lisää poroja (yhteensä 12), kolme kerrallaan
 - [ ] Kisojen ja haun vaikeuden viilaus pelikokemusten perusteella
 - [ ] Jatko: valmentajat, tavarat muista peleistä, liigat ja arpajaiset (PORO-TALLI.md)
+
+### Lumipallolinko
+- [x] Ensimmäinen versio: kymmenen lumilinnaa, kolme palloa (lumi, jätti ja glögi), lahjat ja yksitoista tonttua jäässä
+- [ ] Vaikeuden ja tähtirajojen viilaus pelikokemusten perusteella
+- [ ] Lisää linnoja tai loputon linna
+
+### Tonttukoodi (tonttujen ohjelmointi)
+- [x] Ensimmäinen versio: 16 pulmaa, loitsut, jää, kaksi tonttua samalla ohjeella ja Loputon polku
+- [ ] Onko opettelu sopivan hidasta, ja mikä pulma tuntuu liian vaikealta?
+- [ ] Pulman tehtävä joulukalenteriin
 
 ### 3. Tonttukaupunki
 - [x] Ensimmäinen versio: mökit, neljä palvelua, kyläkuusi, 12 tonttua ja 14 tavoitetta

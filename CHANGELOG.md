@@ -97,6 +97,19 @@ Kaikki muutokset tehtiin 23.–26.12.2026.
 - Hoidoilla ei ole enää päivärajaa: saman hoidon voi antaa uudelleen neljän minuutin päästä.
 - Ei lippuja eikä mitään rahalla ostettavaa.
 
+**Lumipallolinko** (26.12.)
+- Fysiikkapeli: pakkanen jäädytti tonttujen lumilinnajuhlat, ja jää halkaistaan lingolla. Veto taaksepäin ja irrotus heittää.
+- Kymmenen linnaa ja kolme palloa. Lumipallo kaataa, jättipallo puskee läpi ja glögipallo sulattaa.
+- Tähdet tulevat siitä, kuinka vähällä pallolla pärjää. Edellisen heiton jälki auttaa tähtäämään.
+- Automaattipelaaja pääsi kaikki linnat läpi. Linnoja 3, 4, 7 ja 8 helpotettiin sen perusteella.
+- Musiikkina omat sovitukset sävelmistä Jolly Old Saint Nicholas ja We Wish You a Merry Christmas.
+
+**Tonttukoodi** (26.12.)
+- Ohjelmointipulmia: korteista kootaan ohje, jota tontut noudattavat pimeässä tarkasti.
+- 16 pulmaa: kulku, käännökset, lahjat, loitsut, jää ja kaksi tonttua samalla ohjeella. Loputon polku arpoo uusia pulmia.
+- Ratkaisija tarkisti, että jokainen pulma aukeaa ja kolme tähteä on mahdollista. Tauolta saa vihjeen.
+- Musiikkina omat sovitukset sävelmistä Tuiki, tuiki tähtönen ja Jolly Old Saint Nicholas.
+
 **Joulukeittiö** (24.12.)
 - Tilausten kokkaus Muorin tiskillä.
 
