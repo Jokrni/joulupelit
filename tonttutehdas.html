@@ -36,6 +36,7 @@ h1{font-size:clamp(29px,8.6vw,38px);line-height:1.05;margin:0 0 8px;font-weight:
 .list{display:grid;gap:7px;margin:0 0 12px}
 .lev{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;background:#e3eeec;color:#0c333b;text-align:left}.lev:disabled{opacity:.6}.lev small{display:block;font-size:14px;line-height:1.2;opacity:.85}.lev .stars{margin:0;gap:1px;flex:none}.lev .stars svg{width:19px}
 .how{display:grid;gap:6px;margin:0 0 14px;padding:10px 12px;border-radius:14px;background:#fff1c4;font-size:15px;line-height:1.3}
+@media(max-height:700px){.list{gap:5px;margin-bottom:8px}.lev{padding:4px 12px;line-height:1.2}#panel{padding:14px 20px;max-height:calc(100% - 76px)}}
 @media(max-height:480px){#tools button{height:50px;font-size:0}#tools canvas{width:40px;height:40px}#toast{bottom:66px}}
 </style></head><body>
 <canvas id="c" aria-label="Tehtaan lattia, 8 kertaa 10 ruutua"></canvas>
@@ -382,12 +383,17 @@ function load(i){fresh(i);setLayout(save.lay[i])}
 function menu(){const n=Math.min(open(),LEVELS.length-1),all=open()>=LEVELS.length;load(all?'vapaa':n);
   panel('Tonttutehdas',all?'Kaikki reet ovat täynnä, mutta toivekirjeitä sataa yhä. Rakenna oma tehdas!':n?'Tuisku odottaa jo hihnan vieressä.':'Pukin paja ei ehdi kaikkea käsin. Tuisku rakentaa tehtaan, ja sinä saat vetää hihnat.',
     [all?['Vapaa rakentelu',()=>intro('vapaa')]:[`Kenttä ${n+1}: ${LEVELS[n].name}`,()=>intro(n)],['Kentät',levels]])}
-function levels(){const n=open();panel('Kentät','',[['Valikko',menu]],`<div class="list">${LEVELS.map((d,i)=>`<button class="lev" data-i="${i}" ${i>n?'disabled':''}><span>${i+1}. ${d.name}<small>${i>n?'Lukossa':save.stars[i]?`Paras ${+save.belts[i]} hihnaa`:'Rakentamatta'}</small></span>${i>n?'':starRow(save.stars[i]||0)}</button>`).join('')}
+const built=i=>Array.isArray(save.lay[i])&&save.lay[i].some(q=>q[1]!=='*');   // onko kentässä keskeneräinen tai valmis tehdas
+function wipe(){panel('Tyhjennetäänkö radat?','Kaikkien viiden kentän hihnat ja koneet puretaan, ja voit rakentaa ne uudestaan. Tähdet, ennätykset ja vapaa rakentelu säilyvät.',
+  [['Tyhjennä radat',()=>{LEVELS.forEach((_,i)=>delete save.lay[i]);keep();beep(300,180,.15);load(0);levels()}],['Peruuta',levels]])}
+function levels(){const n=open();panel('Kentät','',[['Valikko',menu],...(LEVELS.some((_,i)=>built(i))?[['Tyhjennä kaikki radat',wipe]]:[])],`<div class="list">${LEVELS.map((d,i)=>`<button class="lev" data-i="${i}" ${i>n?'disabled':''}><span>${i+1}. ${d.name}<small>${i>n?'Lukossa':save.stars[i]?`Paras ${+save.belts[i]} hihnaa`:'Rakentamatta'}</small></span>${i>n?'':starRow(save.stars[i]||0)}</button>`).join('')}
     <button class="lev" data-i="vapaa" ${n<LEVELS.length?'disabled':''}><span>Vapaa rakentelu<small>${n<LEVELS.length?'Aukeaa viidennen kentän jälkeen':`Toiveita täytetty ${save.free.wish}, ennätysteho ${save.free.best}`}</small></span></button></div>`);
   $('ex').onclick=e=>{const b=e.target.closest('.lev');if(b)intro(b.dataset.i==='vapaa'?'vapaa':+b.dataset.i)}}
 function intro(i){load(i);const d=level(i),o=(d.free?[]:d.out).map(([,,w,r])=>`${label(w)}${w.p?' paketissa':''}: <span style="white-space:nowrap">${r} / min</span>`).join('<br>');
-  panel(d.name,d.text,[['Rakentamaan',()=>play(i)],['Kentät',levels]],`<div class="how">${o&&`<b>${o}</b>`}<span>${d.how}</span></div>`)}
-function play(i){load(i);S.won=i!=='vapaa'&&!!save.stars[i]&&beltCount()>=save.belts[i];tool='hihna';pos=0;resume();if(S.won)toast('Tehdas toimii! Saatko hihnat lyhyemmiksi?')}
+  panel(d.name,d.text,[...(built(i)?[['Jatka tehdasta',()=>play(i)],['Aloita tyhjästä',()=>play(i,true)]]:[['Rakentamaan',()=>play(i)]]),['Kentät',levels]],`<div class="how">${o&&`<b>${o}</b>`}<span>${d.how}</span></div>`)}
+function play(i,empty){load(i);S.won=i!=='vapaa'&&!!save.stars[i]&&beltCount()>=save.belts[i];tool='hihna';pos=0;resume();
+  if(empty){const b=layout();setLayout([]);edited(b);toast('Kumoa-nappi palauttaa vanhan tehtaan.')}
+  else if(S.won)toast('Tehdas toimii! Saatko hihnat lyhyemmiksi?')}
 function resume(){if(running)return;wake();$('panel').hidden=true;$('home').hidden=true;for(const i of['pause','undo','speed','tools','goals'])$(i).hidden=false;document.activeElement?.blur();
   running=true;hud();goals();tools();last=performance.now();requestAnimationFrame(loop)}
 function win(){S.won=true;const i=S.lev,n=beltCount(),st=starsFor(n,L().par),lastLev=i===LEVELS.length-1;
