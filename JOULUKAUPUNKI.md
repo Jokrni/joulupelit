@@ -128,3 +128,10 @@ Jokaisella pelillä on yksi selvä voittoehto. Kun se täyttyy, tonttu muuttaa k
 | Lahjapiilo | Kaikki kolme kilpeä rikottu | Vartija |
 
 **Miksi näin:** voittoehto on yksi lause, jonka pelaaja tuntee. Tonttu on palkinto siitä, mitä pelaaja on tehnyt, eikä pelkkä pisteiden määrä.
+
+## Myöhemmin: moninpeli
+Moninpeliä ei ole vielä tässä versiossa, koska se vaatii palvelimen, tilit ja turvallisuuden. Kun se tehdään, ideat ovat:
+- **Kyläliitto:** pelaajat voivat liittyä yhteisiin tavoitteisiin, kuten kuusen valaisuun.
+- **Vierailu oikeisiin kyliin:** tonttujoukot voivat vierailla toisten pelaajien kylissä, ei vain tekoälykylissä.
+- **Vaatimukset:** palvelin, tilit, lempeä moderointi ja selkeät säännöt siitä, mitä vierailu tekee.
+Yksinpelin versio pysyy ennallaan, eikä moninpeli muuta sitä.
