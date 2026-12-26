@@ -36,7 +36,13 @@ Kaikki muutokset tehtiin 23.–26.12.2026.
 - Tasapaino säädettiin automaattipelaajalla: kaikki tavoitteet veivät noin 24 minuuttia ilman pikakelausta. Oikea pelikokemus ja äänet ovat vielä kokeilematta.
 
 **Muorin maatila** (24.12.)
-- Kasvatus, eläimet ja jalostus Korvatunturilla.
+- Hay Day -tyylinen tila Korvatunturilla: kahdeksan kasvia ja neljä eläintä. Kylvö ja sadonkorjuu tehdään pyyhkäisemällä.
+- Leipomo, keittiö ja kutomo, joissa syntyy kymmenen jouluruokaa ja käsityötä. Tilaukset kylän väeltä tuovat kolikoita.
+- Tavoitteena kymmenen herkun ja koristeen joulupöytä. Lopussa on yllätys.
+- Joulupossut ovat lemmikkejä: ne tonkivat manteleita riisipuuroon, eikä niistä tehdä ruokaa.
+- Sato kypsyy, vaikka peli olisi kiinni. Alussa keltaiset vihjeet neuvovat ensimmäiset vaiheet.
+- Testattu 390 ja 360 px leveillä näytöillä, vajailla ja rikkinäisillä tallennuksilla sekä automaattipelaajalla, joka sai pöydän valmiiksi noin 1,5 tunnissa.
+- Vielä tekemättä: vaakanäyttö (tila näkyy pienenä), porot ja jäkälä sekä aikojen ja hintojen viilaus.
 
 **Tunturiretki** (24.12.)
 - Selviytymispeli tunturilla: avoin mutta karsittu kartta, leiri, reseptit ja sää.
@@ -89,6 +95,7 @@ Kaikki muutokset tehtiin 23.–26.12.2026.
 
 - **Valikko:** pelit avautuvat iframeen, ja jokaisen pelin edistyminen tallentuu omaan tallennukseensa.
 - **Ohjeet:** CLAUDE.md kertoo rakenteen, tallennukset, tyylin, testauksen ja julkaisun.
+- **Yhtäaikaiset keskustelut (24.12.):** CLAUDE.md neuvoo hakemaan uusimman `main`-haaran ja lukemaan artefaktin nykyisen valikon ennen päivitystä, jotta muiden pelit eivät jää alle.
 - **Ideat:** IDEAT.md, ISOT-IDEAT.md, PELI-IDEAT.md, JOULUKAUPUNKI.md ja SUKSIPELI.md kokoavat ideat ja suunnitelmat.
 - **Porotallin jatko (ideat, ei vielä toteutettu):** kokoelma PORO-TALLI.md:ssä. Sisältää arpajaiset, live-kisat, liigat ilman kattoa, valmentajat ja tavarat muista peleistä.
 - **Arpajaiset (idea):** kolme lipputyyppiä, kolme arpaa ja useampia arpomiskertoja. Lippuja ei voi ostaa rahalla. Shard-systeemi korvaa takuun.
