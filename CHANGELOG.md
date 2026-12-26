@@ -27,8 +27,13 @@ Kaikki muutokset tehtiin 23.–26.12.2026.
 - Huonekalut ostetaan pipareilla ja myydään takaisin puolella hinnasta.
 
 **Tonttukaupunki** (24.12.)
-- Tontut, talot ja neljä palvelua. Tapahtumat näkyvät muutamana rivinä kerrallaan.
-- Kyläkuusi ja 12 tonttua tavoitteineen.
+- Mökit ja neljä palvelua (leipomo, sauna, kirjasto ja tanssilava), kolme tasoa kussakin. Tapahtumat näkyvät muutamana rivinä kerrallaan.
+- Kyläkuusi, 12 tonttua ja 14 tavoitetta. Jokaisella tontulla on neljä tarvetta ja lempipaikka.
+- Tontut ystävystyvät, ja tyytymätön tonttu voi muuttaa pois ja palata myöhemmin.
+- Pukin pajan lahjat tuovat kylään pipareita ja Porolennon paketit lahjoja tontuille. Pipareita kertyy vähän myös pelin ollessa kiinni.
+- Yksi salaisuus, josta peli antaa vihjeen.
+- Musiikkina oma sovitus sävelmästä O Tannenbaum.
+- Tasapaino säädettiin automaattipelaajalla: kaikki tavoitteet veivät noin 24 minuuttia ilman pikakelausta. Oikea pelikokemus ja äänet ovat vielä kokeilematta.
 
 **Muorin maatila** (24.12.)
 - Kasvatus, eläimet ja jalostus Korvatunturilla.
@@ -89,6 +94,7 @@ Kaikki muutokset tehtiin 23.–26.12.2026.
 - **Arpajaiset (idea):** kolme lipputyyppiä, kolme arpaa ja useampia arpomiskertoja. Lippuja ei voi ostaa rahalla. Shard-systeemi korvaa takuun.
 - **Joulukaupunki:** tonttulista (kerätyt tontut kevyillä bonuksilla), kylän perusta, pelien väliset toiminnot ja lore. Voittoehdot on kirjattu.
 - **README:** päivitetty kuvaamaan valmiit pelit.
+- **Yhdistäminen (24.12.):** Tonttukaupunki, Pukin talo ja Muorin maatila valmistuivat eri keskusteluissa samaan aikaan. Ne yhdistettiin samaan valikkoon, ja ohjeisiin kirjattiin, miten rinnakkaiset muutokset säilytetään.
 
 ## Avoimet asiat
 - Tunturiretken, Joulukaupungin ja Lahjapiilon (Tonttukortit-pelin) jatkokehitys.
