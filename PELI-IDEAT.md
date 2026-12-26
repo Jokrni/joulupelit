@@ -116,6 +116,14 @@ Jokaisella porolla on päivittäinen hoitolista. Pelaaja valitsee 2–3 toiminto
 - **Viihde ja joulumieli:** lelu tai kello nostaa mielialaa, kuten Pukin talon huonekalut nostavat joulumieltä.
 - **Keittiö:** kokin ruoat antavat hetkellisen lisävoiman ennen kisaa. Liikaa ruokaa ei voi antaa.
 
+**Esimerkkejä hoidosta**
+- **Ruokinta:** Tuulipoika on nuori ja nälkäinen. Pelaaja antaa sille jäkälää, ja sen kestävyys nousee. Jos ruokaa ei anneta, poro on väsyneempi seuraavassa kisassa.
+- **Lepo:** Hiljainen Hilma on väsynyt harjoituksesta. Sänky palauttaa mielialan, ja se on valmis kisaan seuraavana päivänä.
+- **Lämpö:** Tallin takka on sammunut yöllä, ja pakkanen laskee kaikkien porojen kestävyyttä. Pelaaja sytyttää takan, ja tilanne palautuu.
+- **Harjoitus:** Vanha Korppi tekee ylämäkijuoksun. Tuloksena nousee nopeus, mutta väsymys kasvaa, joten seuraavaksi kannattaa levätä.
+- **Viihde:** Kello ripustetaan Tuulipojan kaulaan. Mieliala nousee, ja poro kilpailee innokkaammin.
+- **Keittiö:** Kokin ruoka antaa Hilmalle lisävoimaa ennen kisaa. Liikaa ruokaa ei voi syödä, joten se kertaa vain yhden kerran.
+
 **Tallin tila**
 - Talli voi parantua piparilla tai kerätyillä tavaroilla: parempi lepopaikka, lämpimämpi takka tai laajempi laidun.
 - Tallin tilan parantaminen ei muuta kisan sääntöjä, vaan antaa paremmat lähtöehdot.
