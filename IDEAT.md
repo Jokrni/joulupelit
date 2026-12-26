@@ -52,7 +52,8 @@
 - [x] Ensimmäinen versio: kolme poroa, porojen haku, palaset, päivittäinen hoito, yksi rata ja kolme automaattista kisaa
 - [x] Viisi ominaisuutta, luonteet ja päivän harjoitus
 - [x] Mäkinen Tunturikisa ja pitkä Järvikisa
-- [ ] Lisää poroja, kolme kerrallaan
+- [x] Kolme uutta poroa: Routa, Salama ja Aamu
+- [ ] Lisää poroja (yhteensä 12), kolme kerrallaan
 - [ ] Kisojen ja haun vaikeuden viilaus pelikokemusten perusteella
 - [ ] Jatko: valmentajat, tavarat muista peleistä, liigat ja arpajaiset (PORO-TALLI.md)
 
