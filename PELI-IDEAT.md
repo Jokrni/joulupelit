@@ -197,3 +197,21 @@ Arpajaiset ovat monivaiheinen arvonta, jossa pelaaja käyttää kertyneitä lipp
 - **Lempeys:** palasia ei osteta rahalla eikä niitä voi menettää. Poro tulee aina, kun palasia on tarpeeksi, joten pudotuksia ei ole.
 - **Yhteys arpajaisiin:** arpajaisten takuu on tarpeeton, koska palaset takaavat edistyksen.
 - **Ensimmäinen versio:** kolme poroa, kymmenen palasta per poro ja yksi lähde (porojen haku).
+
+## Porokilpailut: kaksi tyyppiä (porotalli)
+Molemmat kisat ovat automaattisia, eikä pelaaja ohjaa poroa kisan aikana. Ero on ajoituksessa.
+
+**1. Live-kisa (aikaikkuna)**
+- Kisa alkaa kiinteään kellonaikaan, esim. joka ilta klo 18, ja kestää pari minuuttia.
+- Pelaaja voi seurata kisan etenemistä ja nähdä, miten oma poro pärjää. Kisa on tapahtuma, johon liitytään.
+- Jos pelaaja ei ole paikalla, tulos ilmestyy myöhemmin, eikä mitään menetetä. Voi katsoa uusinnan.
+- Live-kisan palkinto on hieman suurempi, mutta sitä ei voi saada ilman osallistumista.
+- Ensimmäinen versio: yksi live-kisa päivässä ja yksi palkintotaso.
+
+**2. Ajaton kisa (koko päivä)**
+- Kisa voidaan pelata milloin tahansa. Pelaaja valitsee poron ja lähettää sen radalle, ja tulos tulee heti.
+- Ajaton kisa on lyhyempi ja sopii nopeaan hetkeen, kuten odotellessa.
+- Palkinto on pienempi, mutta kisoja voi pelata useampia päivässä, kunhan porot jaksavat.
+- Ensimmäinen versio: kolme ajatonta kisaa päivässä ja yksi palkintotaso.
+
+**Lempeys:** live-kisa on tapahtuma, jota ei tarvitse ehtiä. Ajaton kisa on aina käytettävissä, joten kiirettä ei ole.
