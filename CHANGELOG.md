@@ -49,11 +49,22 @@ Kaikki muutokset tehtiin 23.–26.12.2026.
 - Sisältösuunnitelma on omassa tiedostossaan (TUNTURI-SISALTO.md).
 
 **Kelkkamäki** (24.12.)
-- Mäenlaskua, voltteja ja lyhtyjä. Kymmenen kelkkaa omilla ominaisuuksilla.
+- Yhden sormen mäenlaskua: napautus hyppää, pohjassa pitäminen tekee voltteja. Matkalla sytytetään lyhtyjä.
+- Viisi mäkeä ja loputon mäki.
+- Kymmenen kelkkaa, joilla on eri vauhti, hyppy ja pyörimisnopeus. Ne avautuvat saavutuksilla.
+- Automaattipelaaja laski kaikki viisi mäkeä kaatumatta ja sytytti kaikki lyhdyt.
 
 **Suksipeli** (24.12.)
-- Hyppy napautuksella ja kolme painiketta (kyykky, kieriminen, pyöriminen).
-- Kuusi rataa, tuuli, suunnat, kuutamo ja kaamos. Loivempi vaikeuskäyrä alussa.
+- Temppuhyppyjä hyppyreistä. Lippu kertoo, montako volttia ja kierrettä toivotaan, ja pisteet tulevat tempuista ja laskusta.
+- Yhdeksän rataa. Radoilla 4–9 on kullakin oma juju: peräkkäiset hyppyrit, voltin suunta, tuuli, kuutamon leijunta, kaamoksen pimeys ja suurmäki.
+- Ohjaus muuttui pelikokemuksen perusteella:
+  1. Ensin hyppy napauttamalla ja painikkeet Kyykky, Pyöri ja Kieri.
+  2. Sitten iso Hyppää-nappi keskelle ja pyöriminen ruudun sivuilta. Sama painallus teki kahta asiaa, mikä oli sekavaa.
+  3. Lumessa kieriminen vaihtui ilmassa tehtävään kierteeseen, jolle tuli omat napit.
+  4. Lopuksi voltit jatkuviksi: Pukki pyörii niin kauan kuin reunaa pidetään pohjassa ja suoristuu, kun sormi irrotetaan.
+- Vaikeus kasvaa hiljalleen: radat 1–5 pyytävät yhden tempun kerrallaan, ja voltti ja kierre yhdistetään ensimmäisen kerran radan 6 lopussa. Tähtirajat laskivat, ja vanhat ennätykset voivat tuoda lisää tähtiä.
+- Automaattipelaaja pääsi kaikki radat läpi, myös tahallaan huonolla ajoituksella.
+- Vielä tekemättä: loput 24 radasta ja yhteys joulukalenteriin.
 
 **Mäkihyppy** (25.12.)
 - Yksi suurmäki ja kolme hyppyä. Ponnistus ajoitetaan nokalle, ilmassa pidetään tasapaino ja lasku viimeistellään telemarkilla.
@@ -84,8 +95,9 @@ Kaikki muutokset tehtiin 23.–26.12.2026.
 - Ostaminen ja myyminen, hinnat vaihtelevat kysynnän mukaan.
 
 **Joulukalenteri** (24.12.)
-- 24 luukkua, joista jokainen on pieni peli. Luukku 10 sisältää Joulukeittiön tehtävän.
-- Varmuuskopiokoodi valikossa.
+- 24 luukkua. Neljä omaa minipeliä (eläinparit, kuvapalapeli, revontulirytmi ja kuusen koristelu), tehtäviä muissa peleissä ja tarina, joka etenee luukku kerrallaan.
+- Tehtäväluukku avaa toisen pelin, ja sieltä palataan suoraan kalenteriin. Luukun 10 tehtävä on Joulukeittiössä.
+- Avatut luukut tuovat pipareita Pukin taloon.
 
 **Tonttukortit** (24.12.)
 - Korttipeli, jossa on 15 korttia, viisi vastustajaa ja pakan muokkaus.
@@ -94,6 +106,7 @@ Kaikki muutokset tehtiin 23.–26.12.2026.
 ## Muu projekti
 
 - **Valikko:** pelit avautuvat iframeen, ja jokaisen pelin edistyminen tallentuu omaan tallennukseensa.
+- **Varmuuskopiokoodi (24.12.):** valikosta saa koodin, jolla kaikkien pelien edistymisen voi siirtää toiseen laitteeseen. Palautuksen voi perua, ja vajaasta koodista tulee selvä ilmoitus.
 - **Ohjeet:** CLAUDE.md kertoo rakenteen, tallennukset, tyylin, testauksen ja julkaisun.
 - **Yhtäaikaiset keskustelut (24.12.):** CLAUDE.md neuvoo hakemaan uusimman `main`-haaran ja lukemaan artefaktin nykyisen valikon ennen päivitystä, jotta muiden pelit eivät jää alle.
 - **Ideat:** IDEAT.md, ISOT-IDEAT.md, PELI-IDEAT.md, JOULUKAUPUNKI.md ja SUKSIPELI.md kokoavat ideat ja suunnitelmat.
@@ -105,7 +118,8 @@ Kaikki muutokset tehtiin 23.–26.12.2026.
 
 ## Avoimet asiat
 - Tunturiretken, Joulukaupungin ja Lahjapiilon (Tonttukortit-pelin) jatkokehitys.
-- Varmuuskopiokoodin tuki kaikille peleille, ei vain joulukalenterille.
+- Varmuuskopiokoodin kokeilu oikealla puhelimella. Koodi ottaa mukaan kaikki pelit automaattisesti tallennuksen nimen perusteella.
+- Kelkkamäen ja Suksipelin ajoituksen tuntuma eri puhelimilla, ja näkyykö Kaamos-radalla tarpeeksi.
 - GitHub Pages -julkaisu: tarkistettava puhelimella.
 
 ## Hionta (26.12.)
