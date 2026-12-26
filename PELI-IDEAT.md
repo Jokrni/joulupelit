@@ -188,3 +188,12 @@ Arpajaiset ovat monivaiheinen arvonta, jossa pelaaja käyttää kertyneitä lipp
 - Joka 10. arvonta takaa vähintään yhden harvinaisemman palkinnon, joten pitkä keräily palkitsee aina.
 
 **Ensimmäinen versio:** kaksi lipputyyppiä, kaksi arpaa ja yksi takuu.
+
+## Shard-systeemi (porojen palaset)
+- **Idea:** jokaisella porolla on oma palanen, esim. "Tuulipojan kaulakello". Kun palasia on kerätty kymmenen, poro on koossa ja muuttaa talliin.
+- **Lähteet:** palasia saa arpajaisista, porojen hakupelistä ja muiden pelien voitoista.
+- **Duplikaatit:** jos sama poro tulee vastaan kahdesti, toinen muuttuu palaksi, joten mikään ei mene hukkaan.
+- **Valinta:** pelaaja valitsee, mihin palasia käyttää, jos monta porokuvaa on kesken.
+- **Lempeys:** palasia ei osteta rahalla eikä niitä voi menettää. Poro tulee aina, kun palasia on tarpeeksi, joten pudotuksia ei ole.
+- **Yhteys arpajaisiin:** arpajaisten takuu on tarpeeton, koska palaset takaavat edistyksen.
+- **Ensimmäinen versio:** kolme poroa, kymmenen palasta per poro ja yksi lähde (porojen haku).
