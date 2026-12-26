@@ -27,8 +27,13 @@ Kaikki muutokset tehtiin 23.–26.12.2026.
 - Huonekalut ostetaan pipareilla ja myydään takaisin puolella hinnasta.
 
 **Tonttukaupunki** (24.12.)
-- Tontut, talot ja neljä palvelua. Tapahtumat näkyvät muutamana rivinä kerrallaan.
-- Kyläkuusi ja 12 tonttua tavoitteineen.
+- Mökit ja neljä palvelua (leipomo, sauna, kirjasto ja tanssilava), kolme tasoa kussakin. Tapahtumat näkyvät muutamana rivinä kerrallaan.
+- Kyläkuusi, 12 tonttua ja 14 tavoitetta. Jokaisella tontulla on neljä tarvetta ja lempipaikka.
+- Tontut ystävystyvät, ja tyytymätön tonttu voi muuttaa pois ja palata myöhemmin.
+- Pukin pajan lahjat tuovat kylään pipareita ja Porolennon paketit lahjoja tontuille. Pipareita kertyy vähän myös pelin ollessa kiinni.
+- Yksi salaisuus, josta peli antaa vihjeen.
+- Musiikkina oma sovitus sävelmästä O Tannenbaum.
+- Tasapaino säädettiin automaattipelaajalla: kaikki tavoitteet veivät noin 24 minuuttia ilman pikakelausta. Oikea pelikokemus ja äänet ovat vielä kokeilematta.
 
 **Muorin maatila** (24.12.)
 - Hay Day -tyylinen tila Korvatunturilla: kahdeksan kasvia ja neljä eläintä. Kylvö ja sadonkorjuu tehdään pyyhkäisemällä.
@@ -40,8 +45,13 @@ Kaikki muutokset tehtiin 23.–26.12.2026.
 - Vielä tekemättä: vaakanäyttö (tila näkyy pienenä), porot ja jäkälä sekä aikojen ja hintojen viilaus.
 
 **Tunturiretki** (24.12.)
-- Selviytymispeli tunturilla: avoin mutta karsittu kartta, leiri, reseptit ja sää.
-- Sisältösuunnitelma on omassa tiedostossaan (TUNTURI-SISALTO.md).
+- Leppoisa selviytymispeli ylhäältä: Pukki etsii tunturiin pudonnutta valoa. Laakso, metsä ja jäärinne ovat samalla kartalla, joka paljastuu sumusta.
+- Käyttäjän päätökset: kun lämpö loppuu, Nappi hakee Pukin viimeiselle nuotiolle ja osa tavaroista jää hankeen. Kartta on aina sama. Peli on leppoisa, mutta pyry voi yllättää.
+- Lämpö ja nälkä, nuotiot, laavut, jäkälätee ja kuuden paikan reppu. Lapaset, lyhty ja lumikengät auttavat eteenpäin. Vihollisia ei ole, ja susi on ystävä.
+- Yhdeksän tavoitetta, viisi kirjettä, ensimmäinen valon palanen ja kolme salaisuutta.
+- Ensimmäinen versio oli liian lyhyt: automaattipelaaja pääsi sen läpi kolmessa minuutissa. Siksi jäärinteelle lisättiin kolme merkkitulta, susi tarvitsee enemmän puolukoita ja kävelyä hidastettiin.
+- Testattu 390 ja 360 px leveillä näytöillä, vaakanäytöllä sekä vajailla ja rikkinäisillä tallennuksilla. Automaattipelaaja pääsi läpi joka kerralla, noin 7–9 minuutissa. Ihmisen peliaika (arvio 15–20 min) on vielä kokeilematta.
+- Vielä tekemättä: jääluola, huippu ja loput valon palaset, yhteydet muihin peleihin sekä kävelyvauhdin ja kylmyyden viilaus. Jatkon sisältöideat ovat TUNTURI-SISALTO.md:ssä, joka eroaa valmiista pelistä joissain kohdissa.
 
 **Kelkkamäki** (24.12.)
 - Mäenlaskua, voltteja ja lyhtyjä. Kymmenen kelkkaa omilla ominaisuuksilla.
@@ -102,6 +112,7 @@ Kaikki muutokset tehtiin 23.–26.12.2026.
 - **Arpajaiset (idea):** kolme lipputyyppiä, kolme arpaa ja useampia arpomiskertoja. Lippuja ei voi ostaa rahalla. Shard-systeemi korvaa takuun.
 - **Joulukaupunki:** tonttulista (kerätyt tontut kevyillä bonuksilla), kylän perusta, pelien väliset toiminnot ja lore. Voittoehdot on kirjattu.
 - **README:** päivitetty kuvaamaan valmiit pelit.
+- **Yhdistäminen (24.12.):** Tonttukaupunki, Pukin talo ja Muorin maatila valmistuivat eri keskusteluissa samaan aikaan. Ne yhdistettiin samaan valikkoon, ja ohjeisiin kirjattiin, miten rinnakkaiset muutokset säilytetään.
 
 ## Avoimet asiat
 - Tunturiretken, Joulukaupungin ja Lahjapiilon (Tonttukortit-pelin) jatkokehitys.
