@@ -94,7 +94,7 @@ Kaikki muutokset tehtiin 23.–26.12.2026.
 - Jokaisella porolla on luonne: karkuri, peesaaja, keulija tai sisupussi. Toisen takana säästää voimia, ja alamäki palauttaa niitä.
 - Radan profiili ja vastustajien luonteet näkyvät ennen kisaa.
 - Kolme uutta poroa: Routa (alamäet), Salama (loppukiri) ja harvinainen Aamu (tasaisen vahva). Uudet luonteet: laskija ja kirittäjä.
-- Hoidoilla ei ole enää päivärajaa: saman hoidon voi antaa uudelleen neljän minuutin päästä.
+- Päivärajat poistuivat: saman hoidon voi antaa uudelleen neljän ja harjoituksen viiden minuutin päästä.
 - Ei lippuja eikä mitään rahalla ostettavaa.
 
 **Lumipallolinko** (26.12.)

@@ -54,6 +54,7 @@
 - [x] Viisi ominaisuutta, luonteet ja päivän harjoitus
 - [x] Mäkinen Tunturikisa ja pitkä Järvikisa
 - [x] Kolme uutta poroa: Routa, Salama ja Aamu
+- [ ] Harjoituksen odotusaika on nyt viisi minuuttia (`REPEAT`). Pidennetään ehkä myöhemmin, jos porot kehittyvät liian nopeasti
 - [ ] Lisää poroja (yhteensä 12), kolme kerrallaan
 - [ ] Kisojen ja haun vaikeuden viilaus pelikokemusten perusteella
 - [ ] Jatko: valmentajat, tavarat muista peleistä, liigat ja arpajaiset (PORO-TALLI.md)

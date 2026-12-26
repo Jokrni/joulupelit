@@ -96,7 +96,7 @@ Molemmissa kisatyypeissä on omat liigansa, ja pelaaja nousee ylöspäin rajatta
 ## Ensimmäinen versio (valmis 26.12.)
 - Kolme poroa, yksi talli, yksi rata ja kolme kisaa: Naapurikisa, Pyrykisa ja Revontulikisa.
 - Hoito: ruokinta, lepo ja lämpö täyttävät mittareita. Saman hoidon voi antaa neljän minuutin välein.
-- Harjoitus: yksi poroa kohti päivässä. Ominaisuudet ovat nopeus, ylämäki, kestävyys, alamäki ja loppukiri.
+- Harjoitus: viiden minuutin välein poroa kohti. Odotusta voidaan myöhemmin pidentää, jos porot kehittyvät liian nopeasti. Ominaisuudet ovat nopeus, ylämäki, kestävyys, alamäki ja loppukiri.
 - Luonteet: Tuulipoika on karkuri, Hilma peesaaja ja Korppi sisupussi. Vastustajissa on myös keulijoita.
 - Rytmin valintaa ennen kisaa harkittiin, mutta se jätettiin pois: se voisi olla ylivoimainen tai turha.
 - Porojen haku: ensimmäinen onnistunut haku tuo Tuulipojan. Sen jälkeen haku ja kisat tuovat palasia, ja kymmenellä palasella Hilma tai Korppi muuttaa talliin. Pelaaja valitsee, kumman palasia kerää.
