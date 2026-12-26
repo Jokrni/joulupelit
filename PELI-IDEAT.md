@@ -165,7 +165,26 @@ Jokaisella porolla on päivittäinen hoitolista. Pelaaja valitsee 2–3 toiminto
 - **Ensimmäinen versio:** yksi laidun, kolme poroa ja yksi harvinainen poro.
 
 ## Arpajaiset (porotallin palkinnot)
-- **Arpalippu:** jokainen voitettu peli antaa yhden lipun. Lippuja voi kerätä.
-- **Arvonta:** kerran päivässä tai viikossa. Palkintona on poro, harvinaisempi poro tai varuste.
-- **Lempeys:** lippu ei vanhene, eikä arvontaa voi menettää. Kiirettä ei ole.
-- **Ensimmäinen versio:** yksi arvonta päivässä ja kolme palkintotasoa.
+Arpajaiset ovat monivaiheinen arvonta, jossa pelaaja käyttää kertyneitä lippuja eri arpoihin. Kaikki lippuja saadaan pelaamalla, eikä niitä voi ostaa rahalla.
+
+**Liput**
+- Jokainen voitettu peli antaa yhden **peruslipun**.
+- Pelin vaikeat tavoitteet, kuten kolme tähteä tai kaikki kentät, antavat **hopealipun**.
+- Joulukalenterin luukut antavat **kultalipun** kerran per luukku.
+
+**Arvontatyypit**
+- **Peruslipun arpa:** yksi arvonta, jossa on yleisiä palkintoja, kuten varusteita ja tavallinen poro.
+- **Hopealipun arpa:** harvinaisempi arpa, jossa on harvinaisia porokoreja ja kelloja.
+- **Kultalipun arpa:** harvinaisin, jossa voi voittaa vuoristoporon tai taikaporon.
+
+**Useammin arpomista**
+- Lippuja voi käyttää useammin, kunhan niitä on kerätty. Pelaaja voi arpoa yhden lipun kerrallaan tai useita kerralla.
+- Arvonta on päivässä rajaton, mutta lippujen määrä rajoittaa sitä.
+- Kun lippuja on paljon, arpoja voi tehdä kerralla, ja tulokset näkyvät yhdessä listassa.
+
+**Lempeys ja turvallisuus**
+- Lippuja ei voi ostaa, eikä niitä voi menettää.
+- Ei kiirettä: arvonta voi odottaa, eikä siitä tule pakkoa pelata.
+- Joka 10. arvonta takaa vähintään yhden harvinaisemman palkinnon, joten pitkä keräily palkitsee aina.
+
+**Ensimmäinen versio:** kaksi lipputyyppiä, kaksi arpaa ja yksi takuu.
