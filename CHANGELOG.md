@@ -76,8 +76,8 @@ Kaikki muutokset tehtiin 23.–26.12.2026.
 - **Valikko:** pelit avautuvat iframeen, ja jokaisen pelin edistyminen tallentuu omaan tallennukseensa.
 - **Ohjeet:** CLAUDE.md kertoo rakenteen, tallennukset, tyylin, testauksen ja julkaisun.
 - **Ideat:** IDEAT.md, ISOT-IDEAT.md, PELI-IDEAT.md, JOULUKAUPUNKI.md ja SUKSIPELI.md kokoavat ideat ja suunnitelmat.
-- **Porotalli ja porojen haku (ideat, ei vielä toteutettu):** porotalli, jossa valitaan edustajaporo ja kisa on automaattinen. Hoitosilmukka, tallin tila, kasvu, hoitajat ja esimerkit on kirjattu. Porojen hakupeli on oma idea.
-- **Arpajaiset (idea):** kolme lipputyyppiä (peruslippu, hopealippu, kultalippu), kolme arpaa, useampia arpomiskertoja ja takuu joka kymmenennelle arvonnalle. Lippuja ei voi ostaa rahalla.
+- **Porotalli (ideat, ei vielä toteutettu):** kokoelma PORO-TALLI.md:ssä. Sisältää automaattiset porokisat, päivittäisen hoidon, shard-systeemin, arpajaiset, live- ja ajattomat kisat sekä liigat ilman kattoa. Porojen haku on oma idea.
+- **Arpajaiset (idea):** kolme lipputyyppiä, kolme arpaa ja useampia arpomiskertoja. Lippuja ei voi ostaa rahalla. Shard-systeemi korvaa takuun.
 - **Joulukaupunki:** tonttulista (kerätyt tontut kevyillä bonuksilla), kylän perusta, pelien väliset toiminnot ja lore. Voittoehdot on kirjattu.
 - **README:** päivitetty kuvaamaan valmiit pelit.
 
