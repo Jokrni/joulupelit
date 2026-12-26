@@ -107,12 +107,28 @@ Pieniä ideoita, joita voi kokeilla ensin lyhyesti, ennen kuin tehdään isommin
 - Kaksi poroa voi yhdistyä uudeksi porovasaksi, jolla on osia molemmista.
 - Edustajan voi vaihtaa kauden aikana. Jokainen poro tuntuu omalta.
 
-**Hoito ja ruokinta (muista peleistä)**
-- **Ruokinta:** jäkälä ja vilja Muorin maatilalta. Porot syövät, kun pelaaja antaa ruokaa.
-- **Lepo:** tallin sänky palauttaa mielialaa, kuten Pukin talon sänky palauttaa unta.
-- **Lämpö:** tallin takka pitää porot lämpimänä, kun on pakkasta, kuten tunturiretkellä.
-- **Viihde ja joulumieli:** poroille voi hankkia lelun tai kellon, kuten kotitalon huonekalut.
-- **Keittiö:** kokin ruoat antavat porolle lisävoimaa, mutta vain tietyllä määrällä.
+**Hoitosilmukka (päivittäinen rutiini)**
+Jokaisella porolla on päivittäinen hoitolista. Pelaaja valitsee 2–3 toimintoa päivässä, ja muut tehdään automaattisesti.
+- **Ruokinta:** jäkälä ja vilja Muorin maatilalta. Ruoka täyttää nälkää ja antaa kestävyyttä.
+- **Lepo:** tallin sänky palauttaa mielialaa ja väsymystä, kuten Pukin talon sänky palauttaa unta.
+- **Lämpö:** tallin takka pitää porot lämpimänä, kun on pakkasta. Ilman lämpöä kestävyys laskee.
+- **Harjoitus:** lyhyt tehtävä, kuten ylämäkijuoksu tai tasainen lenkki. Harjoitus kasvattaa yhtä ominaisuutta kerrallaan.
+- **Viihde ja joulumieli:** lelu tai kello nostaa mielialaa, kuten Pukin talon huonekalut nostavat joulumieltä.
+- **Keittiö:** kokin ruoat antavat hetkellisen lisävoiman ennen kisaa. Liikaa ruokaa ei voi antaa.
+
+**Tallin tila**
+- Talli voi parantua piparilla tai kerätyillä tavaroilla: parempi lepopaikka, lämpimämpi takka tai laajempi laidun.
+- Tallin tilan parantaminen ei muuta kisan sääntöjä, vaan antaa paremmat lähtöehdot.
+- Tallin tila näkyy Tonttukaupungin kylässä, jos tontut asuvat sen lähellä.
+
+**Porojen kasvu ja väsymys**
+- Porot kasvavat ajan mukana, ja nuorena ne oppivat nopeammin.
+- Väsymys kertyy kisoista ja harjoituksista. Lepo palauttaa sen, eikä väsynyt poro kilpaile hyvin.
+- Porot eivät kuole. Liian väsynyt poro vain jää lepäämään eikä ole valmis kisaan.
+
+**Hoitajat (tontut)**
+- Tonttu voi hoitaa tallin, jos hän on muuttanut kylään. Hoitaja tekee osan päivän hoidosta automaattisesti.
+- Jokaisella hoitajalla on oma taitonsa, esim. ruokinta tai harjoitus.
 
 **Valmistelu (semi-reaaliaikainen)**
 - Porot harjoittelevat, kun pelaaja antaa tehtävän, kuten ylämäkijuoksun.
