@@ -1,0 +1,78 @@
+// Kaksinpelin (Realtime Database) sääntöjen testit. Aja kansiossa test: npm test
+import { test, before, after, beforeEach } from 'node:test';
+import { readFileSync } from 'node:fs';
+import { initializeTestEnvironment, assertSucceeds, assertFails } from '@firebase/rules-unit-testing';
+import { ref, set, update, get, remove, serverTimestamp } from 'firebase/database';
+
+const K = 'ABCD2345', P = `kaksinpeli/${K}`;
+let env, yhteydet = {};
+const db = uid => yhteydet[uid] ??= env.authenticatedContext(uid).database();
+const luo = (uid, k = K, rata = 2) => update(ref(db(uid)), { [`kaksinpeli/${k}/luoja`]: uid, [`kaksinpeli/${k}/rata`]: rata, [`kaksinpeli/${k}/luotu`]: serverTimestamp(), [`kaksinpeli/${k}/pelaajat/${uid}`]: { nimi: uid, yhteys: true } });
+const liity = (uid, k = K) => update(ref(db(uid)), { [`kaksinpeli/${k}/vieras`]: uid, [`kaksinpeli/${k}/pelaajat/${uid}`]: { nimi: uid, yhteys: true } });
+
+before(async () => { env = await initializeTestEnvironment({ projectId: 'demo-joulupelit', database: { rules: readFileSync('../database.rules.json', 'utf8'), host: '127.0.0.1', port: 9000 } }) });
+after(() => env.cleanup());
+beforeEach(async () => { await env.clearDatabase(); yhteydet = {} });
+
+test('kisan voi luoda ja toinen voi liittyä', async () => {
+  await assertSucceeds(luo('aino'));
+  await assertSucceeds(liity('eero'));
+  await assertSucceeds(get(ref(db('eero'), P)));
+});
+
+test('kisaa ei voi luoda väärällä koodilla, toisen nimissä eikä varatulla koodilla', async () => {
+  await assertFails(luo('aino', 'abc'));
+  await assertFails(update(ref(db('aino')), { [`${P}/luoja`]: 'eero', [`${P}/rata`]: 1 }));
+  await luo('aino');
+  await assertFails(luo('eero'));
+  await assertFails(set(ref(db('eero'), `${P}/rata`), 4));
+});
+
+test('ilman kirjautumista ei näe eikä liity, eikä kisoja voi listata', async () => {
+  await luo('aino');
+  const v = env.unauthenticatedContext().database();
+  await assertFails(get(ref(v, P)));
+  await assertFails(update(ref(v), { [`${P}/vieras`]: 'x', [`${P}/pelaajat/x`]: { nimi: 'x', yhteys: true } }));
+  await assertFails(get(ref(db('eero'), 'kaksinpeli')));
+});
+
+test('kolmas ei mahdu, eikä alkaneeseen kisaan voi liittyä', async () => {
+  await luo('aino'); await liity('eero');
+  await assertFails(liity('mari'));
+  await luo('aino', 'QQQQ2345');
+  await assertSucceeds(set(ref(db('aino'), 'kaksinpeli/QQQQ2345/alku'), Date.now() + 5000));
+  await assertFails(liity('mari', 'QQQQ2345'));
+  await assertFails(liity('eero', 'EIOLE234'));
+});
+
+test('vain luoja asettaa lähtöhetken, kerran ja lähitulevaisuuteen', async () => {
+  await luo('aino'); await liity('eero');
+  await assertFails(set(ref(db('eero'), `${P}/alku`), Date.now() + 5000));
+  await assertFails(set(ref(db('aino'), `${P}/alku`), Date.now() - 1000));
+  await assertFails(set(ref(db('aino'), `${P}/alku`), Date.now() + 120000));
+  await assertSucceeds(set(ref(db('aino'), `${P}/alku`), Date.now() + 5000));
+  await assertFails(set(ref(db('aino'), `${P}/alku`), Date.now() + 8000));
+});
+
+test('oman sijainnin ja ajan voi päivittää, toisen ei', async () => {
+  await luo('aino'); await liity('eero');
+  await assertSucceeds(update(ref(db('eero'), `${P}/pelaajat/eero`), { x: 120.5, t: 31.2 }));
+  await assertSucceeds(update(ref(db('eero'), `${P}/pelaajat/eero`), { aika: 88.4, yhteys: false }));
+  await assertFails(update(ref(db('eero'), `${P}/pelaajat/aino`), { x: 1 }));
+  await assertFails(update(ref(db('eero'), `${P}/pelaajat/eero`), { x: -5 }));
+  await assertFails(update(ref(db('eero'), `${P}/pelaajat/eero`), { roska: 1 }));
+  await assertFails(update(ref(db('eero'), `${P}/pelaajat/eero`), { nimi: 'x'.repeat(25) }));
+});
+
+test('ilman vieraspaikkaa ei voi lisätä itseään pelaajaksi', async () => {
+  await luo('aino');
+  await assertFails(set(ref(db('eero'), `${P}/pelaajat/eero`), { nimi: 'eero', yhteys: true }));
+  await assertFails(update(ref(db('aino')), { [`${P}/vieras`]: 'aino' }));
+});
+
+test('luoja voi poistaa kisan, toinen voi poistaa vain itsensä', async () => {
+  await luo('aino'); await liity('eero');
+  await assertFails(remove(ref(db('eero'), P)));
+  await assertSucceeds(remove(ref(db('eero'), `${P}/pelaajat/eero`)));
+  await assertSucceeds(remove(ref(db('aino'), P)));
+});
