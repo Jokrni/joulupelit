@@ -1,4 +1,6 @@
-# Kaksinpeli: kaksi puhelinta, sama peli, sama aika
+# Moninpeli: 2–4 puhelinta, sama peli, sama aika
+
+Pelissä nimi on Moninpeli. Tiedoston nimi, koodi ja tietokannan polku käyttävät yhä sanaa kaksinpeli.
 
 Suunnitelma kahden pelaajan pelistä, jossa molemmat pelaavat yhtä aikaa omilla puhelimillaan. Tiedosto on suunnitelma, ei pelin koodi. Se rakentuu moninpelin ensimmäisen vaiheen päälle (MONINPELI.md, FIREBASE-SUUNNITELMA.md): sama ryhmä ja sama kutsukoodi.
 

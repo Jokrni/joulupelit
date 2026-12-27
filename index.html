@@ -275,7 +275,7 @@ async function nayta(){const l=lauta();$('ulos').hidden=!!l.ryhma;$('sisalla').h
   catch(e){if(e.code==='permission-denied'){muuta(ilmanRyhmaa);lmsg('Et ole enää tässä ryhmässä.');return nayta()}$('lista').replaceChildren();virhe(e)}}
 async function poistu(){const l=lauta(),f=await yhdista();try{await f.deleteDoc(f.tulos(l.ryhma))}catch{}await f.deleteDoc(f.jasen(l.ryhma));muuta(ilmanRyhmaa);lmsg('Poistuit ryhmästä, ja tuloksesi poistettiin.');return nayta()}
 
-// ---- Kaksinpeli: 2–4 puhelinta samalla ladulla (KAKSINPELI.md). Pelaa nyt = avoin aula, Luo peli = koodilla. Realtime Database, säännöt database.rules.json ----
+// ---- Moninpeli: 2–4 puhelinta samalla ladulla (KAKSINPELI.md). Pelaa nyt = avoin aula, Luo peli = koodilla. Realtime Database, säännöt database.rules.json ----
 // Peli kutsuu: luo(rata, cb, avoin) -> koodi, liity(koodi, cb) -> rata, aulat() -> [{koodi, rata, n}], liityAulaan(koodi, cb) -> rata, valmis(on), paikka(x, t), maali(aika), lopeta(). Kisa alkaa, kun kaikki ovat valmiina.
 // cb saa kisan tilan aina sen muuttuessa: {koodi, rata, avoin, isanta, alku, mina, muut: [{uid, nimi, x, t, aika, yhteys, valmis}]}
 const AULA=4, VANHA=3600000;
