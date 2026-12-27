@@ -229,8 +229,24 @@ const A1='E2 E2B2B2A2 G2F2E2d2 E2F2G2A2 B6 ', SONG={at:{},n:6,c:'mm'+'mmGDmaBB'+
 for(const[,a,d]of(A1+A1+'B2 C2A2B2C2 D2e2B2A2 G2E2F2G2 A6G1A1 B2C2D2e2 B2A2G2F2 E8').matchAll(/([a-zA-Z])(\d)/g)){SONG.at[SONG.n]=[NOTE[a],+d];SONG.n+=+d}
 let pos=0, turn=0, when=0, out;
 function tone(midi,t,len,vol,type='sine'){const o=ac.createOscillator(),v=ac.createGain();o.type=type;o.frequency.value=440*2**((midi-69)/12);v.gain.setValueAtTime(.0001,t);v.gain.exponentialRampToValueAtTime(vol,t+.008);v.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(v).connect(out);o.start(t);o.stop(t+len+.02)}
+// ---- Äänitetyt kappaleet (Suno), kansio musiikki/. Luku = sekunnit, joiden jälkeen seuraava kappale alkaa tahdissa ----
+const TAPES={ritari:122.5}, TAPE=0.13, PATIENCE=5;      // TAPE = voimakkuus. Koodilla tehty musiikki soi, jos kappaletta ei saada PATIENCE sekunnissa
+const deckS={key:'',i:0,at:0,now:null,old:null,wait:0,seen:0,buf:{},busy:{},bad:{}};      // at = kohta, josta tauon jälkeen jatketaan
+function loadTape(k){const d=deckS;if(d.buf[k]||d.busy[k])return;d.busy[k]=true;   // haetaan vasta tarvittaessa
+  fetch(`musiikki/${k}.mp3`).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>new(window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,1,44100).decodeAudioData(b)).then(b=>{d.buf[k]=b;d.bad[k]=false},()=>d.bad[k]=true).then(()=>d.busy[k]=false)}
+function playTape(k,t,from=0){const n=ac.createBufferSource(),v=ac.createGain(),b=deckS.buf[k];n.buffer=b;v.gain.setValueAtTime(from?.0001:TAPE,t);if(from)v.gain.linearRampToValueAtTime(TAPE,t+.15);
+  n.connect(v).connect(out);n.start(t,Math.min(from,b.duration-.01));deckS.old=deckS.now;deckS.now={k,n,v,t0:t-from}}
+function stopTape(){const d=deckS,n=ac?.currentTime;if(!d.now)return;d.at=Math.max(0,n-d.now.t0);for(const x of[d.now,d.old])if(x){x.v.gain.cancelScheduledValues(n);x.v.gain.setTargetAtTime(0,n,.05);try{x.n.stop(n+.4)}catch{}}d.now=d.old=null}
+function reel(list){const d=deckS,key=list.join(),at=i=>list[i%list.length];d.seen=performance.now();      // kutsutaan joka ruudulla musiikin soidessa: true = äänite hoitaa musiikin
+  if(d.key!==key){stopTape();d.key=key;d.i=d.at=d.wait=0}
+  const k=at(d.i);if(!TAPES[k]||!d.now&&d.bad[k])return false;
+  if(!d.now){loadTape(k);if(!d.buf[k]){d.wait||=ac.currentTime;if(ac.currentTime-d.wait>PATIENCE)d.bad[k]=true;return true}d.wait=0;playTape(k,ac.currentTime+.05,d.at)}
+  const o=d.now,end=o.t0+TAPES[o.k],left=end-ac.currentTime;if(left<25)loadTape(at(d.i+1));
+  if(left<.3){d.i++;d.at=0;const x=at(d.i);if(d.buf[x]){playTape(x,Math.max(ac.currentTime,end));if(x!==o.k)delete d.buf[o.k]}else d.now=null}      // soitettu unohdetaan, ettei puhelimen muisti täyty
+  return true}
+setInterval(()=>{if(deckS.now&&performance.now()-deckS.seen>350)stopTape()},100);document.addEventListener('visibilitychange',()=>{if(document.hidden)stopTape()});      // tauko ja pelin loppu: kutsut lakkaavat, nauha pysähtyy
 setInterval(()=>{if(!running||muted||!ac||ac.state!=='running')return;
-  if(!out){out=ac.createGain();out.connect(mix())}if(when<ac.currentTime)when=ac.currentTime+.05;
+  if(!out){out=ac.createGain();out.connect(mix())}if(reel(Object.keys(TAPES)))return;if(when<ac.currentTime)when=ac.currentTime+.05;
   while(when<ac.currentTime+.4){const e=.17,n=SONG.at[pos],c=CHORD[SONG.c[pos>>2]],q=pos%4,up=turn%2*3,M=.045;
     if(n)tone(64+up+n[0],when,Math.max(.35,n[1]*e*1.3),M,'triangle');
     if(!q)tone(40+up+c[0],when,e*3,M,'sine');else if(q===2)for(const x of c)tone(52+up+x,when,e*1.5,M*.3,'triangle');

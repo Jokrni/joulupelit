@@ -143,6 +143,22 @@ const NOTE={B:-1,C:0,D:2,E:4,F:5,G:7,A:9,b:11,c:12,d:14,e:16,f:17}, SONG=[];
 const CH='CCCCGGCCFFCCFFCCGGCCCGCC', CN={C:[48,55,64],F:[53,60,69],G:[43,55,65]};
 let mpos=0, when=0, out, wind, crack;
 function tone(m,t,len,vol){const o=ac.createOscillator(),v=ac.createGain();o.frequency.value=440*2**((m-69)/12);v.gain.setValueAtTime(.0001,t);v.gain.exponentialRampToValueAtTime(vol,t+.01);v.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(v).connect(out);o.start(t);o.stop(t+len+.02)}
+// ---- Äänitetyt kappaleet (Suno), kansio musiikki/. Luku = sekunnit, joiden jälkeen seuraava kappale alkaa tahdissa ----
+const TAPES={lumipolku1:66.5,metsajoulu:54.95,lumipolku2:80.65}, TAPE=0.16, PATIENCE=5;      // TAPE = voimakkuus. Koodilla tehty musiikki soi, jos kappaletta ei saada PATIENCE sekunnissa
+const deckS={key:'',i:0,at:0,now:null,old:null,wait:0,seen:0,buf:{},busy:{},bad:{}};      // at = kohta, josta tauon jälkeen jatketaan
+function loadTape(k){const d=deckS;if(d.buf[k]||d.busy[k])return;d.busy[k]=true;   // haetaan vasta tarvittaessa
+  fetch(`musiikki/${k}.mp3`).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>new(window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,1,44100).decodeAudioData(b)).then(b=>{d.buf[k]=b;d.bad[k]=false},()=>d.bad[k]=true).then(()=>d.busy[k]=false)}
+function playTape(k,t,from=0){const n=ac.createBufferSource(),v=ac.createGain(),b=deckS.buf[k];n.buffer=b;v.gain.setValueAtTime(from?.0001:TAPE,t);if(from)v.gain.linearRampToValueAtTime(TAPE,t+.15);
+  n.connect(v).connect(out);n.start(t,Math.min(from,b.duration-.01));deckS.old=deckS.now;deckS.now={k,n,v,t0:t-from}}
+function stopTape(){const d=deckS,n=ac?.currentTime;if(!d.now)return;d.at=Math.max(0,n-d.now.t0);for(const x of[d.now,d.old])if(x){x.v.gain.cancelScheduledValues(n);x.v.gain.setTargetAtTime(0,n,.05);try{x.n.stop(n+.4)}catch{}}d.now=d.old=null}
+function reel(list){const d=deckS,key=list.join(),at=i=>list[i%list.length];d.seen=performance.now();      // kutsutaan joka ruudulla musiikin soidessa: true = äänite hoitaa musiikin
+  if(d.key!==key){stopTape();d.key=key;d.i=d.at=d.wait=0}
+  const k=at(d.i);if(!TAPES[k]||!d.now&&d.bad[k])return false;
+  if(!d.now){loadTape(k);if(!d.buf[k]){d.wait||=ac.currentTime;if(ac.currentTime-d.wait>PATIENCE)d.bad[k]=true;return true}d.wait=0;playTape(k,ac.currentTime+.05,d.at)}
+  const o=d.now,end=o.t0+TAPES[o.k],left=end-ac.currentTime;if(left<25)loadTape(at(d.i+1));
+  if(left<.3){d.i++;d.at=0;const x=at(d.i);if(d.buf[x]){playTape(x,Math.max(ac.currentTime,end));if(x!==o.k)delete d.buf[o.k]}else d.now=null}      // soitettu unohdetaan, ettei puhelimen muisti täyty
+  return true}
+setInterval(()=>{if(deckS.now&&performance.now()-deckS.seen>350)stopTape()},100);document.addEventListener('visibilitychange',()=>{if(document.hidden)stopTape()});      // tauko ja pelin loppu: kutsut lakkaavat, nauha pysähtyy
 function music(){if(!ac||ac.state!=='running')return;
   if(!out){out=ac.createGain();out.connect(mix());const b=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
     const noise=(type,f)=>{const n=ac.createBufferSource(),q=ac.createBiquadFilter(),v=ac.createGain();n.buffer=b;n.loop=true;q.type=type;q.frequency.value=f;v.gain.value=0;n.connect(q).connect(v).connect(out);n.start();return{q,v}};
@@ -151,6 +167,7 @@ function music(){if(!ac||ac.state!=='running')return;
   wind.v.gain.setTargetAtTime(.025+white*.15+(zone()==='ridge'?.03:0),n,.5);wind.q.frequency.setTargetAtTime(260+white*500+Math.sin(clock*.7)*90,n,.4);
   const f=hotFire();crack.v.gain.setTargetAtTime(f&&Math.random()<.35?.035:.002,n,.02);
   if(!running)return;if(when<n)when=n+.05;
+  if(reel(Object.keys(TAPES)))return;
   while(when<n+.3){const bar=mpos/6|0,e=.27,q=SONG[mpos];if(bar<24){if(q){tone(72+q[0],when,q[1]*e*1.3+.3,.04);tone(84+q[0],when,q[1]*e*.6+.1,.01)}if(mpos%2===0)tone(CN[CH[bar]][mpos/2%3],when,1.1,.022)}
     when+=e;if(++mpos>=24*6+70)mpos=0}}                                         // sävelmän jälkeen hetki pelkkää tuulta
 

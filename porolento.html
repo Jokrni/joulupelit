@@ -74,7 +74,7 @@ const ITEM_EVERY=9, STAR_TIME=6, MAGNET_TIME=12;   // erikoispaketit: väli ja k
 // goal = paketit tähteen, block = este, clouds = pilvien todennäköisyys, bob = pilvet liikkuvat, wind = tuulen voima
 const LEVEL_TIME=57;                                 // sekunteja ennen kuin maali tulee näkyviin
 const LEVELS=[
-  {name:'Lähtö Korvatunturilta',music:['lelu1','lelu2','lelu3','lelu4'],goal:50,speed:185,block:'tree',clouds:0,
+  {name:'Lähtö Korvatunturilta',music:['lelulaatikko1','lelulaatikko2','lelulaatikko3','lelulaatikko4'],goal:50,speed:185,block:'tree',clouds:0,
    sky:['#2b4a9b','#6f7fd0','#f59a9a','#ffd9a0'],far:'#8f8fc9',mid:'#6a78b8',wood:'#3f5a94',field:'#d3e0fa',
    text:'On aatonaatto, ja lahjasäkkiin on revennyt reikä! Paketit ovat levinneet pitkin Lappia. Nappi-poro ja Tuisku-tonttu lähtevät keräämään niitä.'},
   {name:'Revontulten yö',music:['jouluyo'],goal:60,speed:205,block:'tree',clouds:.7,aurora:2,
@@ -89,7 +89,7 @@ const LEVELS=[
   {name:'Kylän valot',music:['kyla'],goal:70,speed:235,block:'tower',clouds:.6,bob:12,houses:240,
    sky:['#14123f','#3a2670','#8a4288','#f09a7a'],far:'#6b3b80',mid:'#4d2f74',wood:'#33265f',field:'#b9b4e6',
    text:'Viimeinen matka! Kylän ikkunoissa palaa jo valo. Väistä kirkontorneja ja tuo lahjat perille ennen aamua.'}];
-const ENDLESS={music:['tiuku1','lista','tiuku2'],speed:SPEED,block:'tree',clouds:.65,aurora:1,moon:true,
+const ENDLESS={music:['tiukuhulina1','pukinlista','tiukuhulina2'],speed:SPEED,block:'tree',clouds:.65,aurora:1,moon:true,
    sky:['#1d1f5c','#5b3f96','#e2718f','#ffc08a'],far:'#a5699f',mid:'#6f56a0',wood:'#3d4486',field:'#c9d2f7'};
 
 // ---- Keräilyesineet: kolme kentässä. id tallentuu puhelimeen, joten älä muuta sitä ----
@@ -312,29 +312,29 @@ function beat(s,p,t,e){                              // yksi askel: melodia n, s
 }
 function setup(){out=ac.createGain();out.gain.value=muted?0:1;out.connect(mix());
   hiss=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=hiss.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=rnd(-1,1);tools()}
-// ---- Äänitetyt kappaleet (Suno): tiedosto ja aika, jonka jälkeen seuraava kappale alkaa tahdissa ----
-const TAPES={lelu1:{file:'lelulaatikko1.mp3',len:44.05},lelu2:{file:'lelulaatikko2.mp3',len:24.5},lelu3:{file:'lelulaatikko3.mp3',len:29.55},lelu4:{file:'lelulaatikko4.mp3',len:34},
-  tiuku1:{file:'tiukuhulina1.mp3',len:74.3},tiuku2:{file:'tiukuhulina2.mp3',len:60.15},lista:{file:'pukinlista.mp3',len:97.4}};
-const SPARE='kulkuset', TAPE=.36, PATIENCE=5;        // SPARE soi, jos tiedostoa ei saada tai sitä pitää odottaa yli PATIENCE sekuntia, TAPE = voimakkuus
-let tape=null, tapeAt=0, wait0=0;                             // soiva nauha ja kohta, josta tauon jälkeen jatketaan
-const fetchTape=async q=>(await fetch(q.file)).arrayBuffer();
-function load(q){                                    // haetaan vasta tarvittaessa, ja soitettu nauha unohdetaan, ettei puhelimen muisti täyty
-  if(!q||q.buf||q.wait)return;q.wait=fetchTape(q).then(b=>new(window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,1,44100).decodeAudioData(b)).then(b=>q.buf=b,()=>q.bad=true).then(()=>q.wait=null)}
-function spin(q,t,from=0){const n=ac.createBufferSource(),v=ac.createGain();n.buffer=q.buf;v.gain.setValueAtTime(from?.0001:TAPE,t);if(from)v.gain.linearRampToValueAtTime(TAPE,t+.15);n.connect(v).connect(out);n.start(t,Math.min(from,q.buf.duration-.01));
-  tape={q,t0:t-from,v,n,old:tape}}
-function stopTape(){if(!tape)return;const n=ac.currentTime;tapeAt=Math.max(0,n-tape.t0);for(const x of[tape,tape.old])if(x){x.v.gain.cancelScheduledValues(n);x.v.gain.setTargetAtTime(0,n,.05);try{x.n.stop(n+.4)}catch{}}tape=null}
+// ---- Äänitetyt kappaleet (Suno), kansio musiikki/. Luku = sekunnit, joiden jälkeen seuraava kappale alkaa tahdissa ----
+const TAPES={lelulaatikko1:44.05,lelulaatikko2:24.5,lelulaatikko3:29.55,lelulaatikko4:34,tiukuhulina1:74.3,pukinlista:97.4,tiukuhulina2:60.15}, TAPE=0.36, PATIENCE=5;      // TAPE = voimakkuus. Koodilla tehty musiikki soi, jos kappaletta ei saada PATIENCE sekunnissa
+const deckS={key:'',i:0,at:0,now:null,old:null,wait:0,seen:0,buf:{},busy:{},bad:{}};      // at = kohta, josta tauon jälkeen jatketaan
+function loadTape(k){const d=deckS;if(d.buf[k]||d.busy[k])return;d.busy[k]=true;   // haetaan vasta tarvittaessa
+  fetch(`musiikki/${k}.mp3`).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>new(window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,1,44100).decodeAudioData(b)).then(b=>{d.buf[k]=b;d.bad[k]=false},()=>d.bad[k]=true).then(()=>d.busy[k]=false)}
+function playTape(k,t,from=0){const n=ac.createBufferSource(),v=ac.createGain(),b=deckS.buf[k];n.buffer=b;v.gain.setValueAtTime(from?.0001:TAPE,t);if(from)v.gain.linearRampToValueAtTime(TAPE,t+.15);
+  n.connect(v).connect(out);n.start(t,Math.min(from,b.duration-.01));deckS.old=deckS.now;deckS.now={k,n,v,t0:t-from}}
+function stopTape(){const d=deckS,n=ac?.currentTime;if(!d.now)return;d.at=Math.max(0,n-d.now.t0);for(const x of[d.now,d.old])if(x){x.v.gain.cancelScheduledValues(n);x.v.gain.setTargetAtTime(0,n,.05);try{x.n.stop(n+.4)}catch{}}d.now=d.old=null}
+function reel(list){const d=deckS,key=list.join(),at=i=>list[i%list.length];d.seen=performance.now();      // kutsutaan joka ruudulla musiikin soidessa: true = äänite hoitaa musiikin
+  if(d.key!==key){stopTape();d.key=key;d.i=d.at=d.wait=0}
+  const k=at(d.i);if(!TAPES[k]||!d.now&&d.bad[k])return false;
+  if(!d.now){loadTape(k);if(!d.buf[k]){d.wait||=ac.currentTime;if(ac.currentTime-d.wait>PATIENCE)d.bad[k]=true;return true}d.wait=0;playTape(k,ac.currentTime+.05,d.at)}
+  const o=d.now,end=o.t0+TAPES[o.k],left=end-ac.currentTime;if(left<25)loadTape(at(d.i+1));
+  if(left<.3){d.i++;d.at=0;const x=at(d.i);if(d.buf[x]){playTape(x,Math.max(ac.currentTime,end));if(x!==o.k)delete d.buf[o.k]}else d.now=null}      // soitettu unohdetaan, ettei puhelimen muisti täyty
+  return true}
+setInterval(()=>{if(deckS.now&&performance.now()-deckS.seen>350)stopTape()},100);document.addEventListener('visibilitychange',()=>{if(document.hidden)stopTape()});      // tauko ja pelin loppu: kutsut lakkaavat, nauha pysähtyy
 function music(){                                    // ajastaa nuotit hieman etukäteen
   if(!ac||ac.state!=='running')return;
   if(!out)setup();
-  const list=L().music, at=i=>TAPES[list[i%list.length]], q=at(song);
-  if(tape||q&&!q.bad){
-    if(!tape){load(q);if(!q.buf){wait0||=ac.currentTime;if(ac.currentTime-wait0>PATIENCE)q.bad=true;return}wait0=0;spin(q,ac.currentTime+.05,tapeAt)}
-    const left=tape.t0+tape.q.len-ac.currentTime;if(left<25)load(at(song+1));
-    if(left<.3){const x=at(song+1),o=tape;song++;tapeAt=0;if(x?.buf){spin(x,Math.max(ac.currentTime,o.t0+o.q.len));if(x!==o.q)o.q.buf=null}else tape=null}
-    return}
+  const list=L().music;if(reel(list))return;
   if(when<ac.currentTime)when=ac.currentTime+.05;
   while(when<ac.currentTime+.25){
-    const s=SONGS[list[song%list.length]]||SONGS[SPARE], e=60/s.rate/(S.t<S.star?1.3:1);
+    const s=SONGS[list[song%list.length]]||SONGS.kulkuset, e=60/s.rate/(S.t<S.star?1.3:1);
     beat(s,pos,when,e);when+=e;if(++pos>=s.n){pos=0;song++}}
 }
 function hud(){$('score').innerHTML=S.score+(L().goal?`<small>/${L().goal}</small>`:'');$('prog').hidden=S.lv<0;
@@ -399,13 +399,13 @@ function hit(o){
   if(S.t<S.star){o.gone=true;st.smash++;if(o.k==='cloud')st.clouds++;S.score+=2;hud();burst(o.x,S.y,14);note('+2',o.x,S.y-30);beep(180,420,.15);return}
   if(S.t<S.safe)return;
   if(has('puskuri')&&!S.bump){S.bump=true;S.safe=S.t+1.6;note('Puskuri kesti!',S.x+px(),S.y-20);beep(200,420,.25);return}S.lives--;st.hits++;S.hurt=true;S.safe=S.t+1.8;beep(240,70,.35);hud();
-  if(S.lives<=0){S.over=true;running=false;stopTape();hold=false;st.falls++;if(S.t<10)st.crash=1;check();keepSt();
+  if(S.lives<=0){S.over=true;running=false;hold=false;st.falls++;if(S.t<10)st.crash=1;check();keepSt();
     if(S.lv>=0)return panel('Voi ei!',`Reki jäi matkalle kentässä ${S.lv+1}. Nappi pudistelee lumet turkistaan ja on valmis uuteen yritykseen.`,[['Yritä uudelleen',()=>play(S.lv)],['Valikko',menu]]);
     const rec=S.score>best;
     if(rec){best=S.score;try{localStorage.setItem('porolento-best',best)}catch{}}
     panel(rec?'Uusi ennätys!':'Peli päättyi',`Keräsit ${S.score} pakettia. Ennätys on ${best}.`,[['Uusi peli',()=>play(-1)],['Valikko',menu]])}}
 function finish(){                                   // kenttä läpi: tähdet perille pääsystä, paketeista ja ehjästä reestä
-  S.over=true;running=false;stopTape();hold=false;$('bar').style.width='100%';
+  S.over=true;running=false;hold=false;$('bar').style.width='100%';
   const l=L(), a=S.score>=l.goal, b=!S.hurt, n=1+a+b, lastLv=S.lv===LEVELS.length-1;
   stars[S.lv]=Math.max(stars[S.lv]||0,n);try{localStorage.setItem('porolento-tarina',JSON.stringify(stars))}catch{}
   st.finishes++;rec[S.lv]=Math.max(rec[S.lv]||0,S.score);if(b)st.clean=1;if(S.lives===1)st.close=1;if(S.score<=5)st.empty=1;if(muted&&S.lv===1)st.quiet=1;check();keepSt();
@@ -700,13 +700,13 @@ function menu(){idle(-1);const mk=Math.random()<ART_MENU&&missingArt();if(mk){me
 function levels(){idle(Math.min(stars.length,LEVELS.length-1));
   panel('Tarina','',[['Valikko',menu]],LEVELS.map((l,i)=>`<button class="lv" data-i="${i}" ${i>stars.length?'disabled':''}><span>${i+1}. ${l.name}${i>stars.length?'':`<small>Esineitä ${have(i)}/3</small>`}</span>${i>stars.length?'<small>Lukossa</small>':starRow(stars[i]||0)}</button>`).join(''));
   $('ex').onclick=e=>{const b=e.target.closest('.lv');if(b)intro(+b.dataset.i)}}
-function intro(i){idle(i);load(TAPES[LEVELS[i].music[0]]);panel(LEVELS[i].name,LEVELS[i].text+` Kerää ${LEVELS[i].goal} pakettia, niin saat tähden.`,[['Lähde lentoon',()=>play(i)],['Kentät',levels]])}
-function play(lv){menuArt=null;st.flights++;S=fresh(lv);song=pos=tapeAt=wait0=0;for(const q of Object.values(TAPES))q.bad=false;resume()}
+function intro(i){idle(i);if(TAPES[LEVELS[i].music[0]])loadTape(LEVELS[i].music[0]);panel(LEVELS[i].name,LEVELS[i].text+` Kerää ${LEVELS[i].goal} pakettia, niin saat tähden.`,[['Lähde lentoon',()=>play(i)],['Kentät',levels]])}
+function play(lv){menuArt=null;st.flights++;S=fresh(lv);song=pos=0;resume()}
 function resume(){if(running)return;
   try{ac??=new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch{}
   $('panel').hidden=$('home').hidden=true;$('pause').hidden=false;showGear();document.activeElement?.blur();hud();running=true;hold=false;last=performance.now();requestAnimationFrame(loop)}
 function paused(){panel('Tauko',S.lv<0?`Paketteja koossa ${S.score}. Ennätys on ${best}.`:`Kenttä ${S.lv+1}: ${LEVELS[S.lv].name}. Paketteja koossa ${S.score}.`,[['Jatka',resume],['Valikko',menu]])}
-function pause(){if(!running)return;running=false;stopTape();hold=false;keepSt();paused()}
+function pause(){if(!running)return;running=false;hold=false;keepSt();paused()}
 $('pause').onclick=pause;
 $('mute').onclick=()=>{muted=!muted;if(out)out.gain.value=muted?0:1;$('mute').classList.toggle('off',muted);$('mute').setAttribute('aria-label',muted?'Ääni päälle':'Ääni pois');$('mute').blur()};
 addEventListener('pointerdown',e=>{if(running&&!e.target.closest('button')){hold=true;holdId=e.pointerId}});

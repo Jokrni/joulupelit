@@ -132,11 +132,27 @@ const SONGS=[{rate:400,m:D1+D1+'D3E1F2D2E3F1G2D2E1K1G2A1H1I2H2A2G4G3F1E2D2C2D2E2
 for(const q of SONGS){q.at={};q.n=0;for(const[,a,d]of q.m.matchAll(/([a-zA-Z])(\d)/g)){q.at[q.n]=[NOTE[a],+d];q.n+=+d}}
 let song=0, pos=0, when=0, out, hiss, wind;
 function tone(midi,t,len,vol,type='sine'){const o=ac.createOscillator(),v=ac.createGain();o.type=type;o.frequency.value=440*2**((midi-69)/12);v.gain.setValueAtTime(.0001,t);v.gain.exponentialRampToValueAtTime(vol,t+.008);v.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(v).connect(out);o.start(t);o.stop(t+len+.02)}
+// ---- Äänitetyt kappaleet (Suno), kansio musiikki/. Luku = sekunnit, joiden jälkeen seuraava kappale alkaa tahdissa ----
+const TAPES={hiihtokisa2:60.6,hiihtokisa1:33.4}, TAPE=0.29, PATIENCE=5;      // TAPE = voimakkuus. Koodilla tehty musiikki soi, jos kappaletta ei saada PATIENCE sekunnissa
+const deckS={key:'',i:0,at:0,now:null,old:null,wait:0,seen:0,buf:{},busy:{},bad:{}};      // at = kohta, josta tauon jälkeen jatketaan
+function loadTape(k){const d=deckS;if(d.buf[k]||d.busy[k])return;d.busy[k]=true;   // haetaan vasta tarvittaessa
+  fetch(`musiikki/${k}.mp3`).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>new(window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,1,44100).decodeAudioData(b)).then(b=>{d.buf[k]=b;d.bad[k]=false},()=>d.bad[k]=true).then(()=>d.busy[k]=false)}
+function playTape(k,t,from=0){const n=ac.createBufferSource(),v=ac.createGain(),b=deckS.buf[k];n.buffer=b;v.gain.setValueAtTime(from?.0001:TAPE,t);if(from)v.gain.linearRampToValueAtTime(TAPE,t+.15);
+  n.connect(v).connect(out);n.start(t,Math.min(from,b.duration-.01));deckS.old=deckS.now;deckS.now={k,n,v,t0:t-from}}
+function stopTape(){const d=deckS,n=ac?.currentTime;if(!d.now)return;d.at=Math.max(0,n-d.now.t0);for(const x of[d.now,d.old])if(x){x.v.gain.cancelScheduledValues(n);x.v.gain.setTargetAtTime(0,n,.05);try{x.n.stop(n+.4)}catch{}}d.now=d.old=null}
+function reel(list){const d=deckS,key=list.join(),at=i=>list[i%list.length];d.seen=performance.now();      // kutsutaan joka ruudulla musiikin soidessa: true = äänite hoitaa musiikin
+  if(d.key!==key){stopTape();d.key=key;d.i=d.at=d.wait=0}
+  const k=at(d.i);if(!TAPES[k]||!d.now&&d.bad[k])return false;
+  if(!d.now){loadTape(k);if(!d.buf[k]){d.wait||=ac.currentTime;if(ac.currentTime-d.wait>PATIENCE)d.bad[k]=true;return true}d.wait=0;playTape(k,ac.currentTime+.05,d.at)}
+  const o=d.now,end=o.t0+TAPES[o.k],left=end-ac.currentTime;if(left<25)loadTape(at(d.i+1));
+  if(left<.3){d.i++;d.at=0;const x=at(d.i);if(d.buf[x]){playTape(x,Math.max(ac.currentTime,end));if(x!==o.k)delete d.buf[o.k]}else d.now=null}      // soitettu unohdetaan, ettei puhelimen muisti täyty
+  return true}
+setInterval(()=>{if(deckS.now&&performance.now()-deckS.seen>350)stopTape()},100);document.addEventListener('visibilitychange',()=>{if(document.hidden)stopTape()});      // tauko ja pelin loppu: kutsut lakkaavat, nauha pysähtyy
 function music(){if(!ac||ac.state!=='running')return;
   if(!out){out=ac.createGain();out.gain.value=muted?0:1;out.connect(mix());hiss=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=hiss.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
     const n=ac.createBufferSource(),q=ac.createBiquadFilter();wind=ac.createGain();wind.gain.value=0;n.buffer=hiss;n.loop=true;q.type='bandpass';q.frequency.value=900;q.Q.value=.6;n.connect(q).connect(wind).connect(out);n.start()}
   wind.gain.setTargetAtTime(running&&!S.air?.035*S.v/400:.006,ac.currentTime,.04);                                                                        // suksien suhina
-  if(when<ac.currentTime)when=ac.currentTime+.05;
+  if(reel(Object.keys(TAPES)))return;if(when<ac.currentTime)when=ac.currentTime+.05;
   while(when<ac.currentTime+.25){const s=SONGS[song%2],e=60/s.rate,n=s.at[pos],c=CHORD[s.c[pos>>3]]||CHORD.C,q=pos%8,V=.07;
     if(n){const l=Math.max(.35,n[1]*e*1.4);tone(72+n[0],when,l,V);tone(84+n[0],when,l*.5,V*.35)}
     if(q%4===0)tone(48+c[q?2:0],when,e*2.500,V,'triangle');else if(q%2===0)for(const x of c)tone(60+x,when,e*1.500,V*.25,'triangle');
