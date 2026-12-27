@@ -3,7 +3,7 @@
 Tämä tiedosto kokoaa tilanteen, jotta uusi keskustelu voi jatkaa ilman selittelyä. Päivitä se aina, kun tilanne muuttuu.
 
 ## Projektin tila
-- 20 peliä valikossa (README.md), kaikki toimivat puhelimen selaimessa.
+- 21 peliä valikossa (README.md), kaikki toimivat puhelimen selaimessa.
 - Pelit ovat yksittäisiä HTML-tiedostoja ilman kääntäjää. Säännöt ovat CLAUDE.md:ssä.
 - Julkinen repo: `Jokrni/joulupelit`, haara `main`.
 - Oma osoite https://joulupukkipeli.web.app (Firebase Hosting, projekti `joulupukkipeli`): tulostaulut (vieraat, ryhmät, Google-profiilit, Suksipelin radat) ja Maastohiihdon kaksinpeli. Firestore ja Realtime Database ovat EU:ssa. Tekninen kuvaus on CLAUDE.md:ssä.

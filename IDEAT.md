@@ -5,7 +5,7 @@
 - [ ] Piippupostin vaikeus oikealla pelaajalla ja musiikin kuuntelu (Jolly Old Saint Nicholas on kirjoitettu muistista)
 
 ## Valmiina
-- [x] Porolento, Pukin paja, Tonttutehdas, Piippuposti, Pukin talo, Muorin maatila, Tonttukaupunki, Tunturiretki, Joulukalenteri, Kelkkamäki, Suksipeli, Mäkihyppy, Big air, Maastohiihto, Porotalli, Lumipallolinko, Tonttukoodi, Joulukeittiö, Tonttukortit ja Joulumarkkinat ovat valikossa.
+- [x] Porolento, Pukin paja, Tonttutehdas, Piippuposti, Pukin talo, Muorin maatila, Tonttukaupunki, Tunturiretki, Joulukalenteri, Kelkkamäki, Suksipeli, Mäkihyppy, Big air, Maastohiihto, Porotalli, Lumipallolinko, Tonttukoodi, Joulukeittiö, Tonttukortit, Joulumarkkinat ja Tonttutalo ovat valikossa.
 - [x] Varmuuskopiokoodi valikossa: edistyminen talteen ja toiseen laitteeseen
 - [x] Joulukalenteri: 24 luukkua, neljä minipeliä, tehtäviä muissa peleissä ja tarina
 - [x] Projektin ohjeet (CLAUDE.md) ja tämä lista ovat repossa.
@@ -79,6 +79,12 @@
 - [x] Ensimmäinen versio: mökit, neljä palvelua, kyläkuusi, 12 tonttua ja 14 tavoitetta
 - [x] Piparit tulevat Pukin pajasta ja lahjat Porolennosta
 - Tontut voivat muuttaa pois tai saada ystävän, mutta eivät kuole eikä kylä tuhoudu.
+
+### Tonttutalo (rakentelu pienille)
+- [x] Ensimmäinen versio: viisi palaa ja kuusi, valot ja tonttu valmiiseen taloon, oma kylä ja talot Tonttukaupungin mökkeinä
+- [ ] Kokeilu oikean nelivuotiaan kanssa: osuuko sormi, ja ymmärtääkö kuvat?
+- [ ] Lisää sisustusta: kynttilä ja sänky
+- [ ] Tonttutalo tulostaulun profiiliin (vaatii sääntöjen julkaisun)
 
 ### 4. Tunturiretki (selviytyminen ylhäältä)
 Pukki etsii tunturiin pudonnutta ja särkynyttä joulun tähteä.

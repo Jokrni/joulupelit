@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="fi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tonttutalo</title>
+<meta name="claude:search" content="A calm building toy in Finnish for young children, about four years old. Tap big picture buttons and place walls, roofs, doors, windows, chimneys and Christmas trees on a snowy lot. No reading, no timer and no way to fail. When the house is ready, the windows light up, an elf moves in and the house joins your own little village.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;800&display=swap">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0;overflow:hidden;background:#1d1f5c;color:#fff;font:600 17px/1.4 Grandstander,"Trebuchet MS",sans-serif}
+body{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+button{font:inherit;color:#fff;border:0;border-radius:14px;min-height:44px;padding:8px 14px;background:#14164acc;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+svg{display:block;margin:auto;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#hud{position:fixed;inset:10px 12px auto;display:flex;align-items:center;gap:8px;pointer-events:none}
+#hud button{pointer-events:auto;padding:0;width:44px;flex:none}#hud svg{width:26px}
+#hud #count{display:flex;align-items:center;gap:6px;width:auto;min-height:52px;padding:0 14px 0 10px;font-size:22px;font-weight:800}#count svg{width:32px}
+#gap{flex:1}
+.no,.off .on{display:none}.off .no{display:inline}
+.big{position:fixed;padding:0;border-radius:24px;background:#d9203a;box-shadow:0 6px 0 #8f0f24}.big:active{transform:translateY(4px);box-shadow:0 2px 0 #8f0f24}.big svg{height:52px}
+#done{left:0;right:0;top:10px;width:104px;height:66px;margin:auto;animation:bob 1.1s ease-in-out infinite}
+#foot{position:fixed;inset:auto 12px max(16px,env(safe-area-inset-bottom));display:flex;justify-content:center;align-items:center;gap:12px}
+#foot button{position:static;flex:none;width:64px;height:64px;padding:0;border-radius:20px}#foot #build{width:120px;height:76px;border-radius:24px}#foot svg{height:40px}#foot #build svg{height:54px}#fix{background:#fff;color:#1d1f5c}
+#foot .dim{visibility:hidden}
+@keyframes bob{50%{transform:scale(1.07)}}
+#tool{position:fixed;inset:auto 0 max(10px,env(safe-area-inset-bottom));max-width:420px;margin:auto;padding:0 12px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#tool button{height:66px;padding:0;border-radius:20px;background:#3b4299;box-shadow:0 4px 0 #14164a}#tool canvas{display:block;width:60px;height:60px;margin:auto;pointer-events:none}
+#tool .sel{background:#b9ccff;box-shadow:0 0 0 5px #ffd23f}
+#tool .ask{animation:bob .8s ease-in-out infinite}
+#panel{position:fixed;inset:auto 16px max(4vh,18px);margin:auto;max-width:400px;max-height:calc(100% - 90px);overflow-y:auto;touch-action:pan-y;padding:18px 22px;border-radius:26px;background:#fff;color:#1d1f5c;text-align:center}
+#panel button:focus-visible{outline-color:#1d1f5c}
+h1{font-size:clamp(30px,9vw,40px);line-height:1.05;margin:0 0 8px;font-weight:800}p{margin:0 0 14px}p:empty{display:none}
+#btns{display:grid;gap:8px}#btns button{background:#e8eafb;color:#1d1f5c}#btns button:first-child{min-height:64px;font-size:22px;font-weight:800;background:#d9203a;color:#fff}
+.how{margin:0 0 14px;padding:0;list-style:none;display:grid;gap:8px;text-align:left;font-size:16px;line-height:1.3}.how b{display:block;color:#b3152f;font-weight:800}
+@media(max-height:520px) and (orientation:landscape){#tool{inset:70px 12px auto auto;width:236px;padding:0}#tool button{height:min(66px,calc((100vh - 100px)/3))}#tool canvas{width:52px;height:52px}#tool{grid-template-columns:1fr 1fr}#foot{inset:auto 12px 12px auto;flex-wrap:wrap;width:150px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}#tool .ask{box-shadow:0 0 0 4px #ff9db0}}
+</style></head><body>
+<canvas id="c" aria-label="Luminen tontti, jolle rakennetaan taloa palikoista"></canvas>
+<div id="hud"><button id="count" aria-label="Oma kylä" hidden><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M6 9v11h12V9" fill="#ffd23f" stroke="#ffd23f"/><path d="M10.500 20v-6h3v6" stroke="#14164a"/></svg><span></span></button><div id="gap"></div>
+<button id="home" aria-label="Pelivalikko" hidden><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M6 9v11h12V9"/></svg></button>
+<button id="mute" aria-label="Ääni pois"><svg viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3z" fill="#fff"/><path class="on" d="M16 8.500q3 3.500 0 7M19 6q5 6 0 12"/><path class="no" d="M16 9l6 6M22 9l-6 6"/></svg></button>
+<button id="pause" aria-label="Tauko" hidden><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" style="stroke-width:4"/></svg></button></div>
+<button id="done" class="big" aria-label="Talo on valmis, vie se kylään" hidden><svg viewBox="0 0 24 24"><path d="M4 13l5.500 5.500L20 7" style="stroke-width:4"/></svg></button>
+<div id="tool" hidden></div>
+<div id="foot" hidden><button id="prev" aria-label="Edelliset talot"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" style="stroke-width:3.500"/></svg></button>
+<button id="fix" aria-label="Rakenna tätä taloa lisää"><svg viewBox="0 0 24 24"><path d="M4 20l1-4.500L16 4.500l3.500 3.500L8.500 19zM13.500 7l3.500 3.500"/></svg></button>
+<button id="build" class="big" aria-label="Rakenna"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" style="stroke-width:4"/></svg></button>
+<button id="next" aria-label="Seuraavat talot"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" style="stroke-width:3.500"/></svg></button></div>
+<div id="panel"><h1 id="ti">Tonttutalo</h1><div id="ex"></div><p id="tx"></p><div id="btns"></div></div>
+<script>
+{
+// ---- Säädöt ----
+const MOST=60, PAGE=6;                // kylässä säilyy näin monta uusinta taloa, ja ruudulla näkyy näin monta kerrallaan
+const TWICE=.25;                      // tuplanapautus samaan ruutuun ei poista palaa heti (s)
+const SHY=5;                          // tonttu pyytää puuttuvaa palaa napista asti, kun on ollut näin kauan hiljaista (s)
+// Palat. Tallennuksessa talo on 30 merkkiä (5 saraketta, 6 riviä, alarivi ensin), joten älä muuta kirjaimia: . tyhjä, T = kuusi huoneessa (seinän paikalla)
+const TOOLS=[['s','Seinä'],['o','Ovi'],['i','Ikkuna'],['k','Katto'],['p','Savupiippu'],['t','Kuusi']];
+const NEED='soik';                    // talo on valmis, kun tontilla on nämä. Missä vain ja missä järjestyksessä vain
+// samat tontut kuin Tonttukaupungissa: nimi, takki, lakki
+const ELVES=[['Tuisku','#2fb3a4','#d9203a'],['Aino','#8a63d2','#ffd23f'],['Pärtti','#3f8df0','#1f9d6b'],['Helmi','#ff8fb8','#8a63d2'],['Otso','#b57a42','#2fb3a4'],['Kanerva','#d9487d','#fff1c4'],['Nuutti','#ffb03c','#3f63c9'],['Lumi','#e9eefc','#3f8df0'],['Viljo','#7ea04d','#d9203a'],['Impi','#d9203a','#23855f'],['Taavi','#5a60b8','#ff9a3c'],['Pihla','#ff7a5c','#a81430']];
+
+// ---- Talon piirto: sama lohko on Tonttukaupungissa, joka näyttää valmiit talot mökkeinä. Muuta molemmat ----
+const TALO=(()=>{const T=Math.PI*2, C=5, R=6, U=64;
+  const LOOK=[['#e0564c','#c2423a','#5a3f86','#2f9c86'],['#ffc64a','#e8a92f','#c2394e','#3f63c9'],['#46b8a8','#2f9a8c','#8f4c34','#ffb03c'],['#ff9fbb','#ea809f','#4a55a8','#8a4fc0'],['#64a0f2','#4a84d8','#d9483f','#ffd23f'],['#bd8249','#9c6735','#2b7f5c','#d9203a']];      // seinä, laudat, katto, ovi
+  let g;const poly=(c,...p)=>{g.fillStyle=c;g.beginPath();for(let i=0;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);g.closePath();g.fill()},oval=(c,x,y,a,b=a)=>{g.fillStyle=c;g.beginPath();g.ellipse(x,y,Math.max(0,a),Math.max(0,b),0,0,T);g.fill()},
+    line=(c,w,...p)=>{g.strokeStyle=c;g.lineWidth=w;g.lineCap=g.lineJoin='round';g.beginPath();for(let i=0;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);g.stroke()},box=(c,x,y,w,h,q=0)=>{g.fillStyle=c;g.beginPath();g.roundRect(x,y,w,h,q);g.fill()};
+  const get=(G,x,y)=>x<0||x>=C||y<0||y>=R?'.':G[x+y*C]||'.', solid=k=>k!=='.'&&k!=='t'&&k!=='p';
+  function tree(lit,z,t){const s=v=>v*z;box('#6d3f1c',s(-5),s(-9),s(10),s(9));for(let i=0;i<3;i++){const w=s(25-i*5.500),b=s(-7-i*14);poly(i%2?'#2b9068':'#23805b',-w,b,0,b-s(25),w,b)}
+    [[-13,-12],[8,-15],[-4,-22],[9,-30],[-7,-36],[2,-43]].forEach(([x,y],i)=>oval(lit?(i+(t*2|0))%3?'#ffe27a':'#ff7b8d':'#d5475c',s(x),s(y),s(3)));g.fillStyle='#ffd23f';g.beginPath();for(let i=0;i<10;i++){const a=i*T/10-T/4,q=s(i%2?3.500:8);g.lineTo(Math.cos(a)*q,s(-60)+Math.sin(a)*q)}g.fill()}
+  // yksi pala, origona ruudun alareunan keskikohta
+  function piece(k,G,x,y,L,o){const h=(a,b)=>get(G,x+a,y+b),up=h(0,1);
+    if(k==='t')return tree(o.lit,1,o.t);
+    if(k==='p'){const d=solid(h(0,-1))?h(0,-1)==='k'?U*.8:4:0;box('#b5533f',-15,-52,30,52+d);for(let r=0;r<3+(d>9?2:0);r++)line('#93402f',2,-14,-39+r*15,14,-39+r*15);box('#fff',-19,-58,38,12,6);return}
+    if(k==='k'){const l=h(-1,0)==='k',r=h(1,0)==='k',flat=solid(up),c=L[2];
+      if(flat||l&&r){box(c,-32.500,-U,65,U);for(let q=0;q<2;q++)line('#ffffff26',4,-26,-18-q*24,26,-18-q*24);if(!flat){box('#fff',-33,-U-7,66,15,6);for(const q of[-20,2,21])oval('#fff',q,-U+8,9,7)}return}
+      if(!l&&!r){poly(c,-38,0,0,-50,38,0);line('#ffffff26',4,-14,-14,14,-14);line('#fff',12,-37,-2,0,-51,37,-2);return}
+      const s=l?1:-1;poly(c,s*40,0,-s*32.500,-U,-s*32.500,0);line('#ffffff26',4,-s*26,-18,s*8,-18);line('#ffffff26',4,-s*26,-40,-s*14,-40);line('#fff',13,s*39,-3,-s*31,-U-1);return}
+    box(L[0],-32.500,-U,65,U+.5);for(let q=1;q<4;q++)line(L[1],2,-31,-q*16,31,-q*16);
+    for(const s of[-1,1])if(!solid(h(s,0)))box('#fff4e6',s*29.500-3.500,-U,7,U);
+    if(k==='i'){for(const s of[-1,1])box(L[3],s*24-5,-52,10,40,2);if(o.lit)oval('#ffe27a40',0,-32,33);box('#fff',-20,-53,40,42,5);box(o.lit?'#ffe27a':'#39407f',-15.500,-48.500,31,33,2);line('#fff',3.500,0,-48,0,-16);line('#fff',3.500,-15,-32,15,-32);if(o.peek)o.peek(g);box('#fff',-23,-14,46,7,3)}
+    if(k==='o'){box('#fff4e6',-21,-56,42,56,[21,21,0,0]);box(L[3],-16.500,-51.500,33,51.500,[16.500,16.500,0,0]);g.strokeStyle='#23805b';g.lineWidth=5;g.beginPath();g.arc(0,-35,8,0,T);g.stroke();oval('#d9203a',0,-27,3);oval(o.lit?'#ffe27a':'#fff',10,-17,2.800)}
+    if(k==='T'){box('#fff4e6',-26,-60,52,60,[14,14,0,0]);box(o.lit?'#ffe7a3':'#5a5598',-22,-56,44,56,[10,10,0,0]);g.save();g.beginPath();g.rect(-22,-60,44,60);g.clip();tree(o.lit,.76,o.t);g.restore()}
+    if(up==='.'||up==='t'){box('#fff',-36,-U-6,72,13,6);oval('#fff',-14,-U+7,9,6);oval('#fff',15,-U+6,11,7)}}
+  // leijuvat osat saavat ilmapallot, joten mikään ei ole väärin
+  function loose(G){const seen=new Set(),out=[];for(let i=0;i<C*R;i++){if(seen.has(i)||get(G,i%C,i/C|0)==='.')continue;const a=[i];seen.add(i);for(const j of a){const x=j%C,y=j/C|0;for(const[p,q]of[[1,0],[-1,0],[0,1],[0,-1]])if(get(G,x+p,y+q)!=='.'){const n=x+p+(y+q)*C;if(!seen.has(n)){seen.add(n);a.push(n)}}}
+    if(a.every(j=>j>=C))out.push(a.reduce((p,q)=>(q/C|0)>(p/C|0)?q:p))}return out}
+  // koko talo, origona tontin vasen alakulma. o: lit = valot, t = kello, pop = (ruutu) => koko, peek = piirtää tontun ikkunaan
+  function draw(ctx,G,look,o={}){g=ctx;o.t??=0;const L=LOOK[look]||LOOK[0],win=o.peek?G.indexOf('i'):-1;
+    for(const i of loose(G)){const x=(i%C)*U+U/2,y=-((i/C|0)+1)*U+14,s=Math.sin(o.t*1.500+i)*4;[[-20,'#ff7b8d',-52],[20,'#6fc3ff',-50],[0,'#ffd23f',-68]].forEach(([a,c,b])=>{line('#ffffffb0',2,x,y,x+a+s,y+b+14);oval(c,x+a+s,y+b,14,17);oval('#ffffff80',x+a+s-5,y+b-6,3,5)})}
+    for(const pass of['p','k','soiT','t'])for(let i=0;i<C*R;i++){const k=G[i]||'.';if(!pass.includes(k))continue;const z=o.pop?o.pop(i):1;g.save();g.translate((i%C)*U+U/2,-(i/C|0)*U);if(z!==1){g.translate(0,-U/2);g.scale(z,z);g.translate(0,U/2)}piece(k,G,i%C,i/C|0,L,i===win?o:{...o,peek:null});g.restore()}
+    if(o.lit)for(let i=0;i<C*R;i++)if(G[i]==='p')for(let q=0;q<3;q++){const a=(o.t*.3+q/3+i*.17)%1;g.globalAlpha=.6*(1-a);oval('#fff',(i%C)*U+U/2+Math.sin(a*5+q)*7,-(i/C|0)*U-62-a*52,6+a*10);g.globalAlpha=1}}
+  return{draw,piece,C,R,U,LOOK,use:c=>g=c,ready:(G,need='soik')=>typeof G==='string'&&[...need].every(k=>G.includes(k)),high:G=>{for(let i=C*R-1;i>=0;i--)if((G[i]||'.')!=='.')return(i/C|0)+1;return 0}}})();
+// ---- Talon piirto loppuu ----
+
+const $=i=>document.getElementById(i), cv=$('c');
+let g=cv.getContext('2d');
+const T=Math.PI*2, INK='#1d1f3c', calm=matchMedia('(prefers-reduced-motion: reduce)').matches, inShell=window.name==='joulupeli', KEY='tonttutalo-peli';
+const {C,R,U}=TALO, EMPTY='.'.repeat(C*R), DEMO='soiTs'+'sisis'+'kkkkk'+'.kkk.'+'...p.'+'.....';
+let W=390, H=760, cell=60, x0=0, y0=0, live=false, last=0, ac, muted=false, clock=0, tool='s', view='talo', page=0, pick=-1, quiet=0, bits=[], pops={}, elf={x:0,y:46,in:false,hop:0}, save;
+
+// ---- Tallennus ----
+// houses = valmiit talot {g: palat, c: värit, e: tonttu}, now = tontti juuri nyt (at = muokattavan talon paikka listassa), wait = tontti, joka jäi kesken muokkauksen ajaksi
+const lot=n=>({g:EMPTY,c:n%TALO.LOOK.length,e:n%ELVES.length});
+const clean=d=>d&&typeof d.g==='string'?{g:[...EMPTY].map((_,i)=>'soikptT'.includes(d.g[i]||'-')?d.g[i]:'.').join(''),c:Math.min(TALO.LOOK.length-1,Math.max(0,d.c|0)),e:Math.min(ELVES.length-1,Math.max(0,d.e|0))}:null;
+function revive(d){d=d&&typeof d==='object'?d:{};const houses=(Array.isArray(d.houses)?d.houses:[]).map(clean).filter(Boolean).slice(-MOST),made=Math.max(houses.length,d.made|0),now=clean(d.now)||lot(made);
+  if(Number.isInteger(d.now?.at)&&houses[d.now.at])now.at=d.now.at;return{v:1,made,houses,now,wait:clean(d.wait)}}
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))}catch{return null}};
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(save))}catch{}};
+const lit=()=>TALO.ready(save.now.g,NEED), missing=()=>[...NEED].find(k=>!save.now.g.includes(k));
+
+// ---- Ääni ja musiikki ----
+function wake(){try{ac??=new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch{}}
+const LOUD=2.4;                                      // pelin voimakkuus: säädetty niin, että kaikki pelit soivat yhtä kovaa
+function mix(){if(mix.in)return mix.in;              // yhteinen äänikanava: musiikki ja tehosteet, kompressori ja rajoitin
+  const box=(th,ratio,knee,a,r)=>{const c=ac.createDynamicsCompressor();c.threshold.value=th;c.ratio.value=ratio;c.knee.value=knee;c.attack.value=a;c.release.value=r;return c};
+  mix.in=ac.createGain();mix.in.gain.value=LOUD;mix.in.connect(box(-18,3,12,.01,.25)).connect(box(-6,20,0,.002,.1)).connect(ac.destination);return mix.in}
+function beep(f,to,len=.12,vol=.1){if(muted||!ac)return;const o=ac.createOscillator(),v=ac.createGain(),n=ac.currentTime;o.type='triangle';o.frequency.setValueAtTime(f,n);o.frequency.exponentialRampToValueAtTime(to,n+len);v.gain.setValueAtTime(.001,n);v.gain.exponentialRampToValueAtTime(vol,n+.006);v.gain.exponentialRampToValueAtTime(.001,n+len);o.connect(v).connect(mix());o.start();o.stop(n+len)}
+const chime=(...f)=>f.forEach((q,i)=>setTimeout(()=>beep(q,q*1.01,.3,.08),i*110));
+const NOTE={C:0,D:2,E:4,F:5,G:7,A:9}, CHORD={C:[0,4,7],F:[5,9,12],G:[-5,2,5]}, STEPS=[262,294,330,392,440,523];      // STEPS: ylempi rivi soi korkeammalta
+const SONG={rate:210,m:'C2C2G2G2A2A2G4F2F2E2E2D2D2C4G2G2F2F2E2E2D4G2G2F2F2E2E2D4C2C2G2G2A2A2G4F2F2E2E2D2D2C4',c:'CCFCFCGCCFCGCFCGCCFCFCGC',at:{},n:0};      // Tuiki, tuiki tähtönen (ranskalainen sävelmä)
+for(const[,a,d]of SONG.m.matchAll(/([A-Z])(\d)/g)){SONG.at[SONG.n]=[NOTE[a],+d];SONG.n+=+d}
+let pos=0, when=0, out;
+function tone(midi,t,len,vol,type='sine'){const o=ac.createOscillator(),v=ac.createGain();o.type=type;o.frequency.value=440*2**((midi-69)/12);v.gain.setValueAtTime(.0001,t);v.gain.exponentialRampToValueAtTime(vol,t+.008);v.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(v).connect(out);o.start(t);o.stop(t+len+.02)}
+function music(){if(!ac||ac.state!=='running')return;if(!out){out=ac.createGain();out.gain.value=muted?0:1;out.connect(mix())}
+  if(when<ac.currentTime)when=ac.currentTime+.05;
+  while(when<ac.currentTime+.25){const e=60/SONG.rate,n=SONG.at[pos],c=CHORD[SONG.c[pos>>2]],q=pos%4,V=.05;
+    if(n){const l=Math.max(.5,n[1]*e*1.5);tone(72+n[0],when,l,V);tone(84+n[0],when,l*.5,V*.3)}
+    if(q===0)tone(48+c[0],when,e*3,V*.9,'triangle');else if(q===2)for(const x of c)tone(60+x,when,e*1.8,V*.22,'triangle');
+    when+=e;if(++pos>=SONG.n)pos=0}}
+
+// ---- Rakentaminen ----
+const same=(k,q)=>q==='t'?k==='t'||k==='T':k===q;
+function put(i,on){const G=save.now.g,k=G[i],was=lit(),is=same(k,tool);if(is===on)return;      // kuusi seinän, oven tai ikkunan päälle = huone, jossa on kuusi
+  const n=on?tool==='t'&&'soi'.includes(k)?'T':tool:k==='T'?'s':'.';save.now.g=G.slice(0,i)+n+G.slice(i+1);pops[i]=clock;quiet=0;
+  const f=STEPS[i/C|0];if(on)beep(f,f*1.5,.14);else beep(f,f*.6,.12,.07);
+  if(!on)puff(i);keep();
+  if(lit()&&!was){chime(523,659,784,1047);for(let q=0;q<26;q++){const a=Math.random()*T,v=60+Math.random()*160;bits.push({x:x0+cell*C/2,y:y0-cell*TALO.high(save.now.g)*.6,vx:Math.cos(a)*v,vy:Math.sin(a)*v-60,t:0,len:.9+Math.random()*.5,c:['#ffd23f','#fff','#ff9db0','#8fe0ff'][q%4],r:3+q%3*2})}}
+  mark()}
+function puff(i){for(let q=0;q<6;q++){const a=q*T/6;bits.push({x:x0+(i%C+.5)*cell,y:y0-((i/C|0)+.5)*cell,vx:Math.cos(a)*60,vy:Math.sin(a)*60,t:0,len:.4,c:'#fff',r:6})}}
+function fresh(){elf={x:0,y:46,in:false,hop:0};if(lit())elf={...elf,...doorAt(),in:true};pops={};bits=[];quiet=0}
+const doorAt=()=>{const i=save.now.g.indexOf('o');return i<0?{x:0,y:46}:{x:(i%C)*U+U/2,y:-(i/C|0)*U}};
+// tonttu kävelee ovelle, kun talo on valmis, ja takaisin odottamaan, jos jotain puuttuu
+function stroll(dt){const e=elf,s=150*dt,to=(a,b)=>Math.abs(b-a)<=s?b:a+Math.sign(b-a)*s;e.hop=Math.max(0,e.hop-dt);e.go=false;
+  const d=lit()?doorAt():{x:18,y:46};if(e.in){if(lit()){e.x=d.x;e.y=d.y;return}e.in=false}
+  if(lit()&&Math.abs(e.x-d.x)<1){if(e.y===d.y){e.in=true;chime(784,1047);mark();return}e.y=to(e.y,d.y);e.go=true}
+  else if(e.y!==46){e.y=to(e.y,46);e.go=true}else if(e.x!==d.x){e.x=to(e.x,d.x);e.go=true}}
+function finish(){if(!lit())return;const{g:G,c,e,at}=save.now;
+  if(at!==undefined){save.houses[at]={g:G,c,e};pick=at;save.now=save.wait||lot(save.made);save.wait=null}
+  else{save.houses.push({g:G,c,e});save.houses=save.houses.slice(-MOST);save.made++;pick=save.houses.length-1;save.now=lot(save.made)}
+  keep();chime(523,784,1047,1319);show('kyla');born=clock}
+function edit(i){const h=save.houses[i];if(!h||save.now.at===i)return show('talo');const n=save.now;if(n.at===undefined)save.wait=n.g===EMPTY?null:n;else if(TALO.ready(n.g,NEED))save.houses[n.at]=clean(n);save.now={...h,at:i};keep();show('talo')}
+let born=-9;
+
+// ---- Piirto ----
+const poly=(c,...p)=>{g.fillStyle=c;g.beginPath();for(let i=0;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);g.closePath();g.fill()};
+const oval=(c,x,y,a,b=a)=>{g.fillStyle=c;g.beginPath();g.ellipse(x,y,Math.max(0,a),Math.max(0,b),0,0,T);g.fill()};
+const line=(c,w,...p)=>{g.strokeStyle=c;g.lineWidth=w;g.lineCap=g.lineJoin='round';g.beginPath();for(let i=0;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);g.stroke()};
+const box=(c,x,y,w,h,q=4)=>{g.fillStyle=c;g.beginPath();g.roundRect(x,y,w,h,q);g.fill()};
+const both=f=>{f(-1);f(1)}, hash=i=>((Math.sin(i*127.1)*43758.5)%1+1)%1;
+const at=(x,y,z,f)=>{g.save();g.translate(x,y);g.scale(z,z);f();g.restore()};
+function spruce(x,y,h,c){for(let i=0;i<3;i++){const b=y-h*i*.26,w=h*(.34-i*.07);poly(c,x-w,b,x,b-h*.48,x+w,b);poly('#ffffffc0',x-w*.42,b-h*.28,x,b-h*.48,x+w*.42,b-h*.28,x+w*.12,b-h*.23,x-w*.14,b-h*.27)}}
+function head(h){oval('#ffd9bf',0,-38,11.500);both(s=>oval(INK,s*4.300,-38,2));oval('#ff9d8a',0,-34.500,2.300);g.strokeStyle=INK;g.lineWidth=1.600;g.beginPath();g.arc(0,-33,4.200,.4,Math.PI-.4);g.stroke();poly(h,-12,-43,12,-43,4,-67);oval('#fff',4,-67,4.200);box('#fff',-13.500,-46,27,7,3.500)}
+function person(e,w=0,up=false){const[,c,h]=ELVES[e];both(s=>box('#3a2a55',s*5-4,-9-Math.max(0,s*w)*5,8,10,2));oval(c,0,-20,14,15);both(s=>{const r=up&&s>0;line(c,6,s*10,-25,s*17,r?-42:-14+s*w*3);oval('#3a2a55',s*17,r?-43:-13+s*w*3,3.500)});head(h)}
+const peek=e=>ctx=>{const o=g;g=ctx;g.save();g.beginPath();g.rect(-15.500,-48.500,31,33);g.clip();const b=calm?0:Math.sin(clock*2)*3;g.translate(Math.sin(clock*.7)*3,3+b);g.scale(.8,.8);head(ELVES[e][2]);g.restore();g=o};
+function sky(gy){const q=g.createLinearGradient(0,0,0,gy);q.addColorStop(0,'#1d1f5c');q.addColorStop(.6,'#5b3f96');q.addColorStop(1,'#c9699a');g.fillStyle=q;g.fillRect(0,0,W,H);
+  for(let i=0;i<40;i++){g.globalAlpha=.4+.5*Math.abs(Math.sin(i+(calm?0:clock*.8)));oval('#fff',hash(i)*W,hash(i+.5)*gy*.6,1+hash(i+.3)*1.200)}g.globalAlpha=1;oval('#fff1c4',W*.84,gy*.2,20);oval('#fff1c430',W*.84,gy*.2,30)}
+function hill(c,y,a,f){g.fillStyle=c;g.beginPath();g.moveTo(0,H);for(let x=0;x<=W;x+=12)g.lineTo(x,y+Math.sin(x*f+a)*8);g.lineTo(W,H);g.fill()}
+function snow(){for(let i=0;i<30;i++){const k=.6+i%5*.25;oval('#ffffffb0',((hash(i+.2)*W*1.100+(calm?0:Math.sin(clock*.5+i)*12)+W)%W),(hash(i+.6)*H+(calm?0:clock*22*k))%H,1.200+k*.8)}}
+function draw(){const d=Math.min(devicePixelRatio||1,2);g.setTransform(d,0,0,d,0,0);view==='kyla'&&live?village():yard()}
+function yard(){const n=live||save.now.g!==EMPTY?save.now:{g:DEMO,c:0,e:0},on=TALO.ready(n.g,NEED),z=cell/U,home=!live&&on||elf.in,mid=W>H&&H<520&&live?x0+cell*C/2:W/2;
+  sky(y0);hill('#8f8fd6',y0-46,1,.012);for(let i=0;i<9;i++)spruce((i+.3+hash(i)*.4)*W/9,y0-26+hash(i+.7)*12,54+hash(i+.4)*36,'#3d4a8c');hill('#c9d2f7',y0-12,3,.02);
+  box('#f3f7ff',0,y0-3,W,H,0);if(on)oval('#ffe27a50',mid,y0+16,cell*2.800,20);
+  if(live)for(let i=0;i<C*R;i++)if(save.now.g[i]==='.')box('#ffffff'+(on?'12':'1f'),x0+(i%C)*cell+3,y0-((i/C|0)+1)*cell+3,cell-6,cell-6,12);
+  g.save();g.translate(x0,y0);g.scale(z,z);
+  TALO.draw(g,n.g,n.c,{lit:on,t:calm?0:clock,peek:home?peek(n.e):null,pop:i=>{const a=(clock-(pops[i]??-9))/.22;return a<1&&!calm?.7+.3*a+Math.sin(a*Math.PI)*.16:1}});
+  if(live){const e=elf,dr=doorAt();
+    if(on&&dr.y<0&&!(e.in)){for(const s of[-11,11])line('#c98a4b',5,dr.x+s,20,dr.x+s,dr.y);for(let y=10;y>dr.y;y-=16)line('#e0a566',4,dr.x-11,y,dr.x+11,y)}      // ovi on ylhäällä: tikkaat
+    if(!e.in)at(e.x,e.y-(calm?0:Math.abs(Math.sin(e.hop*9))*18),.8/Math.min(1,Math.max(.8,z)),()=>{oval('#1d1f5c22',0,1,16,4);person(n.e,e.go?Math.sin(clock*14):0,e.hop>0)});
+    const m=missing();if(m&&!e.in&&!e.go){const b=calm?0:Math.sin(clock*3)*2;poly('#fff',e.x+20,e.y-28,e.x+34,e.y-38,e.x+34,e.y-20);g.lineWidth=2;box('#aab4e6',e.x+30,e.y-52+b,58,58,16);box('#fff',e.x+32,e.y-50+b,54,54,14);at(e.x+59,e.y+(m==='k'?-6:-2)+b,.7,()=>{TALO.use(g);TALO.piece(m,'',0,0,TALO.LOOK[n.c],{t:0})})}}
+  g.restore();
+  for(const b of bits){g.globalAlpha=Math.max(0,1-b.t/b.len);oval(b.c,b.x,b.y,b.r*(1-b.t/b.len*.5))}g.globalAlpha=1;snow()}
+// oma kylä: kuusi taloa kerrallaan
+function slots(){const wide=W>H,n=Math.min(PAGE,save.houses.length-page*PAGE),cs=page?wide?3:2:wide?Math.min(3,n):n>2?2:1,rs=page?PAGE/cs:Math.ceil(n/cs),top=n>2||page?74:120,right=wide&&H<520?W-170:W,bot=wide&&H<520?H-10:$('foot').getBoundingClientRect().top-8,w=right/cs,h=(bot-top)/rs;
+  return save.houses.slice(page*PAGE,page*PAGE+PAGE).map((o,q)=>{const i=page*PAGE+q;return{o,i,w,h,x:w*(q%cs+.5),y:top+h*((q/cs|0)+1)-22,z:Math.min((w-14)/(C*U),(h-34)/(Math.max(3.500,TALO.high(o.g)+.3)*U))}})}
+function village(){const S=slots();sky(H*.5);hill('#8f8fd6',84,1,.012);for(let i=0;i<9;i++)spruce((i+.3+hash(i)*.4)*W/9,112,50+hash(i+.4)*30,'#3d4a8c');box('#dfe6fb',0,106,W,H,0);
+  const rows=[...new Set(S.map(s=>s.y))];for(const y of rows)oval('#f8faff',W/2,y+4,W*.62,S[0].h*.3);
+  for(const{o,i,x,y,z}of S){const a=i===pick?(clock-born)/.5:1,k=z*(a<1&&!calm?.4+.6*a+Math.sin(a*Math.PI)*.12:1);if(i===pick)oval('#ffd23f80',x,y+3,C*U*z*.54,13);
+    g.save();g.translate(x-C*U*k/2,y);g.scale(k,k);TALO.draw(g,o.g,o.c,{lit:true,t:calm?0:clock+i,peek:peek(o.e)});g.restore();
+    const hop=i===pick&&!calm?Math.abs(Math.sin(Math.min(1.400,clock-born)*9))*(clock-born<1.400?12:0):0;at(x+C*U*z*.44,y+13-hop,.62,()=>person(o.e,0,i===pick));
+    if(i===pick){g.font='800 16px Grandstander,sans-serif';g.textAlign='center';g.lineWidth=5;g.lineJoin='round';g.strokeStyle='#fff';g.strokeText(ELVES[o.e][0],x,y+18);g.fillStyle='#1d1f5c';g.fillText(ELVES[o.e][0],x,y+18)}}
+  snow()}
+function size(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;fit()}
+// tontti sijoittuu yläpalkin ja palanappien (tai paneelin) väliin. Etualalla on kaistale, jolla tonttu odottaa
+function fit(){const wide=W>H&&H<520,t=$('tool').hidden?null:$('tool').getBoundingClientRect(),top=wide?16:90,right=wide&&t?t.left-8:W,bot=wide&&t?H:t?t.top:$('panel').hidden?H-100:$('panel').getBoundingClientRect().top,strip=t?56:18;
+  cell=Math.max(8,Math.min(104,(right-16)/C,(bot-top-strip)/(R+.1)));if(!t)cell=Math.min(cell,Math.max(8,(bot-60)/5.800));x0=(right-cell*C)/2;y0=bot-strip;if(t&&!wide)y0-=Math.max(0,(bot-top-strip-cell*R)*.35);draw()}
+
+// ---- Napit ----
+function icons(){$('tool').replaceChildren(...TOOLS.map(([k,name])=>{const b=document.createElement('button'),c=document.createElement('canvas');b.dataset.k=k;b.setAttribute('aria-label',name);c.width=c.height=160;const q=c.getContext('2d');q.translate(80,k==='k'?122:144);q.scale(1.900,1.900);TALO.use(q);TALO.piece(k,'',0,0,TALO.LOOK[save.now.c],{t:0});b.append(c);b.onclick=()=>{wake();tool=k;quiet=0;beep(600,760,.07,.06);mark()};return b}));mark()}
+function mark(){const m=missing();for(const b of $('tool').children){const s=b.dataset.k===tool;b.classList.toggle('sel',s);b.setAttribute('aria-pressed',s);b.classList.toggle('ask',quiet>SHY&&b.dataset.k===m&&!s)}
+  $('done').hidden=!(live&&view==='talo'&&lit()&&elf.in);$('count').hidden=!live||view==='kyla'||!save.houses.length;$('count').lastChild.textContent=save.houses.length;$('count').setAttribute('aria-label',`Oma kylä, taloja ${save.houses.length}`);
+  const pages=Math.ceil(save.houses.length/PAGE);$('prev').hidden=$('next').hidden=pages<2;$('prev').classList.toggle('dim',page<1);$('next').classList.toggle('dim',page>=pages-1);$('fix').hidden=pick<0}
+function show(v){view=v;$('tool').hidden=v!=='talo';$('foot').hidden=v!=='kyla';cells.clear();if(v==='talo'){fresh();icons()}else{born=-9;if(pick<0||pick>=save.houses.length)pick=save.houses.length-1;page=Math.max(0,Math.floor(pick/PAGE))}mark();fit()}
+$('done').onclick=finish;$('count').onclick=()=>{pick=save.houses.length-1;beep(600,900,.1);show('kyla')};
+$('build').onclick=()=>{beep(500,800,.12);show('talo')};$('fix').onclick=()=>{beep(500,700,.1);edit(pick)};
+const turn=n=>{page=Math.max(0,Math.min(Math.ceil(save.houses.length/PAGE)-1,page+n));pick=-1;beep(500+n*80,600+n*80,.08);mark()};$('prev').onclick=()=>turn(-1);$('next').onclick=()=>turn(1);
+
+// napautus lisää tai poistaa, ja vetämällä voi jatkaa samaa. Jokainen sormi toimii erikseen
+const cells=new Map();let twice=[-1,-9];
+const cellAt=(x,y,tight)=>{const a=(x-x0)/cell,b=(y0-y)/cell,i=Math.floor(a),j=Math.floor(b);return i<0||j<0||i>=C||j>=R||tight&&Math.max(Math.abs(a-i-.5),Math.abs(b-j-.5))>.36?-1:i+j*C};
+cv.addEventListener('pointerdown',e=>{if(!live)return;wake();const x=e.clientX,y=e.clientY;
+  if(view==='kyla'){const s=slots().find(s=>Math.abs(x-s.x)<s.w/2&&y<s.y+24&&y>s.y+24-s.h);if(s){pick=s.i;born=clock;chime(STEPS[s.i%6]*2,STEPS[s.i%6]*2.500);mark()}return}
+  const z=cell/U;if(!elf.in&&Math.hypot(x-x0-elf.x*z,y-y0-elf.y*z+20)<30){elf.hop=.7;chime(784,988);return}
+  const i=cellAt(x,y);if(i<0||i===twice[0]&&clock-twice[1]<TWICE)return;twice=[i,clock];const on=!same(save.now.g[i],tool);cells.set(e.pointerId,[i,on]);put(i,on)});
+cv.addEventListener('pointermove',e=>{const c=cells.get(e.pointerId);if(!c||!live||view!=='talo')return;for(const q of e.getCoalescedEvents?.()||[e]){const i=cellAt(q.clientX,q.clientY,true);if(i>=0&&i!==c[0]){c[0]=i;put(i,c[1]);twice=[i,clock]}}});
+for(const t of['pointerup','pointercancel'])addEventListener(t,e=>cells.delete(e.pointerId));
+
+function loop(n){if(!live)return;const dt=Math.min(.05,(n-last)/1000);last=n;clock+=dt;
+  if(view==='talo'){stroll(dt);const q=quiet;quiet+=dt;if(q<=SHY&&quiet>SHY)mark()}
+  for(const b of bits){b.t+=dt;b.x+=b.vx*dt;b.y+=b.vy*dt;b.vy+=180*dt}bits=bits.filter(b=>b.t<b.len);
+  music();draw();requestAnimationFrame(loop)}
+
+// ---- Valikot ----
+function panel(t,x,btns,extra=''){live=false;cells.clear();$('ti').textContent=t;$('tx').textContent=x;$('ex').innerHTML=extra;$('btns').replaceChildren(...btns.map(([a,f])=>{const b=document.createElement('button');b.textContent=a;b.onclick=()=>f();return b}));
+  $('panel').hidden=false;$('panel').scrollTop=0;$('pause').hidden=$('tool').hidden=$('foot').hidden=true;$('home').hidden=!inShell;mark();fit()}
+function menu(){const n=save.houses.length;panel('Tonttutalo',n?`Kylässä on ${n} ${n>1?'taloa':'talo'}. Kukahan muuttaa seuraavaan?`:'Tontut tarvitsevat kodin! Rakenna talo palikoista, aivan millainen vain.',
+  [['Rakenna',()=>resume('talo')],...(n?[['Oma kylä',()=>resume('kyla')]]:[]),...(save.now.g!==EMPTY?[['Tyhjennä tontti',wipe]]:[]),['Ohje',help]])}
+function wipe(){panel('Tyhjennetäänkö tontti?','Keskeneräisen talon palat häviävät. Kylän talot säilyvät.',[['Älä tyhjennä',menu],['Tyhjennä',()=>{save.now=save.now.at===undefined?{...save.now,g:EMPTY}:save.wait||lot(save.made);save.wait=null;keep();resume('talo')}]])}
+function help(){panel('Ohje','',[['Rakenna',()=>resume('talo')],['Valikko',menu]],`<ul class="how"><li><b>Rakenna</b>Valitse pala ja napauta ruutua. Toinen napautus poistaa palan. Sormea vetämällä saa monta palaa kerralla.</li><li><b>Mikään ei mene väärin</b>Aikaa on rajattomasti, ja ilmaan jäävät palat saavat ilmapallot.</li><li><b>Talo syttyy</b>Kun talossa on seinä, ovi, ikkuna ja katto, valot syttyvät ja tonttu muuttaa sisään. Tonttu näyttää kuvana, mitä vielä puuttuu.</li><li><b>Oma kylä</b>Punainen nappi vie valmiin talon kylään. Kynällä voit jatkaa valmista taloa. Talot näkyvät myös Tonttukaupungin mökkeinä.</li></ul>`)}
+function resume(v=view){if(live)return;wake();$('panel').hidden=true;$('home').hidden=true;$('pause').hidden=false;document.activeElement?.blur();live=true;pick=-1;show(v==='kyla'&&save.houses.length?'kyla':'talo');last=performance.now();requestAnimationFrame(loop)}
+const pause=()=>live&&menu();
+$('pause').onclick=pause;
+$('mute').onclick=()=>{muted=!muted;if(out)out.gain.value=muted?0:1;$('mute').classList.toggle('off',muted);$('mute').setAttribute('aria-label',muted?'Ääni päälle':'Ääni pois');$('mute').blur()};
+$('home').onclick=()=>{keep();parent.postMessage('peli-valikko','*')};
+addEventListener('keydown',e=>{if(!live)return;if(e.key==='Escape')pause();else if(view==='talo'&&TOOLS[e.key-1]){tool=TOOLS[e.key-1][0];mark()}});
+addEventListener('contextmenu',e=>e.preventDefault());document.addEventListener('visibilitychange',()=>document.hidden&&pause());addEventListener('resize',size);
+
+function boot(d){save=revive(d?.S||load());size();menu();document.fonts?.ready.then(()=>!live&&fit())}
+window.snap=()=>({S:save});
+const hot=window.claude?.hot;
+if(inShell){let d;try{d=parent.takeData?.()}catch{}boot(d);parent.postMessage('peli-valmis','*')}
+else{hot?.snapshot(()=>({S:save}));hot?.ready?hot.ready(boot):boot(hot?.data)}
+}
+</script></body></html>

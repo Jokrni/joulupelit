@@ -113,6 +113,7 @@ Porotallin ideat on koottu omaan tiedostoonsa: [PORO-TALLI.md](PORO-TALLI.md).
 - **Ensimmäinen versio:** yksi alue ja kolme otusta.
 
 ## Tonttutalo (rakennuspeli nuorille)
+- **Tilanne:** ensimmäinen versio on tehty (`tonttutalo.html`). Kynttilä ja sänky puuttuvat vielä.
 - **Idea:** rakennetaan tonttutaloja palikoista. Ei aikarajaa eikä epäonnistumista.
 - **Palat:** seinä, katto, ovi, ikkuna ja savupiippu. Yksi napautus lisää palan, toinen poistaa sen.
 - **Vapaa rakentelu:** palat voi asettaa mihin tahansa ruudukolla, eikä mikään mene väärin.
