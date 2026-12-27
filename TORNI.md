@@ -27,7 +27,8 @@ Sumu peittää tunturin, ja sen mukana kulkee sumuhiisiä kohti joulutähteä. T
 - **Tähti:** jos hiisi pääsee tähdelle, tähti himmenee. Kolmen himmennyksen jälkeen kenttä alkaa alusta, mutta tähti ja torni säilyvät.
 
 ## Lempeys
-- Vihollisia ei tapeta, vaan ne karkotetaan valolla ja lumella. Ne eivät kuole, vaan lähtevät.
+- Olentoja ei tuhota missään muodossa. Ne karkotetaan valolla, eivätkä ne kuole eikä niitä voi vahingoittaa.
+- Lumi- ja jääesteitä voi rikkoa (lumivallit ja jääkasat), koska ne ovat maastoa, eivät olentoja.
 - Tähti ei tuhoudu, eikä pelaaja menetä kaikkea.
 - Ei ääntä, joka pelottaisi, ja ei kovia tehosteita.
 
