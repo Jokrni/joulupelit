@@ -10,7 +10,8 @@
       ".firebase/**",
       "**/*.md",
       "test/**",
-      "**/node_modules/**"
+      "**/node_modules/**",
+      "**/*.log"
     ],
     "headers": [
       {
