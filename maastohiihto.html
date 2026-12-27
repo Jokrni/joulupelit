@@ -334,7 +334,8 @@ function duelTulos(){if(!D?.loppu)return;const ms=muut(),t=D.oma,pois=o=>!o.aika
   panel(head,`${text} ${D.perf} täydellistä potkua${D.miss?`, ${D.miss} ohi tahdin`:''}.`,[['Uusi kisa',()=>{duelPois();avoin?pelaaNyt():duel()}],['Valikko',duelPois]],
     `<div class="sum">${list.map((r,i)=>row(`${i+1}. ${esc(r.nimi)}`,r.aika?clock(r.aika):r.pois?'poistui':'hiihtää vielä',r.me)).join('')}</div>`)}
 
-function boot(d){fresh(0);size();const s=d?.S;if(s&&!s.over&&!s.demo&&!s.duel&&s.t>0&&LEVELS[s.lv]&&Array.isArray(s.flash)){Object.assign(fresh(s.lv),s);hud();draw();return paused()}menu()}
+function boot(d){fresh(0);size();if(KP&&(()=>{try{return parent.moninpeliin?.()}catch{}})())return duel();   // valikon Moninpeli-kortti
+  const s=d?.S;if(s&&!s.over&&!s.demo&&!s.duel&&s.t>0&&LEVELS[s.lv]&&Array.isArray(s.flash)){Object.assign(fresh(s.lv),s);hud();draw();return paused()}menu()}
 window.snap=()=>({S});
 const hot=window.claude?.hot;
 if(inShell){let d;try{d=parent.takeData?.()}catch{}boot(d);parent.postMessage('peli-valmis','*')}
