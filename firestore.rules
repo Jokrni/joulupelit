@@ -64,6 +64,45 @@ service cloud.firestore {
       }
     }
 
+    // Kaksinpeli (KAKSINPELI.md): koodi on kisan tunnus ja salaisuus. Isäntä aloittaa kisan, ja kumpikin kirjoittaa vain omaa hiihtäjäänsä.
+    match /kisat/{koodi} {
+      function uusi() { return request.resource.data; }
+      function rataKelpaa() { return uusi().peli == 'maastohiihto' && uusi().rata is int && uusi().rata >= 0 && uusi().rata <= 4; }
+      function muuttuu(k) { return uusi().diff(resource.data).affectedKeys().hasOnly(k); }
+      function kisa() { return get(/databases/$(db)/documents/kisat/$(koodi)).data; }
+      function mukana() { return kirjautunut() && (kisa().isanta == request.auth.uid || kisa().vieras == request.auth.uid); }
+      function vali(n, yla) { return n is number && n >= 0 && n <= yla; }
+
+      allow get: if kirjautunut();
+      allow create: if kirjautunut() && koodi.matches('^[A-HJ-NP-Z2-9]{6}$')
+        && uusi().keys().hasOnly(['peli', 'rata', 'isanta', 'vieras', 'kierros', 'alku', 'luotu'])
+        && rataKelpaa() && uusi().isanta == request.auth.uid && uusi().vieras == null
+        && uusi().kierros == 0 && uusi().alku == null && uusi().luotu == request.time;
+      allow update: if kirjautunut() && (
+        // vieras liittyy vapaaseen kisaan tai lähtee siitä
+        (request.auth.uid != resource.data.isanta && muuttuu(['vieras'])
+          && ((resource.data.vieras == null && uusi().vieras == request.auth.uid && request.time < resource.data.luotu + duration.value(1, 'd'))
+            || (resource.data.vieras == request.auth.uid && uusi().vieras == null)))
+        // isäntä valitsee ladun tai aloittaa seuraavan kierroksen
+        || (request.auth.uid == resource.data.isanta && rataKelpaa()
+          && (muuttuu(['rata'])
+            || (muuttuu(['kierros', 'alku']) && resource.data.vieras != null && uusi().kierros == resource.data.kierros + 1
+              && uusi().alku is timestamp && uusi().alku > request.time && uusi().alku < request.time + duration.value(20, 's')))));
+      allow delete: if kirjautunut() && resource.data.isanta == request.auth.uid;
+
+      match /hiihtajat/{uid} {
+        allow get: if mukana();
+        allow create, update: if mukana() && request.auth.uid == uid
+          && request.resource.data.keys().hasOnly(['nimi', 'valmis', 'x', 'v', 't', 'aika', 'hetki'])
+          && (nimimerkki(request.resource.data.nimi) || vierasNimi(request.resource.data.nimi))
+          && request.resource.data.valmis is int && vali(request.resource.data.valmis, 10000)
+          && vali(request.resource.data.x, 5000) && vali(request.resource.data.v, 100)
+          && vali(request.resource.data.t, 100000) && vali(request.resource.data.aika, 100000)
+          && request.resource.data.hetki == request.time;
+        allow delete: if kirjautunut() && (request.auth.uid == uid || kisa().isanta == request.auth.uid);
+      }
+    }
+
     match /ryhmat/{ryhma} {
       allow get: if kirjautunut();
       allow create: if kirjautunut()

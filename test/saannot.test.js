@@ -2,7 +2,7 @@
 import { test, before, after, beforeEach } from 'node:test';
 import { readFileSync } from 'node:fs';
 import { initializeTestEnvironment, assertSucceeds, assertFails } from '@firebase/rules-unit-testing';
-import { doc, getDoc, setDoc, deleteDoc, collection, getDocs, writeBatch, serverTimestamp, Timestamp } from 'firebase/firestore';
+import { doc, getDoc, setDoc, updateDoc, deleteDoc, collection, getDocs, writeBatch, serverTimestamp, Timestamp } from 'firebase/firestore';
 
 const KOODI = 'ABCD2345';
 let env, yhteydet = {};
@@ -201,4 +201,73 @@ test('oman radan tuloksen voi poistaa, toisen ei', async () => {
   await assertFails(deleteDoc(rata(adb('eero'), 'vieraat', 'mari')));
   await assertSucceeds(deleteDoc(rata(adb('mari'), 'vieraat', 'mari')));
   await assertSucceeds(deleteDoc(rata(gdb('aino'), 'kirjautuneet', 'aino', 'suksipeli_5')));
+});
+
+// ---- Kaksinpeli ----
+const KISA = 'ABC234';
+const kisa = (d, k = KISA) => doc(d, 'kisat', k);
+const hiihtaja = (d, uid, k = KISA) => doc(d, 'kisat', k, 'hiihtajat', uid);
+const kdata = (uid, o = {}) => ({ peli: 'maastohiihto', rata: 0, isanta: uid, vieras: null, kierros: 0, alku: null, luotu: serverTimestamp(), ...o });
+const hdata = (o = {}) => ({ nimi: 'Reipas Poro 42', valmis: 0, x: 0, v: 0, t: 0, aika: 0, hetki: serverTimestamp(), ...o });
+const pian = (s = 6) => Timestamp.fromMillis(Date.now() + s * 1000);
+async function kaksi() {
+  await setDoc(kisa(adb('mari')), kdata('mari'));
+  await updateDoc(kisa(adb('eero')), { vieras: 'eero' });
+}
+
+test('kisan voi luoda vain omalla tunnuksella ja oikeilla tiedoilla', async () => {
+  await assertSucceeds(setDoc(kisa(adb('mari')), kdata('mari')));
+  await assertFails(setDoc(kisa(adb('eero')), kdata('eero')));
+  await assertFails(setDoc(kisa(adb('eero'), 'ABC'), kdata('eero')));
+  await assertFails(setDoc(kisa(adb('eero'), 'XYZ234'), kdata('mari')));
+  await assertFails(setDoc(kisa(adb('eero'), 'XYZ234'), kdata('eero', { rata: 5 })));
+  await assertFails(setDoc(kisa(adb('eero'), 'XYZ234'), kdata('eero', { peli: 'paja' })));
+  await assertFails(setDoc(kisa(adb('eero'), 'XYZ234'), kdata('eero', { roska: 1 })));
+  await assertFails(getDocs(collection(adb('eero'), 'kisat')));
+});
+
+test('kisaan mahtuu yksi vieras, ja vain vieras itse voi lähteä', async () => {
+  await setDoc(kisa(adb('mari')), kdata('mari'));
+  await assertFails(updateDoc(kisa(adb('eero')), { vieras: 'aino' }));
+  await assertSucceeds(updateDoc(kisa(adb('eero')), { vieras: 'eero' }));
+  await assertFails(updateDoc(kisa(adb('aino')), { vieras: 'aino' }));
+  await assertFails(updateDoc(kisa(adb('aino')), { vieras: null }));
+  await assertSucceeds(updateDoc(kisa(adb('eero')), { vieras: null }));
+  await assertFails(deleteDoc(kisa(adb('eero'))));
+  await assertSucceeds(deleteDoc(kisa(adb('mari'))));
+});
+
+test('vanhaan kisaan ei voi liittyä', async () => {
+  await env.withSecurityRulesDisabled(c => setDoc(kisa(c.firestore()), kdata('mari', { luotu: Timestamp.fromMillis(Date.now() - 2 * 864e5) })));
+  await assertFails(updateDoc(kisa(adb('eero')), { vieras: 'eero' }));
+});
+
+test('vain isäntä valitsee ladun ja aloittaa kisan', async () => {
+  await setDoc(kisa(adb('mari')), kdata('mari'));
+  await assertFails(updateDoc(kisa(adb('mari')), { kierros: 1, alku: pian() }));
+  await updateDoc(kisa(adb('eero')), { vieras: 'eero' });
+  await assertSucceeds(updateDoc(kisa(adb('mari')), { rata: 4 }));
+  await assertFails(updateDoc(kisa(adb('mari')), { rata: 5 }));
+  await assertFails(updateDoc(kisa(adb('eero')), { rata: 1 }));
+  await assertFails(updateDoc(kisa(adb('eero')), { kierros: 1, alku: pian() }));
+  await assertFails(updateDoc(kisa(adb('mari')), { kierros: 2, alku: pian() }));
+  await assertFails(updateDoc(kisa(adb('mari')), { kierros: 1, alku: pian(60) }));
+  await assertFails(updateDoc(kisa(adb('mari')), { isanta: 'eero' }));
+  await assertSucceeds(updateDoc(kisa(adb('mari')), { kierros: 1, alku: pian() }));
+});
+
+test('hiihtäjän tiedot näkevät vain kisan pelaajat, ja kumpikin kirjoittaa vain omansa', async () => {
+  await kaksi();
+  await assertSucceeds(setDoc(hiihtaja(adb('mari'), 'mari'), hdata({ valmis: 1, x: 12.5, v: 6.2, t: 2.25 })));
+  await assertSucceeds(getDoc(hiihtaja(adb('eero'), 'mari')));
+  await assertFails(getDoc(hiihtaja(adb('aino'), 'mari')));
+  await assertFails(setDoc(hiihtaja(adb('eero'), 'mari'), hdata()));
+  await assertFails(setDoc(hiihtaja(adb('aino'), 'aino'), hdata()));
+  await assertFails(setDoc(hiihtaja(adb('eero'), 'eero'), hdata({ nimi: 'x'.repeat(17) })));
+  await assertFails(setDoc(hiihtaja(adb('eero'), 'eero'), hdata({ x: -1 })));
+  await assertFails(setDoc(hiihtaja(adb('eero'), 'eero'), hdata({ aika: 'nopea' })));
+  await assertFails(setDoc(hiihtaja(adb('eero'), 'eero'), hdata({ viesti: 'moi' })));
+  await assertSucceeds(setDoc(hiihtaja(adb('eero'), 'eero'), hdata({ nimi: 'Eero' })));
+  await assertFails(deleteDoc(hiihtaja(adb('eero'), 'mari')));
+  await assertSucceeds(deleteDoc(hiihtaja(adb('mari'), 'eero')));
 });
