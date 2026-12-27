@@ -1,32 +1,37 @@
-# Kaksinpeli: vuorotellen ja samaan aikaan
+# Kaksinpeli: kaksi puhelinta, sama peli, sama aika
 
-Suunnitelma kahden pelaajan peleistä. Tiedosto on suunnitelma, ei pelin koodi. Kaksinpeli rakentuu moninpelin ensimmäisen vaiheen (MONINPELI.md, FIREBASE-SUUNNITELMA.md) päälle, eli sama ryhmä ja sama kutsukoodi.
+Suunnitelma kahden pelaajan pelistä, jossa molemmat pelaavat yhtä aikaa omilla puhelimillaan. Tiedosto on suunnitelma, ei pelin koodi. Se rakentuu moninpelin ensimmäisen vaiheen päälle (MONINPELI.md, FIREBASE-SUUNNITELMA.md): sama ryhmä ja sama kutsukoodi.
 
-## Kaksi tapaa
+## Tavoite
+Kaksi pelaajaa liittyy samaan peliin kutsukoodilla. Molemmat näkevät toisen liikkeen reaaliajassa, ja lopuksi tulos on yhteinen.
 
-### 1. Vuorotellen (haaste)
-Pelaajat pelaavat omassa tahdissaan, eikä kumpikaan odota toista.
-- **Sopii:** Mäkihyppy, Big air, Kelkkamäki, Suksipeli ja Lumipallolinko. Niissä kumpikin yrittää saman tehtävän ja vertaa tulosta.
-- **Miten:** pelaaja A lähettää haasteen, ja haaste sisältää siemenluvun tai valmiin radan. Pelaaja B pelaa saman radan ja näkee A:n tuloksen.
-- **Ei reaaliaikaa:** tulos tallentuu Firestoreen, ja toinen pelaaja näkee sen, kun avaa pelin.
-- **Edut:** toimii heikolla verkolla, eikä kumpikaan tarvitse toista paikalle samaan aikaan.
+## Ensimmäinen peli: Maastohiihto
+Maastohiihto sopii ensimmäiseksi, koska sen rata on kiinteä ja rytmi on tärkeä.
+- **Sama rata:** molemmilla on sama latu ja sama tahti. Tahtikello `S.b` pitää kisan samassa vauhdissa.
+- **Kumpikin ohjaa itse:** napautukset (vasen ja oikea) tehdään paikallisesti, joten ohjaus ei kärsi viiveestä.
+- **Mitä verkossa kulkee:** vain sijainti (matka radalla) muutaman kerran sekunnissa, ja toisen hiihtäjän näkee liukuvana. Ei napautuksia.
+- **Lopputulos:** molemmat lähettävät oman aikansa, ja ruudulla näkyy kumpi voitti.
 
-### 2. Samaan aikaan (reaaliaikainen kilpailu)
-Kaksi pelaajaa kilpailee yhtä aikaa ja näkee toisen sijainnin.
-- **Sopii:** Maastohiihto ja Porotalli (kisa lasketaan kerralla, joten sen voi näyttää molemmille samalla tavalla).
-- **Miten:** molemmat laitteet tietävät saman radan ja tahdin. Sijainnit lähetetään muutaman kerran sekunnissa, ja toisen hiihtäjän näkee liukuvana.
-- **Vaikeus:** rytmipeli on herkkä viiveelle, joten ohjaus pysyy paikallisena. Vain sijainnit kulkevat verkossa, ei napautuksia.
-- **Yhteys:** Firestore riittää alkuun, mutta jatkuvaan sijaintien lähetykseen tarvitaan todennäköisesti Realtime Database.
+## Miten yhteys toimii
+- **Yhdistäminen:** pelaaja A luo pelin ja saa kutsukoodin. Pelaaja B syöttää koodin ja liittyy.
+- **Tietokanta:** Firestore riittää pelin aloitukseen ja tuloksiin. Jatkuva sijaintien päivitys tehdään Realtime Databasella, koska se on tarkoitettu tähän.
+- **Viive:** sijainnit ovat hieman jäljessä, joten toisen hiihtäjä näytetään hieman arvioituna. Pieni viive ei muuta lopputulosta.
+- **Katkos:** jos yhteys katkeaa kesken kisan, peli jatkuu omalla vauhdilla ja toisen sijainti jäätyy. Kun yhteys palaa, kisa jatkuu.
 
-## Suositus
-1. **Ensin vuorottelu** (haaste): helpompi, halvempi ja sopii perhe- ja ystäväkäyttöön.
-2. **Sitten reaaliaikainen maastohiihto** yhtenä kaksinpelinä, kun vuorottelu toimii.
+## Vaiheet
+1. **Pelin aloitus ja tulos:** kaksi laitetta liittyy samaan huoneeseen ja lähettää lopputuloksen. Ei vielä sijaintia.
+2. **Sijainnin näyttö:** toisen hiihtäjän sijainti näkyy reaaliajassa.
+3. **Katkoksen käsittely:** jäädytys ja jatkuminen.
+4. **Muut pelit:** Porotallin kisat ja myöhemmin mäkihyppy vuorotellen haasteena.
 
-## Tekninen rajaus
-- **Sama rata molemmille:** siemenluku tai kiinteä rata varmistaa, että tulokset ovat vertailukelpoisia.
-- **Ei vilppiä:** tulos lasketaan paikallisesti, joten kuka tahansa voisi lähettää väärän tuloksen. Perhe- ja ystäväkäytössä tämä hyväksytään, mutta se kirjataan tänne.
-- **Verkkokatkos:** haaste jää odottamaan, eikä reaaliaikaista peliä aloiteta ilman yhteyttä.
+## Vuorottelu (haaste)
+Vuorotellen pelaaminen säilyy erillisenä tapana. Sopii mäkihyppyyn, big airiin, kelkkamäkeen ja suksipeliin. Kumpikaan ei odota toista, ja tulos näkyy, kun toinen avaa pelin.
+
+## Rajoitukset
+- **Vilppi:** tulos lasketaan omalla laitteella, joten väärän tuloksen lähettäminen on mahdollista. Perhe- ja ystäväkäytössä se hyväksytään.
+- **Kustannus:** Realtime Databasen ilmaiskäytön rajat ja hinnat on tarkistettava virallisesta lähteestä ennen käyttöönottoa.
+- **Verkko:** reaaliaikainen peli ei toimi ilman yhteyttä. Yksinpeli toimii aina.
 
 ## Avoimet kysymykset
-- Riittääkö vuorottelu aluksi, vai haluatko heti reaaliaikaisen hiihdon?
-- Pelaako kaksi samassa tilassa (kaksi laitetta vierekkäin) vai aina eri paikoista?
+- Pelaavatko pelaajat aina eri paikoista, vai myös samassa tilassa?
+- Kuinka monta sekuntia viive saa olla ennen kuin sijainti näytetään arvioituna?
