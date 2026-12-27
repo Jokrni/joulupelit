@@ -217,9 +217,13 @@ const rnd=(a,b)=>a+Math.random()*(b-a), px=()=>Math.min(W*.37,230);
 
 function size(){const d=Math.min(devicePixelRatio||1,2);cv.width=innerWidth*d;cv.height=innerHeight*d;
   const k=cv.height/H;W=cv.width/k;g.setTransform(k,0,0,k,0,0);draw()}
+const LOUD=1.2;                                      // pelin voimakkuus: säädetty niin, että kaikki pelit soivat yhtä kovaa
+function mix(){if(mix.in)return mix.in;              // yhteinen äänikanava: musiikki ja tehosteet, kompressori ja rajoitin
+  const box=(th,ratio,knee,a,r)=>{const c=ac.createDynamicsCompressor();c.threshold.value=th;c.ratio.value=ratio;c.knee.value=knee;c.attack.value=a;c.release.value=r;return c};
+  mix.in=ac.createGain();mix.in.gain.value=LOUD;mix.in.connect(box(-18,3,12,.01,.25)).connect(box(-6,20,0,.002,.1)).connect(ac.destination);return mix.in}
 function beep(f,to,len=.12){if(muted||!ac)return;const o=ac.createOscillator(),v=ac.createGain(),n=ac.currentTime;
   o.type='triangle';o.frequency.setValueAtTime(f,n);o.frequency.exponentialRampToValueAtTime(to,n+len);
-  v.gain.setValueAtTime(.15,n);v.gain.exponentialRampToValueAtTime(.001,n+len);o.connect(v).connect(ac.destination);o.start();o.stop(n+len)}
+  v.gain.setValueAtTime(.001,n);v.gain.exponentialRampToValueAtTime(.15,n+.006);v.gain.exponentialRampToValueAtTime(.001,n+len);o.connect(v).connect(mix());o.start();o.stop(n+len)}
 // ---- Joulumusiikki: joka kentällä oma kappale ----
 // Nuotti = sävel + kesto askelina. c d e f g a b = matala, C D E F X(fis) G Y(gis) A B = keski, K L M N Q(fis) P = korkea C D E F Fis G, R = tauko.
 const MUSIC=.09;                                     // voimakkuus
@@ -280,7 +284,7 @@ function beat(s,p,t,e){                              // yksi askel: melodia n, s
     if(p%32===0)bell(48,t,3.500,M*.8);
     if(q%2===0)noise(t,M*.4)}
 }
-function setup(){out=ac.createGain();out.gain.value=muted?0:1;out.connect(ac.destination);
+function setup(){out=ac.createGain();out.gain.value=muted?0:1;out.connect(mix());
   hiss=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=hiss.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=rnd(-1,1)}
 function music(){                                    // ajastaa nuotit hieman etukäteen
   if(!ac||ac.state!=='running')return;

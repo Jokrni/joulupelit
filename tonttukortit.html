@@ -218,7 +218,11 @@ const mine=()=>running&&S&&!S.over&&!S.who&&S.stage===4;
 
 // ---- Ääni ja musiikki (God Rest You Merry, englantilainen kansansävelmä) ----
 function wake(){try{ac??=new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch{}}
-function beep(f,to,len=.12,vol=.14){if(muted||!ac)return;const o=ac.createOscillator(),v=ac.createGain(),n=ac.currentTime;o.type='triangle';o.frequency.setValueAtTime(f,n);o.frequency.exponentialRampToValueAtTime(to,n+len);v.gain.setValueAtTime(vol,n);v.gain.exponentialRampToValueAtTime(.001,n+len);o.connect(v).connect(ac.destination);o.start();o.stop(n+len)}
+const LOUD=3.3;                                      // pelin voimakkuus: säädetty niin, että kaikki pelit soivat yhtä kovaa
+function mix(){if(mix.in)return mix.in;              // yhteinen äänikanava: musiikki ja tehosteet, kompressori ja rajoitin
+  const box=(th,ratio,knee,a,r)=>{const c=ac.createDynamicsCompressor();c.threshold.value=th;c.ratio.value=ratio;c.knee.value=knee;c.attack.value=a;c.release.value=r;return c};
+  mix.in=ac.createGain();mix.in.gain.value=LOUD;mix.in.connect(box(-18,3,12,.01,.25)).connect(box(-6,20,0,.002,.1)).connect(ac.destination);return mix.in}
+function beep(f,to,len=.12,vol=.14){if(muted||!ac)return;const o=ac.createOscillator(),v=ac.createGain(),n=ac.currentTime;o.type='triangle';o.frequency.setValueAtTime(f,n);o.frequency.exponentialRampToValueAtTime(to,n+len);v.gain.setValueAtTime(.001,n);v.gain.exponentialRampToValueAtTime(vol,n+.006);v.gain.exponentialRampToValueAtTime(.001,n+len);o.connect(v).connect(mix());o.start();o.stop(n+len)}
 const song=a=>a.forEach((f,i)=>setTimeout(()=>beep(f,f*1.01,.22),i*110));
 const NOTE={d:-2,E:0,F:2,G:3,A:5,B:7,C:8,D:10,e:12}, CHORD={m:[0,3,7],G:[3,7,10],D:[-2,2,5],a:[0,5,8],B:[-5,-1,2]};
 const A1='E2 E2B2B2A2 G2F2E2d2 E2F2G2A2 B6 ', SONG={at:{},n:6,c:'mm'+'mmGDmaBB'+'mmGDmaBB'+'aaGGmmaa'+'GGGBmm'};     // 6 = tahti alkaa kohotahdilla
@@ -226,7 +230,7 @@ for(const[,a,d]of(A1+A1+'B2 C2A2B2C2 D2e2B2A2 G2E2F2G2 A6G1A1 B2C2D2e2 B2A2G2F2 
 let pos=0, turn=0, when=0, out;
 function tone(midi,t,len,vol,type='sine'){const o=ac.createOscillator(),v=ac.createGain();o.type=type;o.frequency.value=440*2**((midi-69)/12);v.gain.setValueAtTime(.0001,t);v.gain.exponentialRampToValueAtTime(vol,t+.008);v.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(v).connect(out);o.start(t);o.stop(t+len+.02)}
 setInterval(()=>{if(!running||muted||!ac||ac.state!=='running')return;
-  if(!out){out=ac.createGain();out.connect(ac.destination)}if(when<ac.currentTime)when=ac.currentTime+.05;
+  if(!out){out=ac.createGain();out.connect(mix())}if(when<ac.currentTime)when=ac.currentTime+.05;
   while(when<ac.currentTime+.4){const e=.17,n=SONG.at[pos],c=CHORD[SONG.c[pos>>2]],q=pos%4,up=turn%2*3,M=.045;
     if(n)tone(64+up+n[0],when,Math.max(.35,n[1]*e*1.3),M,'triangle');
     if(!q)tone(40+up+c[0],when,e*3,M,'sine');else if(q===2)for(const x of c)tone(52+up+x,when,e*1.5,M*.3,'triangle');

@@ -138,8 +138,12 @@ function finish(){const x=leftover();S.coins+=x;S.over=true;playing=false;save.e
 
 // ---- Ääni ja musiikki (Maa riemuitkoon, sävelmä 1700-luvulta). Jokainen viikko tuo yhden soittimen lisää ----
 function wake(){try{ac??=new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch{}}
+const LOUD=2.4;                                      // pelin voimakkuus: säädetty niin, että kaikki pelit soivat yhtä kovaa
+function mix(){if(mix.in)return mix.in;              // yhteinen äänikanava: musiikki ja tehosteet, kompressori ja rajoitin
+  const box=(th,ratio,knee,a,r)=>{const c=ac.createDynamicsCompressor();c.threshold.value=th;c.ratio.value=ratio;c.knee.value=knee;c.attack.value=a;c.release.value=r;return c};
+  mix.in=ac.createGain();mix.in.gain.value=LOUD;mix.in.connect(box(-18,3,12,.01,.25)).connect(box(-6,20,0,.002,.1)).connect(ac.destination);return mix.in}
 function beep(f,to,len=.12,vol=.13){if(muted||!ac)return;const o=ac.createOscillator(),v=ac.createGain(),n=ac.currentTime;o.type='triangle';o.frequency.setValueAtTime(f,n);o.frequency.exponentialRampToValueAtTime(to,n+len);
-  v.gain.setValueAtTime(vol,n);v.gain.exponentialRampToValueAtTime(.001,n+len);o.connect(v).connect(ac.destination);o.start();o.stop(n+len)}
+  v.gain.setValueAtTime(.001,n);v.gain.exponentialRampToValueAtTime(vol,n+.006);v.gain.exponentialRampToValueAtTime(.001,n+len);o.connect(v).connect(mix());o.start();o.stop(n+len)}
 const fanfare=()=>[523,659,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,f*1.01,.3),i*110));
 const nope=s=>{beep(210,150,.14);toast(s)};
 const NOTE={C:0,D:2,E:4,F:5,G:7,A:9,B:11,K:12}, CHORD={C:[0,4,7],F:[5,9,12],G:[-5,-1,2]};
@@ -149,7 +153,7 @@ let pos=0, when=0, out, hiss;
 function tone(midi,t,len,vol,type='sine',soft=.008){const o=ac.createOscillator(),v=ac.createGain();o.type=type;o.frequency.value=440*2**((midi-69)/12);v.gain.setValueAtTime(.0001,t);v.gain.exponentialRampToValueAtTime(vol,t+soft);v.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(v).connect(out);o.start(t);o.stop(t+len+.02)}
 function noise(t,vol,f,type,len){const n=ac.createBufferSource(),q=ac.createBiquadFilter(),v=ac.createGain();n.buffer=hiss;q.type=type;q.frequency.value=f;v.gain.setValueAtTime(vol,t);v.gain.exponentialRampToValueAtTime(.0001,t+len);n.connect(q).connect(v).connect(out);n.start(t);n.stop(t+len+.01)}
 function music(){if(!ac||ac.state!=='running')return;
-  if(!out){out=ac.createGain();out.gain.value=muted?0:1;out.connect(ac.destination);hiss=ac.createBuffer(1,ac.sampleRate/5,ac.sampleRate);const d=hiss.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=rnd(-1,1)}
+  if(!out){out=ac.createGain();out.gain.value=muted?0:1;out.connect(mix());hiss=ac.createBuffer(1,ac.sampleRate/5,ac.sampleRate);const d=hiss.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=rnd(-1,1)}
   if(when<ac.currentTime)when=ac.currentTime+.05;const b=doneN();
   while(when<ac.currentTime+.3){const e=SONG.unit,n=SONG.at[pos],c=CHORD[SONG.c[pos>>3]],q=pos%8,M=.055;
     if(n){const l=Math.max(.35,n[1]*e*1.3);tone(65+n[0],when,l,M);if(b>4)tone(89+n[0],when,.5,M*.35)}                       // kellopeli
