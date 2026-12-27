@@ -198,3 +198,4 @@ Kaikki muutokset tehtiin 23.–26.12.2026.
 - Selaintestit ajettiin Playwrightilla emulaattoreita vasten (osoite `http://127.0.0.1:5000/?emu`): ryhmät 14 kohtaa, vieraat ja profiilit 24 kohtaa sekä Suksipelin radat 12 kohtaa. Lisäksi vieraslista ja ryhmät kokeiltiin oikeassa osoitteessa, ja testitiedot poistettiin. Oikeaa Google-kirjautumista ei voi testata automaattisesti.
 - Windowsilla Firestore-emulaattori voi jäädä päälle ajon jälkeen ja varata portin 8080. Pysäytä silloin sen Java-prosessi.
 
+- **Moninpeli, tunnistautuminen:** nykyinen tapa on Google-kirjautuminen tulostauluun. Tunnukseton pelaaminen nimimerkillä on suunnitelmissa myöhemmin, ja molemmat säilyvät toistaiseksi. MONINPELI.md:ssä.
