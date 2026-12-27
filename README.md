@@ -19,7 +19,7 @@ Selaimessa pelattavia joulupelejä puhelimelle.
 - `makihyppy.html`: Mäkihyppy, kolme pitkää hyppyä suurmäestä
 - `bigair.html`: Big air, temppuhyppyjä kuudesta isosta hyppyristä
 - `maastohiihto.html`: Maastohiihto, hiihtokisa musiikin tahdissa viidellä ladulla
-- `porotalli.html`: Porotalli, porojen hakua, päivittäistä hoitoa ja automaattisia kisoja
+- `porotalli.html`: Porotalli, porojen hakua, pelattavaa hoitoa ja harjoittelua sekä automaattisia kisoja
 - `lumipallolinko.html`: Lumipallolinko, fysiikkapeli, jossa jää halkaistaan lumipalloilla
 - `tonttukoodi.html`: Tonttukoodi, ohjelmointipulmia korteilla
 - `kalenteri.html`: Joulukalenteri, 24 luukkua ja pieniä pelejä

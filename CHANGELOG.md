@@ -97,8 +97,8 @@ Kaikki muutokset tehtiin 23.–26.12.2026.
 - Jokaisella porolla on luonne: karkuri, peesaaja, keulija tai sisupussi. Toisen takana säästää voimia, ja alamäki palauttaa niitä.
 - Radan profiili ja vastustajien luonteet näkyvät ennen kisaa.
 - Kolme uutta poroa: Routa (alamäet), Salama (loppukiri) ja harvinainen Aamu (tasaisen vahva). Uudet luonteet: laskija ja kirittäjä.
-- Porotallissa on nyt kuusi poroa. Saman hoidon voi antaa uudelleen neljän minuutin päästä, ja harjoituksen viiden minuutin päästä.
-- Koe 27.12.: ruokinta, harjaus, ylämäki ja loppukiri pelataan itse. Jokaisella porolla on herkku, ja hyvä hoito kerää ystävyyden sydämiä, joista poro oppii temppuja.
+- Porotallissa on nyt kuusi poroa.
+- Elävä talli 27.12.: kaikki hoito ja harjoitus pelataan itse: ruokinta, harjaus, takka, nopeus, ylämäki, kestävyys, alamäki ja loppukiri. Odotusajat poistuivat, ja harjoitus väsyttää. Jokaisella porolla on herkku, ja hyvä hoito kerää ystävyyden sydämiä, joista poro oppii temppuja.
 - Mestaruussarja aukeaa, kun kaikki viisi kisaa on voitettu: kolme kovenevaa sarjaa, viisi kisaa kussakin, pisteet ja ruusukkeet. Sama poro ei saa juosta kahta kisaa peräkkäin.
 - Päivärajat poistuivat: saman hoidon voi antaa uudelleen neljän ja harjoituksen viiden minuutin päästä.
 - Ei lippuja eikä mitään rahalla ostettavaa.

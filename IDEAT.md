@@ -61,9 +61,9 @@
 - [ ] Harjoituksen odotusaika on nyt viisi minuuttia (`REPEAT`). Pidennetään ehkä myöhemmin, jos porot kehittyvät liian nopeasti
 - [ ] Lisää poroja (yhteensä 12), kolme kerrallaan
 - [ ] Kisojen ja haun vaikeuden viilaus pelikokemusten perusteella
-- [x] Elävän tallin koe: ruokinta, harjaus, ylämäki ja loppukiri peleinä, herkut ja ystävyys
-- [ ] Tuntuuko koe hyvältä oikealla puhelimella? Jos tuntuu, myös takka, nopeus, kestävyys ja alamäki peleiksi
-- [ ] Laajennus seitsemässä vaiheessa: elävä talli (hoito ja harjoitus peleiksi), alueet ja tasot, varusteet ja Ikuinen liiga, viestikisa, poroerotus, Revontuli ja vasat (POROMAAILMA.md)
+- [x] Elävä talli: kaikki kolme hoitoa ja viisi harjoitusta peleinä, herkut ja ystävyys
+- [ ] Kehittyvätkö porot liian nopeasti ilman odotusaikoja?
+- [ ] Laajennus seitsemässä vaiheessa (elävä talli valmis): alueet ja tasot, varusteet ja Ikuinen liiga, viestikisa, poroerotus, Revontuli ja vasat (POROMAAILMA.md)
 
 ### Lumipallolinko
 - [x] Ensimmäinen versio: kymmenen lumilinnaa, kolme palloa (lumi, jätti ja glögi), lahjat ja yksitoista tonttua jäässä

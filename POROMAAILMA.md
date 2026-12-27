@@ -42,7 +42,7 @@ Pelaajan palaute 27.12.: hoito ja harjoitus ovat hauskinta, mutta ne eivät ole 
 - Hyvä hoito kasvattaa ystävyyttä sydän kerrallaan (1–5). Se ei koskaan laske.
 - Sydämet avaavat jotain näkyvää: poro tulee vastaan, tuntee nimensä, oppii tempun ja antaa lopuksi oman muistoesineen.
 
-**Ensimmäinen koe (tehty 27.12., odottaa kokeilua puhelimella):** ruokinta, harjaus sekä ylämäen ja loppukirin harjoitukset. Muut säilyvät nappeina, kunnes tiedetään, tuntuuko tämä hyvältä oikealla puhelimella.
+**Valmis 27.12.:** koe toimi puhelimella, joten kaikki kolme hoitoa ja viisi harjoitusta ovat nyt pelejä.
 
 ## 1. Neljä aluetta ja 12 poroa
 Tallin ovesta avautuu kartta. Jokaisella alueella on kolme poroa ja oma tapansa hakea ne.
@@ -117,7 +117,7 @@ Kisat pysyvät automaattisina. Näissä pelaaja tekee itse:
 ## Toteutusjärjestys
 Jokainen vaihe on yksin julkaistava ja hauska ilman seuraavia.
 
-1. **Elävä talli:** hoito ja harjoitus peleiksi, ystävyys. Ensin pieni koe, sitten loput.
+1. **Elävä talli:** hoito ja harjoitus peleiksi, ystävyys. Valmis 27.12.
 2. **Metsä ja tasot:** aluekartta, uusi haku, Käpy, Sammal ja Havu sekä tasot 1–5.
 3. **Varusteet ja Ikuinen liiga:** kuusi varustetta ja loputon tavoite. Tuo yhteydet muihin peleihin.
 4. **Tunturin haku ja viestikisa.**
