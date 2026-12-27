@@ -17,7 +17,6 @@ Tämä tiedosto kokoaa tilanteen, jotta uusi keskustelu voi jatkaa ilman selitte
 - Muutosloki ja IDEAT.md päivitetty uusilla suunnitelmilla.
 
 ## Odottaa käyttäjää
-- **Kaksinpelin kokeilu:** Maastohiihdon kaksinpeliä (Pelaa nyt ja Luo peli, 2–4 hiihtäjää) ei ole vielä kokeiltu oikeilla puhelimilla.
 - **Google-kirjautuminen:** oikealla tilillä puhelimessa kokeilematta.
 - **GitHub Pages:** ei tarpeen, sillä pelit ovat osoitteessa joulupukkipeli.web.app.
 - **Auki olevat kysymykset:** MONINPELI.md, KAKSINPELI.md ja MUSIIKKI.md sisältävät kysymyksiä, joihin käyttäjän vastaus tarvitaan.

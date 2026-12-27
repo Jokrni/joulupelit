@@ -213,3 +213,4 @@ Kaikki muutokset tehtiin 23.–26.12.2026.
 - Kisaan mahtuu neljä. Aulassa jokainen painaa Valmis (ja voi perua), ja kisa alkaa, kun kaikki ovat valmiina ja hiihtäjiä on vähintään kaksi. Ennen lähtöä poistuneen paikka vapautuu muille.
 - Muut hiihtäjät näkyvät radalla sinisinä, vihreinä ja violetteina, ja maalissa on sijoitustaulukko. Avoimessa aulassa näkyvät vain valmiista sanoista kootut nimet.
 - Säännöt: pelaajapaikat `paikat/1–3` ja avointen aulojen luettelo `aulat`, 11 testiä (yhteensä 32). Selaintestit: aula neljällä selaimella 19/19 ja koodipeli 17/17.
+- Käyttäjä kokeili kaksinpeliä oikeilla puhelimilla: toimii.
