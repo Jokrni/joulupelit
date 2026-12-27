@@ -191,3 +191,10 @@ Kaikki muutokset tehtiin 23.–26.12.2026.
 ## Suksipelin ratojen tulostaulut (27.12.)
 - Jokaisen yhdeksän radan loppuruudussa on tulostaulu (vain osoitteessa joulupukkipeli.web.app). Kirjautumaton näkee vieraiden listan ja voi liittyä siihen valmiilla nimellä, kirjautunut näkee kirjautuneet ja vieraat yhdessä.
 - Kirjautuessa vieraan ratatulokset siirtyvät kirjautuneiden listaan profiilin nimellä. Säännöillä on 21 testiä.
+- Peli kysyy listan valikolta (`parent.joulutaulu`), joten Firebase-koodi on vain valikossa. Artefaktiin vietiin valikko ja Suksipeli: siellä lista ei näy, ja peli toimii kuten ennen.
+
+## Julkaisu ja testaus (27.12.)
+- Oma osoite päivitetään komennolla `firebase deploy --only hosting`. Ensimmäisessä julkaisussa mukaan meni myös `.git`-kansio. Se korjattiin heti `firebase.json`:n ignore-listalla. Repo on julkinen, joten mitään salaista ei paljastunut.
+- Selaintestit ajettiin Playwrightilla emulaattoreita vasten (osoite `http://127.0.0.1:5000/?emu`): ryhmät 14 kohtaa, vieraat ja profiilit 24 kohtaa sekä Suksipelin radat 12 kohtaa. Lisäksi vieraslista ja ryhmät kokeiltiin oikeassa osoitteessa, ja testitiedot poistettiin. Oikeaa Google-kirjautumista ei voi testata automaattisesti.
+- Windowsilla Firestore-emulaattori voi jäädä päälle ajon jälkeen ja varata portin 8080. Pysäytä silloin sen Java-prosessi.
+

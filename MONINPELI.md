@@ -2,6 +2,8 @@
 
 Tämä on suunnitelma moninpelin ensimmäisestä vaiheesta. Tiedosto on suunnitelma, ei pelin koodi.
 
+**Tilanne 27.12.:** ensimmäinen vaihe on toteutettu (ks. FIREBASE-SUUNNITELMA.md). Alla olevasta poiketen käytössä on myös vapaaehtoinen Google-kirjautuminen: kirjautuneet saavat profiilin ja näkevät toistensa profiilit. Kirjautumattomat näkyvät vain vieraiden listalla valmiista sanoista kootulla nimellä, joten ilman kirjautumista ei edelleenkään näy vapaata tekstiä. Pelaaminen ei vaadi kirjautumista.
+
 ## Päätökset
 - **Ensimmäinen ominaisuus:** tulostaulu. Pelaajat eivät ole vuorovaikutuksessa keskenään.
 - **Käyttäjät:** perhe ja ystävät. Ei julkista listaa eikä yleisöä.

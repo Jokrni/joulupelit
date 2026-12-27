@@ -1,6 +1,6 @@
 # Firebase-tulostaulu: suunnitelma
 
-**Tilanne 27.12.:** toteutettu Porolennolle. Projekti on `joulupukkipeli`, ryhmän tunnus on kahdeksan merkin kutsukoodi, ja lopulliset säännöt ovat tiedostossa `firestore.rules` (alla oleva luonnos on vanha). Testit: `cd test && npm install && npm test`.
+**Tilanne 27.12.:** toteutettu. Projekti on `joulupukkipeli` (Firestore eur3), osoite https://joulupukkipeli.web.app. Käytössä ovat ryhmät kahdeksan merkin kutsukoodilla (Porolento), vieraiden lista nimettömällä kirjautumisella, Google-profiilit ja Suksipelin ratojen tulostaulut. Lopulliset säännöt ovat tiedostossa `firestore.rules` (alla oleva luonnos on vanha), ja niillä on 21 testiä: `cd test && npm install && npm test`. Rakenne on kuvattu CLAUDE.md:ssä.
 
 Tämä on vaiheittainen suunnitelma tulostaulun käyttöönotolle. Tiedosto on suunnitelma, ei pelin koodi. Firebase-projekti luodaan pelaajan omalla Google-tilillä.
 
