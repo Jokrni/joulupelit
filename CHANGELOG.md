@@ -98,6 +98,7 @@ Kaikki muutokset tehtiin 23.–26.12.2026.
 - Radan profiili ja vastustajien luonteet näkyvät ennen kisaa.
 - Kolme uutta poroa: Routa (alamäet), Salama (loppukiri) ja harvinainen Aamu (tasaisen vahva). Uudet luonteet: laskija ja kirittäjä.
 - Porotallissa on nyt kuusi poroa. Saman hoidon voi antaa uudelleen neljän minuutin päästä, ja harjoituksen viiden minuutin päästä.
+- Koe 27.12.: ruokinta, harjaus, ylämäki ja loppukiri pelataan itse. Jokaisella porolla on herkku, ja hyvä hoito kerää ystävyyden sydämiä, joista poro oppii temppuja.
 - Mestaruussarja aukeaa, kun kaikki viisi kisaa on voitettu: kolme kovenevaa sarjaa, viisi kisaa kussakin, pisteet ja ruusukkeet. Sama poro ei saa juosta kahta kisaa peräkkäin.
 - Päivärajat poistuivat: saman hoidon voi antaa uudelleen neljän ja harjoituksen viiden minuutin päästä.
 - Ei lippuja eikä mitään rahalla ostettavaa.
@@ -200,3 +201,9 @@ Kaikki muutokset tehtiin 23.–26.12.2026.
 - Windowsilla Firestore-emulaattori voi jäädä päälle ajon jälkeen ja varata portin 8080. Pysäytä silloin sen Java-prosessi.
 
 - **Moninpeli, tunnistautuminen:** nykyinen tapa on Google-kirjautuminen tulostauluun. Tunnukseton pelaaminen nimimerkillä on suunnitelmissa myöhemmin, ja molemmat säilyvät toistaiseksi. MONINPELI.md:ssä.
+
+## Kaksinpeli: Maastohiihto (27.12.)
+- Maastohiihdon valikossa on Kaksinpeli (vain osoitteessa joulupukkipeli.web.app). Toinen luo kisan ja valitsee ladun, toinen liittyy kahdeksan merkin koodilla. Kolmas ei mahdu mukaan, eikä alkaneeseen kisaan voi liittyä.
+- Lähtö on palvelimen kellon mukaan samalla hetkellä molemmissa puhelimissa. Toinen pelaaja hiihtää sinisessä takissa nimensä kanssa, ja maalissa näkyy kumpi voitti ja millä erolla.
+- Jos toisen yhteys katkeaa, oma kisa jatkuu ja toinen jää paikalleen. Maalissa näkyy, jos toinen poistui. Luojan peruma kisa poistuu tietokannasta.
+- Uusi Realtime Database EU:ssa (europe-west1) ja sen säännöt `database.rules.json` (8 testiä, yhteensä 29). Selaintesti kahdella selaimella meni läpi 17/17. Kahdella oikealla puhelimella ei ole vielä kokeiltu.

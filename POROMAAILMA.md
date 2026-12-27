@@ -42,7 +42,7 @@ Pelaajan palaute 27.12.: hoito ja harjoitus ovat hauskinta, mutta ne eivät ole 
 - Hyvä hoito kasvattaa ystävyyttä sydän kerrallaan (1–5). Se ei koskaan laske.
 - Sydämet avaavat jotain näkyvää: poro tulee vastaan, tuntee nimensä, oppii tempun ja antaa lopuksi oman muistoesineen.
 
-**Ensimmäinen koe:** ruokinta, harjaus sekä ylämäen ja loppukirin harjoitukset. Muut säilyvät nappeina, kunnes tiedetään, tuntuuko tämä hyvältä oikealla puhelimella.
+**Ensimmäinen koe (tehty 27.12., odottaa kokeilua puhelimella):** ruokinta, harjaus sekä ylämäen ja loppukirin harjoitukset. Muut säilyvät nappeina, kunnes tiedetään, tuntuuko tämä hyvältä oikealla puhelimella.
 
 ## 1. Neljä aluetta ja 12 poroa
 Tallin ovesta avautuu kartta. Jokaisella alueella on kolme poroa ja oma tapansa hakea ne.

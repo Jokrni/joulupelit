@@ -114,7 +114,7 @@ async function start(id){now=id;document.querySelector('main').inert=true;$('vie
   try{const r=await fetch(GAMES[id]);if(!r.ok)throw 0;const t=await r.text();if(ready||frame!==f)return;const q=make();q.srcdoc=t;$('view').append(q);   // varatapa, jos peli ei aukea suoraan
     await new Promise(r=>setTimeout(r,5000));if(ready||frame!==q)return;throw 0}
   catch{if(!ready&&now===id){frame?.remove();frame=null;wait('Peli ei auennut. Tarkista yhteys.',true)}}}
-function close(){from=null;frame?.remove();frame=null;now=null;data=null;document.querySelector('main').inert=false;$('view').hidden=true;stats();laheta();if(location.hash)history.replaceState(null,'',location.pathname+location.search)}
+function close(){from=null;frame?.remove();frame=null;now=null;data=null;document.querySelector('main').inert=false;$('view').hidden=true;window.kaksinpeli?.lopeta();stats();laheta();if(location.hash)history.replaceState(null,'',location.pathname+location.search)}
 function route(){const id=location.hash.slice(1);if(id===now)return;if(GAMES[id])start(id);else if(now)close()}
 addEventListener('message',e=>{if(!frame||e.source!==frame.contentWindow)return;
   if(e.data==='peli-valmis'){ready=true;$('wait').replaceChildren();frame.focus()}
@@ -155,7 +155,7 @@ $('undo').onclick=()=>{const{old,gs}=before;try{write(Object.fromEntries(Object.
 
 // ---- Tulostaulu: Firebase, vain omassa osoitteessa (artefakti estää yhteydet ulos). Säännöt: firestore.rules ----
 // Kaikki: vieraiden lista (nimetön kirjautuminen, nimi valmiista sanoista), Google-kirjautuneille myös profiilit. Ryhmä: kutsukoodilla.
-const FB={apiKey:'AIzaSyDbLVEBJ_T1lBJVq8A0C5nMia3adgPIyN8',authDomain:'joulupukkipeli.firebaseapp.com',projectId:'joulupukkipeli',appId:'1:932622250904:web:eb0e3462cd08f7db1af1ed'};   // julkisia tietoja, eivät salaisuuksia
+const FB={apiKey:'AIzaSyDbLVEBJ_T1lBJVq8A0C5nMia3adgPIyN8',authDomain:'joulupukkipeli.firebaseapp.com',projectId:'joulupukkipeli',databaseURL:'https://joulupukkipeli-default-rtdb.europe-west1.firebasedatabase.app',appId:'1:932622250904:web:eb0e3462cd08f7db1af1ed'};   // julkisia tietoja, eivät salaisuuksia
 const SDK='https://www.gstatic.com/firebasejs/13.4.0/firebase-', EMU=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&/[?&]emu\b/.test(location.search);
 const BOARD=/\.(web\.app|firebaseapp\.com)$/.test(location.hostname)||EMU, KIRJAIMET='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const VIERAS=[['Nopea','Iloinen','Reipas','Utelias','Rohkea','Hiljainen','Pörröinen','Sinnikäs','Leppoisa','Vikkelä','Uninen','Kimmeltävä','Huurteinen','Lämmin','Ketterä','Hupaisa'],
@@ -183,7 +183,7 @@ function yhdista(){return fb??=(async()=>{
   if(EMU){A.connectAuthEmulator(auth,'http://127.0.0.1:9099',{disableWarnings:true});F.connectFirestoreEmulator(db,'127.0.0.1',8080)}
   await auth.authStateReady();if(!auth.currentUser)await A.signInAnonymously(auth);
   const me=()=>auth.currentUser.uid,polku=(k,...p)=>F.doc(db,'ryhmat',k,...p);   // tunnus voi vaihtua kirjautuessa, joten se luetaan aina uudelleen
-  return{...F,A,auth,db,get uid(){return me()},get google(){return!!auth.currentUser?.providerData.some(p=>p.providerId==='google.com')},
+  return{...F,A,app,auth,db,get uid(){return me()},get google(){return!!auth.currentUser?.providerData.some(p=>p.providerId==='google.com')},
     ryhma:k=>polku(k),jasen:k=>polku(k,'jasenet',me()),tulos:k=>polku(k,'tulokset','porolento_'+me()),profiili:u=>F.doc(db,'profiilit',u||me()),vieras:()=>F.doc(db,'vieraat',me())}})().catch(e=>{fb=null;throw e})}
 async function laheta(){const l=lauta(),b=oma();if(!BOARD)return;   // ennätys ja edistyminen lähtevät, kun pelistä palataan valikkoon
   const ryhmaan=l.ryhma&&b>(l.sent||0),vieraana=!l.google&&l.vieras?.on&&b>(l.vieras.sent||0),radoille=(l.google?l.pnick:l.vieras?.on)&&uuttaRadoille(l);
@@ -275,6 +275,33 @@ async function nayta(){const l=lauta();$('ulos').hidden=!!l.ryhma;$('sisalla').h
   catch(e){if(e.code==='permission-denied'){muuta(ilmanRyhmaa);lmsg('Et ole enää tässä ryhmässä.');return nayta()}$('lista').replaceChildren();virhe(e)}}
 async function poistu(){const l=lauta(),f=await yhdista();try{await f.deleteDoc(f.tulos(l.ryhma))}catch{}await f.deleteDoc(f.jasen(l.ryhma));muuta(ilmanRyhmaa);lmsg('Poistuit ryhmästä, ja tuloksesi poistettiin.');return nayta()}
 
+// ---- Kaksinpeli: kaksi puhelinta samalla ladulla (KAKSINPELI.md). Realtime Database, säännöt database.rules.json ----
+// Peli kutsuu: luo(rata, cb) -> koodi, liity(koodi, cb) -> rata, aloita(), paikka(x, t), maali(aika), lopeta(). cb saa kisan tilan aina sen muuttuessa.
+let rd=null, kp=null;
+function tietokanta(){return rd??=(async()=>{const f=await yhdista(),R=await import(SDK+'database.js'),db=R.getDatabase(f.app);if(EMU)R.connectDatabaseEmulator(db,'127.0.0.1',9000);
+  let ero=0;R.onValue(R.ref(db,'.info/serverTimeOffset'),s=>ero=+s.val()||0);return{...R,f,db,ero:()=>ero}})().catch(e=>{rd=null;throw e})}
+const kpNimi=()=>{let l=lauta();if(!l.vieras){muuta({vieras:{nimi:arvoNimi(),on:false}});l=lauta()}return(l.google&&l.pnick||l.vieras.nimi).slice(0,24)};
+function kuuntele(R,k,cb,isanta){const me=R.f.uid,oma=R.ref(R.db,`kaksinpeli/${k}/pelaajat/${me}`),y=R.ref(R.db,`kaksinpeli/${k}/pelaajat/${me}/yhteys`);
+  R.onDisconnect(y).set(false);const irti=[R.onValue(R.ref(R.db,'.info/connected'),s=>{if(s.val())R.set(y,true).catch(()=>{})}),   // yhteys palaa: merkitään taas paikalle
+    R.onValue(R.ref(R.db,`kaksinpeli/${k}`),s=>{const d=s.val();if(!d)return cb({poissa:true});const pp=d.pelaajat||{},[,toinen]=Object.entries(pp).find(([u])=>u!==me)||[];
+      cb({koodi:k,rata:d.rata,isanta:d.luoja===me,alku:d.alku?d.alku-R.ero():null,mina:pp[me]||null,toinen:toinen||null})},()=>cb({poissa:true}))];
+  kp={R,k,oma,y,irti,isanta}}
+function lopeta(){if(!kp)return;const{R,k,oma,y,irti,isanta}=kp;kp=null;irti.forEach(f=>f());R.onDisconnect(y).cancel().catch(()=>{});
+  (isanta?R.remove(R.ref(R.db,`kaksinpeli/${k}`)):R.update(oma,{yhteys:false})).catch(()=>{})}
+window.kaksinpeli=BOARD?{
+  async luo(rata,cb){lopeta();const R=await tietokanta(),me=R.f.uid,nimi=kpNimi();
+    for(let i=0;;i++){const k=[...crypto.getRandomValues(new Uint8Array(8))].map(x=>KIRJAIMET[x%32]).join(''),p=`kaksinpeli/${k}`;   // varattu koodi hylätään, ja arvotaan uusi
+      try{await R.update(R.ref(R.db),{[p+'/luoja']:me,[p+'/rata']:rata,[p+'/luotu']:R.serverTimestamp(),[`${p}/pelaajat/${me}`]:{nimi,yhteys:true}});kuuntele(R,k,cb,true);return k}
+      catch(e){if(i>3)throw e}}},
+  async liity(koodi,cb){lopeta();const k=String(koodi||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(!/^[A-HJ-NP-Z2-9]{8}$/.test(k))throw Error('Koodissa on kahdeksan merkkiä. Tarkista koodi.');
+    const R=await tietokanta(),me=R.f.uid,d=(await R.get(R.ref(R.db,`kaksinpeli/${k}`))).val();
+    if(!d)throw Error('Tällä koodilla ei löytynyt kisaa. Tarkista koodi.');if(d.luoja===me)throw Error('Tämä on oma kisasi. Anna koodi toiselle hiihtäjälle.');
+    if(d.vieras&&d.vieras!==me)throw Error('Kisassa on jo kaksi hiihtäjää.');if(d.alku)throw Error('Kisa on jo alkanut.');
+    await R.update(R.ref(R.db),{[`kaksinpeli/${k}/vieras`]:me,[`kaksinpeli/${k}/pelaajat/${me}`]:{nimi:kpNimi(),yhteys:true}});kuuntele(R,k,cb,false);return d.rata},
+  aloita(viive=5000){if(kp?.isanta)kp.R.set(kp.R.ref(kp.R.db,`kaksinpeli/${kp.k}/alku`),Date.now()+kp.R.ero()+viive).catch(()=>{})},   // lähtöhetki palvelimen kellossa
+  paikka(x,t){if(kp)kp.R.update(kp.oma,{x:Math.max(0,Math.min(5000,Math.round(x*10)/10)),t:Math.max(0,Math.min(3600,Math.round(t*100)/100))}).catch(()=>{})},
+  maali(aika){if(kp)kp.R.update(kp.oma,{aika:Math.max(.1,Math.min(3600,aika))}).catch(()=>{})},
+  lopeta}:null;
 const NAKYMA={kaikki,ryhma:nayta,profiili};
 async function valilehti(t){for(const b of $('tabs').children)b.setAttribute('aria-selected',b.dataset.t===t);for(const k in NAKYMA)$('t-'+k).hidden=k!==t;try{await NAKYMA[t]()}catch(e){virhe(e)}}
 function tulostaulu(koodi){lmsg('');if(koodi&&!lauta().ryhma)$('koodi').value=koodi;if(!$('lauta').open)$('lauta').showModal();return valilehti(koodi?'ryhma':'kaikki')}

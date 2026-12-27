@@ -6,6 +6,8 @@ Tämä tiedosto kokoaa tilanteen, jotta uusi keskustelu voi jatkaa ilman selitte
 - 20 peliä valikossa (README.md), kaikki toimivat puhelimen selaimessa.
 - Pelit ovat yksittäisiä HTML-tiedostoja ilman kääntäjää. Säännöt ovat CLAUDE.md:ssä.
 - Julkinen repo: `Jokrni/joulupelit`, haara `main`.
+- Oma osoite https://joulupukkipeli.web.app (Firebase Hosting, projekti `joulupukkipeli`): tulostaulut (vieraat, ryhmät, Google-profiilit, Suksipelin radat) ja Maastohiihdon kaksinpeli. Firestore ja Realtime Database ovat EU:ssa. Tekninen kuvaus on CLAUDE.md:ssä.
+- Claude-artefakti näyttää samat pelit, mutta ilman tulostauluja ja kaksinpeliä, koska se estää yhteydet ulos.
 
 ## Tehty tässä keskustelussa
 - Moninpelin suunnitelma (MONINPELI.md), Firebase-suunnitelma (FIREBASE-SUUNNITELMA.md).
@@ -15,8 +17,9 @@ Tämä tiedosto kokoaa tilanteen, jotta uusi keskustelu voi jatkaa ilman selitte
 - Muutosloki ja IDEAT.md päivitetty uusilla suunnitelmilla.
 
 ## Odottaa käyttäjää
-- **Firebase-projekti:** käyttäjä luo sen omalla Google-tilillään (ohjeet FIREBASE-SUUNNITELMA.md:ssä). Sen jälkeen tulostaulu voidaan kytkeä porokisoihin.
-- **GitHub Pages:** osoite pitää tarkistaa puhelimelta. Se ei ole vielä varmistettu.
+- **Kaksinpelin kokeilu:** Maastohiihdon kaksinpeliä ei ole vielä kokeiltu kahdella oikealla puhelimella.
+- **Google-kirjautuminen:** oikealla tilillä puhelimessa kokeilematta.
+- **GitHub Pages:** ei tarpeen, sillä pelit ovat osoitteessa joulupukkipeli.web.app.
 - **Auki olevat kysymykset:** MONINPELI.md, KAKSINPELI.md ja MUSIIKKI.md sisältävät kysymyksiä, joihin käyttäjän vastaus tarvitaan.
 
 ## Musiikkikeskustelun aloitus
@@ -33,5 +36,5 @@ Tämä tiedosto kokoaa tilanteen, jotta uusi keskustelu voi jatkaa ilman selitte
 - Muutosloki päivitetään, kun käyttäjä pyytää.
 
 ## Ei tehdä ilman käyttäjää
-- Firebase-projektin luomista, koska se vaatii käyttäjän tilin.
+- Uusien Firebase-palvelujen tai maksullisten ominaisuuksien käyttöönottoa. Projekti `joulupukkipeli` on jo olemassa.
 - Uusien pelien aloittamista ilman käyttäjän hyväksyntää.

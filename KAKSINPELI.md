@@ -2,6 +2,8 @@
 
 Suunnitelma kahden pelaajan pelistä, jossa molemmat pelaavat yhtä aikaa omilla puhelimillaan. Tiedosto on suunnitelma, ei pelin koodi. Se rakentuu moninpelin ensimmäisen vaiheen päälle (MONINPELI.md, FIREBASE-SUUNNITELMA.md): sama ryhmä ja sama kutsukoodi.
 
+**Tilanne 27.12.:** vaiheet 1–3 on toteutettu Maastohiihtoon osoitteessa https://joulupukkipeli.web.app. Valikossa on Kaksinpeli-nappi: toinen luo kisan ja valitsee ladun, toinen liittyy kahdeksan merkin koodilla. Kisa alkaa viiden sekunnin päästä liittymisestä palvelimen kellon mukaan. Realtime Database on EU:ssa (europe-west1), ja sen säännöt ovat tiedostossa `database.rules.json` (8 testiä). Tekninen kuvaus on CLAUDE.md:ssä.
+
 ## Tavoite
 Kaksi pelaajaa liittyy samaan peliin kutsukoodilla. Molemmat näkevät toisen liikkeen reaaliajassa, ja lopuksi tulos on yhteinen.
 
@@ -32,6 +34,7 @@ Vuorotellen pelaaminen säilyy erillisenä tapana. Sopii mäkihyppyyn, big airii
 - **Kustannus:** Realtime Databasen ilmaiskäytön rajat ja hinnat on tarkistettava virallisesta lähteestä ennen käyttöönottoa.
 - **Verkko:** reaaliaikainen peli ei toimi ilman yhteyttä. Yksinpeli toimii aina.
 
-## Avoimet kysymykset
-- Pelaavatko pelaajat aina eri paikoista, vai myös samassa tilassa?
-- Kuinka monta sekuntia viive saa olla ennen kuin sijainti näytetään arvioituna?
+## Avoimet kysymykset (oletukset toteutuksessa)
+- Pelaavatko pelaajat aina eri paikoista, vai myös samassa tilassa? **Oletus:** molemmat toimivat, sillä ääni ja ohjaus ovat kummankin omassa puhelimessa.
+- Kuinka monta sekuntia viive saa olla ennen kuin sijainti näytetään arvioituna? **Oletus:** sijainti arvioidaan aina päivitysten välissä, enintään 1,5 sekuntia eteenpäin. Kolmen sekunnin hiljaisuus on katkos, ja nimen perään tulee "yhteys katkesi".
+- Lasketaanko kaksinpeli tähtiin? **Oletus:** ei. Kilometrit ja potkut lasketaan tilastoihin.

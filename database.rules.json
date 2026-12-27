@@ -1,0 +1,28 @@
+{
+  "rules": {
+    "kaksinpeli": {
+      "$koodi": {
+        ".read": "auth != null && $koodi.matches(/^[A-HJ-NP-Z2-9]{8}$/)",
+        ".write": "auth != null && data.child('luoja').val() === auth.uid && !newData.exists()",
+        "luoja": { ".write": "auth != null && !data.exists() && newData.val() === auth.uid && $koodi.matches(/^[A-HJ-NP-Z2-9]{8}$/)" },
+        "rata": { ".write": "!data.exists() && newData.parent().child('luoja').val() === auth.uid", ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() < 5" },
+        "luotu": { ".write": "!data.exists() && newData.parent().child('luoja').val() === auth.uid", ".validate": "newData.val() === now" },
+        "vieras": { ".write": "auth != null && !data.exists() && newData.val() === auth.uid && data.parent().child('luoja').exists() && data.parent().child('luoja').val() !== auth.uid && !data.parent().child('alku').exists()" },
+        "alku": { ".write": "!data.exists() && data.parent().child('luoja').val() === auth.uid", ".validate": "newData.isNumber() && newData.val() > now && newData.val() < now + 60000" },
+        "pelaajat": {
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid && (newData.parent().parent().child('luoja').val() === $uid || newData.parent().parent().child('vieras').val() === $uid)",
+            ".validate": "newData.hasChildren(['nimi', 'yhteys'])",
+            "nimi": { ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 24" },
+            "yhteys": { ".validate": "newData.isBoolean()" },
+            "x": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 5000" },
+            "t": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 3600" },
+            "aika": { ".validate": "newData.isNumber() && newData.val() > 0 && newData.val() <= 3600" },
+            "$muu": { ".validate": false }
+          }
+        },
+        "$muu": { ".validate": false }
+      }
+    }
+  }
+}

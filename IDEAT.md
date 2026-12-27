@@ -61,6 +61,8 @@
 - [ ] Harjoituksen odotusaika on nyt viisi minuuttia (`REPEAT`). Pidennetään ehkä myöhemmin, jos porot kehittyvät liian nopeasti
 - [ ] Lisää poroja (yhteensä 12), kolme kerrallaan
 - [ ] Kisojen ja haun vaikeuden viilaus pelikokemusten perusteella
+- [x] Elävän tallin koe: ruokinta, harjaus, ylämäki ja loppukiri peleinä, herkut ja ystävyys
+- [ ] Tuntuuko koe hyvältä oikealla puhelimella? Jos tuntuu, myös takka, nopeus, kestävyys ja alamäki peleiksi
 - [ ] Laajennus seitsemässä vaiheessa: elävä talli (hoito ja harjoitus peleiksi), alueet ja tasot, varusteet ja Ikuinen liiga, viestikisa, poroerotus, Revontuli ja vasat (POROMAAILMA.md)
 
 ### Lumipallolinko
@@ -123,6 +125,8 @@ Maatila, Tonttukaupunki ja Kelkkamäki ovat jo valmiina omina peleinään. Seura
 - [x] Firebase-tulostaulu Porolennon loputtomalle lennolle osoitteessa https://joulupukkipeli.web.app (FIREBASE-SUUNNITELMA.md)
 - [x] Google-profiilit (vain kirjautuneille) ja vieraiden lista valmiista sanoista kootuilla nimillä
 - [x] Suksipelin ratojen tulostaulut loppuruudussa (vieraat / kirjautuneet ja vieraat)
+- [x] Kaksinpeli: Maastohiihto kahdella puhelimella samaan aikaan (KAKSINPELI.md)
+- [ ] Kaksinpeli muihin peleihin (Porotallin kisat, vuorottelu mäkihyppyyn)
 - [ ] Ratojen tulostaulut muihin peleihin (pienempi parempi: Maastohiihto, Lumipallolinko, Tonttukoodi)
 - [ ] Tulostauluun muita pelejä, joilla on ennätys (Piippuposti, Kelkkamäki, Mäkihyppy...)
 
