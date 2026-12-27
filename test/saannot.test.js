@@ -165,3 +165,40 @@ test('vieraiden listan näkevät kaikki kirjautuneet, ja oman rivin voi poistaa'
   await assertFails(deleteDoc(vieras(adb('eero'), 'mari')));
   await assertSucceeds(deleteDoc(vieras(adb('mari'), 'mari')));
 });
+
+// ---- Ratojen tulostaulut ----
+const rata = (d, c, uid, r = 'suksipeli_0') => doc(d, 'radat', r, c, uid);
+const rdata = (n, nimi) => ({ nimi, tulos: n, aika: serverTimestamp() });
+
+test('vieras lähettää radan tuloksen vieraiden listaan valmiilla nimellä', async () => {
+  await assertSucceeds(setDoc(rata(adb('mari'), 'vieraat', 'mari'), rdata(500, 'Reipas Poro 42')));
+  await assertSucceeds(setDoc(rata(adb('mari'), 'vieraat', 'mari'), rdata(700, 'Reipas Poro 42')));
+  await assertFails(setDoc(rata(adb('mari'), 'vieraat', 'mari'), rdata(600, 'Reipas Poro 42')));
+  await assertFails(setDoc(rata(adb('mari'), 'vieraat', 'mari', 'suksipeli_9'), rdata(1, 'Reipas Poro 42')));
+  await assertFails(setDoc(rata(adb('mari'), 'vieraat', 'mari', 'paja_0'), rdata(1, 'Reipas Poro 42')));
+  await assertFails(setDoc(rata(adb('mari'), 'vieraat', 'mari', 'suksipeli_1'), rdata(1, 'Mari')));
+  await assertFails(setDoc(rata(adb('mari'), 'vieraat', 'eero'), rdata(1, 'Reipas Poro 42')));
+  await assertFails(setDoc(rata(adb('mari'), 'kirjautuneet', 'mari'), rdata(1, 'Reipas Poro 42')));
+});
+
+test('kirjautunut lähettää tuloksen profiilin nimimerkillä', async () => {
+  await assertFails(setDoc(rata(gdb('aino'), 'kirjautuneet', 'aino'), rdata(500, 'Aino')));
+  await setDoc(profiili(gdb('aino'), 'aino'), pdata(1));
+  await assertSucceeds(setDoc(rata(gdb('aino'), 'kirjautuneet', 'aino'), rdata(500, 'Aino')));
+  await assertFails(setDoc(rata(gdb('aino'), 'kirjautuneet', 'aino', 'suksipeli_1'), rdata(500, 'Joku muu')));
+  await assertFails(setDoc(rata(gdb('aino'), 'vieraat', 'aino'), rdata(500, 'Reipas Poro 42')));
+});
+
+test('vieraiden listan näkevät kaikki, kirjautuneiden vain kirjautuneet', async () => {
+  await assertSucceeds(getDocs(collection(adb('mari'), 'radat', 'suksipeli_0', 'vieraat')));
+  await assertSucceeds(getDocs(collection(gdb('aino'), 'radat', 'suksipeli_0', 'vieraat')));
+  await assertSucceeds(getDocs(collection(gdb('aino'), 'radat', 'suksipeli_0', 'kirjautuneet')));
+  await assertFails(getDocs(collection(adb('mari'), 'radat', 'suksipeli_0', 'kirjautuneet')));
+});
+
+test('oman radan tuloksen voi poistaa, toisen ei', async () => {
+  await setDoc(rata(adb('mari'), 'vieraat', 'mari'), rdata(5, 'Reipas Poro 42'));
+  await assertFails(deleteDoc(rata(adb('eero'), 'vieraat', 'mari')));
+  await assertSucceeds(deleteDoc(rata(adb('mari'), 'vieraat', 'mari')));
+  await assertSucceeds(deleteDoc(rata(gdb('aino'), 'kirjautuneet', 'aino', 'suksipeli_5')));
+});

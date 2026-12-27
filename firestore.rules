@@ -6,6 +6,7 @@ service cloud.firestore {
     function kirjautunut() { return request.auth != null; }
     function jasen(ryhma) { return exists(/databases/$(db)/documents/ryhmat/$(ryhma)/jasenet/$(request.auth.uid)); }
     function nimimerkki(n) { return n is string && n.size() >= 1 && n.size() <= 16; }
+    function vierasNimi(n) { return n is string && n.matches('^(Nopea|Iloinen|Reipas|Utelias|Rohkea|Hiljainen|Pörröinen|Sinnikäs|Leppoisa|Vikkelä|Uninen|Kimmeltävä|Huurteinen|Lämmin|Ketterä|Hupaisa) (Poro|Tonttu|Lumihiutale|Pipari|Kuusi|Revontuli|Kelkka|Lyhty|Kello|Tähti|Orava|Kettu|Jänis|Lumiukko|Kuura|Kynttilä) [1-9][0-9]?$'); }   // samat sanat kuin valikon VIERAS
     function tapa() { return request.auth.token.firebase.sign_in_provider; }
     function google() { return kirjautunut() && tapa() == 'google.com'; }
     function ennatys(d) { return d.porolento is int && d.porolento >= 0 && d.porolento <= 100000; }
@@ -37,11 +38,30 @@ service cloud.firestore {
       allow read: if kirjautunut();
       allow create, update: if kirjautunut() && tapa() == 'anonymous' && request.auth.uid == uid
         && request.resource.data.keys().hasOnly(['nimi', 'porolento', 'aika'])
-        && request.resource.data.nimi is string
-        && request.resource.data.nimi.matches('^(Nopea|Iloinen|Reipas|Utelias|Rohkea|Hiljainen|Pörröinen|Sinnikäs|Leppoisa|Vikkelä|Uninen|Kimmeltävä|Huurteinen|Lämmin|Ketterä|Hupaisa) (Poro|Tonttu|Lumihiutale|Pipari|Kuusi|Revontuli|Kelkka|Lyhty|Kello|Tähti|Orava|Kettu|Jänis|Lumiukko|Kuura|Kynttilä) [1-9][0-9]?$')
+        && vierasNimi(request.resource.data.nimi)
         && ennatys(request.resource.data) && parempi()
         && request.resource.data.aika == request.time;
       allow delete: if kirjautunut() && request.auth.uid == uid;
+    }
+
+    // Ratojen tulostaulut (pelin loppuruudussa): vieraat ja kirjautuneet omissa listoissaan. Rata: <peli>_<radan numero>.
+    match /radat/{rata} {
+      function rataOk() { return rata.matches('^suksipeli_[0-8]$'); }
+      function tulos() { return request.resource.data.tulos is int && request.resource.data.tulos >= 0 && request.resource.data.tulos <= 1000000
+        && (resource == null || request.resource.data.tulos >= resource.data.tulos)
+        && request.resource.data.aika == request.time && request.resource.data.keys().hasOnly(['nimi', 'tulos', 'aika']); }
+      match /vieraat/{uid} {
+        allow read: if kirjautunut();
+        allow create, update: if rataOk() && kirjautunut() && tapa() == 'anonymous' && request.auth.uid == uid
+          && vierasNimi(request.resource.data.nimi) && tulos();
+        allow delete: if kirjautunut() && request.auth.uid == uid;
+      }
+      match /kirjautuneet/{uid} {
+        allow read: if google();
+        allow create, update: if rataOk() && google() && request.auth.uid == uid
+          && request.resource.data.nimi == get(/databases/$(db)/documents/profiilit/$(uid)).data.nimimerkki && tulos();
+        allow delete: if kirjautunut() && request.auth.uid == uid;
+      }
     }
 
     match /ryhmat/{ryhma} {
