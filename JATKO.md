@@ -27,7 +27,7 @@ Tämä tiedosto kokoaa tilanteen, jotta uusi keskustelu voi jatkaa ilman selitte
 - **Ei vielä:** äänenvoimakkuussäädin, ennen kuin käyttäjä päättää.
 - **Testilaite:** käyttäjän oma puhelin ja kuulokkeet. Synteettinen ääni kuulostaa eri kaiuttimissa eri tavalla.
 - **Tallennus:** äänen asetukselle tarvitaan uusi avain (esim. `aani-peli`), ja se pitää lisätä CLAUDE.md:n tallennuslistaan.
-- **Säännöt:** vain vapaita sävelmiä, omat sovitukset, ei emojeja peleissä.
+- **Säännöt:** vain vapaita sävelmiä, omat sovitukset tai käyttäjän omat Suno-kappaleet, ei emojeja peleissä.
 
 ## Työtavat
 - Haetaan uusin `main` ennen aloitusta ja ennen vientiä (`git pull --rebase`), koska muut keskustelut pushaavat samaan haaraan.

@@ -1,9 +1,9 @@
 # Musiikin laadun parantaminen
 
-Suunnitelma pelien musiikille ja äänille. Tiedosto on suunnitelma, ei pelin koodi. Peleissä musiikki syntetisoidaan Web Audiolla, joten sävelmät ovat omia ja vapaita. Kaikki muutokset pidetään samoina säännöissä.
+Suunnitelma pelien musiikille ja äänille. Tiedosto on suunnitelma, ei pelin koodi. Kaikki muutokset pidetään samoina säännöissä.
 
 ## Nykytila
-- Äänet ja sävelmät tehdään Web Audiolla, ei äänitiedostoilla. Tämä pitää pelit kevyinä.
+- Kymmenessä pelissä soivat käyttäjän Suno-kappaleet kansiosta `musiikki/`. Muut äänet ja sävelmät tehdään Web Audiolla.
 - Sävelmät ovat omia sovituksia vapaista sävelmistä.
 - Laatuongelmat voivat tulla kovasta kuulumisesta, klikkauksista äänen alussa ja lopussa sekä siitä, että eri pelien äänenvoimakkuus vaihtelee.
 
@@ -18,7 +18,7 @@ Mittaus paljasti, että pelit eivät säröytyneet vaan soivat liian hiljaa ja e
 - **Yhteinen äänenvoimakkuus:** jokaisessa pelissä musiikki ja äänitehosteet tulevat samasta kanavasta. Silloin taso on samaa luokkaa kaikissa peleissä.
 - **Pehmeä alku ja loppu:** verhokäyrä (attack ja release) estää klikkaukset, kun ääni alkaa tai loppuu.
 
-### 2. Soittimien laatu
+### 2. Soittimien laatu (Porolennossa tehty 27.12.2026)
 - **Kellot ja kilit:** joulumusiikkiin sopivat kellot, sleigh bells ja glockenspiel. Ne kuulostavat hyvältä synteettisinä.
 - **Kielet ja pad:** pizzicato ja hillitty pad antavat lämpöä ilman kovuutta.
 - **Kaiku:** pieni viive tai kaiku tekee sävelistä avarampia. Se pidetään hillittynä, jotta puhelimen kaiutin ei sotkeudu.

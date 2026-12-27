@@ -23,6 +23,7 @@ Selaimessa pelattavia joulupelejä puhelimelle.
 - `lumipallolinko.html`: Lumipallolinko, fysiikkapeli, jossa jää halkaistaan lumipalloilla
 - `tonttukoodi.html`: Tonttukoodi, ohjelmointipulmia korteilla
 - `kalenteri.html`: Joulukalenteri, 24 luukkua ja pieniä pelejä
+- `musiikki/`: Sunolla tehdyt kappaleet, jotka soivat kymmenessä pelissä
 - `porolento.jpg`, `paja.jpg`, `tonttutehdas.jpg`, `piippuposti.jpg`, `maatila.jpg`, `joulukeittio.jpg`, `joulumarkkinat.jpg`, `tonttukortit.jpg`, `pukintalo.jpg`, `tonttukaupunki.jpg`, `tunturiretki.jpg`, `kelkkamaki.jpg`, `suksipeli.jpg`, `makihyppy.jpg`, `bigair.jpg`, `maastohiihto.jpg`, `porotalli.jpg`, `lumipallolinko.jpg`, `tonttukoodi.jpg`, `kalenteri.jpg`: valikon kuvat
 
 Pelien säädöt ovat kunkin tiedoston alussa. Edistyminen tallentuu selaimen localStorageen. Valikon Varmuuskopio-napista sen saa koodina talteen ja toiseen laitteeseen.
