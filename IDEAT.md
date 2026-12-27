@@ -60,7 +60,7 @@
 - [ ] Harjoituksen odotusaika on nyt viisi minuuttia (`REPEAT`). Pidennetään ehkä myöhemmin, jos porot kehittyvät liian nopeasti
 - [ ] Lisää poroja (yhteensä 12), kolme kerrallaan
 - [ ] Kisojen ja haun vaikeuden viilaus pelikokemusten perusteella
-- [ ] Laajennus kuudessa vaiheessa: alueet ja tasot, varusteet ja Ikuinen liiga, viestikisa, poroerotus, Revontuli ja vasat (POROMAAILMA.md)
+- [ ] Laajennus seitsemässä vaiheessa: elävä talli (hoito ja harjoitus peleiksi), alueet ja tasot, varusteet ja Ikuinen liiga, viestikisa, poroerotus, Revontuli ja vasat (POROMAAILMA.md)
 
 ### Lumipallolinko
 - [x] Ensimmäinen versio: kymmenen lumilinnaa, kolme palloa (lumi, jätti ja glögi), lahjat ja yksitoista tonttua jäässä
