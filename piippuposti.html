@@ -81,8 +81,12 @@ const fallTime=y=>(Math.sqrt(V0*V0+2*GRAV*(y-DROPY))-V0)/GRAV;
 
 // ---- Ääni ja musiikki (kulkuset) ----
 function wake(){try{ac??=new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch{}}
+const LOUD=1.5;                                      // pelin voimakkuus: säädetty niin, että kaikki pelit soivat yhtä kovaa
+function mix(){if(mix.in)return mix.in;              // yhteinen äänikanava: musiikki ja tehosteet, kompressori ja rajoitin
+  const box=(th,ratio,knee,a,r)=>{const c=ac.createDynamicsCompressor();c.threshold.value=th;c.ratio.value=ratio;c.knee.value=knee;c.attack.value=a;c.release.value=r;return c};
+  mix.in=ac.createGain();mix.in.gain.value=LOUD;mix.in.connect(box(-18,3,12,.01,.25)).connect(box(-6,20,0,.002,.1)).connect(ac.destination);return mix.in}
 function beep(f,to,len=.12,vol=.15){if(muted||!ac)return;const o=ac.createOscillator(),v=ac.createGain(),n=ac.currentTime;o.type='triangle';o.frequency.setValueAtTime(f,n);o.frequency.exponentialRampToValueAtTime(to,n+len);
-  v.gain.setValueAtTime(vol,n);v.gain.exponentialRampToValueAtTime(.001,n+len);o.connect(v).connect(ac.destination);o.start();o.stop(n+len)}
+  v.gain.setValueAtTime(.001,n);v.gain.exponentialRampToValueAtTime(vol,n+.006);v.gain.exponentialRampToValueAtTime(.001,n+len);o.connect(v).connect(mix());o.start();o.stop(n+len)}
 const NOTE={g:-5,a:-3,b:-1,C:0,D:2,E:4,F:5,G:7,A:9}, CHORD={C:[0,4,7],F:[5,9,12],G:[-5,2,5],m:[-3,0,4]};
 const N1='E2E2E2E2 D2D2D4 C2C2C2C2 E8 a2a2a2a2 g2g2C4 D2C2D2E2 ', J1='E2E2E4 E2E2E4 E2G2C3D1 E8 F2F2F3F1 F2E2E2E1E1 ';
 const SONGS=[{bar:8,rate:372,m:N1+'D8 '+N1+'C8',c:'CGmCFCGGCGmCFCGC'},                                     // Jolly Old Saint Nicholas
@@ -92,7 +96,7 @@ let song=0, pos=0, when=0, out, hiss;
 function tone(midi,t,len,vol,type='sine'){const o=ac.createOscillator(),v=ac.createGain();o.type=type;o.frequency.value=440*2**((midi-69)/12);v.gain.setValueAtTime(.0001,t);v.gain.exponentialRampToValueAtTime(vol,t+.008);v.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(v).connect(out);o.start(t);o.stop(t+len+.02)}
 function jingle(t,vol){const n=ac.createBufferSource(),q=ac.createBiquadFilter(),v=ac.createGain();n.buffer=hiss;q.type='highpass';q.frequency.value=7500;v.gain.setValueAtTime(vol,t);v.gain.exponentialRampToValueAtTime(.0001,t+.09);n.connect(q).connect(v).connect(out);n.start(t);n.stop(t+.1)}
 function music(){if(!ac||ac.state!=='running')return;
-  if(!out){out=ac.createGain();out.gain.value=muted?0:1;out.connect(ac.destination);hiss=ac.createBuffer(1,ac.sampleRate/5,ac.sampleRate);const d=hiss.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=rnd(-1,1)}
+  if(!out){out=ac.createGain();out.gain.value=muted?0:1;out.connect(mix());hiss=ac.createBuffer(1,ac.sampleRate/5,ac.sampleRate);const d=hiss.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=rnd(-1,1)}
   if(when<ac.currentTime)when=ac.currentTime+.05;
   while(when<ac.currentTime+.25){const s=SONGS[song%2], e=60/s.rate, n=s.at[pos], c=CHORD[s.c[pos/s.bar|0]], q=pos%s.bar, M=.075;
     if(n){const l=Math.max(.4,n[1]*e*1.4);tone(72+n[0],when,l,M);tone(84+n[0],when,l*.5,M*.35)}

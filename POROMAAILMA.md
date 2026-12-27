@@ -10,11 +10,39 @@ Suunnitelma siitä, miten Porotalli kasvaa isommaksi. Tiedosto on suunnitelma, e
 
 ## Pelin kierto
 1. **Hae** poroja ja palasia eri alueilta (pelataan itse).
-2. **Hoida ja harjoita** porot.
+2. **Hoida ja harjoita** porot (pelataan itse).
 3. **Valmistele** kisa: valitse poro ja varuste.
 4. **Kisaa**, ja saa palasia, varusteita ja uusia alueita.
 
 Jokaisen uuden osan pitää vahvistaa tätä kiertoa. Muuten se jätetään pois.
+
+## 0. Elävä talli: hoito ja harjoitus peleiksi (tärkein)
+Pelaajan palaute 27.12.: hoito ja harjoitus ovat hauskinta, mutta ne eivät ole vielä peliä. Nyt ne ovat nappi ja odotus. Siksi tämä tehdään ennen muuta.
+
+**Hoito tehdään sormella, ja poro reagoi**
+- **Ruokinta:** poro näyttää, mitä sen tekee mieli (jäkälä, heinä, porkkana tai puuro). Pelaaja vetää ruoan sen suuhun. Jokaisella porolla on oma herkku, jonka oppii kokeilemalla.
+- **Harjaus:** turkissa on lunta ja takkuja, jotka hangataan pois. Oikea kohta saa poron rapsuttelemaan jalalla ja huokaamaan.
+- **Takka:** pelaaja heittää puita ja pitää liekin sopivana. Liian iso liekki saa porot perääntymään.
+- Tarpeet näkyvät ensin porosta (lumi selässä, värinä, haukotus, tyhjä kaukalo), ja mittarit ovat apuna.
+
+**Harjoitus on 20–30 sekunnin tehtävä**
+
+| Ominaisuus | Tehtävä |
+|---|---|
+| Nopeus | Napauta kavioiden tahtiin, tahti kiihtyy |
+| Ylämäki | Vedä rekeä: paina pohjaan ja päästä, ennen kuin poro uupuu |
+| Kestävyys | Pidä vauhti vihreällä alueella mäkien vaihtuessa |
+| Alamäki | Ohjaa porttien välistä |
+| Loppukiri | Vapauta kiri juuri oikealla hetkellä |
+
+- Onnistuminen antaa +1, +2 tai +3. Epäonnistunutkin harjoitus antaa +1.
+- Kellon odotus poistuu. Harjoittelua rajaa poron väsymys, ja hyvä hoito palauttaa voimia. Näin hoito ja harjoitus tarvitsevat toisiaan.
+
+**Ystävyys**
+- Hyvä hoito kasvattaa ystävyyttä sydän kerrallaan (1–5). Se ei koskaan laske.
+- Sydämet avaavat jotain näkyvää: poro tulee vastaan, tuntee nimensä, oppii tempun ja antaa lopuksi oman muistoesineen.
+
+**Ensimmäinen koe:** ruokinta, harjaus sekä ylämäen ja loppukirin harjoitukset. Muut säilyvät nappeina, kunnes tiedetään, tuntuuko tämä hyvältä oikealla puhelimella.
 
 ## 1. Neljä aluetta ja 12 poroa
 Tallin ovesta avautuu kartta. Jokaisella alueella on kolme poroa ja oma tapansa hakea ne.
@@ -89,15 +117,16 @@ Kisat pysyvät automaattisina. Näissä pelaaja tekee itse:
 ## Toteutusjärjestys
 Jokainen vaihe on yksin julkaistava ja hauska ilman seuraavia.
 
-1. **Metsä ja tasot:** aluekartta, uusi haku, Käpy, Sammal ja Havu sekä tasot 1–5.
-2. **Varusteet ja Ikuinen liiga:** kuusi varustetta ja loputon tavoite. Tuo yhteydet muihin peleihin.
-3. **Tunturin haku ja viestikisa.**
-4. **Poroerotus**, ja jos se toimii, rekiretki.
-5. **Revontuli:** kolme erikoista poroa.
-6. **Vasat.**
+1. **Elävä talli:** hoito ja harjoitus peleiksi, ystävyys. Ensin pieni koe, sitten loput.
+2. **Metsä ja tasot:** aluekartta, uusi haku, Käpy, Sammal ja Havu sekä tasot 1–5.
+3. **Varusteet ja Ikuinen liiga:** kuusi varustetta ja loputon tavoite. Tuo yhteydet muihin peleihin.
+4. **Tunturin haku ja viestikisa.**
+5. **Poroerotus**, ja jos se toimii, rekiretki.
+6. **Revontuli:** kolme erikoista poroa.
+7. **Vasat.**
 
 ## Tekniset rajat
-- Vanha `porotalli-peli` latautuu aina. Uudet kentät: `lv` (taso poroittain), `gear` (saadut varusteet), `league` (kausi ja ennätys), `relay` ja `sort` (erotuksen ennätys).
+- Vanha `porotalli-peli` latautuu aina. Uudet kentät: `love` (ystävyys poroittain), `lv` (taso poroittain), `gear` (saadut varusteet), `league` (kausi ja ennätys), `relay` ja `sort` (erotuksen ennätys).
 - `bits` on nyt vain poroille, jotka eivät ole kotona. Tasojen myötä se tarkoittaa kotona olevilla matkaa seuraavaan tasoon.
 - `DEER`-listan järjestystä ei muuteta: alue on uusi kenttä, ja karsinat ryhmitellään sen mukaan.
 - Ominaisuuksien katto `MAX` muuttuu porokohtaiseksi. Vastustajien ominaisuudet pysyvät 20:ssä, paitsi Ikuisessa liigassa.
@@ -105,5 +134,4 @@ Jokainen vaihe on yksin julkaistava ja hauska ilman seuraavia.
 - Luvut ovat ehdotuksia. Ne tarkistetaan simulaatiolla ennen julkaisua.
 
 ## Avoimet kysymykset
-- Mikä porotallissa on nyt hauskinta: haku, hoito vai kisat?
-- Harjoituksen odotus on viisi minuuttia. Pidennetäänkö sitä, kun tasot tulevat?
+- Sopiiko, että arpajaiset jäävät pois?

@@ -70,6 +70,7 @@ Edistyminen on pelaajan localStoragessa. Älä muuta näitä avaimia äläkä ni
 - Sävy on lämmin ja leikkisä. Älä arvaa hahmojen sukupuolta.
 - Fontti Grandstander, litteät muodot, valkoinen paneeli ja punainen pääpainike. Ei emojeja peleissä.
 - Vain vapaita sävelmiä, omat sovitukset.
+- Kaikki ääni kulkee jokaisessa pelissä `mix()`-kanavan läpi (kompressori ja rajoitin), ei suoraan `ac.destination`iin. `LOUD` on pelin voimakkuus: säädä se niin, että peli soi noin tasolla -22 LUFS, kuten muutkin.
 - Salaisuuksista annetaan pelissä vihje. Kerro ratkaisu käyttäjälle vasta, jos hän pyytää.
 
 ## Testaus

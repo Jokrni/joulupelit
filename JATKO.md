@@ -20,7 +20,7 @@ Tämä tiedosto kokoaa tilanteen, jotta uusi keskustelu voi jatkaa ilman selitte
 - **Auki olevat kysymykset:** MONINPELI.md, KAKSINPELI.md ja MUSIIKKI.md sisältävät kysymyksiä, joihin käyttäjän vastaus tarvitaan.
 
 ## Musiikkikeskustelun aloitus
-- **Tavoite:** yhteinen äänikanava (kompressori ja rajoitin) ensin, sitten soittimet.
+- **Tilanne:** yhteinen äänikanava on tehty (MUSIIKKI.md, kohta 1). Seuraavaksi soittimet (kohta 2).
 - **Ei vielä:** äänenvoimakkuussäädin, ennen kuin käyttäjä päättää.
 - **Testilaite:** käyttäjän oma puhelin ja kuulokkeet. Synteettinen ääni kuulostaa eri kaiuttimissa eri tavalla.
 - **Tallennus:** äänen asetukselle tarvitaan uusi avain (esim. `aani-peli`), ja se pitää lisätä CLAUDE.md:n tallennuslistaan.
