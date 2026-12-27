@@ -114,6 +114,11 @@ Maatila, Tonttukaupunki ja Kelkkamäki ovat jo valmiina omina peleinään. Seura
 - [ ] Tunturiretken esineet ja Piippupostin uusi kylä (valon löytäminen)
 - [ ] Pukin talon huonekalut nopeuttavat tunturiretkeä (sänky nopeuttaa unta)
 
+## Suunnitelmat (ei vielä toteutettu)
+- [ ] Pakkasmetsä: keräilypeli tunturin otuksilla, ilman taistelua (PAKKASMETSA.md, ideat myös PELI-IDEAT.md:ssä)
+- [ ] Moninpeli, ensimmäinen vaihe: tulostaulu perheelle ja ystäville (MONINPELI.md)
+- [ ] Firebase-tulostaulu: projektin luonti pelaajan tilillä, sitten koodi (FIREBASE-SUUNNITELMA.md)
+
 ## Ehkä joskus
 - [ ] Saavutukset myös Pukin pajaan
 - [ ] GitHub Pages -osoite
