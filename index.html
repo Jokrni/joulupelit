@@ -81,7 +81,7 @@ dialog label{display:block;font-size:16px}dialog input{display:block;width:100%;
 const POYTA={limppu:3,pipari:4,porkkanalaatikko:2,lanttulaatikko:2,rosolli:2,puuro:3,torttu:3,glogi:3,kuusi:1,kranssi:1};      // joulupöydän määrät: samat kuin maatilan TABLE (valikon kortti ja profiili)
 const GAMES={porolento:'porolento.html',paja:'paja.html',tonttutehdas:'tonttutehdas.html',piippuposti:'piippuposti.html',talo:'pukintalo.html',maatila:'maatila.html',joulukeittio:'joulukeittio.html',joulumarkkinat:'joulumarkkinat.html',tonttukortit:'tonttukortit.html',tonttukaupunki:'tonttukaupunki.html',tunturiretki:'tunturiretki.html',kelkkamaki:'kelkkamaki.html',suksipeli:'suksipeli.html',makihyppy:'makihyppy.html',bigair:'bigair.html',maastohiihto:'maastohiihto.html',porotalli:'porotalli.html',lumipallolinko:'lumipallolinko.html',tonttukoodi:'tonttukoodi.html',kalenteri:'kalenteri.html'};      // uusi peli: lisää tiedosto tähän ja kortti yllä
 const $=i=>document.getElementById(i), read=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
-let now=null, frame=null, ready=false, data=null, from=null;      // from = peli, johon palataan (kalenteri avaa muita pelejä)
+let now=null, frame=null, ready=false, data=null, from=null, kisa=null, kutsu=null;      // from = peli, johon palataan (kalenteri avaa muita pelejä), kisa = käynnissä oleva kaksinpeli, kutsu = kutsulinkin koodi
 window.takeData=()=>{const d=data;data=null;return d};           // peli hakee tästä keskeytyneen tilansa
 const PLAIN=Object.fromEntries([...document.querySelectorAll('#games p')].map(p=>[p.id,p.textContent]));
 function stats(){for(const i in PLAIN)$(i).textContent=PLAIN[i];                                                // korttien tekstit pelien omista tallennuksista
@@ -107,14 +107,14 @@ function stats(){for(const i in PLAIN)$(i).textContent=PLAIN[i];                
   const k=read('kalenteri-peli'),kd=Array.isArray(k?.done)?k.done:[],pv=new Date();
   if(kd.length)$('s-kalenteri').innerHTML=`<b>${kd.length}/24</b> luukkua avattu`+(pv.getMonth()===11&&pv.getDate()<25&&!kd.includes(pv.getDate())?', päivän luukku odottaa':'');
   if(m?.made)$('s-maatila').innerHTML=`Joulupöytä <b>${m.party?10:Object.entries(POYTA).filter(([i,n])=>m.table?.[i]>=n).length}/10</b>, <b>${+m.sent||0}</b> tilausta viety`}   // samat määrät kuin maatilan TABLE
-function make(){frame?.remove();ready=false;frame=document.createElement('iframe');frame.name='joulupeli';frame.title=now;frame.allow='autoplay';return frame}
+function make(){kisa?.poistu();frame?.remove();ready=false;frame=document.createElement('iframe');frame.name='joulupeli';frame.title=now;frame.allow='autoplay';return frame}
 function wait(t,retry){$('wait').replaceChildren(t);if(retry)for(const[n,f]of[['Yritä uudelleen',()=>start(now)],['Pelivalikko',close]]){const b=document.createElement('button');b.textContent=n;b.onclick=f;$('wait').append(b)}}
 async function start(id){now=id;document.querySelector('main').inert=true;$('view').hidden=false;wait('Ladataan...');const f=make();f.src=GAMES[id];$('view').append(f);
   await new Promise(r=>setTimeout(r,5000));if(ready||frame!==f)return;
   try{const r=await fetch(GAMES[id]);if(!r.ok)throw 0;const t=await r.text();if(ready||frame!==f)return;const q=make();q.srcdoc=t;$('view').append(q);   // varatapa, jos peli ei aukea suoraan
     await new Promise(r=>setTimeout(r,5000));if(ready||frame!==q)return;throw 0}
   catch{if(!ready&&now===id){frame?.remove();frame=null;wait('Peli ei auennut. Tarkista yhteys.',true)}}}
-function close(){from=null;frame?.remove();frame=null;now=null;data=null;document.querySelector('main').inert=false;$('view').hidden=true;stats();laheta();if(location.hash)history.replaceState(null,'',location.pathname+location.search)}
+function close(){kisa?.poistu();from=null;frame?.remove();frame=null;now=null;data=null;document.querySelector('main').inert=false;$('view').hidden=true;stats();laheta();if(location.hash)history.replaceState(null,'',location.pathname+location.search)}
 function route(){const id=location.hash.slice(1);if(id===now)return;if(GAMES[id])start(id);else if(now)close()}
 addEventListener('message',e=>{if(!frame||e.source!==frame.contentWindow)return;
   if(e.data==='peli-valmis'){ready=true;$('wait').replaceChildren();frame.focus()}
@@ -214,7 +214,8 @@ async function profiiliin(f,nimi=lauta().pnick){const vanha=(await f.getDoc(f.pr
   const uusi={nimimerkki:nimi,porolento:p,edistys:e};await f.setDoc(f.profiili(),{...uusi,aika:f.serverTimestamp()});muuta({pnick:nimi});return uusi}
 const VIRHEET={'auth/popup-closed-by-user':'Kirjautuminen keskeytyi.','auth/cancelled-popup-request':'Kirjautuminen keskeytyi.','auth/popup-blocked':'Selain esti kirjautumisikkunan. Salli ponnahdusikkunat tälle sivulle ja yritä uudelleen.',
   'auth/operation-not-allowed':'Google-kirjautuminen ei ole vielä käytössä.','auth/network-request-failed':'Ei verkkoyhteyttä. Yritä uudelleen, kun yhteys toimii.'};
-function virhe(e){lmsg(VIRHEET[e?.code]||(/^[A-ZÄÖ].*\.$/.test(e?.message)&&!e.code?e.message:navigator.onLine?'Tulostaulu ei vastaa juuri nyt. Yritä hetken päästä uudelleen.':'Ei verkkoyhteyttä. Yritä uudelleen, kun yhteys toimii.'))}
+const selitys=(e,kuka='Tulostaulu')=>VIRHEET[e?.code]||(/^[A-ZÄÖ].*\.$/.test(e?.message)&&!e.code?e.message:navigator.onLine?`${kuka} ei vastaa juuri nyt. Yritä hetken päästä uudelleen.`:'Ei verkkoyhteyttä. Yritä uudelleen, kun yhteys toimii.');
+const virhe=e=>lmsg(selitys(e));
 function kiire(b,t){return async()=>{if($(b).disabled)return;$(b).disabled=true;lmsg('');try{await t()}catch(e){virhe(e)}$(b).disabled=false}}
 function varmista(b,teksti,t){return kiire(b,()=>{if($(b).dataset.varma!=='1'){$(b).dataset.varma='1';$(b).dataset.alku=$(b).textContent;$(b).textContent=teksti;return}palauta(b);return t()})}
 const palauta=b=>{if($(b).dataset.alku)$(b).textContent=$(b).dataset.alku;delete $(b).dataset.varma};
@@ -275,6 +276,39 @@ async function nayta(){const l=lauta();$('ulos').hidden=!!l.ryhma;$('sisalla').h
   catch(e){if(e.code==='permission-denied'){muuta(ilmanRyhmaa);lmsg('Et ole enää tässä ryhmässä.');return nayta()}$('lista').replaceChildren();virhe(e)}}
 async function poistu(){const l=lauta(),f=await yhdista();try{await f.deleteDoc(f.tulos(l.ryhma))}catch{}await f.deleteDoc(f.jasen(l.ryhma));muuta(ilmanRyhmaa);lmsg('Poistuit ryhmästä, ja tuloksesi poistettiin.');return nayta()}
 
+// ---- Kaksinpeli: kaksi puhelinta samassa kisassa (KAKSINPELI.md). Peli kutsuu parent.joulukisa(), ja kaikki verkkoliikenne on tässä ----
+// kuulija saa tilan {rata, kierros, alku, kaveri, loppu} aina, kun jokin muuttuu. alku ja nyt() ovat palvelimen kelloa millisekunteina.
+window.takeKutsu=()=>{const k=kutsu;kutsu=null;return k};
+const kisaan=(f,k,...p)=>f.doc(f.db,'kisat',k,...p), yrita=async p=>{try{return await p()}catch{}};
+async function siivoaKisa(f,k){const d=(await yrita(()=>f.getDoc(kisaan(f,k))))?.data();if(d?.isanta!==f.uid)return;
+  for(const u of[d.vieras,f.uid])if(u)await yrita(()=>f.deleteDoc(kisaan(f,k,'hiihtajat',u)));await yrita(()=>f.deleteDoc(kisaan(f,k)))}
+async function avaaKisa({peli,koodi,rata=0},kuulija){const ikkuna=frame,f=await yhdista(),uid=f.uid;let k=koodi,isanta=!koodi;
+  if(!lauta().vieras)muuta({vieras:{nimi:arvoNimi(),on:false}});const l=lauta(),nimi=(l.google&&l.pnick)||l.nick||l.vieras.nimi;
+  if(isanta){if(l.kisa)await siivoaKisa(f,l.kisa);                                               // kesken jäänyt vanha kisa pois
+    for(let i=0;;i++){k=[...crypto.getRandomValues(new Uint8Array(6))].map(x=>KIRJAIMET[x%32]).join('');
+      try{await f.setDoc(kisaan(f,k),{peli,rata,isanta:uid,vieras:null,kierros:0,alku:null,luotu:f.serverTimestamp()});break}catch(e){if(e.code!=='permission-denied'||i>2)throw e}}
+    muuta({kisa:k})}
+  else{const d=(await f.getDoc(kisaan(f,k))).data();if(!d||d.peli!==peli||Date.now()-(d.luotu?.toMillis()||0)>864e5)throw Error('Kisaa ei löytynyt. Tarkista koodi tai pyydä uusi kutsu.');
+    isanta=d.isanta===uid;if(!isanta&&d.vieras!==uid){if(d.vieras)throw Error('Kisassa on jo kaksi hiihtäjää.');await f.updateDoc(kisaan(f,k),{vieras:uid})}}
+  const oma=kisaan(f,k,'hiihtajat',uid),tila={rata,kierros:0,alku:null,kaveri:null,loppu:false};let ero=0,paras=1/0,mina={nimi,valmis:0,x:0,v:0,t:0,aika:0},kesken=false,ohi=false,keta=null,irtiK=null,irtiH=null;
+  const kirjoita=o=>f.setDoc(oma,{...(mina={...mina,...o}),hetki:f.serverTimestamp()});
+  const kerro=()=>{if(!ohi)try{kuulija({...tila})}catch{}}, lopeta=()=>{irtiK?.();irtiH?.()};
+  const api={koodi:k,isanta,nimi,linkki:(()=>{const u=new URL(location.href);u.searchParams.set('kisa',k);u.hash=peli;return u.href})(),nyt:()=>Date.now()+ero,
+    rata:r=>yrita(()=>f.updateDoc(kisaan(f,k),{rata:r})), valmis:n=>kirjoita({valmis:n,x:0,v:0,t:0,aika:0}),
+    aloita:n=>f.updateDoc(kisaan(f,k),{kierros:n,alku:f.Timestamp.fromMillis(api.nyt()+6000)}),
+    sijainti(o){if(kesken||ohi)return;kesken=true;kirjoita(o).catch(()=>{}).finally(()=>kesken=false)},      // hitaalla yhteydellä vain uusin sijainti lähtee
+    maali:aika=>kirjoita({aika}),
+    async poistu(){if(ohi)return;ohi=true;lopeta();if(kisa===api)kisa=null;if(isanta)return siivoaKisa(f,k);await yrita(()=>f.deleteDoc(oma));await yrita(()=>f.updateDoc(kisaan(f,k),{vieras:null}))}};
+  for(let i=0;i<4;i++){const a=Date.now();await kirjoita({});const b=Date.now(),s=(await f.getDoc(oma)).data()?.hetki.toMillis();if(s&&b-a<paras){paras=b-a;ero=s-(a+b)/2}}      // kellojen ero: nopein edestakainen matka on tarkin
+  if(frame!==ikkuna){api.poistu();return null}
+  kisa?.poistu();kisa=api;
+  irtiK=f.onSnapshot(kisaan(f,k),d=>{if(ohi)return;const h=d.data();if(!h||(!isanta&&h.vieras!==uid)){Object.assign(tila,{loppu:true,kaveri:null});lopeta();return kerro()}
+    Object.assign(tila,{rata:h.rata,kierros:h.kierros,alku:h.alku?.toMillis()??null});const u=isanta?h.vieras:h.isanta;
+    if(u!==keta){irtiH?.();irtiH=null;keta=u;tila.kaveri=null;if(u)irtiH=f.onSnapshot(kisaan(f,k,'hiihtajat',u),q=>{const o=q.data();tila.kaveri=o?{nimi:o.nimi,valmis:o.valmis,x:o.x,v:o.v,t:o.t,aika:o.aika}:null;kerro()},()=>{})}
+    kerro()},()=>{if(!ohi){tila.loppu=true;kerro()}});
+  return api}
+if(BOARD)window.joulukisa=async(o,kuulija)=>{try{return await avaaKisa(o,kuulija)}catch(e){throw Error(selitys(e,'Kaksinpeli'))}};      // artefaktissa tätä ei ole, eikä peli näytä Kaksinpeli-nappia
+
 const NAKYMA={kaikki,ryhma:nayta,profiili};
 async function valilehti(t){for(const b of $('tabs').children)b.setAttribute('aria-selected',b.dataset.t===t);for(const k in NAKYMA)$('t-'+k).hidden=k!==t;try{await NAKYMA[t]()}catch(e){virhe(e)}}
 function tulostaulu(koodi){lmsg('');if(koodi&&!lauta().ryhma)$('koodi').value=koodi;if(!$('lauta').open)$('lauta').showModal();return valilehti(koodi?'ryhma':'kaikki')}
@@ -291,7 +325,8 @@ if(BOARD){$('board').hidden=false;$('board').onclick=()=>tulostaulu();$('lsulje'
   $('luo').onclick=kiire('luo',()=>{nimimerkki();const n=$('rnimi').value.trim();if(!n)throw Error('Anna ryhmälle nimi.');return liity(null,n)});
   $('paivita').onclick=kiire('paivita',nayta);$('poistu').onclick=varmista('poistu','Varmista: poista tulokseni ja poistu',poistu);
   $('jaa').onclick=async()=>{const u=`${location.origin}${location.pathname}?ryhma=${lauta().ryhma}`;try{await navigator.clipboard.writeText(u);lmsg('Kutsulinkki on kopioitu. Lähetä se ryhmään kutsuttaville.')}catch{lmsg('Kopiointi ei onnistunut. Kutsulinkki: '+u)}};
-  const q=new URLSearchParams(location.search).get('ryhma');if(q){const u=new URL(location.href);u.searchParams.delete('ryhma');history.replaceState(null,'',u);tulostaulu(q.toUpperCase())}else laheta()}
+  const q=new URLSearchParams(location.search).get('ryhma');if(q){const u=new URL(location.href);u.searchParams.delete('ryhma');history.replaceState(null,'',u);tulostaulu(q.toUpperCase())}else laheta();
+  const kk=new URLSearchParams(location.search).get('kisa')?.toUpperCase();if(kk){const u=new URL(location.href);u.searchParams.delete('kisa');if(!GAMES[u.hash.slice(1)])u.hash='maastohiihto';history.replaceState(null,'',u);if(/^[A-HJ-NP-Z2-9]{6}$/.test(kk))kutsu=kk}}
 
 const hot=window.claude?.hot;
 hot?.snapshot(()=>{let s=null;try{s=frame?.contentWindow.snap?.()}catch{}return{now,from,code:$('copy').open?$('in').value:null,s:s&&JSON.parse(JSON.stringify(s))}});

@@ -48,6 +48,7 @@
 
 ### Maastohiihto
 - [x] Ensimmäinen versio: viisi latua, rytmi, voimat, mutkat, mehupisteet sekä Tuisku ja Nappi kilpakumppaneina
+- [x] Kaksinpeli kahdella puhelimella yhtä aikaa (KAKSINPELI.md)
 - [ ] Tahdin ja tähtiaikojen viilaus pelikokemusten perusteella
 - [ ] Hiihtäjä-tonttu, joka oppii hiihtämään
 
@@ -122,6 +123,7 @@ Maatila, Tonttukaupunki ja Kelkkamäki ovat jo valmiina omina peleinään. Seura
 - [x] Firebase-tulostaulu Porolennon loputtomalle lennolle osoitteessa https://joulupukkipeli.web.app (FIREBASE-SUUNNITELMA.md)
 - [x] Google-profiilit (vain kirjautuneille) ja vieraiden lista valmiista sanoista kootuilla nimillä
 - [x] Suksipelin ratojen tulostaulut loppuruudussa (vieraat / kirjautuneet ja vieraat)
+- [ ] Kaksinpeli muihin peleihin: Porotallin kisat, haasteet vuorotellen (Mäkihyppy, Big air, Kelkkamäki, Suksipeli)
 - [ ] Ratojen tulostaulut muihin peleihin (pienempi parempi: Maastohiihto, Lumipallolinko, Tonttukoodi)
 - [ ] Tulostauluun muita pelejä, joilla on ennätys (Piippuposti, Kelkkamäki, Mäkihyppy...)
 

@@ -1,6 +1,13 @@
 # Kaksinpeli: kaksi puhelinta, sama peli, sama aika
 
-Suunnitelma kahden pelaajan pelistä, jossa molemmat pelaavat yhtä aikaa omilla puhelimillaan. Tiedosto on suunnitelma, ei pelin koodi. Se rakentuu moninpelin ensimmäisen vaiheen päälle (MONINPELI.md, FIREBASE-SUUNNITELMA.md): sama ryhmä ja sama kutsukoodi.
+Suunnitelma kahden pelaajan pelistä, jossa molemmat pelaavat yhtä aikaa omilla puhelimillaan. Se rakentuu moninpelin ensimmäisen vaiheen päälle (MONINPELI.md, FIREBASE-SUUNNITELMA.md).
+
+**Tilanne 27.12.:** vaiheet 1–3 on tehty Maastohiihtoon. Suunnitelmasta poiketen:
+- **Vain Firestore.** Realtime Databasea ei tarvittu: sijainti kulkee kerran sekunnissa, ja toinen hiihtäjä liukuu väliajat omaa vauhtiaan.
+- **Oma koodi joka kisalle.** Ryhmää ei tarvita. Koodissa on kuusi merkkiä, ja sen voi lähettää myös linkkinä.
+- **Yhteinen kello.** Puhelinten kellojen ero mitataan palvelimen avulla, joten lähtö on samalla hetkellä. Kisaa ei voi pysäyttää.
+- **Katkos:** kaverin matkaa arvataan kolme sekuntia, sitten hän pysähtyy ruudulla. Kuuden sekunnin jälkeen peli kertoo, ettei yhteyttä ole. Kun yhteys palaa, sijainti oikenee.
+- **Tähdet** tulevat vain yksinpelistä. Oma ennätysaika ja hiihdetyt metrit kertyvät myös kaksinpelissä.
 
 ## Tavoite
 Kaksi pelaajaa liittyy samaan peliin kutsukoodilla. Molemmat näkevät toisen liikkeen reaaliajassa, ja lopuksi tulos on yhteinen.
@@ -29,9 +36,8 @@ Vuorotellen pelaaminen säilyy erillisenä tapana. Sopii mäkihyppyyn, big airii
 
 ## Rajoitukset
 - **Vilppi:** tulos lasketaan omalla laitteella, joten väärän tuloksen lähettäminen on mahdollista. Perhe- ja ystäväkäytössä se hyväksytään.
-- **Kustannus:** Realtime Databasen ilmaiskäytön rajat ja hinnat on tarkistettava virallisesta lähteestä ennen käyttöönottoa.
+- **Kustannus:** jokainen kisa kirjoittaa Firestoreen noin kerran sekunnissa pelaajaa kohti. Ilmaiskäytön päiväraja kannattaa tarkistaa Firebasen konsolista, jos kisoja on paljon.
 - **Verkko:** reaaliaikainen peli ei toimi ilman yhteyttä. Yksinpeli toimii aina.
 
 ## Avoimet kysymykset
-- Pelaavatko pelaajat aina eri paikoista, vai myös samassa tilassa?
-- Kuinka monta sekuntia viive saa olla ennen kuin sijainti näytetään arvioituna?
+- Miltä viive tuntuu oikeassa verkossa kahdella puhelimella? (`SEND`, `GUESS` ja `LOST` Maastohiihdossa)

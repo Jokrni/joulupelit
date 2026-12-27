@@ -198,3 +198,8 @@ Kaikki muutokset tehtiin 23.–26.12.2026.
 - Selaintestit ajettiin Playwrightilla emulaattoreita vasten (osoite `http://127.0.0.1:5000/?emu`): ryhmät 14 kohtaa, vieraat ja profiilit 24 kohtaa sekä Suksipelin radat 12 kohtaa. Lisäksi vieraslista ja ryhmät kokeiltiin oikeassa osoitteessa, ja testitiedot poistettiin. Oikeaa Google-kirjautumista ei voi testata automaattisesti.
 - Windowsilla Firestore-emulaattori voi jäädä päälle ajon jälkeen ja varata portin 8080. Pysäytä silloin sen Java-prosessi.
 
+
+## Kaksinpeli: Maastohiihto (27.12.)
+- Kaksi puhelinta hiihtää samaa latua yhtä aikaa (vain osoitteessa joulupukkipeli.web.app). Toinen luo kisan, ja toinen liittyy linkillä tai kuuden merkin koodilla. Kirjautumista ei tarvita.
+- Kisan luoja hiihtää Pukkina ja valitsee ladun, kaveri hiihtää Tuiskuna. Kaverin paikka näkyy ladulla, mittarissa ja metreinä. Lopussa näkyvät ajat ja voitot, ja uuden kisan voi aloittaa heti.
+- Säännöillä on 26 testiä. Kisat kokeiltiin kahdella selaimella emulaattorissa: eri aikaan käyvät kellot, katkennut yhteys, tausta, luovutus ja kesken lähteminen. Oikeilla puhelimilla kisaa ei ole vielä kokeiltu.

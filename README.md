@@ -18,7 +18,7 @@ Selaimessa pelattavia joulupelejä puhelimelle.
 - `suksipeli.html`: Suksipeli, temppuhyppyjä suksilla yhdeksällä radalla
 - `makihyppy.html`: Mäkihyppy, kolme pitkää hyppyä suurmäestä
 - `bigair.html`: Big air, temppuhyppyjä kuudesta isosta hyppyristä
-- `maastohiihto.html`: Maastohiihto, hiihtokisa musiikin tahdissa viidellä ladulla
+- `maastohiihto.html`: Maastohiihto, hiihtokisa musiikin tahdissa viidellä ladulla, myös kaksinpelinä kahdella puhelimella
 - `porotalli.html`: Porotalli, porojen hakua, päivittäistä hoitoa ja automaattisia kisoja
 - `lumipallolinko.html`: Lumipallolinko, fysiikkapeli, jossa jää halkaistaan lumipalloilla
 - `tonttukoodi.html`: Tonttukoodi, ohjelmointipulmia korteilla
