@@ -258,9 +258,9 @@ function noise(t,vol,len=.09,freq=7000,type='highpass',soft=.004){const n=ac.cre
 // Soittimet lasketaan kerran valmiiksi näytteiksi, joita soitetaan eri korkeuksilta: kaunis sointi, vähän työtä puhelimelle
 // osaäänet: [kerroin, voimakkuus, sointiaika s]
 const PARTS={
-  kello:{at:72,len:2.4,p:[[1,1,.36],[1.003,.2,.4],[2,.22,.25],[2.756,.32,.14],[5.404,.16,.05]]},                             // kellopeli
+  kello:{at:72,len:2.4,p:[[1,1,.36],[1.003,.2,.4],[2,.22,.25],[3,.28,.14],[6,.14,.05]]},                             // kellopeli
   harppu:{at:60,len:2.4,p:[1,2,3,4,5,6,7,8].map(n=>[n,n**-1.4,.36/n**.7])},                                                   // näppäilty kieli
-  torni:{at:60,len:4,p:[[.5,.45,1.8],[1,.8,1.2],[1.004,.3,1.3],[1.19,.4,.9],[1.5,.2,.6],[2,.5,.6],[2.51,.18,.35],[3.01,.14,.25],[4.1,.08,.15]]}};      // kirkonkello
+  torni:{at:60,len:4,p:[[.5,.3,1.1],[1,.9,.9],[1.002,.25,1],[2,.5,.5],[3,.25,.3],[4,.16,.2],[6,.1,.1],[8,.06,.06]]}};      // kirkonkello: yläsävelet puhtaiksi viritettyinä, sillä oikean kellon riitasoinnut kuulostavat melodiassa epävireisiltä
 let KIT, hall;
 function chime(d,i,f,amp,tau){const w=2*Math.PI*f/ac.sampleRate,r=Math.exp(-1/(tau*ac.sampleRate)),k=2*r*Math.cos(w);let x=0,y=amp*r*Math.sin(w);if(w>3)return;   // yksi vaimeneva osaääni
   for(;i<d.length;i++){d[i]+=x;const z=k*y-r*r*x;x=y;y=z}}
