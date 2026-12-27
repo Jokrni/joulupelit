@@ -6,6 +6,43 @@ service cloud.firestore {
     function kirjautunut() { return request.auth != null; }
     function jasen(ryhma) { return exists(/databases/$(db)/documents/ryhmat/$(ryhma)/jasenet/$(request.auth.uid)); }
     function nimimerkki(n) { return n is string && n.size() >= 1 && n.size() <= 16; }
+    function tapa() { return request.auth.token.firebase.sign_in_provider; }
+    function google() { return kirjautunut() && tapa() == 'google.com'; }
+    function ennatys(d) { return d.porolento is int && d.porolento >= 0 && d.porolento <= 100000; }
+    function parempi() { return resource == null || request.resource.data.porolento >= resource.data.porolento; }
+    function luku(e, k) { return !(k in e) || (e[k] is int && e[k] >= 0 && e[k] <= 1000); }
+    function edistys(e) {
+      return e is map && e.keys().hasOnly(['kalenteri', 'porolento', 'paja', 'tonttutehdas', 'piippuposti', 'maatila', 'tonttukortit',
+          'joulukeittio', 'joulumarkkinat', 'talo', 'tonttukaupunki', 'tunturiretki', 'kelkkamaki', 'suksipeli', 'makihyppy', 'bigair',
+          'maastohiihto', 'porotalli', 'lumipallolinko', 'tonttukoodi'])
+        && luku(e, 'kalenteri') && luku(e, 'porolento') && luku(e, 'paja') && luku(e, 'tonttutehdas') && luku(e, 'piippuposti')
+        && luku(e, 'maatila') && luku(e, 'tonttukortit') && luku(e, 'joulukeittio') && luku(e, 'joulumarkkinat') && luku(e, 'talo')
+        && luku(e, 'tonttukaupunki') && luku(e, 'tunturiretki') && luku(e, 'kelkkamaki') && luku(e, 'suksipeli') && luku(e, 'makihyppy')
+        && luku(e, 'bigair') && luku(e, 'maastohiihto') && luku(e, 'porotalli') && luku(e, 'lumipallolinko') && luku(e, 'tonttukoodi');
+    }
+
+    // Profiilit: vain Google-kirjautuneet näkevät ja tekevät niitä
+    match /profiilit/{uid} {
+      allow read: if google();
+      allow create, update: if google() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['nimimerkki', 'porolento', 'edistys', 'aika'])
+        && nimimerkki(request.resource.data.nimimerkki) && ennatys(request.resource.data) && parempi()
+        && edistys(request.resource.data.edistys)
+        && request.resource.data.aika == request.time;
+      allow delete: if google() && request.auth.uid == uid;
+    }
+
+    // Vieraiden lista: käytännössä julkinen, joten nimi kootaan valmiista sanoista (sama lista kuin valikon VIERAS)
+    match /vieraat/{uid} {
+      allow read: if kirjautunut();
+      allow create, update: if kirjautunut() && tapa() == 'anonymous' && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['nimi', 'porolento', 'aika'])
+        && request.resource.data.nimi is string
+        && request.resource.data.nimi.matches('^(Nopea|Iloinen|Reipas|Utelias|Rohkea|Hiljainen|Pörröinen|Sinnikäs|Leppoisa|Vikkelä|Uninen|Kimmeltävä|Huurteinen|Lämmin|Ketterä|Hupaisa) (Poro|Tonttu|Lumihiutale|Pipari|Kuusi|Revontuli|Kelkka|Lyhty|Kello|Tähti|Orava|Kettu|Jänis|Lumiukko|Kuura|Kynttilä) [1-9][0-9]?$')
+        && ennatys(request.resource.data) && parempi()
+        && request.resource.data.aika == request.time;
+      allow delete: if kirjautunut() && request.auth.uid == uid;
+    }
 
     match /ryhmat/{ryhma} {
       allow get: if kirjautunut();

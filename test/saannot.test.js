@@ -112,3 +112,56 @@ test('nimimerkin vaihto ja tulos yhdellä kertaa', async () => {
   b.set(tulos(d, 'aino'), oma('aino', 50, 'Aino'));
   await assertSucceeds(b.commit());
 });
+
+// ---- Profiilit (Google) ja vieraiden lista ----
+const gdb = uid => yhteydet['g' + uid] ??= env.authenticatedContext(uid, { firebase: { sign_in_provider: 'google.com' } }).firestore();
+const adb = uid => yhteydet['a' + uid] ??= env.authenticatedContext(uid, { firebase: { sign_in_provider: 'anonymous' } }).firestore();
+const profiili = (d, uid) => doc(d, 'profiilit', uid), vieras = (d, uid) => doc(d, 'vieraat', uid);
+const pdata = (n, e = { paja: 12, kalenteri: 24 }, nimi = 'Aino') => ({ nimimerkki: nimi, porolento: n, edistys: e, aika: serverTimestamp() });
+const vdata = (n, nimi = 'Reipas Poro 42') => ({ nimi, porolento: n, aika: serverTimestamp() });
+
+test('Google-käyttäjä tekee oman profiilin ja näkee muiden profiilit', async () => {
+  await assertSucceeds(setDoc(profiili(gdb('aino'), 'aino'), pdata(50)));
+  await assertSucceeds(setDoc(profiili(gdb('eero'), 'eero'), pdata(20, {}, 'Eero')));
+  await assertSucceeds(getDoc(profiili(gdb('eero'), 'aino')));
+  await assertSucceeds(getDocs(collection(gdb('eero'), 'profiilit')));
+});
+
+test('nimetön käyttäjä ei näe eikä tee profiileja', async () => {
+  await setDoc(profiili(gdb('aino'), 'aino'), pdata(50));
+  await assertFails(getDoc(profiili(adb('eero'), 'aino')));
+  await assertFails(getDocs(collection(adb('eero'), 'profiilit')));
+  await assertFails(setDoc(profiili(adb('eero'), 'eero'), pdata(5)));
+});
+
+test('profiili: ei toisen puolesta, ei tuntemattomia pelejä, ei huonompaa ennätystä', async () => {
+  await setDoc(profiili(gdb('aino'), 'aino'), pdata(50));
+  await assertFails(setDoc(profiili(gdb('eero'), 'aino'), pdata(99)));
+  await assertFails(setDoc(profiili(gdb('aino'), 'aino'), pdata(60, { roska: 1 })));
+  await assertFails(setDoc(profiili(gdb('aino'), 'aino'), pdata(60, { paja: 'paljon' })));
+  await assertFails(setDoc(profiili(gdb('aino'), 'aino'), pdata(60, { paja: 5000 })));
+  await assertFails(setDoc(profiili(gdb('aino'), 'aino'), pdata(10)));
+  await assertFails(setDoc(profiili(gdb('aino'), 'aino'), pdata(60, {}, 'x'.repeat(17))));
+  await assertSucceeds(setDoc(profiili(gdb('aino'), 'aino'), pdata(60, { paja: 18, tonttukoodi: 48 })));
+  await assertFails(deleteDoc(profiili(gdb('eero'), 'aino')));
+  await assertSucceeds(deleteDoc(profiili(gdb('aino'), 'aino')));
+});
+
+test('vieras näyttää ennätyksensä valmiista sanoista kootulla nimellä', async () => {
+  await assertSucceeds(setDoc(vieras(adb('mari'), 'mari'), vdata(30)));
+  await assertSucceeds(setDoc(vieras(adb('mari'), 'mari'), vdata(30, 'Lämmin Kynttilä 7')));
+  await assertFails(setDoc(vieras(adb('mari'), 'mari'), vdata(30, 'Mari Virtanen')));
+  await assertFails(setDoc(vieras(adb('mari'), 'mari'), vdata(30, 'Reipas Poro 100')));
+  await assertFails(setDoc(vieras(adb('mari'), 'mari'), vdata(10)));
+  await assertFails(setDoc(vieras(adb('mari'), 'eero'), vdata(99)));
+  await assertFails(setDoc(vieras(gdb('aino'), 'aino'), vdata(99)));
+});
+
+test('vieraiden listan näkevät kaikki kirjautuneet, ja oman rivin voi poistaa', async () => {
+  await setDoc(vieras(adb('mari'), 'mari'), vdata(30));
+  await assertSucceeds(getDocs(collection(adb('eero'), 'vieraat')));
+  await assertSucceeds(getDocs(collection(gdb('aino'), 'vieraat')));
+  await assertFails(getDocs(collection(yhteydet.vieras2 ??= env.unauthenticatedContext().firestore(), 'vieraat')));
+  await assertFails(deleteDoc(vieras(adb('eero'), 'mari')));
+  await assertSucceeds(deleteDoc(vieras(adb('mari'), 'mari')));
+});
