@@ -42,7 +42,8 @@
 
 ### Big air
 - [x] Ensimmäinen versio: yksi hyppyri, kolme yritystä, voltit, kierteet, ote ja 24 tempun kirja
-- [x] Monipuolisempi: kuusi hyppyriä, tuomarien toiveet, kolme otetta, takavoltti, takaperin lähtö, tuuli ja 12 erikoistemppua
+- [x] Monipuolisempi: kuusi hyppyriä, tuomarien toiveet, kolme otetta, takavoltti, takaperin lähtö, tuuli ja 14 erikoistemppua
+- [x] Portaaton pyöriminen: suunta ja nopeus peukalon paikasta, puolikkaat kierteet
 - [ ] Kilpakumppanit finaaliin
 - [ ] Vaikeuden ja tähtirajojen viilaus pelikokemusten perusteella
 
