@@ -111,3 +111,13 @@ Porotallin ideat on koottu omaan tiedostoonsa: [PORO-TALLI.md](PORO-TALLI.md).
 - **Yhteydet:** porot ja otukset voivat asua samassa tallissa. Ruoka tulee Muorin maatilalta ja Joulukeittiöstä. Otukset voivat avata tunturiretken uusia alueita.
 - **Huom.:** mekaniikka on yleinen keräilypelien idea, mutta otukset, nimet ja kuvitus ovat omia.
 - **Ensimmäinen versio:** yksi alue ja kolme otusta.
+
+## Tonttutalo (rakennuspeli nuorille)
+- **Idea:** rakennetaan tonttutaloja palikoista. Ei aikarajaa eikä epäonnistumista.
+- **Palat:** seinä, katto, ovi, ikkuna ja savupiippu. Yksi napautus lisää palan, toinen poistaa sen.
+- **Vapaa rakentelu:** palat voi asettaa mihin tahansa ruudukolla, eikä mikään mene väärin.
+- **Valmis talo syttyy:** kun talo on valmis, ikkunat hehkuvat ja tonttu muuttaa sisään.
+- **Sisustus:** kuusi, kynttilä ja sänky. Ne voi laittaa mihin vain.
+- **Yhteys:** jokainen valmis talo lisätään Tonttukaupunkiin.
+- **Kohderyhmä:** noin nelivuotias, lukemattomat kuvat ja isot napit.
+- **Ensimmäinen versio:** viisi palaa ja yksi sisustus.
