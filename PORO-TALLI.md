@@ -1,6 +1,6 @@
 # Porotalli: porokilpailut, hoito ja kokoelma
 
-Tämä on suunnitelma isommasta porotallipelistä. Porojen hankinta tapahtuu porojen hakupelissä, shard-systeemissä ja arpajaisissa. Tiedosto on suunnitelma, ei pelin koodi. Ensimmäinen versio on valmis (`porotalli.html`).
+Tämä on suunnitelma isommasta porotallipelistä. Porojen hankinta tapahtuu porojen hakupelissä, shard-systeemissä ja arpajaisissa. Tiedosto on suunnitelma, ei pelin koodi. Ensimmäinen versio on valmis (`porotalli.html`). Uusin suunnitelma laajennuksesta on tiedostossa [POROMAAILMA.md](POROMAAILMA.md).
 
 ## Ydin
 - Pelaaja johtaa porotallia. Tallissa valitaan yksi poro edustajaksi.
