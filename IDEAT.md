@@ -125,7 +125,7 @@ Maatila, Tonttukaupunki ja Kelkkamäki ovat jo valmiina omina peleinään. Seura
 - [x] Firebase-tulostaulu Porolennon loputtomalle lennolle osoitteessa https://joulupukkipeli.web.app (FIREBASE-SUUNNITELMA.md)
 - [x] Google-profiilit (vain kirjautuneille) ja vieraiden lista valmiista sanoista kootuilla nimillä
 - [x] Suksipelin ratojen tulostaulut loppuruudussa (vieraat / kirjautuneet ja vieraat)
-- [x] Kaksinpeli: Maastohiihto kahdella puhelimella samaan aikaan (KAKSINPELI.md)
+- [x] Kaksinpeli: Maastohiihto 2–4 puhelimella samaan aikaan, Pelaa nyt (avoin aula) ja Luo peli (koodi) (KAKSINPELI.md)
 - [ ] Kaksinpeli muihin peleihin (Porotallin kisat, vuorottelu mäkihyppyyn)
 - [ ] Ratojen tulostaulut muihin peleihin (pienempi parempi: Maastohiihto, Lumipallolinko, Tonttukoodi)
 - [ ] Tulostauluun muita pelejä, joilla on ennätys (Piippuposti, Kelkkamäki, Mäkihyppy...)

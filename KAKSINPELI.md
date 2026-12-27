@@ -2,7 +2,7 @@
 
 Suunnitelma kahden pelaajan pelistä, jossa molemmat pelaavat yhtä aikaa omilla puhelimillaan. Tiedosto on suunnitelma, ei pelin koodi. Se rakentuu moninpelin ensimmäisen vaiheen päälle (MONINPELI.md, FIREBASE-SUUNNITELMA.md): sama ryhmä ja sama kutsukoodi.
 
-**Tilanne 27.12.:** vaiheet 1–3 on toteutettu Maastohiihtoon osoitteessa https://joulupukkipeli.web.app. Valikossa on Kaksinpeli-nappi: toinen luo kisan ja valitsee ladun, toinen liittyy kahdeksan merkin koodilla. Kisa alkaa viiden sekunnin päästä liittymisestä palvelimen kellon mukaan. Realtime Database on EU:ssa (europe-west1), ja sen säännöt ovat tiedostossa `database.rules.json` (8 testiä). Tekninen kuvaus on CLAUDE.md:ssä.
+**Tilanne 27.12.:** vaiheet 1–3 on toteutettu Maastohiihtoon osoitteessa https://joulupukkipeli.web.app, ja mukaan voi tulla 2–4 hiihtäjää. Kaksinpelin valikossa on kaksi tapaa: **Pelaa nyt** vie avoimeen aulaan (tai avaa uuden), ja **Luo peli** antaa koodin kavereille (Liity koodilla). Aulassa jokainen painaa Valmis, ja kisa alkaa viiden sekunnin päästä, kun kaikki ovat valmiina, palvelimen kellon mukaan. Avoimessa aulassa voi olla tuntemattomia, joten siellä näkyvät vain valmiista sanoista kootut nimet. Realtime Database on EU:ssa (europe-west1), ja sen säännöt ovat tiedostossa `database.rules.json` (8 testiä). Tekninen kuvaus on CLAUDE.md:ssä.
 
 ## Tavoite
 Kaksi pelaajaa liittyy samaan peliin kutsukoodilla. Molemmat näkevät toisen liikkeen reaaliajassa, ja lopuksi tulos on yhteinen.
