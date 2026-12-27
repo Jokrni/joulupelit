@@ -1,0 +1,45 @@
+rules_version = '2';
+// Tulostaulu (FIREBASE-SUUNNITELMA.md). Kutsukoodi on ryhmän tunnus ja salaisuus:
+// ryhmiä ei voi listata, ja tuloksia näkevät vain ryhmän jäsenet.
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function kirjautunut() { return request.auth != null; }
+    function jasen(ryhma) { return exists(/databases/$(db)/documents/ryhmat/$(ryhma)/jasenet/$(request.auth.uid)); }
+    function nimimerkki(n) { return n is string && n.size() >= 1 && n.size() <= 16; }
+
+    match /ryhmat/{ryhma} {
+      allow get: if kirjautunut();
+      allow create: if kirjautunut()
+        && ryhma.matches('^[A-HJ-NP-Z2-9]{8}$')
+        && request.resource.data.keys().hasOnly(['nimi', 'luotu'])
+        && request.resource.data.nimi is string
+        && request.resource.data.nimi.size() >= 1 && request.resource.data.nimi.size() <= 30
+        && request.resource.data.luotu == request.time;
+
+      match /jasenet/{uid} {
+        allow get: if kirjautunut() && request.auth.uid == uid;
+        allow create, update: if kirjautunut() && request.auth.uid == uid
+          && existsAfter(/databases/$(db)/documents/ryhmat/$(ryhma))
+          && request.resource.data.keys().hasOnly(['nimimerkki', 'liittyi'])
+          && nimimerkki(request.resource.data.nimimerkki)
+          && request.resource.data.liittyi is timestamp;
+        allow delete: if kirjautunut() && request.auth.uid == uid;
+      }
+
+      match /tulokset/{tulos} {
+        allow read: if kirjautunut() && jasen(ryhma);
+        allow create, update: if kirjautunut()
+          && request.resource.data.keys().hasOnly(['uid', 'nimimerkki', 'peli', 'tulos', 'aika'])
+          && request.resource.data.uid == request.auth.uid
+          && request.resource.data.peli in ['porolento']
+          && tulos == request.resource.data.peli + '_' + request.auth.uid
+          && request.resource.data.nimimerkki == getAfter(/databases/$(db)/documents/ryhmat/$(ryhma)/jasenet/$(request.auth.uid)).data.nimimerkki
+          && request.resource.data.tulos is int
+          && request.resource.data.tulos >= 0 && request.resource.data.tulos <= 100000
+          && request.resource.data.aika == request.time
+          && (resource == null || request.resource.data.tulos >= resource.data.tulos);
+        allow delete: if kirjautunut() && resource.data.uid == request.auth.uid;
+      }
+    }
+  }
+}
