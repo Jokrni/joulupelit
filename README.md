@@ -17,7 +17,7 @@ Selaimessa pelattavia joulupelejä puhelimelle.
 - `kelkkamaki.html`: Kelkkamäki, mäenlaskua, hyppyjä ja voltteja yhdellä sormella
 - `suksipeli.html`: Suksipeli, temppuhyppyjä suksilla yhdeksällä radalla
 - `makihyppy.html`: Mäkihyppy, kolme pitkää hyppyä suurmäestä
-- `bigair.html`: Big air, kolme temppuhyppyä yhdestä isosta hyppyristä
+- `bigair.html`: Big air, temppuhyppyjä kuudesta isosta hyppyristä
 - `maastohiihto.html`: Maastohiihto, hiihtokisa musiikin tahdissa viidellä ladulla
 - `porotalli.html`: Porotalli, porojen hakua, päivittäistä hoitoa ja automaattisia kisoja
 - `lumipallolinko.html`: Lumipallolinko, fysiikkapeli, jossa jää halkaistaan lumipalloilla

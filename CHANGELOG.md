@@ -81,6 +81,8 @@ Kaikki muutokset tehtiin 23.–26.12.2026.
 **Big air** (26.12.)
 - Yksi iso hyppyri ja kolme yritystä. Voltit, kierteet ja ote pitämällä nappia pohjassa.
 - Temppukirja, johon mahtuu 24 temppua.
+- Laajennus (27.12.): kuusi hyppyriä, joista jokainen tuo yhden uuden asian. Tuomarien toiveet, kolme erilaista otetta, voltti taaksepäin, lähtö takaperin, tuuli, leijunta ja 12 erikoistemppua.
+- Voltti ja kierre yhtä aikaa pyörivät nyt hitaammin, joten kaikkien nappien pitäminen pohjassa ei enää ole aina paras temppu.
 
 **Maastohiihto** (26.12.)
 - Hiihtokisa musiikin tahdissa: vasen ja oikea vuorotellen, ylämäki väsyttää ja alamäessä levätään.
