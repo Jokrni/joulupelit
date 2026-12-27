@@ -27,21 +27,25 @@ Suunnitelma siitä, miten Maastohiihdon moninpeli (KAKSINPELI.md) laajenee muihi
 
 **Eivät sovi moninpeliin:** Tunturiretki, Pukin talo, Kalenteri, Tonttutehdas ja Pukin paja. Ne ovat rauhallisia omia maailmoja, joihin tulostaulu tai vierailut (MONINPELI.md, vaihe 2) sopivat paremmin. Muorin maatila ja Tonttukaupunki saavat myöhemmin lahjat ja vierailut.
 
-## Ehdotettu järjestys
-1. **Yhteinen pohja:** kisaan tulee kenttä `peli`, ja säännöt hyväksyvät vain listassa olevat pelit ja niiden ratamäärät. Maastohiihdon vanha kisa toimii edelleen. Pelin valikkoruudut (Moninpeli, Aula, Tulos) siirtyvät valikkoon yhteisiksi, jottei jokaiseen peliin kopioida samaa koodia.
-2. **Kelkkamäki:** lähin Maastohiihtoa, joten se kokeilee yhteisen pohjan heti.
-3. **Mäkihyppy:** tuo kierrosmallin. Suksipeli ja Big air seuraavat samalla mallilla.
-4. **Porotallin haaste:** ensimmäinen moninpeli, joka ei vaadi samaa hetkeä.
-5. **Tonttukortit:** suurin työ, joten se tehdään viimeisenä, kun muut toimivat.
+## Järjestys (päätetty 27.12.)
+1. **Nykyiset valikot ensin:** käyttäjä käy Maastohiihdon moninpelin valikot läpi, ja ne hiotaan valmiiksi. Niistä tulee yhteisen pohjan malli.
+2. **Yhteinen pohja:** kisaan tulee kenttä `peli`, ja säännöt hyväksyvät vain listassa olevat pelit ja niiden ratamäärät. Maastohiihdon vanha kisa toimii edelleen. Valikkoruudut (Moninpeli, Aula, Tulos) siirtyvät valikkoon yhteisiksi.
+3. **Hyppypelit (Mäkihyppy, Suksipeli, Big air):** hypyt vuorotellen kuten oikeissa talvilajeissa. Suoritus on lyhyt, ja muut katsovat vuorossa olevan hypyn. Tulostaulu kierrosten välissä.
+4. **Yhtä aikaa:** Maastohiihto (valmis) ja porokisa. Porokisa käy avoimessa aulassa, jossa jokainen tuo oman poronsa, ja kisa lasketaan yhteisellä siemenellä.
+5. **Myöhemmin:** Kelkkamäki (pitkä rata, vaikeampi), Tonttukortit ja muut.
 
 ## Tekniset muutokset
 - `kaksinpeli/<koodi>/peli`: pelin nimi. Jos sitä ei ole, peli on maastohiihto, jotta vanhat kisat toimivat. Aulaluettelossa on sama kenttä, ja Pelaa nyt etsii vain saman pelin aulat.
 - Pelaajan kentät kierrosmallissa: `kierros` ja `pisteet`. Sääntöihin tulevat rajat samoin kuin `x`- ja `t`-kentille.
 - Yhteinen siemen arvotaan kisan luonnissa (`siemen`), ja kaikki pelit käyttävät sitä tuuleen, mäkeen ja sekoitukseen.
-- Haaste (Porotalli): `haasteet/<koodi>` sisältää haastajan poron arvot ja siemenen. Se vanhenee viikossa. Vastaajan tulos tallennetaan samaan paikkaan.
+- Porokisa: pelaajat lähettävät aulaan poronsa arvot, ja kaikki laskevat kisan samalla `sim()`-kutsulla ja siemenellä, joten tulos on kaikilla sama.
 - Testit: jokainen uusi kenttä saa testin (`test/kaksinpeli.test.js`), ja jokainen peli testataan kahdella selaimella emulaattoreissa ennen julkaisua.
 
+## Päätökset 27.12.
+- **Rata:** Pelaa nyt ei kysy rataa, vaan se arvotaan. Myöhemmin voi tulla **tapahtumia**: vain yksi rata tai tietty ratajoukko, joka hiihdetään kokonaan.
+- **Taso (ELO):** jokaisella moninpelillä on oma tasoluku, joka nousee voitoista ja laskee tappioista vastustajien tason mukaan. Se on hauska lisä, ei palkinto. Pelaaja laskee luvun itse, joten se on huijattavissa. Kaveriporukassa tämä riittää. Luku näkyy ehkä profiilissa ja aulassa.
+- **Haasteet:** kohdistettua haastetta ei toistaiseksi tehdä. Sen sijaan samaan aikaan pelaavat päätyvät samaan avoimeen aulaan automaattisesti ja nimettöminä, kuten Maastohiihdossa.
+
 ## Avoimet kysymykset
-- Saako avoimen aulan Pelaa nyt -kisassa valita pelin vai radan, vai arvotaanko rata kuten nyt?
-- Näkyykö kierrosmallin tulos myös ryhmän tulostaululla, vai pysyykö moninpeli erillään?
-- Porotallin haaste: kulkeeko se vain koodilla, vai myös ryhmän sisällä ilman koodia?
+- Hyppypelit: näkevätkö muut vuorossa olevan hypyn suorana vai tallenteena heti hypyn jälkeen? Tallenne kestää pätkivän verkon paremmin.
+- Tason laskenta: kuka tallentaa luvun, ja näkyykö se vieraille vai vain kirjautuneille?
