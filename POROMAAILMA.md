@@ -73,6 +73,7 @@ Tallin ovesta avautuu kartta. Jokaisella alueella on kolme poroa ja oma tapansa 
 - Kotona olevan poron palaset nostavat sen tasoa 1–5.
 - Jokainen taso nostaa ominaisuuksien kattoa yhdellä: 20, 21, 22, 23 ja 24.
 - Taso näkyy poron kellossa tai loimessa, ei vain numerona.
+- Toteutettu: taso kultaa sarvenkärjet, tasot maksavat 6, 8, 10 ja 12 palasta. Mittaus: tason 5 täysi poro voittaa Revontulisarjan kisat aina, joten Ikuisen liigan vastustajien pitää nousta yli 20:n.
 - Täydellä tasolla ylijäävät palaset muuttuvat eväsjäkäläksi, kuten nyt.
 
 ## 3. Varusteet: valinta ennen kisaa
@@ -118,7 +119,7 @@ Kisat pysyvät automaattisina. Näissä pelaaja tekee itse:
 Jokainen vaihe on yksin julkaistava ja hauska ilman seuraavia.
 
 1. **Elävä talli:** hoito ja harjoitus peleiksi, ystävyys. Valmis 27.12.
-2. **Metsä ja tasot:** aluekartta, uusi haku, Käpy, Sammal ja Havu sekä tasot 1–5.
+2. **Metsä ja tasot:** aluevalinta, uusi haku, Käpy, Sammal ja Havu sekä tasot 1–5. Valmis 27.12. Tunturin porot haetaan laaksosta, kunnes tunturin haku valmistuu.
 3. **Varusteet ja Ikuinen liiga:** kuusi varustetta ja loputon tavoite. Tuo yhteydet muihin peleihin.
 4. **Tunturin haku ja viestikisa.**
 5. **Poroerotus**, ja jos se toimii, rekiretki.

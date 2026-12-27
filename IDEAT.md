@@ -63,7 +63,7 @@
 - [ ] Kisojen ja haun vaikeuden viilaus pelikokemusten perusteella
 - [x] Elävä talli: kaikki kolme hoitoa ja viisi harjoitusta peleinä, herkut ja ystävyys
 - [ ] Kehittyvätkö porot liian nopeasti ilman odotusaikoja?
-- [ ] Laajennus seitsemässä vaiheessa (elävä talli valmis): alueet ja tasot, varusteet ja Ikuinen liiga, viestikisa, poroerotus, Revontuli ja vasat (POROMAAILMA.md)
+- [ ] Laajennus seitsemässä vaiheessa (elävä talli, metsä ja tasot valmiit): varusteet ja Ikuinen liiga, viestikisa, poroerotus, Revontuli ja vasat (POROMAAILMA.md)
 
 ### Lumipallolinko
 - [x] Ensimmäinen versio: kymmenen lumilinnaa, kolme palloa (lumi, jätti ja glögi), lahjat ja yksitoista tonttua jäässä
