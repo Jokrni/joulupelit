@@ -119,6 +119,8 @@ Maatila, Tonttukaupunki ja Kelkkamäki ovat jo valmiina omina peleinään. Seura
 - [ ] Moninpeli, ensimmäinen vaihe: tulostaulu perheelle ja ystäville (MONINPELI.md)
 - [x] Firebase-tulostaulu Porolennon loputtomalle lennolle osoitteessa https://joulupukkipeli.web.app (FIREBASE-SUUNNITELMA.md)
 - [x] Google-profiilit (vain kirjautuneille) ja vieraiden lista valmiista sanoista kootuilla nimillä
+- [x] Suksipelin ratojen tulostaulut loppuruudussa (vieraat / kirjautuneet ja vieraat)
+- [ ] Ratojen tulostaulut muihin peleihin (pienempi parempi: Maastohiihto, Lumipallolinko, Tonttukoodi)
 - [ ] Tulostauluun muita pelejä, joilla on ennätys (Piippuposti, Kelkkamäki, Mäkihyppy...)
 
 ## Ehkä joskus

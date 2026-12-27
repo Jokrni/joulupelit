@@ -60,7 +60,7 @@ dialog label{display:block;font-size:16px}dialog input{display:block;width:100%;
 <p id="lmsg" role="status"></p>
 <section id="t-kaikki"><p id="kselitys"></p><ol id="kaikki" class="lista"></ol>
 <div id="muu" hidden><div id="muu-sis"></div><button id="takaisin" class="calm">Takaisin listaan</button></div>
-<div id="vieras" hidden><p>Ilman kirjautumista nimesi listalla on <b id="vnimi"></b>.</p><button id="vlaheta">Näytä ennätykseni listalla</button><button id="varvo" class="calm">Arvo uusi nimi</button><button id="vpois" class="calm" hidden>Poista ennätykseni listalta</button></div>
+<div id="vieras" hidden><p>Ilman kirjautumista nimesi vieraiden listoilla (Porolento ja Suksipelin radat) on <b id="vnimi"></b>.</p><button id="vlaheta">Näytä tulokseni listoilla</button><button id="varvo" class="calm">Arvo uusi nimi</button><button id="vpois" class="calm" hidden>Poista tulokseni listoilta</button></div>
 <button id="kpaivita" class="calm">Päivitä</button></section>
 <section id="t-ryhma" hidden><div id="ulos"><p>Vertaile Porolennon ennätyksiä perheen tai kavereiden kanssa. Ryhmän tulostaulun näkevät vain ryhmän jäsenet.</p>
 <label>Nimimerkki<input id="nick" maxlength="16" autocomplete="off"></label>
@@ -174,6 +174,8 @@ const lauta=()=>read('tulostaulu')||{}, talleta=o=>{try{localStorage.setItem('tu
 const muuta=o=>talleta({...lauta(),...o}), ilmanRyhmaa={ryhma:null,nimi:null,sent:0};
 const lmsg=t=>$('lmsg').textContent=t, oma=()=>Math.min(100000,Math.floor(+read('porolento-best')||0));
 const el=(t,s,c)=>Object.assign(document.createElement(t),{textContent:s??'',className:c||''});
+const RADAT={suksipeli:{n:9,parhaat:()=>[].concat(read('suksi-peli')?.best||[])}};   // ratojen tulostaulut: pelin omat ennätykset ratojen järjestyksessä (sama lista firestore.rules:ssa)
+const rataLista=(f,k,c)=>f.collection(f.db,'radat',k,c), uuttaRadoille=l=>Object.entries(RADAT).some(([p,R])=>R.parhaat().some((v,i)=>i<R.n&&Math.floor(+v||0)>(l.rsent?.[`${p}_${i}`]||0)));
 let fb=null;
 function yhdista(){return fb??=(async()=>{
   const[{initializeApp},A,F]=await Promise.all(['app','auth','firestore'].map(n=>import(SDK+n+'.js')));
@@ -184,12 +186,27 @@ function yhdista(){return fb??=(async()=>{
   return{...F,A,auth,db,get uid(){return me()},get google(){return!!auth.currentUser?.providerData.some(p=>p.providerId==='google.com')},
     ryhma:k=>polku(k),jasen:k=>polku(k,'jasenet',me()),tulos:k=>polku(k,'tulokset','porolento_'+me()),profiili:u=>F.doc(db,'profiilit',u||me()),vieras:()=>F.doc(db,'vieraat',me())}})().catch(e=>{fb=null;throw e})}
 async function laheta(){const l=lauta(),b=oma();if(!BOARD)return;   // ennätys ja edistyminen lähtevät, kun pelistä palataan valikkoon
-  const ryhmaan=l.ryhma&&b>(l.sent||0),vieraana=!l.google&&l.vieras?.on&&b>(l.vieras.sent||0);
-  if(!ryhmaan&&!vieraana&&!l.google)return;
+  const ryhmaan=l.ryhma&&b>(l.sent||0),vieraana=!l.google&&l.vieras?.on&&b>(l.vieras.sent||0),radoille=(l.google?l.pnick:l.vieras?.on)&&uuttaRadoille(l);
+  if(!ryhmaan&&!vieraana&&!l.google&&!radoille)return;
   let f;try{f=await yhdista()}catch{return}                                                       // epäonnistunut yritetään seuraavalla kerralla
   if(ryhmaan)try{await f.setDoc(f.tulos(l.ryhma),{uid:f.uid,nimimerkki:l.nick,peli:'porolento',tulos:b,aika:f.serverTimestamp()});muuta({sent:b})}catch{}
   if(vieraana&&!f.google)try{await f.setDoc(f.vieras(),{nimi:l.vieras.nimi,porolento:b,aika:f.serverTimestamp()});muuta({vieras:{...lauta().vieras,sent:b}})}catch{}
-  if(l.google&&l.pnick&&f.google)try{await profiiliin(f)}catch{}}
+  if(l.google&&l.pnick&&f.google)try{await profiiliin(f)}catch{}
+  if(radoille)await ratoihin(f)}
+async function ratoihin(f){const l=lauta(),g=f.google,nimi=g?l.pnick:l.vieras?.on&&l.vieras.nimi,c=g?'kirjautuneet':'vieraat',sent={...l.rsent};if(!nimi)return;   // kirjautunut profiilin nimellä, vieras jos on mukana listoilla
+  for(const p in RADAT)for(const[i,v]of RADAT[p].parhaat().entries()){const t=Math.min(1e6,Math.floor(+v||0)),k=`${p}_${i}`;if(i>=RADAT[p].n||t<=(sent[k]||0))continue;
+    try{await f.setDoc(f.doc(rataLista(f,k,c),f.uid),{nimi,tulos:t,aika:f.serverTimestamp()});sent[k]=t}catch{}}
+  muuta({rsent:sent})}
+const poistaRadat=(f,c)=>Promise.all(Object.entries(RADAT).flatMap(([p,R])=>[...Array(R.n).keys()].map(i=>f.deleteDoc(f.doc(rataLista(f,`${p}_${i}`,c),f.uid)).catch(()=>{}))));
+window.joulutaulu=async({peli,rata})=>{const R=RADAT[peli];if(!BOARD||!R||!(rata>=0&&rata<R.n))return null;   // peli kysyy radan listan loppuruutuunsa (tulos on jo pelin tallennuksessa)
+  if(!lauta().vieras)muuta({vieras:{nimi:arvoNimi(),on:false}});const f=await yhdista();await laheta();
+  const l=lauta(),g=f.google,k=`${peli}_${rata}`,q=c=>f.getDocs(f.query(rataLista(f,k,c),f.orderBy('tulos','desc'),f.limit(10)));
+  const[v,kk]=await Promise.all([q('vieraat'),g?q('kirjautuneet'):null]),mukana=g?!!l.pnick:!!l.vieras.on,oma=mukana?l.rsent?.[k]||0:0;
+  const rivit=[...v.docs.map(d=>({uid:d.id,...d.data(),vieras:true})),...(kk?.docs||[]).map(d=>({uid:d.id,...d.data()}))].sort((a,b)=>b.tulos-a.tulos).slice(0,10);
+  let sija=null;if(oma&&!rivit.some(r=>r.uid===f.uid)){const n=async c=>(await f.getCountFromServer(f.query(rataLista(f,k,c),f.where('tulos','>',oma)))).data().count;sija=1+await n('vieraat')+(g?await n('kirjautuneet'):0)}
+  return{otsikko:g?'Tulostaulu: kirjautuneet ja vieraat':'Vieraiden tulostaulu',sija,oma,rivit:rivit.map(r=>({nimi:r.nimi+(g&&r.vieras?' (vieras)':''),tulos:r.tulos,oma:r.uid===f.uid})),
+    huom:g&&!l.pnick?'Luo profiili valikon Tulostaulusta, niin tuloksesi tulee listalle.':null,
+    liity:g||l.vieras.on?null:{nimi:l.vieras.nimi,f:()=>{muuta({vieras:{...lauta().vieras,on:true,sent:0},rsent:{}});return window.joulutaulu({peli,rata})}}}};
 async function profiiliin(f,nimi=lauta().pnick){const vanha=(await f.getDoc(f.profiili())).data(),e=edistys();
   for(const k in vanha?.edistys||{})if(EDISTYS[k])e[k]=Math.max(e[k]||0,+vanha.edistys[k]||0);   // toisen laitteen edistyminen säilyy
   const p=Math.max(oma(),+vanha?.porolento||0);
@@ -226,20 +243,20 @@ async function profiili(){const f=await yhdista(),g=f.google;palauta('ppoista');
   if(d){muuta({google:true,pnick:d.nimimerkki});piirraProfiili(await profiiliin(f)||d,$('poma'))}else{muuta({google:true,pnick:null});$('poma').replaceChildren(el('p','Valitse nimimerkki, niin profiilisi tulee näkyviin muille kirjautuneille.'))}$('pvieras').hidden=true;$('pgoogle').hidden=false}
 async function vaihdaTunnus(f,vaihto){const l=lauta();   // ryhmän jäsenyys kulkee laitteen mukana uudelle tunnukselle
   if(l.ryhma){try{await f.deleteDoc(f.tulos(l.ryhma))}catch{}try{await f.deleteDoc(f.jasen(l.ryhma))}catch{}}
-  try{await f.deleteDoc(f.vieras())}catch{}await vaihto();
+  try{await f.deleteDoc(f.vieras())}catch{}await poistaRadat(f,'vieraat');await vaihto();muuta({rsent:{}});
   if(l.ryhma)try{await f.setDoc(f.jasen(l.ryhma),{nimimerkki:l.nick,liittyi:f.serverTimestamp()});muuta({sent:0})}catch{muuta(ilmanRyhmaa)}}
 async function kirjaudu(){const f=await yhdista(),A=f.A;
   try{await A.linkWithPopup(f.auth.currentUser,new A.GoogleAuthProvider())}
   catch(e){if(e.code!=='auth/credential-already-in-use')throw e;const c=A.GoogleAuthProvider.credentialFromError(e);   // tili on jo käytössä toisella laitteella: siirrytään siihen
     await vaihdaTunnus(f,()=>A.signInWithCredential(f.auth,c))}
-  await f.auth.currentUser.getIdToken(true);try{await f.deleteDoc(f.vieras())}catch{}
-  muuta({google:true,vieras:{...lauta().vieras,on:false,sent:0}});await profiili();await laheta();lmsg('Kirjauduit sisään.')}
+  await f.auth.currentUser.getIdToken(true);try{await f.deleteDoc(f.vieras())}catch{}await poistaRadat(f,'vieraat');
+  muuta({google:true,vieras:{...lauta().vieras,on:false,sent:0},rsent:{}});await profiili();await laheta();lmsg('Kirjauduit sisään.')}
 async function kirjauduUlos(){const f=await yhdista();await vaihdaTunnus(f,async()=>{await f.A.signOut(f.auth);await f.A.signInAnonymously(f.auth)});
   muuta({google:false,pnick:null});await profiili();lmsg('Kirjauduit ulos. Pelien tallennukset pysyvät tässä laitteessa.')}
 async function poistaTili(){const f=await yhdista(),A=f.A,l=lauta();
-  const pois=async()=>{try{await f.deleteDoc(f.profiili())}catch{}if(l.ryhma){try{await f.deleteDoc(f.tulos(l.ryhma))}catch{}try{await f.deleteDoc(f.jasen(l.ryhma))}catch{}}await A.deleteUser(f.auth.currentUser)};
+  const pois=async()=>{await poistaRadat(f,'kirjautuneet');try{await f.deleteDoc(f.profiili())}catch{}if(l.ryhma){try{await f.deleteDoc(f.tulos(l.ryhma))}catch{}try{await f.deleteDoc(f.jasen(l.ryhma))}catch{}}await A.deleteUser(f.auth.currentUser)};
   try{await pois()}catch(e){if(e.code!=='auth/requires-recent-login')throw e;await A.reauthenticateWithPopup(f.auth.currentUser,new A.GoogleAuthProvider());await pois()}
-  await A.signInAnonymously(f.auth);muuta({...ilmanRyhmaa,google:false,pnick:null});await profiili();lmsg('Profiilisi ja tilisi on poistettu. Pelien tallennukset pysyvät tässä laitteessa.')}
+  await A.signInAnonymously(f.auth);muuta({...ilmanRyhmaa,google:false,pnick:null,rsent:{}});await profiili();lmsg('Profiilisi ja tilisi on poistettu. Pelien tallennukset pysyvät tässä laitteessa.')}
 
 // Ryhmä: kutsukoodilla, vain jäsenet näkevät tulokset
 function nimimerkki(){const n=$('nick').value.trim();if(!n)throw Error('Kirjoita ensin nimimerkki.');return n}
@@ -264,11 +281,11 @@ function tulostaulu(koodi){lmsg('');if(koodi&&!lauta().ryhma)$('koodi').value=ko
 if(BOARD){$('board').hidden=false;$('board').onclick=()=>tulostaulu();$('lsulje').onclick=()=>$('lauta').close();
   for(const b of $('tabs').children)b.onclick=()=>{lmsg('');valilehti(b.dataset.t)};
   $('kpaivita').onclick=kiire('kpaivita',kaikki);$('takaisin').onclick=()=>{$('muu').hidden=true;$('kaikki').hidden=$('kselitys').hidden=$('kpaivita').hidden=false};
-  $('vlaheta').onclick=kiire('vlaheta',async()=>{muuta({vieras:{...lauta().vieras,on:true,sent:0}});await laheta();await kaikki();lmsg(oma()?'Ennätyksesi on listalla.':'Lennä loputonta lentoa, niin ennätyksesi tulee listalle.')});
-  $('varvo').onclick=kiire('varvo',async()=>{muuta({vieras:{...lauta().vieras,nimi:arvoNimi(),sent:0}});await laheta();await kaikki()});
-  $('vpois').onclick=kiire('vpois',async()=>{const f=await yhdista();await f.deleteDoc(f.vieras());muuta({vieras:{...lauta().vieras,on:false,sent:0}});await kaikki();lmsg('Ennätyksesi poistettiin listalta.')});
+  $('vlaheta').onclick=kiire('vlaheta',async()=>{muuta({vieras:{...lauta().vieras,on:true,sent:0},rsent:{}});await laheta();await kaikki();lmsg(oma()?'Tuloksesi ovat nyt listoilla.':'Tuloksesi tulevat listoille, kun pelaat.')});
+  $('varvo').onclick=kiire('varvo',async()=>{muuta({vieras:{...lauta().vieras,nimi:arvoNimi(),sent:0},rsent:{}});await laheta();await kaikki()});
+  $('vpois').onclick=kiire('vpois',async()=>{const f=await yhdista();await f.deleteDoc(f.vieras());await poistaRadat(f,'vieraat');muuta({vieras:{...lauta().vieras,on:false,sent:0},rsent:{}});await kaikki();lmsg('Tuloksesi poistettiin vieraiden listoilta.')});
   $('google').onclick=kiire('google',kirjaudu);$('pulos').onclick=kiire('pulos',kirjauduUlos);
-  $('ptallenna').onclick=kiire('ptallenna',async()=>{const n=$('pnick').value.trim();if(!n)throw Error('Kirjoita ensin nimimerkki.');const f=await yhdista();piirraProfiili(await profiiliin(f,n),$('poma'));$('ptallenna').textContent='Tallenna profiili';lmsg('Profiili on tallennettu.')});
+  $('ptallenna').onclick=kiire('ptallenna',async()=>{const n=$('pnick').value.trim();if(!n)throw Error('Kirjoita ensin nimimerkki.');const f=await yhdista();piirraProfiili(await profiiliin(f,n),$('poma'));muuta({rsent:{}});await laheta();$('ptallenna').textContent='Tallenna profiili';lmsg('Profiili on tallennettu.')});
   $('ppoista').onclick=varmista('ppoista','Varmista: poista profiili ja tili',poistaTili);
   $('liity').onclick=kiire('liity',()=>{nimimerkki();const k=$('koodi').value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(!/^[A-HJ-NP-Z2-9]{8}$/.test(k))throw Error('Kutsukoodissa on kahdeksan merkkiä. Tarkista koodi.');return liity(k)});
   $('luo').onclick=kiire('luo',()=>{nimimerkki();const n=$('rnimi').value.trim();if(!n)throw Error('Anna ryhmälle nimi.');return liity(null,n)});

@@ -185,3 +185,7 @@ Kaikki muutokset tehtiin 23.–26.12.2026.
 - Vieraiden lista: kirjautumaton voi näyttää Porolennon ennätyksensä valmiista sanoista kootulla nimellä (esim. "Reipas Poro 42"), joten vapaata tekstiä ei näy kaikille.
 - Google-kirjautuminen antaa profiilin: nimimerkki, Porolennon ennätys ja edistyminen kaikissa peleissä. Profiilit näkyvät vain kirjautuneille, ja heidän listallaan näkyvät myös vieraat merkittyinä.
 - Nimetön tunnus liitetään Google-tiliin, joten ryhmä säilyy. Profiilin ja tilin voi poistaa. Säännöillä on 17 testiä.
+
+## Suksipelin ratojen tulostaulut (27.12.)
+- Jokaisen yhdeksän radan loppuruudussa on tulostaulu (vain osoitteessa joulupukkipeli.web.app). Kirjautumaton näkee vieraiden listan ja voi liittyä siihen valmiilla nimellä, kirjautunut näkee kirjautuneet ja vieraat yhdessä.
+- Kirjautuessa vieraan ratatulokset siirtyvät kirjautuneiden listaan profiilin nimellä. Säännöillä on 21 testiä.
