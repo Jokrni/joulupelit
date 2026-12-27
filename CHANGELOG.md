@@ -201,3 +201,9 @@ Kaikki muutokset tehtiin 23.–26.12.2026.
 - Windowsilla Firestore-emulaattori voi jäädä päälle ajon jälkeen ja varata portin 8080. Pysäytä silloin sen Java-prosessi.
 
 - **Moninpeli, tunnistautuminen:** nykyinen tapa on Google-kirjautuminen tulostauluun. Tunnukseton pelaaminen nimimerkillä on suunnitelmissa myöhemmin, ja molemmat säilyvät toistaiseksi. MONINPELI.md:ssä.
+
+## Kaksinpeli: Maastohiihto (27.12.)
+- Maastohiihdon valikossa on Kaksinpeli (vain osoitteessa joulupukkipeli.web.app). Toinen luo kisan ja valitsee ladun, toinen liittyy kahdeksan merkin koodilla. Kolmas ei mahdu mukaan, eikä alkaneeseen kisaan voi liittyä.
+- Lähtö on palvelimen kellon mukaan samalla hetkellä molemmissa puhelimissa. Toinen pelaaja hiihtää sinisessä takissa nimensä kanssa, ja maalissa näkyy kumpi voitti ja millä erolla.
+- Jos toisen yhteys katkeaa, oma kisa jatkuu ja toinen jää paikalleen. Maalissa näkyy, jos toinen poistui. Luojan peruma kisa poistuu tietokannasta.
+- Uusi Realtime Database EU:ssa (europe-west1) ja sen säännöt `database.rules.json` (8 testiä, yhteensä 29). Selaintesti kahdella selaimella meni läpi 17/17. Kahdella oikealla puhelimella ei ole vielä kokeiltu.
