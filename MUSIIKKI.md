@@ -12,7 +12,8 @@ Sama tunnelma kaikissa peleissä, selkeä ja miellyttävä ääni puhelimen kaiu
 
 ## Ehdotukset
 
-### 1. Yhteinen äänikanava (ensimmäinen askel)
+### 1. Yhteinen äänikanava (tehty 27.12.2026)
+Mittaus paljasti, että pelit eivät säröytyneet vaan soivat liian hiljaa ja eri tasoilla (-32...-40 LUFS). Nyt kaikki, joissa on musiikkia, soivat tasolla -21...-22 LUFS. Koodi on jokaisessa pelissä `mix()`-funktiossa ja pelin oma säätö `LOUD`-luvussa. Kuuntelu oikealla puhelimella puuttuu vielä.
 - **Kompressori ja rajoitin:** estävät kovan äänen ja liiallisen vaihtelun. Tämä kannattaa tehdä ensin, koska se parantaa kaikkia pelejä kerralla.
 - **Yhteinen äänenvoimakkuus:** jokaisessa pelissä musiikki ja äänitehosteet tulevat samasta kanavasta. Silloin taso on samaa luokkaa kaikissa peleissä.
 - **Pehmeä alku ja loppu:** verhokäyrä (attack ja release) estää klikkaukset, kun ääni alkaa tai loppuu.
@@ -43,5 +44,4 @@ Sama tunnelma kaikissa peleissä, selkeä ja miellyttävä ääni puhelimen kaiu
 - Muut asetukset eivät muutu.
 
 ## Avoimet kysymykset
-- Halutaanko yhteinen äänikanava ensin, ennen kuin soittimia muutetaan?
 - Onko äänenvoimakkuus tarpeen kaikissa peleissä, vai riittääkö päälle ja pois -nappi?

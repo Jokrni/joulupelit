@@ -107,7 +107,11 @@ const rnd=(a,b)=>a+Math.random()*(b-a), shuffle=a=>{for(let i=a.length-1;i>0;i--
 
 // ---- Ääni ----
 function wake(){try{ac??=new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch{}}
-function beep(f,to,len=.12,vol=.13){if(muted||!ac)return;const o=ac.createOscillator(),v=ac.createGain(),n=ac.currentTime;o.type='triangle';o.frequency.setValueAtTime(f,n);o.frequency.exponentialRampToValueAtTime(to,n+len);v.gain.setValueAtTime(vol,n);v.gain.exponentialRampToValueAtTime(.001,n+len);o.connect(v).connect(ac.destination);o.start();o.stop(n+len)}
+const LOUD=1.7;                                      // pelin voimakkuus: säädetty niin, että kaikki pelit soivat yhtä kovaa
+function mix(){if(mix.in)return mix.in;              // yhteinen äänikanava: musiikki ja tehosteet, kompressori ja rajoitin
+  const box=(th,ratio,knee,a,r)=>{const c=ac.createDynamicsCompressor();c.threshold.value=th;c.ratio.value=ratio;c.knee.value=knee;c.attack.value=a;c.release.value=r;return c};
+  mix.in=ac.createGain();mix.in.gain.value=LOUD;mix.in.connect(box(-18,3,12,.01,.25)).connect(box(-6,20,0,.002,.1)).connect(ac.destination);return mix.in}
+function beep(f,to,len=.12,vol=.13){if(muted||!ac)return;const o=ac.createOscillator(),v=ac.createGain(),n=ac.currentTime;o.type='triangle';o.frequency.setValueAtTime(f,n);o.frequency.exponentialRampToValueAtTime(to,n+len);v.gain.setValueAtTime(.001,n);v.gain.exponentialRampToValueAtTime(vol,n+.006);v.gain.exponentialRampToValueAtTime(.001,n+len);o.connect(v).connect(mix());o.start();o.stop(n+len)}
 const hz=m=>440*2**((m-69)/12);
 function bell(m,len=.9,vol=.16){beep(hz(m),hz(m),len,vol);beep(hz(m+12),hz(m+12),len*.5,vol*.35)}
 const cheer=()=>[72,76,79,84].forEach((m,i)=>setTimeout(()=>bell(m,.6,.12),i*120));
