@@ -117,7 +117,8 @@ Maatila, Tonttukaupunki ja Kelkkamäki ovat jo valmiina omina peleinään. Seura
 ## Suunnitelmat (ei vielä toteutettu)
 - [ ] Pakkasmetsä: keräilypeli tunturin otuksilla, ilman taistelua (PAKKASMETSA.md, ideat myös PELI-IDEAT.md:ssä)
 - [ ] Moninpeli, ensimmäinen vaihe: tulostaulu perheelle ja ystäville (MONINPELI.md)
-- [ ] Firebase-tulostaulu: projektin luonti pelaajan tilillä, sitten koodi (FIREBASE-SUUNNITELMA.md)
+- [x] Firebase-tulostaulu Porolennon loputtomalle lennolle osoitteessa https://joulupukkipeli.web.app (FIREBASE-SUUNNITELMA.md)
+- [ ] Tulostauluun muita pelejä, joilla on ennätys (Piippuposti, Kelkkamäki, Mäkihyppy...)
 
 ## Ehkä joskus
 - [ ] Saavutukset myös Pukin pajaan

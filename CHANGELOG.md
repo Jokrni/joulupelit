@@ -173,3 +173,9 @@ Kaikki muutokset tehtiin 23.–26.12.2026.
 ## Uudet ideat (26.12.)
 - **Pakkasmetsä (idea, ei vielä toteutettu):** keräilypeli tunturin maastossa. Pelaaja tutustuu otuksiin ruokinnalla, eikä taistelua ole. Otukset ovat omia, eivätkä ne kopioi olemassa olevia pelejä. PELI-IDEAT.md:ssä.
 - **Pakkasmetsä (suunnitelma):** PAKKASMETSA.md kokoaa alueet, otukset, tutustumisen, päivän kierron ja yhteydet muihin peleihin. Ensimmäinen versio on yksi alue ja kolme otusta. Ei taistelua.
+
+## Tulostaulu (27.12.)
+- Firebase-projekti `joulupukkipeli`: tietokanta EU:ssa (eur3), nimetön kirjautuminen ja tietoturvasäännöt (`firestore.rules`), joilla on 12 testiä (`test/`).
+- Pelit julkaistaan myös osoitteeseen https://joulupukkipeli.web.app. Vain siellä valikossa näkyy Tulostaulu-nappi, sillä artefakti estää yhteydet ulos.
+- Ryhmä luodaan tai siihen liitytään kahdeksan merkin kutsukoodilla tai -linkillä. Porolennon loputtoman lennon ennätys lähtee, kun pelistä palataan valikkoon. Pelitiedostoihin ei tarvinnut koskea.
+- Tallennetaan vain nimimerkki ja ennätys. Ryhmästä poistuminen poistaa oman tuloksen.

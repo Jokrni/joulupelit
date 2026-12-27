@@ -25,6 +25,7 @@ Suomenkielisiä joulupelejä puhelimen selaimeen. Käyttäjä kehittää projekt
 - `tonttukoodi.html`: Tonttukoodi, ohjelmointipulmia (16 pulmaa `LEVELS`-listassa, Loputon polku `invent()`-funktiossa). Kortit ovat Askel, Vasen, Oikea, Nosta ja Loitsu (aliohjelma, joka saa lausua itsensä). Säännöt ovat `act()`- ja `trace()`-funktioissa, ja sama koodi palvelee peliä, ratkaisijaa (`shortest()`) ja arvontaa. `par` on kolmen tähden korttimäärä: tarkista ratkaisijalla, että se on saavutettavissa niillä keinoilla, jotka on jo opetettu.
 - `kalenteri.html`: Joulukalenteri. 24 luukkua `DAYS`-listassa: eläinparit, kuvapalapeli, revontulirytmi, kuusen koristelu ja tehtävät muissa peleissä (`GOALS`). Avaa toisen pelin viestillä `avaa-<peli>`, ja valikko palaa siitä takaisin kalenteriin.
 - `*.jpg`: valikon kuvat pelien omasta grafiikasta, 840 x 480.
+- Tulostaulu (`index.html`, `firestore.rules`, `firebase.json`, testit `test/`): Firebase-projekti `joulupukkipeli`. Näkyy vain osoitteessa https://joulupukkipeli.web.app (`BOARD`), sillä artefakti estää yhteydet ulos. Valikko lähettää Porolennon `porolento-best`-ennätyksen aina, kun pelistä palataan (`laheta()`), joten pelit eivät tiedä tulostaulusta. Uusi peli tulostauluun: lisää se sääntöjen `peli in [...]`-listaan, testeihin ja `laheta()`-funktioon. Paikallinen testi emulaattoreilla: `firebase emulators:exec --only auth,firestore,hosting ...` ja osoite `http://127.0.0.1:5000/?emu`.
 
 Jokainen peli on yksi itsenäinen HTML-tiedosto: ei koontivaihetta, kirjastoja eikä minifiointia. Säädöt ovat tiedoston alussa. Grafiikka piirretään canvasille ja äänet syntetisoidaan Web Audiolla.
 
@@ -58,6 +59,7 @@ Edistyminen on pelaajan localStoragessa. Älä muuta näitä avaimia äläkä ni
 - Porotalli: `porotalli-peli` (`deer` = kotona olevat porot id:n mukaan: `s` = nopeus, ylämäki, kestävyys, alamäki ja loppukiri tässä järjestyksessä (vanhoissa vain kolme ensimmäistä), `food`, `rest`, `warm`, `cd` = hoitojen ja harjoituksen (`train`) kellonajat millisekunteina (`day`, `tr` ja `used` = vanhoja, ei käytössä); `bits` = palaset, `pick` = edustaja, `aim` = kenen palasia kerätään, `stars` kisojen järjestyksessä, `made`, `wins`, `hunts`, `moss` = eväsjäkälä, `last` = vielä katsomaton tulos, `cup` = kesken oleva mestaruussarja (`n` = sarja, `at` = juostut kisat, `pts` ja `fin` = pisteet ja viime kisan sijat, oma talli viimeisenä, `who` = viimeksi juossut poro), `cups` = sarjojen tähdet järjestyksessä, `ts` = kellonaika millisekunteina). Porot lepäävät myös pelin ollessa kiinni. Uudet porot, kisat ja sarjat lisätään listojen loppuun.
 - Lumipallolinko: `lumipallolinko-peli` (`stars` ja `best` = vähiten palloja linnojen järjestyksessä, `made` = läpäistyt linnat, `free` = halkaistut jäät). Uudet linnat lisätään listan loppuun.
 - Tonttukoodi: `tonttukoodi-peli` (`stars` ja `best` = vähiten kortteja pulmien järjestyksessä, `made` = ratkaisut, `trail` = Loputtoman polun pulmat, `fast` = nopea kulku päällä). Uudet pulmat lisätään listan loppuun.
+- Tulostaulu: `tulostaulu` (`ryhma` = kutsukoodi, `nimi`, `nick`, `sent` = viimeksi lähetetty ennätys). Laitekohtainen, ei mukana varmuuskopiossa.
 - Varmuuskopiokoodi (`JOULU1.<g|p>.<tarkiste>.<sisältö>`, `index.html`) sisältää kaikki yllä olevat avaimet. Vanhojen koodien pitää aina kelvata.
 
 ## Maailma ja tyyli
@@ -82,4 +84,5 @@ Edistyminen on pelaajan localStoragessa. Älä muuta näitä avaimia äläkä ni
 - Vie muutokset `main`-haaraan pienin, suomenkielisin commitein.
 - Peli on myös Claude-artefaktina: https://claude.ai/artifact/3ZUFEUZtwuhZb1wA4C1oqq. Päivitä se samaan osoitteeseen, älä luo uutta. Lähetä vain muuttuneet tiedostot. Lue sen nykyinen `index.html` ensin ja lisää omat rivisi siihen, sillä se voi olla uudempi kuin `main`. MD-tiedostoja ei viedä sinne.
 - Kun peli valmistuu, päivitä samalla `README.md`, `IDEAT.md` ja tämän tiedoston rakenne- ja tallennuslistat.
-- Repo on julkinen: ei henkilötietoja eikä avaimia.
+- Oma osoite: `firebase deploy --only hosting` (MD-tiedostot, testit ja `.git` jäävät pois, ks. `firebase.json`). Säännöt: `firebase deploy --only firestore:rules`, aja testit ensin.
+- Repo on julkinen: ei henkilötietoja eikä avaimia. Firebasen web-asetukset (`FB` valikossa) ovat julkisia tietoja, eivät salaisuuksia.

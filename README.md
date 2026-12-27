@@ -26,4 +26,5 @@ Selaimessa pelattavia joulupelejä puhelimelle.
 - `porolento.jpg`, `paja.jpg`, `tonttutehdas.jpg`, `piippuposti.jpg`, `maatila.jpg`, `joulukeittio.jpg`, `joulumarkkinat.jpg`, `tonttukortit.jpg`, `pukintalo.jpg`, `tonttukaupunki.jpg`, `tunturiretki.jpg`, `kelkkamaki.jpg`, `suksipeli.jpg`, `makihyppy.jpg`, `bigair.jpg`, `maastohiihto.jpg`, `porotalli.jpg`, `lumipallolinko.jpg`, `tonttukoodi.jpg`, `kalenteri.jpg`: valikon kuvat
 
 Pelien säädöt ovat kunkin tiedoston alussa. Edistyminen tallentuu selaimen localStorageen. Valikon Varmuuskopio-napista sen saa koodina talteen ja toiseen laitteeseen.
+Pelit ovat myös osoitteessa https://joulupukkipeli.web.app. Siellä valikossa on Porolennon tulostaulu perheelle ja kavereille (Firebase, ks. `firestore.rules`).
 Valikko kannattaa avata paikallisen palvelimen kautta: `python3 -m http.server`.

@@ -17,11 +17,13 @@ a div{padding:11px 18px 13px}h2{margin:0;font-size:25px;line-height:1.15;font-we
 #view{position:fixed;inset:0;z-index:5;background:#1d1f5c}iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 #wait{position:absolute;inset:0;display:grid;place-content:center;gap:14px;padding:24px;text-align:center;font-size:20px}
 button{font:inherit;min-height:48px;padding:8px 20px;border:0;border-radius:14px;background:#d9203a;color:#fff}
-#save{position:relative;z-index:1;display:block;margin:22px auto 0;background:#14164acc}button:focus-visible,textarea:focus-visible{outline:4px solid #ffd23f;outline-offset:2px}
+#napit{position:relative;z-index:1;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px}#napit button{background:#14164acc}button:focus-visible,textarea:focus-visible,input:focus-visible{outline:4px solid #ffd23f;outline-offset:2px}
 dialog{width:min(420px,calc(100% - 32px));max-height:calc(100% - 32px);padding:20px 22px;border:0;border-radius:26px;background:#fff;color:#1d1f5c;overflow-y:auto}dialog::backdrop{background:#14164acc}
 dialog p{margin:6px 0 12px;font-size:16px}dialog h3{margin:18px 0 0;font-size:19px;font-weight:800}
 textarea{display:block;width:100%;height:84px;margin-bottom:10px;padding:10px;border:2px solid #a3acd6;border-radius:14px;background:#f3f4fd;color:#1d1f5c;font:16px/1.35 monospace;resize:none;word-break:break-all}
-dialog button{display:block;width:100%;margin-top:8px}dialog .calm{background:#e8eafb;color:#1d1f5c}dialog button:disabled{opacity:.5}#msg{padding:10px 12px;border-radius:14px;background:#fff1c4}#msg:empty{display:none}
+dialog button{display:block;width:100%;margin-top:8px}dialog .calm{background:#e8eafb;color:#1d1f5c}dialog button:disabled{opacity:.5}#msg,#lmsg{padding:10px 12px;border-radius:14px;background:#fff1c4}#msg:empty,#lmsg:empty{display:none}
+dialog label{display:block;font-size:16px}dialog input{display:block;width:100%;min-height:48px;margin-top:4px;padding:8px 12px;border:2px solid #a3acd6;border-radius:14px;background:#f3f4fd;color:#1d1f5c;font:inherit}dialog small{display:block;margin-top:14px;font-size:14px;line-height:1.35;color:#4a4f86}
+#lista{margin:8px 0 4px;padding-left:30px;font-size:17px}#lista li{padding:4px 0;border-bottom:1px solid #e8eafb}#lista span{float:right;font-weight:800}#lista .oma{color:#b3152f}
 </style></head><body>
 <main><h1>Joulupelit</h1><div id="games">
 <a href="#kalenteri"><img src="kalenteri.jpg" alt="Joulukalenteri, jonka luukkujen takaa paljastuu Pukin talo talviyössä"><div><h2>Joulukalenteri</h2><p id="s-kalenteri">24 luukkua ja jokaisen takana pieni peli.</p></div></a>
@@ -44,7 +46,7 @@ dialog button{display:block;width:100%;margin-top:8px}dialog .calm{background:#e
 <a href="#porotalli"><img src="porotalli.jpg" alt="Kolme poroa karsinoissaan tallissa, takassa palaa tuli"><div><h2>Porotalli</h2><p id="s-porotalli">Hae porot kotiin, hoida niitä ja lähetä paras kisaan.</p></div></a>
 <a href="#lumipallolinko"><img src="lumipallolinko.jpg" alt="Tuisku tähtää lingolla lumilinnaa, jonka katolla tonttu on jäässä"><div><h2>Lumipallolinko</h2><p id="s-lumipallolinko">Halkaise jää lumipalloilla ja vapauta tontut.</p></div></a>
 <a href="#tonttukoodi"><img src="tonttukoodi.jpg" alt="Kaksi tonttua lumisella ruudukolla ja vieressä ohje, joka on koottu nuolikorteista"><div><h2>Tonttukoodi</h2><p id="s-tonttukoodi">Kokoa korteista ohje, joka vie tontut kotiin.</p></div></a>
-</div><button id="save">Varmuuskopio</button><svg viewBox="0 0 400 84" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40Q90 8 190 34T400 22V84H0Z" fill="#c9d2f7"/><path d="M0 62Q120 34 240 56T400 50V84H0Z" fill="#f3f7ff"/></svg></main>
+</div><div id="napit"><button id="board" hidden>Tulostaulu</button><button id="save">Varmuuskopio</button></div><svg viewBox="0 0 400 84" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40Q90 8 190 34T400 22V84H0Z" fill="#c9d2f7"/><path d="M0 62Q120 34 240 56T400 50V84H0Z" fill="#f3f7ff"/></svg></main>
 <dialog id="copy" aria-labelledby="ch"><h2 id="ch">Varmuuskopio</h2>
 <p id="msg" role="status"></p>
 <h3>Ota talteen</h3><p>Koodissa on kaikkien pelien edistyminen. Kopioi se ja tallenna vaikka muistiinpanoihin.</p>
@@ -52,6 +54,17 @@ dialog button{display:block;width:100%;margin-top:8px}dialog .calm{background:#e
 <h3>Palauta</h3><p>Liitä tähän aiemmin tallettamasi koodi. Käytä vain omaa koodiasi.</p>
 <textarea id="in" aria-label="Palautettava koodi" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea><button id="put">Tarkista koodi</button>
 <button id="undo" class="calm" hidden>Peru palautus</button><button id="shut" class="calm">Sulje</button></dialog>
+<dialog id="lauta" aria-labelledby="lh"><h2 id="lh">Tulostaulu</h2>
+<p id="lmsg" role="status"></p>
+<div id="ulos"><p>Vertaile Porolennon ennätyksiä perheen tai kavereiden kanssa. Tulostaulun näkevät vain ryhmän jäsenet.</p>
+<label>Nimimerkki<input id="nick" maxlength="16" autocomplete="off"></label>
+<h3>Liity ryhmään</h3><label>Kutsukoodi<input id="koodi" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false"></label><button id="liity">Liity</button>
+<h3>Tai luo uusi ryhmä</h3><label>Ryhmän nimi<input id="rnimi" maxlength="30" autocomplete="off" placeholder="esim. Kaveriporukka"></label><button id="luo">Luo ryhmä</button>
+<small>Tallennamme vain nimimerkin ja Porolennon ennätyksen, ei sähköpostia eikä nimeä. Älä käytä nimimerkkinä koko nimeäsi.</small></div>
+<div id="sisalla" hidden><p>Ryhmä <b id="rn"></b>. Kutsukoodi <b id="rk"></b>.</p><button id="jaa">Kopioi kutsulinkki</button>
+<h3>Porolento, loputon lento</h3><ol id="lista"></ol>
+<button id="paivita" class="calm">Päivitä</button><button id="poistu" class="calm">Poistu ryhmästä</button></div>
+<button id="lsulje" class="calm">Sulje</button></dialog>
 <div id="view" hidden><div id="wait"></div></div>
 <script>
 {
@@ -90,7 +103,7 @@ async function start(id){now=id;document.querySelector('main').inert=true;$('vie
   try{const r=await fetch(GAMES[id]);if(!r.ok)throw 0;const t=await r.text();if(ready||frame!==f)return;const q=make();q.srcdoc=t;$('view').append(q);   // varatapa, jos peli ei aukea suoraan
     await new Promise(r=>setTimeout(r,5000));if(ready||frame!==q)return;throw 0}
   catch{if(!ready&&now===id){frame?.remove();frame=null;wait('Peli ei auennut. Tarkista yhteys.',true)}}}
-function close(){from=null;frame?.remove();frame=null;now=null;data=null;document.querySelector('main').inert=false;$('view').hidden=true;stats();if(location.hash)history.replaceState(null,'',location.pathname+location.search)}
+function close(){from=null;frame?.remove();frame=null;now=null;data=null;document.querySelector('main').inert=false;$('view').hidden=true;stats();laheta();if(location.hash)history.replaceState(null,'',location.pathname+location.search)}
 function route(){const id=location.hash.slice(1);if(id===now)return;if(GAMES[id])start(id);else if(now)close()}
 addEventListener('message',e=>{if(!frame||e.source!==frame.contentWindow)return;
   if(e.data==='peli-valmis'){ready=true;$('wait').replaceChildren();frame.focus()}
@@ -128,6 +141,48 @@ $('put').onclick=async()=>{const v=$('in').value;
   try{write(o,gs);before={old,gs};$('in').value='';msg('Edistyminen on palautettu!')}catch{try{write(Object.fromEntries(Object.entries(old).filter(([k])=>gs.has(group(k)))),gs)}catch{}msg('Palautus ei onnistunut, koska selain ei anna tallentaa. Vanha edistyminen on ennallaan.')}
   unfound();$('undo').hidden=!before;stats();mine()};
 $('undo').onclick=()=>{const{old,gs}=before;try{write(Object.fromEntries(Object.entries(old).filter(([k])=>gs.has(group(k)))),gs);before=null;$('undo').hidden=true;msg('Palautus on peruttu.')}catch{msg('Peruminen ei onnistunut.')}stats();mine()};
+
+// ---- Tulostaulu: Firebase, vain omassa osoitteessa (artefakti estää yhteydet ulos). Säännöt: firestore.rules ----
+const FB={apiKey:'AIzaSyDbLVEBJ_T1lBJVq8A0C5nMia3adgPIyN8',authDomain:'joulupukkipeli.firebaseapp.com',projectId:'joulupukkipeli',appId:'1:932622250904:web:eb0e3462cd08f7db1af1ed'};   // julkisia tietoja, eivät salaisuuksia
+const SDK='https://www.gstatic.com/firebasejs/13.4.0/firebase-', EMU=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&/[?&]emu\b/.test(location.search);
+const BOARD=/\.(web\.app|firebaseapp\.com)$/.test(location.hostname)||EMU, KIRJAIMET='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const lauta=()=>read('tulostaulu')||{}, talleta=o=>{try{localStorage.setItem('tulostaulu',JSON.stringify(o))}catch{}};   // ei mukana varmuuskopiossa: jäsenyys on laitekohtainen
+const lmsg=t=>$('lmsg').textContent=t, oma=()=>Math.min(100000,Math.floor(+read('porolento-best')||0));
+let fb=null;
+function yhdista(){return fb??=(async()=>{
+  const[{initializeApp},A,F]=await Promise.all(['app','auth','firestore'].map(n=>import(SDK+n+'.js')));
+  const app=initializeApp(FB),auth=A.getAuth(app),db=F.getFirestore(app);
+  if(EMU){A.connectAuthEmulator(auth,'http://127.0.0.1:9099',{disableWarnings:true});F.connectFirestoreEmulator(db,'127.0.0.1',8080)}
+  await auth.authStateReady();if(!auth.currentUser)await A.signInAnonymously(auth);
+  const uid=auth.currentUser.uid,polku=(k,...p)=>F.doc(db,'ryhmat',k,...p);
+  return{...F,db,uid,ryhma:k=>polku(k),jasen:k=>polku(k,'jasenet',uid),tulos:k=>polku(k,'tulokset','porolento_'+uid)}})().catch(e=>{fb=null;throw e})}
+async function laheta(){const l=lauta(),b=oma();if(!BOARD||!l.ryhma||b<=(l.sent||0))return;   // ennätys lähtee, kun pelistä palataan valikkoon
+  try{const f=await yhdista();await f.setDoc(f.tulos(l.ryhma),{uid:f.uid,nimimerkki:l.nick,peli:'porolento',tulos:b,aika:f.serverTimestamp()});talleta({...lauta(),sent:b})}catch{}}   // epäonnistunut yritetään seuraavalla kerralla
+function virhe(e){lmsg(/^[A-ZÄÖ].*\.$/.test(e?.message)&&!e.code?e.message:navigator.onLine?'Tulostaulu ei vastaa juuri nyt. Yritä hetken päästä uudelleen.':'Ei verkkoyhteyttä. Yritä uudelleen, kun yhteys toimii.')}
+function nimimerkki(){const n=$('nick').value.trim();if(!n)throw Error('Kirjoita ensin nimimerkki.');return n}
+async function liity(k,nimi){const n=nimimerkki(),f=await yhdista();
+  if(nimi){for(let i=0;;i++){k=[...crypto.getRandomValues(new Uint8Array(8))].map(x=>KIRJAIMET[x%32]).join('');const b=f.writeBatch(f.db);   // varattu koodi hylätään, ja arvotaan uusi
+      b.set(f.ryhma(k),{nimi,luotu:f.serverTimestamp()});b.set(f.jasen(k),{nimimerkki:n,liittyi:f.serverTimestamp()});
+      try{await b.commit();break}catch(e){if(e.code!=='permission-denied'||i>3)throw e}}}
+  else{const g=await f.getDoc(f.ryhma(k));if(!g.exists())throw Error('Tällä koodilla ei löytynyt ryhmää. Tarkista koodi.');nimi=g.data().nimi;await f.setDoc(f.jasen(k),{nimimerkki:n,liittyi:f.serverTimestamp()})}
+  talleta({ryhma:k,nimi,nick:n,sent:0});await laheta();lmsg(`Tervetuloa ryhmään ${nimi}!`);return nayta()}
+async function nayta(){const l=lauta();$('ulos').hidden=!!l.ryhma;$('sisalla').hidden=!l.ryhma;$('poistu').textContent='Poistu ryhmästä';delete $('poistu').dataset.varma;if(!l.ryhma){$('nick').value||=l.nick||'';return}
+  $('rn').textContent=l.nimi;$('rk').textContent=l.ryhma;$('lista').replaceChildren(Object.assign(document.createElement('li'),{textContent:'Ladataan...'}));
+  try{await laheta();const f=await yhdista(),s=await f.getDocs(f.collection(f.db,'ryhmat',l.ryhma,'tulokset'));
+    const r=s.docs.map(d=>d.data()).filter(x=>x.peli==='porolento').sort((a,b)=>b.tulos-a.tulos);
+    $('lista').replaceChildren(...r.map(x=>{const li=document.createElement('li'),v=document.createElement('span');li.textContent=x.nimimerkki;v.textContent=x.tulos;li.append(v);if(x.uid===f.uid)li.className='oma';return li}));
+    if(!r.length)$('lista').replaceChildren(Object.assign(document.createElement('li'),{textContent:'Ei vielä tuloksia. Lennä loputonta lentoa, niin ennätyksesi tulee tähän.'}))}
+  catch(e){if(e.code==='permission-denied'){talleta({nick:l.nick});lmsg('Et ole enää tässä ryhmässä.');return nayta()}$('lista').replaceChildren();virhe(e)}}
+async function poistu(){const l=lauta(),f=await yhdista();try{await f.deleteDoc(f.tulos(l.ryhma))}catch{}await f.deleteDoc(f.jasen(l.ryhma));talleta({nick:l.nick});lmsg('Poistuit ryhmästä, ja tuloksesi poistettiin.');return nayta()}
+function kiire(b,t){return async()=>{if($(b).disabled)return;$(b).disabled=true;lmsg('');try{await t()}catch(e){virhe(e)}$(b).disabled=false}}
+function tulostaulu(koodi){lmsg('');if(koodi&&!lauta().ryhma)$('koodi').value=koodi;if(!$('lauta').open)$('lauta').showModal();return nayta()}
+if(BOARD){$('board').hidden=false;$('board').onclick=()=>tulostaulu();$('lsulje').onclick=()=>$('lauta').close();
+  $('liity').onclick=kiire('liity',()=>{nimimerkki();const k=$('koodi').value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(!/^[A-HJ-NP-Z2-9]{8}$/.test(k))throw Error('Kutsukoodissa on kahdeksan merkkiä. Tarkista koodi.');return liity(k)});
+  $('luo').onclick=kiire('luo',()=>{nimimerkki();const n=$('rnimi').value.trim();if(!n)throw Error('Anna ryhmälle nimi.');return liity(null,n)});
+  $('paivita').onclick=kiire('paivita',nayta);
+  $('poistu').onclick=kiire('poistu',()=>{if($('poistu').dataset.varma!=='1'){$('poistu').dataset.varma='1';$('poistu').textContent='Varmista: poista tulokseni ja poistu';return}delete $('poistu').dataset.varma;return poistu()});
+  $('jaa').onclick=async()=>{const u=`${location.origin}${location.pathname}?ryhma=${lauta().ryhma}`;try{await navigator.clipboard.writeText(u);lmsg('Kutsulinkki on kopioitu. Lähetä se ryhmään kutsuttaville.')}catch{lmsg('Kopiointi ei onnistunut. Kutsulinkki: '+u)}};
+  const q=new URLSearchParams(location.search).get('ryhma');if(q){const u=new URL(location.href);u.searchParams.delete('ryhma');history.replaceState(null,'',u);tulostaulu(q.toUpperCase())}else laheta()}
 
 const hot=window.claude?.hot;
 hot?.snapshot(()=>{let s=null;try{s=frame?.contentWindow.snap?.()}catch{}return{now,from,code:$('copy').open?$('in').value:null,s:s&&JSON.parse(JSON.stringify(s))}});
