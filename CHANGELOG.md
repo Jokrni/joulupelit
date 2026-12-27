@@ -207,3 +207,9 @@ Kaikki muutokset tehtiin 23.–26.12.2026.
 - Lähtö on palvelimen kellon mukaan samalla hetkellä molemmissa puhelimissa. Toinen pelaaja hiihtää sinisessä takissa nimensä kanssa, ja maalissa näkyy kumpi voitti ja millä erolla.
 - Jos toisen yhteys katkeaa, oma kisa jatkuu ja toinen jää paikalleen. Maalissa näkyy, jos toinen poistui. Luojan peruma kisa poistuu tietokannasta.
 - Uusi Realtime Database EU:ssa (europe-west1) ja sen säännöt `database.rules.json` (8 testiä, yhteensä 29). Selaintesti kahdella selaimella meni läpi 17/17. Kahdella oikealla puhelimella ei ole vielä kokeiltu.
+
+## Avoin aula ja Valmis-nappi (27.12.)
+- Maastohiihdon Kaksinpelissä on nyt Pelaa nyt ja Luo peli. Pelaa nyt liittyy avoimeen aulaan, jossa on tilaa, tai avaa uuden satunnaisella ladulla. Luo peli antaa koodin kavereille.
+- Kisaan mahtuu neljä. Aulassa jokainen painaa Valmis (ja voi perua), ja kisa alkaa, kun kaikki ovat valmiina ja hiihtäjiä on vähintään kaksi. Ennen lähtöä poistuneen paikka vapautuu muille.
+- Muut hiihtäjät näkyvät radalla sinisinä, vihreinä ja violetteina, ja maalissa on sijoitustaulukko. Avoimessa aulassa näkyvät vain valmiista sanoista kootut nimet.
+- Säännöt: pelaajapaikat `paikat/1–3` ja avointen aulojen luettelo `aulat`, 11 testiä (yhteensä 32). Selaintestit: aula neljällä selaimella 19/19 ja koodipeli 17/17.
