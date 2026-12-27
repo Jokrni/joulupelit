@@ -58,3 +58,9 @@ Tämä tehdään vasta, kun tulostaulu toimii.
 - Vierailu on mahdollinen vain saman ryhmän sisällä, eikä vierailijaa näy muille kuin omistajalle.
 - Lahjoissa on vain valmiita lauseita, ei vapaata tekstiä.
 - Omistaja voi poistaa vierailun tai lahjan, ja sen voi tehdä milloin tahansa.
+
+## Tilanne: kaksi tapaa tunnistautua (toistaiseksi molemmat)
+- **Nykyinen toteutus:** Google-kirjautuminen. Tulostaulu toimii Google-tilillä, ja sähköposti tallentuu Firebaseen kirjautumista varten. Tietosuojateksti kertoo tämän valikossa.
+- **Tunnukseton tila (myöhemmin):** pelaaja voi pelata ilman tiliä nimimerkillä, jonka laite muistaa. Tämä on suunnitelma, ei vielä toteutettu.
+- **Päätös:** molemmat säilyvät toistaiseksi. Tunnukseton tila voidaan ottaa käyttöön joskus myöhemmin, ilman että Google-kirjautuminen poistuu.
+- **Huomio:** FIREBASE-SUUNNITELMA.md kuvaa vielä anonyymiä kirjautumista. Se päivitetään, kun tunnukseton tila tehdään.
