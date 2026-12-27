@@ -179,3 +179,9 @@ Kaikki muutokset tehtiin 23.–26.12.2026.
 - Pelit julkaistaan myös osoitteeseen https://joulupukkipeli.web.app. Vain siellä valikossa näkyy Tulostaulu-nappi, sillä artefakti estää yhteydet ulos.
 - Ryhmä luodaan tai siihen liitytään kahdeksan merkin kutsukoodilla tai -linkillä. Porolennon loputtoman lennon ennätys lähtee, kun pelistä palataan valikkoon. Pelitiedostoihin ei tarvinnut koskea.
 - Tallennetaan vain nimimerkki ja ennätys. Ryhmästä poistuminen poistaa oman tuloksen.
+
+## Profiilit ja vieraiden lista (27.12.)
+- Tulostaulussa on kolme välilehteä: Kaikki, Ryhmä ja Profiili. Kaikkea voi edelleen pelata ilman kirjautumista.
+- Vieraiden lista: kirjautumaton voi näyttää Porolennon ennätyksensä valmiista sanoista kootulla nimellä (esim. "Reipas Poro 42"), joten vapaata tekstiä ei näy kaikille.
+- Google-kirjautuminen antaa profiilin: nimimerkki, Porolennon ennätys ja edistyminen kaikissa peleissä. Profiilit näkyvät vain kirjautuneille, ja heidän listallaan näkyvät myös vieraat merkittyinä.
+- Nimetön tunnus liitetään Google-tiliin, joten ryhmä säilyy. Profiilin ja tilin voi poistaa. Säännöillä on 17 testiä.

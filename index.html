@@ -23,7 +23,8 @@ dialog p{margin:6px 0 12px;font-size:16px}dialog h3{margin:18px 0 0;font-size:19
 textarea{display:block;width:100%;height:84px;margin-bottom:10px;padding:10px;border:2px solid #a3acd6;border-radius:14px;background:#f3f4fd;color:#1d1f5c;font:16px/1.35 monospace;resize:none;word-break:break-all}
 dialog button{display:block;width:100%;margin-top:8px}dialog .calm{background:#e8eafb;color:#1d1f5c}dialog button:disabled{opacity:.5}#msg,#lmsg{padding:10px 12px;border-radius:14px;background:#fff1c4}#msg:empty,#lmsg:empty{display:none}
 dialog label{display:block;font-size:16px}dialog input{display:block;width:100%;min-height:48px;margin-top:4px;padding:8px 12px;border:2px solid #a3acd6;border-radius:14px;background:#f3f4fd;color:#1d1f5c;font:inherit}dialog small{display:block;margin-top:14px;font-size:14px;line-height:1.35;color:#4a4f86}
-#lista{margin:8px 0 4px;padding-left:30px;font-size:17px}#lista li{padding:4px 0;border-bottom:1px solid #e8eafb}#lista span{float:right;font-weight:800}#lista .oma{color:#b3152f}
+.lista,.pelit{margin:8px 0 4px;padding-left:30px;font-size:17px}.pelit{padding-left:0;list-style:none;font-size:16px}.lista li,.pelit li{padding:4px 0;border-bottom:1px solid #e8eafb}.luku{float:right;margin-left:8px;font-weight:800}.lista .oma{color:#b3152f}.lista button{all:unset;cursor:pointer;text-decoration:underline;text-underline-offset:3px}.lista button:focus-visible{outline:4px solid #ffd23f;outline-offset:2px;border-radius:4px}
+#tabs{display:flex;gap:6px;margin:10px 0 4px}#tabs button{flex:1;margin:0;min-height:44px;padding:6px 4px;background:#e8eafb;color:#1d1f5c}#tabs [aria-selected=true]{background:#d9203a;color:#fff}
 </style></head><body>
 <main><h1>Joulupelit</h1><div id="games">
 <a href="#kalenteri"><img src="kalenteri.jpg" alt="Joulukalenteri, jonka luukkujen takaa paljastuu Pukin talo talviyössä"><div><h2>Joulukalenteri</h2><p id="s-kalenteri">24 luukkua ja jokaisen takana pieni peli.</p></div></a>
@@ -55,19 +56,29 @@ dialog label{display:block;font-size:16px}dialog input{display:block;width:100%;
 <textarea id="in" aria-label="Palautettava koodi" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea><button id="put">Tarkista koodi</button>
 <button id="undo" class="calm" hidden>Peru palautus</button><button id="shut" class="calm">Sulje</button></dialog>
 <dialog id="lauta" aria-labelledby="lh"><h2 id="lh">Tulostaulu</h2>
+<div id="tabs" role="tablist"><button role="tab" data-t="kaikki">Kaikki</button><button role="tab" data-t="ryhma">Ryhmä</button><button role="tab" data-t="profiili">Profiili</button></div>
 <p id="lmsg" role="status"></p>
-<div id="ulos"><p>Vertaile Porolennon ennätyksiä perheen tai kavereiden kanssa. Tulostaulun näkevät vain ryhmän jäsenet.</p>
+<section id="t-kaikki"><p id="kselitys"></p><ol id="kaikki" class="lista"></ol>
+<div id="muu" hidden><div id="muu-sis"></div><button id="takaisin" class="calm">Takaisin listaan</button></div>
+<div id="vieras" hidden><p>Ilman kirjautumista nimesi listalla on <b id="vnimi"></b>.</p><button id="vlaheta">Näytä ennätykseni listalla</button><button id="varvo" class="calm">Arvo uusi nimi</button><button id="vpois" class="calm" hidden>Poista ennätykseni listalta</button></div>
+<button id="kpaivita" class="calm">Päivitä</button></section>
+<section id="t-ryhma" hidden><div id="ulos"><p>Vertaile Porolennon ennätyksiä perheen tai kavereiden kanssa. Ryhmän tulostaulun näkevät vain ryhmän jäsenet.</p>
 <label>Nimimerkki<input id="nick" maxlength="16" autocomplete="off"></label>
 <h3>Liity ryhmään</h3><label>Kutsukoodi<input id="koodi" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false"></label><button id="liity">Liity</button>
 <h3>Tai luo uusi ryhmä</h3><label>Ryhmän nimi<input id="rnimi" maxlength="30" autocomplete="off" placeholder="esim. Kaveriporukka"></label><button id="luo">Luo ryhmä</button>
-<small>Tallennamme vain nimimerkin ja Porolennon ennätyksen, ei sähköpostia eikä nimeä. Älä käytä nimimerkkinä koko nimeäsi.</small></div>
+<small>Ryhmään tallentuu vain nimimerkki ja Porolennon ennätys. Älä käytä nimimerkkinä koko nimeäsi.</small></div>
 <div id="sisalla" hidden><p>Ryhmä <b id="rn"></b>. Kutsukoodi <b id="rk"></b>.</p><button id="jaa">Kopioi kutsulinkki</button>
-<h3>Porolento, loputon lento</h3><ol id="lista"></ol>
-<button id="paivita" class="calm">Päivitä</button><button id="poistu" class="calm">Poistu ryhmästä</button></div>
+<h3>Porolento, loputon lento</h3><ol id="lista" class="lista"></ol>
+<button id="paivita" class="calm">Päivitä</button><button id="poistu" class="calm">Poistu ryhmästä</button></div></section>
+<section id="t-profiili" hidden><div id="pvieras"><p>Kaikkea voi pelata ilman kirjautumista. Kirjautumalla saat profiilin: muut kirjautuneet näkevät nimimerkkisi, Porolennon ennätyksesi ja edistymisesi peleissä, ja sinä näet heidän profiilinsa.</p><button id="google">Kirjaudu Googlella</button></div>
+<div id="pgoogle" hidden><label>Nimimerkki<input id="pnick" maxlength="16" autocomplete="off"></label><button id="ptallenna">Tallenna profiili</button><div id="poma"></div>
+<button id="pulos" class="calm">Kirjaudu ulos</button><button id="ppoista" class="calm">Poista profiili ja tili</button></div>
+<small>Google-kirjautumisessa Firebase tallentaa sähköpostiosoitteesi ja Google-nimesi kirjautumista varten. Muut näkevät vain nimimerkkisi ja edistymisesi, eivät sähköpostia eivätkä oikeaa nimeä. Profiilin ja tilin voi poistaa milloin tahansa. Pelien tallennukset pysyvät tässä laitteessa.</small></section>
 <button id="lsulje" class="calm">Sulje</button></dialog>
 <div id="view" hidden><div id="wait"></div></div>
 <script>
 {
+const POYTA={limppu:3,pipari:4,porkkanalaatikko:2,lanttulaatikko:2,rosolli:2,puuro:3,torttu:3,glogi:3,kuusi:1,kranssi:1};      // joulupöydän määrät: samat kuin maatilan TABLE (valikon kortti ja profiili)
 const GAMES={porolento:'porolento.html',paja:'paja.html',tonttutehdas:'tonttutehdas.html',piippuposti:'piippuposti.html',talo:'pukintalo.html',maatila:'maatila.html',joulukeittio:'joulukeittio.html',joulumarkkinat:'joulumarkkinat.html',tonttukortit:'tonttukortit.html',tonttukaupunki:'tonttukaupunki.html',tunturiretki:'tunturiretki.html',kelkkamaki:'kelkkamaki.html',suksipeli:'suksipeli.html',makihyppy:'makihyppy.html',bigair:'bigair.html',maastohiihto:'maastohiihto.html',porotalli:'porotalli.html',lumipallolinko:'lumipallolinko.html',tonttukoodi:'tonttukoodi.html',kalenteri:'kalenteri.html'};      // uusi peli: lisää tiedosto tähän ja kortti yllä
 const $=i=>document.getElementById(i), read=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
 let now=null, frame=null, ready=false, data=null, from=null;      // from = peli, johon palataan (kalenteri avaa muita pelejä)
@@ -95,7 +106,7 @@ function stats(){for(const i in PLAIN)$(i).textContent=PLAIN[i];                
   if(v?.t>1)$('s-tonttukaupunki').innerHTML=`<b>${+(v.elves||[]).length}/12</b> tonttua, <b>${+v.goal||0}/14</b> tavoitetta`;
   const k=read('kalenteri-peli'),kd=Array.isArray(k?.done)?k.done:[],pv=new Date();
   if(kd.length)$('s-kalenteri').innerHTML=`<b>${kd.length}/24</b> luukkua avattu`+(pv.getMonth()===11&&pv.getDate()<25&&!kd.includes(pv.getDate())?', päivän luukku odottaa':'');
-  if(m?.made)$('s-maatila').innerHTML=`Joulupöytä <b>${m.party?10:Object.entries({limppu:3,pipari:4,porkkanalaatikko:2,lanttulaatikko:2,rosolli:2,puuro:3,torttu:3,glogi:3,kuusi:1,kranssi:1}).filter(([i,n])=>m.table?.[i]>=n).length}/10</b>, <b>${+m.sent||0}</b> tilausta viety`}   // samat määrät kuin maatilan TABLE
+  if(m?.made)$('s-maatila').innerHTML=`Joulupöytä <b>${m.party?10:Object.entries(POYTA).filter(([i,n])=>m.table?.[i]>=n).length}/10</b>, <b>${+m.sent||0}</b> tilausta viety`}   // samat määrät kuin maatilan TABLE
 function make(){frame?.remove();ready=false;frame=document.createElement('iframe');frame.name='joulupeli';frame.title=now;frame.allow='autoplay';return frame}
 function wait(t,retry){$('wait').replaceChildren(t);if(retry)for(const[n,f]of[['Yritä uudelleen',()=>start(now)],['Pelivalikko',close]]){const b=document.createElement('button');b.textContent=n;b.onclick=f;$('wait').append(b)}}
 async function start(id){now=id;document.querySelector('main').inert=true;$('view').hidden=false;wait('Ladataan...');const f=make();f.src=GAMES[id];$('view').append(f);
@@ -143,44 +154,125 @@ $('put').onclick=async()=>{const v=$('in').value;
 $('undo').onclick=()=>{const{old,gs}=before;try{write(Object.fromEntries(Object.entries(old).filter(([k])=>gs.has(group(k)))),gs);before=null;$('undo').hidden=true;msg('Palautus on peruttu.')}catch{msg('Peruminen ei onnistunut.')}stats();mine()};
 
 // ---- Tulostaulu: Firebase, vain omassa osoitteessa (artefakti estää yhteydet ulos). Säännöt: firestore.rules ----
+// Kaikki: vieraiden lista (nimetön kirjautuminen, nimi valmiista sanoista), Google-kirjautuneille myös profiilit. Ryhmä: kutsukoodilla.
 const FB={apiKey:'AIzaSyDbLVEBJ_T1lBJVq8A0C5nMia3adgPIyN8',authDomain:'joulupukkipeli.firebaseapp.com',projectId:'joulupukkipeli',appId:'1:932622250904:web:eb0e3462cd08f7db1af1ed'};   // julkisia tietoja, eivät salaisuuksia
 const SDK='https://www.gstatic.com/firebasejs/13.4.0/firebase-', EMU=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&/[?&]emu\b/.test(location.search);
 const BOARD=/\.(web\.app|firebaseapp\.com)$/.test(location.hostname)||EMU, KIRJAIMET='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-const lauta=()=>read('tulostaulu')||{}, talleta=o=>{try{localStorage.setItem('tulostaulu',JSON.stringify(o))}catch{}};   // ei mukana varmuuskopiossa: jäsenyys on laitekohtainen
+const VIERAS=[['Nopea','Iloinen','Reipas','Utelias','Rohkea','Hiljainen','Pörröinen','Sinnikäs','Leppoisa','Vikkelä','Uninen','Kimmeltävä','Huurteinen','Lämmin','Ketterä','Hupaisa'],
+  ['Poro','Tonttu','Lumihiutale','Pipari','Kuusi','Revontuli','Kelkka','Lyhty','Kello','Tähti','Orava','Kettu','Jänis','Lumiukko','Kuura','Kynttilä']];   // samat sanat kuin firestore.rules
+const arvoNimi=()=>{const r=crypto.getRandomValues(new Uint8Array(3));return`${VIERAS[0][r[0]%16]} ${VIERAS[1][r[1]%16]} ${1+r[2]%99}`};
+const yht=a=>[].concat(a||[]).reduce((x,y)=>x+(+y||0),0), tahdet=k=>yht(read(k)?.stars);
+const EDISTYS={kalenteri:[24,'luukkua',()=>{const k=read('kalenteri-peli');return Array.isArray(k?.done)?k.done.length:0}],porolento:[15,'tähteä',()=>yht(read('porolento-tarina'))],   // profiilin edistyminen, avaimet kuten firestore.rules
+  paja:[18,'tähteä',()=>tahdet('paja-peli')],tonttutehdas:[15,'tähteä',()=>tahdet('tonttutehdas-peli')],piippuposti:[15,'tähteä',()=>tahdet('piippuposti-peli')],
+  maatila:[10,'herkkua joulupöydässä',()=>{const m=read('maatila-peli');return m?.party?10:Object.entries(POYTA).filter(([i,n])=>m?.table?.[i]>=n).length}],
+  tonttukortit:[15,'tähteä',()=>tahdet('tonttukortit-peli')],joulukeittio:[18,'tähteä',()=>tahdet('joulukeittio-peli')],joulumarkkinat:[15,'tähteä',()=>tahdet('joulumarkkinat-peli')],
+  talo:[6,'huonekalua',()=>[].concat(read('talo-peli')?.it||[]).filter(Boolean).length],tonttukaupunki:[14,'tavoitetta',()=>+read('tonttukaupunki-peli')?.goal||0],tunturiretki:[9,'tavoitetta',()=>+read('tunturi-peli')?.g||0],
+  kelkkamaki:[15,'tähteä',()=>tahdet('kelkka-peli')],suksipeli:[27,'tähteä',()=>tahdet('suksi-peli')],makihyppy:[3,'tähteä',()=>tahdet('makihyppy-peli')],bigair:[3,'tähteä',()=>tahdet('bigair-peli')],
+  maastohiihto:[15,'tähteä',()=>tahdet('hiihto-peli')],porotalli:[15,'tähteä',()=>tahdet('porotalli-peli')],lumipallolinko:[30,'tähteä',()=>tahdet('lumipallolinko-peli')],tonttukoodi:[48,'tähteä',()=>tahdet('tonttukoodi-peli')]};
+const edistys=()=>Object.fromEntries(Object.entries(EDISTYS).map(([k,[n,,f]])=>{let v=0;try{v=Math.max(0,Math.min(n,Math.floor(+f()||0)))}catch{}return[k,v]}).filter(([,v])=>v));
+const lauta=()=>read('tulostaulu')||{}, talleta=o=>{try{localStorage.setItem('tulostaulu',JSON.stringify(o))}catch{}};   // ei mukana varmuuskopiossa: tunnus on laitekohtainen
+const muuta=o=>talleta({...lauta(),...o}), ilmanRyhmaa={ryhma:null,nimi:null,sent:0};
 const lmsg=t=>$('lmsg').textContent=t, oma=()=>Math.min(100000,Math.floor(+read('porolento-best')||0));
+const el=(t,s,c)=>Object.assign(document.createElement(t),{textContent:s??'',className:c||''});
 let fb=null;
 function yhdista(){return fb??=(async()=>{
   const[{initializeApp},A,F]=await Promise.all(['app','auth','firestore'].map(n=>import(SDK+n+'.js')));
   const app=initializeApp(FB),auth=A.getAuth(app),db=F.getFirestore(app);
   if(EMU){A.connectAuthEmulator(auth,'http://127.0.0.1:9099',{disableWarnings:true});F.connectFirestoreEmulator(db,'127.0.0.1',8080)}
   await auth.authStateReady();if(!auth.currentUser)await A.signInAnonymously(auth);
-  const uid=auth.currentUser.uid,polku=(k,...p)=>F.doc(db,'ryhmat',k,...p);
-  return{...F,db,uid,ryhma:k=>polku(k),jasen:k=>polku(k,'jasenet',uid),tulos:k=>polku(k,'tulokset','porolento_'+uid)}})().catch(e=>{fb=null;throw e})}
-async function laheta(){const l=lauta(),b=oma();if(!BOARD||!l.ryhma||b<=(l.sent||0))return;   // ennätys lähtee, kun pelistä palataan valikkoon
-  try{const f=await yhdista();await f.setDoc(f.tulos(l.ryhma),{uid:f.uid,nimimerkki:l.nick,peli:'porolento',tulos:b,aika:f.serverTimestamp()});talleta({...lauta(),sent:b})}catch{}}   // epäonnistunut yritetään seuraavalla kerralla
-function virhe(e){lmsg(/^[A-ZÄÖ].*\.$/.test(e?.message)&&!e.code?e.message:navigator.onLine?'Tulostaulu ei vastaa juuri nyt. Yritä hetken päästä uudelleen.':'Ei verkkoyhteyttä. Yritä uudelleen, kun yhteys toimii.')}
+  const me=()=>auth.currentUser.uid,polku=(k,...p)=>F.doc(db,'ryhmat',k,...p);   // tunnus voi vaihtua kirjautuessa, joten se luetaan aina uudelleen
+  return{...F,A,auth,db,get uid(){return me()},get google(){return!!auth.currentUser?.providerData.some(p=>p.providerId==='google.com')},
+    ryhma:k=>polku(k),jasen:k=>polku(k,'jasenet',me()),tulos:k=>polku(k,'tulokset','porolento_'+me()),profiili:u=>F.doc(db,'profiilit',u||me()),vieras:()=>F.doc(db,'vieraat',me())}})().catch(e=>{fb=null;throw e})}
+async function laheta(){const l=lauta(),b=oma();if(!BOARD)return;   // ennätys ja edistyminen lähtevät, kun pelistä palataan valikkoon
+  const ryhmaan=l.ryhma&&b>(l.sent||0),vieraana=!l.google&&l.vieras?.on&&b>(l.vieras.sent||0);
+  if(!ryhmaan&&!vieraana&&!l.google)return;
+  let f;try{f=await yhdista()}catch{return}                                                       // epäonnistunut yritetään seuraavalla kerralla
+  if(ryhmaan)try{await f.setDoc(f.tulos(l.ryhma),{uid:f.uid,nimimerkki:l.nick,peli:'porolento',tulos:b,aika:f.serverTimestamp()});muuta({sent:b})}catch{}
+  if(vieraana&&!f.google)try{await f.setDoc(f.vieras(),{nimi:l.vieras.nimi,porolento:b,aika:f.serverTimestamp()});muuta({vieras:{...lauta().vieras,sent:b}})}catch{}
+  if(l.google&&l.pnick&&f.google)try{await profiiliin(f)}catch{}}
+async function profiiliin(f,nimi=lauta().pnick){const vanha=(await f.getDoc(f.profiili())).data(),e=edistys();
+  for(const k in vanha?.edistys||{})if(EDISTYS[k])e[k]=Math.max(e[k]||0,+vanha.edistys[k]||0);   // toisen laitteen edistyminen säilyy
+  const p=Math.max(oma(),+vanha?.porolento||0);
+  if(vanha&&vanha.nimimerkki===nimi&&vanha.porolento===p&&Object.keys(EDISTYS).every(k=>(vanha.edistys?.[k]||0)===(e[k]||0)))return vanha;
+  const uusi={nimimerkki:nimi,porolento:p,edistys:e};await f.setDoc(f.profiili(),{...uusi,aika:f.serverTimestamp()});muuta({pnick:nimi});return uusi}
+const VIRHEET={'auth/popup-closed-by-user':'Kirjautuminen keskeytyi.','auth/cancelled-popup-request':'Kirjautuminen keskeytyi.','auth/popup-blocked':'Selain esti kirjautumisikkunan. Salli ponnahdusikkunat tälle sivulle ja yritä uudelleen.',
+  'auth/operation-not-allowed':'Google-kirjautuminen ei ole vielä käytössä.','auth/network-request-failed':'Ei verkkoyhteyttä. Yritä uudelleen, kun yhteys toimii.'};
+function virhe(e){lmsg(VIRHEET[e?.code]||(/^[A-ZÄÖ].*\.$/.test(e?.message)&&!e.code?e.message:navigator.onLine?'Tulostaulu ei vastaa juuri nyt. Yritä hetken päästä uudelleen.':'Ei verkkoyhteyttä. Yritä uudelleen, kun yhteys toimii.'))}
+function kiire(b,t){return async()=>{if($(b).disabled)return;$(b).disabled=true;lmsg('');try{await t()}catch(e){virhe(e)}$(b).disabled=false}}
+function varmista(b,teksti,t){return kiire(b,()=>{if($(b).dataset.varma!=='1'){$(b).dataset.varma='1';$(b).dataset.alku=$(b).textContent;$(b).textContent=teksti;return}palauta(b);return t()})}
+const palauta=b=>{if($(b).dataset.alku)$(b).textContent=$(b).dataset.alku;delete $(b).dataset.varma};
+
+// Kaikki: vieraat ja (kirjautuneille) profiilit samassa listassa
+async function kaikki(){let l=lauta();if(!l.vieras){muuta({vieras:{nimi:arvoNimi(),on:false}});l=lauta()}
+  $('muu').hidden=true;$('kaikki').hidden=$('kselitys').hidden=$('kpaivita').hidden=false;$('kaikki').replaceChildren(el('li','Ladataan...'));
+  const f=await yhdista(),g=f.google,q=c=>f.getDocs(f.query(f.collection(f.db,c),f.orderBy('porolento','desc'),f.limit(20)));
+  $('vieras').hidden=g;$('vnimi').textContent=l.vieras.nimi;$('vpois').hidden=!l.vieras.on;$('vlaheta').hidden=!!l.vieras.on;
+  $('kselitys').textContent=g?'Porolennon loputon lento. Napauta kirjautuneen nimeä, niin näet profiilin.':'Porolennon loputon lento, vieraiden lista. Kirjautuneiden profiilit näkyvät vain kirjautuneille.';
+  const[v,p]=await Promise.all([q('vieraat'),g?q('profiilit'):null]);
+  const r=[...v.docs.map(d=>({uid:d.id,nimi:d.data().nimi,tulos:d.data().porolento,vieras:true})),...(p?.docs||[]).map(d=>({uid:d.id,nimi:d.data().nimimerkki,tulos:d.data().porolento}))]
+    .filter(x=>x.tulos>0||!x.vieras).sort((a,b)=>b.tulos-a.tulos).slice(0,20);
+  $('kaikki').replaceChildren(...r.map(x=>{const li=el('li','',x.uid===f.uid?'oma':''),n=x.vieras?el('span',x.nimi+(g?' (vieras)':''),'nimi'):el('button',x.nimi);
+    if(!x.vieras)n.onclick=kiire('kpaivita',()=>katso(x.uid));li.append(n,el('span',x.tulos,'luku'));return li}));
+  if(!r.length)$('kaikki').replaceChildren(el('li','Lista on vielä tyhjä.'))}
+function piirraProfiili(d,kohde){const ul=el('ul','','pelit');
+  for(const k in EDISTYS){const v=+d.edistys?.[k]||0;if(!v)continue;const[n,yks]=EDISTYS[k],li=el('li',document.querySelector(`a[href="#${k}"] h2`)?.textContent||k);li.append(el('span',`${v}/${n} ${yks}`,'luku'));ul.append(li)}
+  kohde.replaceChildren(el('h3',d.nimimerkki),el('p',`Porolennon ennätys ${d.porolento||0}.`),ul.children.length?ul:el('p','Ei vielä edistymistä peleissä.'))}
+async function katso(uid){const f=await yhdista(),d=(await f.getDoc(f.profiili(uid))).data();if(!d)throw Error('Profiilia ei löytynyt.');
+  piirraProfiili(d,$('muu-sis'));$('kaikki').hidden=$('kselitys').hidden=$('kpaivita').hidden=true;$('muu').hidden=false;$('takaisin').focus()}
+
+// Profiili: Google-kirjautuminen. Nimetön tunnus liitetään tiliin, joten tunnus ja ryhmä säilyvät.
+async function profiili(){const f=await yhdista(),g=f.google;palauta('ppoista');if(!g){$('pvieras').hidden=false;$('pgoogle').hidden=true;if(lauta().google)muuta({google:false});return}
+  const d=(await f.getDoc(f.profiili())).data();$('pnick').value=d?.nimimerkki||lauta().pnick||lauta().nick||'';$('ptallenna').textContent=d?'Tallenna profiili':'Luo profiili';
+  if(d){muuta({google:true,pnick:d.nimimerkki});piirraProfiili(await profiiliin(f)||d,$('poma'))}else{muuta({google:true,pnick:null});$('poma').replaceChildren(el('p','Valitse nimimerkki, niin profiilisi tulee näkyviin muille kirjautuneille.'))}$('pvieras').hidden=true;$('pgoogle').hidden=false}
+async function vaihdaTunnus(f,vaihto){const l=lauta();   // ryhmän jäsenyys kulkee laitteen mukana uudelle tunnukselle
+  if(l.ryhma){try{await f.deleteDoc(f.tulos(l.ryhma))}catch{}try{await f.deleteDoc(f.jasen(l.ryhma))}catch{}}
+  try{await f.deleteDoc(f.vieras())}catch{}await vaihto();
+  if(l.ryhma)try{await f.setDoc(f.jasen(l.ryhma),{nimimerkki:l.nick,liittyi:f.serverTimestamp()});muuta({sent:0})}catch{muuta(ilmanRyhmaa)}}
+async function kirjaudu(){const f=await yhdista(),A=f.A;
+  try{await A.linkWithPopup(f.auth.currentUser,new A.GoogleAuthProvider())}
+  catch(e){if(e.code!=='auth/credential-already-in-use')throw e;const c=A.GoogleAuthProvider.credentialFromError(e);   // tili on jo käytössä toisella laitteella: siirrytään siihen
+    await vaihdaTunnus(f,()=>A.signInWithCredential(f.auth,c))}
+  await f.auth.currentUser.getIdToken(true);try{await f.deleteDoc(f.vieras())}catch{}
+  muuta({google:true,vieras:{...lauta().vieras,on:false,sent:0}});await profiili();await laheta();lmsg('Kirjauduit sisään.')}
+async function kirjauduUlos(){const f=await yhdista();await vaihdaTunnus(f,async()=>{await f.A.signOut(f.auth);await f.A.signInAnonymously(f.auth)});
+  muuta({google:false,pnick:null});await profiili();lmsg('Kirjauduit ulos. Pelien tallennukset pysyvät tässä laitteessa.')}
+async function poistaTili(){const f=await yhdista(),A=f.A,l=lauta();
+  const pois=async()=>{try{await f.deleteDoc(f.profiili())}catch{}if(l.ryhma){try{await f.deleteDoc(f.tulos(l.ryhma))}catch{}try{await f.deleteDoc(f.jasen(l.ryhma))}catch{}}await A.deleteUser(f.auth.currentUser)};
+  try{await pois()}catch(e){if(e.code!=='auth/requires-recent-login')throw e;await A.reauthenticateWithPopup(f.auth.currentUser,new A.GoogleAuthProvider());await pois()}
+  await A.signInAnonymously(f.auth);muuta({...ilmanRyhmaa,google:false,pnick:null});await profiili();lmsg('Profiilisi ja tilisi on poistettu. Pelien tallennukset pysyvät tässä laitteessa.')}
+
+// Ryhmä: kutsukoodilla, vain jäsenet näkevät tulokset
 function nimimerkki(){const n=$('nick').value.trim();if(!n)throw Error('Kirjoita ensin nimimerkki.');return n}
 async function liity(k,nimi){const n=nimimerkki(),f=await yhdista();
   if(nimi){for(let i=0;;i++){k=[...crypto.getRandomValues(new Uint8Array(8))].map(x=>KIRJAIMET[x%32]).join('');const b=f.writeBatch(f.db);   // varattu koodi hylätään, ja arvotaan uusi
       b.set(f.ryhma(k),{nimi,luotu:f.serverTimestamp()});b.set(f.jasen(k),{nimimerkki:n,liittyi:f.serverTimestamp()});
       try{await b.commit();break}catch(e){if(e.code!=='permission-denied'||i>3)throw e}}}
   else{const g=await f.getDoc(f.ryhma(k));if(!g.exists())throw Error('Tällä koodilla ei löytynyt ryhmää. Tarkista koodi.');nimi=g.data().nimi;await f.setDoc(f.jasen(k),{nimimerkki:n,liittyi:f.serverTimestamp()})}
-  talleta({ryhma:k,nimi,nick:n,sent:0});await laheta();lmsg(`Tervetuloa ryhmään ${nimi}!`);return nayta()}
-async function nayta(){const l=lauta();$('ulos').hidden=!!l.ryhma;$('sisalla').hidden=!l.ryhma;$('poistu').textContent='Poistu ryhmästä';delete $('poistu').dataset.varma;if(!l.ryhma){$('nick').value||=l.nick||'';return}
-  $('rn').textContent=l.nimi;$('rk').textContent=l.ryhma;$('lista').replaceChildren(Object.assign(document.createElement('li'),{textContent:'Ladataan...'}));
+  muuta({ryhma:k,nimi,nick:n,sent:0});await laheta();lmsg(`Tervetuloa ryhmään ${nimi}!`);return nayta()}
+async function nayta(){const l=lauta();$('ulos').hidden=!!l.ryhma;$('sisalla').hidden=!l.ryhma;palauta('poistu');if(!l.ryhma){$('nick').value||=l.nick||'';return}
+  $('rn').textContent=l.nimi;$('rk').textContent=l.ryhma;$('lista').replaceChildren(el('li','Ladataan...'));
   try{await laheta();const f=await yhdista(),s=await f.getDocs(f.collection(f.db,'ryhmat',l.ryhma,'tulokset'));
     const r=s.docs.map(d=>d.data()).filter(x=>x.peli==='porolento').sort((a,b)=>b.tulos-a.tulos);
-    $('lista').replaceChildren(...r.map(x=>{const li=document.createElement('li'),v=document.createElement('span');li.textContent=x.nimimerkki;v.textContent=x.tulos;li.append(v);if(x.uid===f.uid)li.className='oma';return li}));
-    if(!r.length)$('lista').replaceChildren(Object.assign(document.createElement('li'),{textContent:'Ei vielä tuloksia. Lennä loputonta lentoa, niin ennätyksesi tulee tähän.'}))}
-  catch(e){if(e.code==='permission-denied'){talleta({nick:l.nick});lmsg('Et ole enää tässä ryhmässä.');return nayta()}$('lista').replaceChildren();virhe(e)}}
-async function poistu(){const l=lauta(),f=await yhdista();try{await f.deleteDoc(f.tulos(l.ryhma))}catch{}await f.deleteDoc(f.jasen(l.ryhma));talleta({nick:l.nick});lmsg('Poistuit ryhmästä, ja tuloksesi poistettiin.');return nayta()}
-function kiire(b,t){return async()=>{if($(b).disabled)return;$(b).disabled=true;lmsg('');try{await t()}catch(e){virhe(e)}$(b).disabled=false}}
-function tulostaulu(koodi){lmsg('');if(koodi&&!lauta().ryhma)$('koodi').value=koodi;if(!$('lauta').open)$('lauta').showModal();return nayta()}
+    $('lista').replaceChildren(...r.map(x=>{const li=el('li',x.nimimerkki,x.uid===f.uid?'oma':'');li.append(el('span',x.tulos,'luku'));return li}));
+    if(!r.length)$('lista').replaceChildren(el('li','Ei vielä tuloksia. Lennä loputonta lentoa, niin ennätyksesi tulee tähän.'))}
+  catch(e){if(e.code==='permission-denied'){muuta(ilmanRyhmaa);lmsg('Et ole enää tässä ryhmässä.');return nayta()}$('lista').replaceChildren();virhe(e)}}
+async function poistu(){const l=lauta(),f=await yhdista();try{await f.deleteDoc(f.tulos(l.ryhma))}catch{}await f.deleteDoc(f.jasen(l.ryhma));muuta(ilmanRyhmaa);lmsg('Poistuit ryhmästä, ja tuloksesi poistettiin.');return nayta()}
+
+const NAKYMA={kaikki,ryhma:nayta,profiili};
+async function valilehti(t){for(const b of $('tabs').children)b.setAttribute('aria-selected',b.dataset.t===t);for(const k in NAKYMA)$('t-'+k).hidden=k!==t;try{await NAKYMA[t]()}catch(e){virhe(e)}}
+function tulostaulu(koodi){lmsg('');if(koodi&&!lauta().ryhma)$('koodi').value=koodi;if(!$('lauta').open)$('lauta').showModal();return valilehti(koodi?'ryhma':'kaikki')}
 if(BOARD){$('board').hidden=false;$('board').onclick=()=>tulostaulu();$('lsulje').onclick=()=>$('lauta').close();
+  for(const b of $('tabs').children)b.onclick=()=>{lmsg('');valilehti(b.dataset.t)};
+  $('kpaivita').onclick=kiire('kpaivita',kaikki);$('takaisin').onclick=()=>{$('muu').hidden=true;$('kaikki').hidden=$('kselitys').hidden=$('kpaivita').hidden=false};
+  $('vlaheta').onclick=kiire('vlaheta',async()=>{muuta({vieras:{...lauta().vieras,on:true,sent:0}});await laheta();await kaikki();lmsg(oma()?'Ennätyksesi on listalla.':'Lennä loputonta lentoa, niin ennätyksesi tulee listalle.')});
+  $('varvo').onclick=kiire('varvo',async()=>{muuta({vieras:{...lauta().vieras,nimi:arvoNimi(),sent:0}});await laheta();await kaikki()});
+  $('vpois').onclick=kiire('vpois',async()=>{const f=await yhdista();await f.deleteDoc(f.vieras());muuta({vieras:{...lauta().vieras,on:false,sent:0}});await kaikki();lmsg('Ennätyksesi poistettiin listalta.')});
+  $('google').onclick=kiire('google',kirjaudu);$('pulos').onclick=kiire('pulos',kirjauduUlos);
+  $('ptallenna').onclick=kiire('ptallenna',async()=>{const n=$('pnick').value.trim();if(!n)throw Error('Kirjoita ensin nimimerkki.');const f=await yhdista();piirraProfiili(await profiiliin(f,n),$('poma'));$('ptallenna').textContent='Tallenna profiili';lmsg('Profiili on tallennettu.')});
+  $('ppoista').onclick=varmista('ppoista','Varmista: poista profiili ja tili',poistaTili);
   $('liity').onclick=kiire('liity',()=>{nimimerkki();const k=$('koodi').value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(!/^[A-HJ-NP-Z2-9]{8}$/.test(k))throw Error('Kutsukoodissa on kahdeksan merkkiä. Tarkista koodi.');return liity(k)});
   $('luo').onclick=kiire('luo',()=>{nimimerkki();const n=$('rnimi').value.trim();if(!n)throw Error('Anna ryhmälle nimi.');return liity(null,n)});
-  $('paivita').onclick=kiire('paivita',nayta);
-  $('poistu').onclick=kiire('poistu',()=>{if($('poistu').dataset.varma!=='1'){$('poistu').dataset.varma='1';$('poistu').textContent='Varmista: poista tulokseni ja poistu';return}delete $('poistu').dataset.varma;return poistu()});
+  $('paivita').onclick=kiire('paivita',nayta);$('poistu').onclick=varmista('poistu','Varmista: poista tulokseni ja poistu',poistu);
   $('jaa').onclick=async()=>{const u=`${location.origin}${location.pathname}?ryhma=${lauta().ryhma}`;try{await navigator.clipboard.writeText(u);lmsg('Kutsulinkki on kopioitu. Lähetä se ryhmään kutsuttaville.')}catch{lmsg('Kopiointi ei onnistunut. Kutsulinkki: '+u)}};
   const q=new URLSearchParams(location.search).get('ryhma');if(q){const u=new URL(location.href);u.searchParams.delete('ryhma');history.replaceState(null,'',u);tulostaulu(q.toUpperCase())}else laheta()}
 
