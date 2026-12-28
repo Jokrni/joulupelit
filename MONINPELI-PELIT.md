@@ -46,6 +46,12 @@ Suunnitelma siitä, miten Maastohiihdon moninpeli (KAKSINPELI.md) laajenee muihi
 - **Taso (ELO):** jokaisella moninpelillä on oma tasoluku, joka nousee voitoista ja laskee tappioista vastustajien tason mukaan. Se on hauska lisä, ei palkinto. Pelaaja laskee luvun itse, joten se on huijattavissa. Kaveriporukassa tämä riittää. Luku näkyy ehkä profiilissa ja aulassa.
 - **Haasteet:** kohdistettua haastetta ei toistaiseksi tehdä. Sen sijaan samaan aikaan pelaavat päätyvät samaan avoimeen aulaan automaattisesti ja nimettöminä, kuten Maastohiihdossa.
 
+## Hyppypelien katselu (päätetty 28.12.)
+- Muut näkevät vuorossa olevan hypyn lähes suorana, 1–2 sekunnin viiveellä. Viive tasoittaa verkon katkot.
+- Verkossa kulkevat vain hyppääjän painallukset (Lähde, Ponnista, Telemark ja nojaus eteen tai taakse) laskenta-askeleen numeron kanssa. Katsojan puhelin laskee hypyn itse samalla koodilla ja samalla tuulella (`S.seed` kisan siemenestä).
+- **Mäkihyppy nyt:** `loop()` jakaa ruudun ajan vaihtelevan mittaisiin askeliin, joten eri puhelimissa lento eroaa hieman. Siksi laskentaan tulee kiinteä askel (esim. 1/120 s ja kertymä). Yksinpelin tuntuma ja tähtirajat pysyvät käytännössä samoina, mutta tarkistetaan automaattipelaajalla.
+- Eri selaimet voivat laskea `Math.sin`-funktion viimeiset desimaalit eri tavalla. Siksi pisteet ja pituus tulevat aina hyppääjän puhelimelta, ja uusinta on vain näytös. Lisäksi hyppääjä lähettää paikkansa noin kerran sekunnissa, ja katsojan näytös korjautuu sen mukaan, jos se on alkanut erota.
+- Tulos näkyy taululla vasta, kun hyppy on näytetty kaikille.
+
 ## Avoimet kysymykset
-- Hyppypelit: näkevätkö muut vuorossa olevan hypyn suorana vai tallenteena heti hypyn jälkeen? Tallenne kestää pätkivän verkon paremmin.
 - Tason laskenta: kuka tallentaa luvun, ja näkyykö se vieraille vai vain kirjautuneille?
