@@ -120,7 +120,9 @@ async function start(id){now=id;document.querySelector('main').inert=true;$('vie
     await new Promise(r=>setTimeout(r,5000));if(ready||frame!==q)return;throw 0}
   catch{if(!ready&&now===id){frame?.remove();frame=null;wait('Peli ei auennut. Tarkista yhteys.',true)}}}
 function close(){from=null;moni=false;frame?.remove();frame=null;now=null;data=null;document.querySelector('main').inert=false;$('view').hidden=true;window.kaksinpeli?.lopeta();stats();laheta();if(location.hash)history.replaceState(null,'',location.pathname+location.search)}
-function route(){const id=location.hash.slice(1);if(id===now)return;if(GAMES[id])start(id);else if(now)close()}
+function route(){const id=location.hash.slice(1);if(id===now)return;
+  if(now&&!GAMES[id]){let k=false;try{k=frame?.contentWindow.kesken?.()}catch{}if(k){history.pushState(null,'','#'+now);try{frame.contentWindow.poistuko?.()}catch{}return}}   // takaisin-ele kesken moninpelin: peli kysyy ensin
+  if(GAMES[id])start(id);else if(now)close()}
 addEventListener('message',e=>{if(!frame||e.source!==frame.contentWindow)return;
   if(e.data==='peli-valmis'){ready=true;$('wait').replaceChildren();frame.focus()}
   if(e.data==='peli-valikko'){const b=from;from=null;if(b&&b!==now)go(b);else close()}

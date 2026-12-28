@@ -251,7 +251,7 @@ const STAR='<svg viewBox="0 0 24 24"><path d="M12 1l3.300 7 7.700 1-5.600 5.300 
 const starRow=n=>`<div class="stars" role="img" aria-label="${n} tähteä kolmesta">`+[0,1,2].map(i=>STAR.replace('<svg',`<svg class="${i<n?'':'off'}"`)).join('')+'</div>';
 const doneN=()=>{let n=0;while(n<LEVELS.length&&save.stars[n])n++;return n};
 function panel(t,x,btns,extra=''){$('ti').textContent=t;$('tx').textContent=x;$('ex').onclick=null;$('ex').innerHTML=extra;$('btns').replaceChildren(...btns.map(([a,f,c])=>{const b=document.createElement('button');b.textContent=a;if(c)b.className=c;b.onclick=()=>f();return b}));
-  $('panel').hidden=false;$('panel').scrollTop=0;for(const i of['pause','pads'])$(i).hidden=true;$('home').hidden=!inShell}
+  $('panel').hidden=false;$('panel').scrollTop=0;for(const i of['pause','pads'])$(i).hidden=true;$('home').hidden=!inShell||kisassa()}
 const row=(a,b,ok)=>`<div class="${ok?'ok':''}"><span>${a}</span><b>${b}</b></div>`;
 function end(){if(S.over)return;S.over=true;running=false;hush();if(S.duel)return duelMaali();const lv=S.lv,l=L(),t=S.time,p=place(),n=4-p,old=+save.best[lv]||0,rec=!old||t<old,{perf,miss}=S,far=tr().len;
   save.stars[lv]=Math.max(+save.stars[lv]||0,n);if(rec)save.best[lv]=t;save.made++;save.perf+=perf;save.far+=far;keep();
@@ -270,7 +270,7 @@ function play(lv){fresh(lv);resume()}
 function resume(){if(running)return;wake();const B=beat();if(!S.out){let k=S.t>0?Math.ceil(S.b/B/2)*2:0;if(k<=S.hit)k+=2;S.go=k*B;S.b=S.go-(S.t>0?3:4)*B;S.seen=k-1;S.tap=S.go;S.idle=0;S.notes=[];S.bits=[];S.flash=[-9,-9,0]}next=Math.ceil(S.b/B*4-.001);
   $('panel').hidden=true;$('home').hidden=true;$('pause').hidden=false;$('pads').hidden=false;document.activeElement?.blur();size();hud();pads();running=true;last=performance.now();requestAnimationFrame(loop)}
 function pause(){if(!running)return;running=false;hush();paused()}
-function paused(){if(S.duel)return panel('Tauko','Toinen hiihtäjä jatkaa kisaa. Jatko alkaa kolmen tahdin jälkeen.',[['Jatka',resume],['Poistu kisasta',duelPois]]);panel('Tauko',`${L().name}: matkaa jäljellä ${Math.max(0,Math.round(tr().len-S.x))} metriä. Jatko alkaa kolmen tahdin jälkeen.`,[['Jatka',resume],['Alusta',()=>play(S.lv)],['Valikko',menu]])}
+function paused(){if(S.duel)return panel('Tauko','Toinen hiihtäjä jatkaa kisaa. Jatko alkaa kolmen tahdin jälkeen.',[['Jatka',resume],['Poistu kisasta',kisastaPois]]);panel('Tauko',`${L().name}: matkaa jäljellä ${Math.max(0,Math.round(tr().len-S.x))} metriä. Jatko alkaa kolmen tahdin jälkeen.`,[['Jatka',resume],['Alusta',()=>play(S.lv)],['Valikko',menu]])}
 $('pause').onclick=pause;$('mute').onclick=()=>{muted=!muted;if(out)out.gain.value=muted?0:1;$('mute').classList.toggle('off',muted);$('mute').setAttribute('aria-label',muted?'Ääni päälle':'Ääni pois');$('mute').blur()};
 $('home').onclick=()=>parent.postMessage('peli-valikko','*');
 addEventListener('pointerdown',e=>{if(!running||e.target.closest?.('#hud button'))return;e.preventDefault();push(e.clientX<innerWidth/2?0:1)});
@@ -309,6 +309,11 @@ function duelKoodi(msg=''){demo(0);panel('Liity kisaan','Kirjoita koodi, jonka s
 async function duelLiity(){const k=$('kk')?.value||'',d=D={isanta:false,muut:{}};panel('Liitytään...','',[['Peru',duelPois,'pois']]);
   try{const lv=await KP.liity(k,duelTila);if(D!==d)return;d.lv??=lv;if(!d.alku)aula()}
   catch(e){if(D===d){D=null;duelKoodi(viesti(e))}}}
+// kesken kisan ei poistuta vahingossa: talonappi piiloon, Poistu kysyy varmistuksen, ja valikon takaisin-ele kysyy saman (kesken(), poistuko())
+function kisassa(){return!!(D?.alku&&!D.loppu)}
+function kisastaPois(){if(!kisassa())return duelPois();const b=[...$('btns').children].find(x=>/^Poistu|^Varmista/.test(x.textContent));
+  if(!b||b.dataset.v)return duelPois();b.dataset.v=1;b.dataset.alku=b.textContent;b.textContent='Varmista: poistu kisasta';setTimeout(()=>{if(b.isConnected&&b.dataset.v){delete b.dataset.v;b.textContent=b.dataset.alku}},4000)}
+window.kesken=kisassa;window.poistuko=()=>{if(running)pause();else if(!$('panel').hidden&&[...$('btns').children].some(x=>/^Poistu/.test(x.textContent)))kisastaPois()};
 function duelPois(){KP?.lopeta();D=null;if(running){running=false;hush()}menu()}
 function duelTila(d){if(!D)return;
   if(d.poissa){if(!D.alkoi){D=null;KP.lopeta();return panel('Kisa peruttiin','Kisaa ei enää ole.',[['Moninpeli',duel],['Valikko',menu]])}D.poissa=true;return D.loppu&&duelTulos()}
@@ -319,7 +324,7 @@ function duelTila(d){if(!D)return;
   D.muut=uudet;
   if(d.alku&&!D.alku){D.alku=d.alku;return duelLahto()}
   D.koodi??=d.koodi;if(D.loppu)duelTulos();else if(!D.alku)aula()}
-function duelLahto(){const B=60/LEVELS[D.lv].bpm*1000,d=D,teksti=()=>`${LEVELS[d.lv].name}${nimet()?`, vastassa ${nimet()}`:''}.`;panel('Valmiina!',teksti(),[['Poistu',duelPois,'pois']]);demo(D.lv);
+function duelLahto(){const B=60/LEVELS[D.lv].bpm*1000,d=D,teksti=()=>`${LEVELS[d.lv].name}${nimet()?`, vastassa ${nimet()}`:''}.`;panel('Valmiina!',teksti(),[['Poistu',kisastaPois,'pois']]);demo(D.lv);
   const tick=()=>{if(D!==d||d.alkoi)return;const w=d.alku-4*B-Date.now();if(w>30){$('tx').textContent=`${teksti()} Lähtö ${Math.ceil(w/1000)} sekunnin kuluttua.`;return setTimeout(tick,Math.min(250,w))}
     d.alkoi=true;fresh(d.lv);S.duel=1;resume();S.b=(Date.now()-d.alku)/1000;if(S.b>0)S.t=S.b;next=Math.ceil(S.b/beat()*4-.001)};      // tahtikello palvelimen kellosta: myöhästyneenkin aika on reilu
   tick()}
