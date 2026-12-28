@@ -21,6 +21,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #panel button:focus-visible{outline-color:#1d1f5c}
 h1{font-size:clamp(30px,9vw,40px);line-height:1.05;margin:0 0 8px;font-weight:800}p{margin:0 0 14px}p:empty{display:none}
 #btns{display:grid;gap:8px}#btns button{background:#e8eafb;color:#1d1f5c}#btns button:first-child{min-height:56px;font-size:21px;font-weight:800;background:#d9203a;color:#fff}
+#btns button.pois{min-height:44px;font-size:16px;font-weight:600;background:#e8eafb;color:#1d1f5c}      /* odotusruudun Poistu ja Peru: ei pääpainikkeen näköinen */
 .stars{display:flex;justify-content:center;gap:4px;margin-bottom:10px}.stars svg{width:46px;fill:#ffb81f}.stars .off{fill:#d5d9ee}
 .sum{display:grid;gap:5px;margin-bottom:12px;text-align:left}.sum div{display:flex;align-items:center;gap:10px;padding:5px 12px;border-radius:14px;background:#eef0fb;font-size:16px;line-height:1.25}.sum .ok{background:#fff1c4}.sum span{flex:1}.sum b{font-weight:800}
 .new{padding:8px 12px;margin-bottom:12px;border-radius:14px;background:#fff1c4}
@@ -249,7 +250,7 @@ function loop(n){if(!running)return;let dt=Math.min(.05,(n-last)/1000);last=n;wh
 const STAR='<svg viewBox="0 0 24 24"><path d="M12 1l3.300 7 7.700 1-5.600 5.300 1.400 7.700L12 18.300 5.200 22l1.400-7.700L1 9l7.700-1z"/></svg>';
 const starRow=n=>`<div class="stars" role="img" aria-label="${n} tähteä kolmesta">`+[0,1,2].map(i=>STAR.replace('<svg',`<svg class="${i<n?'':'off'}"`)).join('')+'</div>';
 const doneN=()=>{let n=0;while(n<LEVELS.length&&save.stars[n])n++;return n};
-function panel(t,x,btns,extra=''){$('ti').textContent=t;$('tx').textContent=x;$('ex').onclick=null;$('ex').innerHTML=extra;$('btns').replaceChildren(...btns.map(([a,f])=>{const b=document.createElement('button');b.textContent=a;b.onclick=()=>f();return b}));
+function panel(t,x,btns,extra=''){$('ti').textContent=t;$('tx').textContent=x;$('ex').onclick=null;$('ex').innerHTML=extra;$('btns').replaceChildren(...btns.map(([a,f,c])=>{const b=document.createElement('button');b.textContent=a;if(c)b.className=c;b.onclick=()=>f();return b}));
   $('panel').hidden=false;$('panel').scrollTop=0;for(const i of['pause','pads'])$(i).hidden=true;$('home').hidden=!inShell}
 const row=(a,b,ok)=>`<div class="${ok?'ok':''}"><span>${a}</span><b>${b}</b></div>`;
 function end(){if(S.over)return;S.over=true;running=false;hush();if(S.duel)return duelMaali();const lv=S.lv,l=L(),t=S.time,p=place(),n=4-p,old=+save.best[lv]||0,rec=!old||t<old,{perf,miss}=S,far=tr().len;
@@ -292,10 +293,10 @@ function duel(){demo(0);panel('Moninpeli','Hiihdä kilpaa muiden puhelimien kans
   [['Pelaa nyt',pelaaNyt],['Luo peli',duelLadut],['Liity koodilla',()=>duelKoodi()],['Valikko',menu]])}
 function duelLadut(){demo(0);panel('Valitse latu','',[['Takaisin',duel]],`<div class="list">${LEVELS.map((d,i)=>`<button class="lv" data-i="${i}"><span>${i+1}. ${d.name}<small>${TRACK[i].len} metriä</small></span></button>`).join('')}</div>`);
   $('ex').onclick=e=>{const b=e.target.closest('.lv');if(b)duelLuo(+b.dataset.i)}}
-async function duelLuo(lv){const d=D={lv,isanta:true,avoin:false,muut:{}};panel('Luodaan peliä...','',[['Peru',duelPois]]);
+async function duelLuo(lv){const d=D={lv,isanta:true,avoin:false,muut:{}};panel('Luodaan peliä...','',[['Peru',duelPois,'pois']]);
   try{const k=await KP.luo(lv,duelTila,false);if(D!==d)return;d.koodi=k;if(!d.alku)aula()}
   catch{if(D===d){D=null;panel('Peli ei auennut','Tarkista verkkoyhteys ja yritä uudelleen.',[['Yritä uudelleen',()=>duelLuo(lv)],['Takaisin',duel]])}}}
-async function pelaaNyt(){const d=D={isanta:false,avoin:true,muut:{}};demo(0);panel('Etsitään aulaa...','',[['Peru',duelPois]]);
+async function pelaaNyt(){const d=D={isanta:false,avoin:true,muut:{}};demo(0);panel('Etsitään aulaa...','',[['Peru',duelPois,'pois']]);
   try{for(const a of await KP.aulat()){if(D!==d)return;try{const lv=await KP.liityAulaan(a.koodi,duelTila);if(D!==d)return KP.lopeta();d.lv??=lv;return d.alku||aula()}catch{}}   // täyttyneen aulan ohi seuraavaan
     if(D!==d)return;Object.assign(d,{lv:Math.floor(Math.random()*LEVELS.length),isanta:true});d.koodi=await KP.luo(d.lv,duelTila,true);if(D===d&&!d.alku)aula()}   // ei tilaa missään: avataan uusi aula
   catch(e){if(D===d){D=null;panel('Aulaa ei löytynyt',viesti(e),[['Yritä uudelleen',pelaaNyt],['Takaisin',duel]])}}}
@@ -305,7 +306,7 @@ function aula(){if(!D||D.alku||D.lv==null)return;const valmis=!!D.mina?.valmis,l
     [[valmis?'En olekaan valmis':'Valmis',()=>KP.valmis(!valmis)],['Poistu aulasta',duelPois]],`${koodi?`<div class="koodi">${esc(koodi)}</div>`:''}<div class="sum">${lista.map(o=>row(esc(o.nimi),o.valmis?'valmis':'odottaa',o.valmis)).join('')}</div>`)}
 function duelKoodi(msg=''){demo(0);panel('Liity kisaan','Kirjoita koodi, jonka sait toiselta hiihtäjältä.',[['Liity',duelLiity],['Takaisin',duel]],`<input id="kk" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Kisan koodi">${msg?`<div class="new gold">${esc(msg)}</div>`:''}`);
   $('kk').onkeydown=e=>{if(e.key==='Enter')duelLiity()};setTimeout(()=>$('kk')?.focus())}
-async function duelLiity(){const k=$('kk')?.value||'',d=D={isanta:false,muut:{}};panel('Liitytään...','',[['Peru',duelPois]]);
+async function duelLiity(){const k=$('kk')?.value||'',d=D={isanta:false,muut:{}};panel('Liitytään...','',[['Peru',duelPois,'pois']]);
   try{const lv=await KP.liity(k,duelTila);if(D!==d)return;d.lv??=lv;if(!d.alku)aula()}
   catch(e){if(D===d){D=null;duelKoodi(viesti(e))}}}
 function duelPois(){KP?.lopeta();D=null;if(running){running=false;hush()}menu()}
@@ -318,7 +319,7 @@ function duelTila(d){if(!D)return;
   D.muut=uudet;
   if(d.alku&&!D.alku){D.alku=d.alku;return duelLahto()}
   D.koodi??=d.koodi;if(D.loppu)duelTulos();else if(!D.alku)aula()}
-function duelLahto(){const B=60/LEVELS[D.lv].bpm*1000,d=D,teksti=()=>`${LEVELS[d.lv].name}${nimet()?`, vastassa ${nimet()}`:''}.`;panel('Valmiina!',teksti(),[['Poistu',duelPois]]);demo(D.lv);
+function duelLahto(){const B=60/LEVELS[D.lv].bpm*1000,d=D,teksti=()=>`${LEVELS[d.lv].name}${nimet()?`, vastassa ${nimet()}`:''}.`;panel('Valmiina!',teksti(),[['Poistu',duelPois,'pois']]);demo(D.lv);
   const tick=()=>{if(D!==d||d.alkoi)return;const w=d.alku-4*B-Date.now();if(w>30){$('tx').textContent=`${teksti()} Lähtö ${Math.ceil(w/1000)} sekunnin kuluttua.`;return setTimeout(tick,Math.min(250,w))}
     d.alkoi=true;fresh(d.lv);S.duel=1;resume();S.b=(Date.now()-d.alku)/1000;if(S.b>0)S.t=S.b;next=Math.ceil(S.b/beat()*4-.001)};      // tahtikello palvelimen kellosta: myöhästyneenkin aika on reilu
   tick()}

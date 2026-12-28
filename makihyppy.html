@@ -21,6 +21,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #panel button:focus-visible{outline-color:#1d1f5c}
 h1{font-size:clamp(30px,9vw,40px);line-height:1.05;margin:0 0 8px;font-weight:800}p{margin:0 0 14px}p:empty{display:none}
 #btns{display:grid;gap:8px}#btns button{background:#e8eafb;color:#1d1f5c}#btns button:first-child{min-height:56px;font-size:21px;font-weight:800;background:#d9203a;color:#fff}
+#btns button.pois{min-height:44px;font-size:16px;font-weight:600;background:#e8eafb;color:#1d1f5c}      /* odotusruudun Poistu ja Peru: ei pääpainikkeen näköinen */
 .stars{display:flex;justify-content:center;gap:4px;margin-bottom:10px}.stars svg{width:46px;fill:#ffb81f}.stars .off{fill:#d5d9ee}
 .sum{display:grid;gap:5px;margin-bottom:12px;text-align:left}.sum div{display:flex;align-items:center;gap:10px;padding:5px 12px;border-radius:14px;background:#eef0fb;font-size:16px;line-height:1.25}.sum .ok{background:#fff1c4}.sum span{flex:1}.sum b{font-weight:800}
 .new{padding:8px 12px;margin-bottom:12px;border-radius:14px;background:#fff1c4}
@@ -187,6 +188,7 @@ function pukki(){const p=S.ph,t=S.t;g.save();g.translate(S.x,S.y);g.scale(1.350,
     if(p==='done')santa(0,2);else if(tele)santa(.15,2,1);else santa(out?t<.5?.7:.15:p==='gate'?.25:S.pop>=0?.2:1,out?1:p==='gate'?1:0)}
   g.restore()}
 function sign(m,c,big){const x=m*M,y=ground(x),r=Math.atan(slope(x));g.save();g.translate(x,y);g.rotate(r);box(c,-3,-1,6,big?34:20,2);g.restore();word(String(m),x-14,y+(big?66:50),big?30:22,0,c)}
+function johtoViiva(m){const x=m*M,y=ground(x);g.globalAlpha=.9;line('#14164a',14,x,y+8,x,y-170);line('#2ee88a',9,x,y+8,x,y-170);g.globalAlpha=1;word('Johtoon',x,y-186,30,7,'#2ee88a')}
 function flag(m){const x=m*M,y=ground(x),f=calm?0:Math.sin(S.t*5)*3;line('#7d3f22',5,x,y+3,x,y-74);poly('#ffb81f',x,y-74,x+50,y-62+f,x,y-46);star('#fff',x+15,y-60+f*.3,8,3.500)}
 function judge(i,x,y,p){at(x,y,1.150,()=>{if(i===0){oval('#2fb3a4',0,30,20,18);oval('#ffd9bf',0,2,16);poly('#d9203a',-17,-6,17,-6,7,-42);oval('#fff',7,-42,6);box('#fff',-19,-11,38,9,4);oval('#ff9d8a',0,5,3.500);eyes2(6,0,2.300);line(INK,2,-5,10,0,12,5,10)}
     else if(i===1){for(const z of[-1,1])at(0,0,z,()=>{line('#d9b98a',4,6,-10,14,-28);line('#d9b98a',4,11,-20,22,-23);oval('#a56a45',18,-6,8,4,-.3)});oval('#a56a45',0,34,19,16);oval('#a56a45',0,4,14,18);oval('#c98f66',0,13,11,10);oval('#ff3344',0,12,6);eyes2(6,0,2.300);line('#2fb3a4',7,-12,25,12,25)}
@@ -202,7 +204,7 @@ function draw(){const l=hill(),c=S.cam||(aim(0),S.cam),z=c.z,sky=g.createLinearG
     const deck=(q,w,o)=>{g.strokeStyle=q;g.lineWidth=w;g.lineCap='butt';g.beginPath();for(let x=TOP-70;x<=0;x+=6)g.lineTo(x,ground(x)+o);g.lineTo(0,ground(-.01)+o);g.stroke()};deck('#a9743f',16,13);deck('#fff',8,3);
     const strip=(q,a,b)=>{g.strokeStyle=q;g.lineWidth=8;g.beginPath();for(let x=a;x<b;x+=4)g.lineTo(x,ground(x)+3);g.lineTo(b,ground(b)+3);g.stroke()};strip('#d9203a',-ZONE,-SWEET);strip('#ffd23f',-SWEET,-.5);
     const x=TOP-34,y=ground(x);box('#8c3044',x-46,y-128,20,132,3);box('#b3453f',x-46,y-138,118,14,5);poly('#fff',x-54,y-136,x+14,y-170,x+82,y-136);line('#7d3f22',6,x+4,y+2,x+4,y-16,x+34,y-10)}
-  for(let m=50;m<=l.hs;m+=10)if(m!==l.k&&m!==l.hs)sign(m,'#8f9bcf');sign(l.k,'#d9203a',1);sign(l.hs,'#1f8f86',1);if(+save.far[S.lv]>10)flag(+save.far[S.lv]);
+  for(let m=50;m<=l.hs;m+=10)if(m!==l.k&&m!==l.hs)sign(m,'#8f9bcf');sign(l.k,'#d9203a',1);sign(l.hs,'#1f8f86',1);if(!S.mp&&+save.far[S.lv]>10)flag(+save.far[S.lv]);if(S.johto&&S.ph!=='done')johtoViiva(S.johto);
   for(let i=0;i<16;i++){const x=(l.k-34+i*8.5)*M+hash(i)*40;if(x>A&&x<B)tonttu(x,ground(x)-1,i,!calm&&S.land&&!S.fell&&(S.ph==='out'||S.ph==='done'&&S.t<2)?Math.abs(Math.sin(S.t*9+i))*20:0)}
   const e=S.ph==='air'?eta():null;
   if(e){oval('#1d1f5c28',S.x,ground(S.x)+4,34*Math.max(.3,1-(ground(S.x)-S.y)/500),6);if(e.t<1.3&&S.tl<0){const ok=e.t>TELE[0]&&e.t<TELE[1]*.7;g.save();g.translate(e.x,ground(e.x));g.rotate(Math.atan(slope(e.x)));g.strokeStyle=ok?'#ffb81f':'#8f9bcf';g.lineWidth=6;g.beginPath();g.ellipse(0,0,30+e.t*80,8+e.t*20,0,0,T);g.stroke();g.restore()}}      // laskukohta: rengas keltaisena, kun on telemarkin aika
@@ -241,7 +243,7 @@ function loop(n){if(!running)return;acc=Math.min(.05,acc+(n-last)/1000);last=n;i
 // ---- Valikot ----
 const STAR='<svg viewBox="0 0 24 24"><path d="M12 1l3.300 7 7.700 1-5.600 5.300 1.400 7.700L12 18.300 5.200 22l1.400-7.700L1 9l7.700-1z"/></svg>';
 const starRow=n=>`<div class="stars" role="img" aria-label="${n} tähteä kolmesta">`+[0,1,2].map(i=>STAR.replace('<svg',`<svg class="${i<n?'':'off'}"`)).join('')+'</div>';
-function panel(t,x,btns,extra=''){$('ti').textContent=t;$('tx').textContent=x;$('ex').innerHTML=extra;$('btns').replaceChildren(...btns.map(([a,f])=>{const b=document.createElement('button');b.textContent=a;b.onclick=()=>f();return b}));
+function panel(t,x,btns,extra=''){$('ti').textContent=t;$('tx').textContent=x;$('ex').innerHTML=extra;$('btns').replaceChildren(...btns.map(([a,f,c])=>{const b=document.createElement('button');b.textContent=a;if(c)b.className=c;b.onclick=()=>f();return b}));
   $('panel').hidden=false;$('panel').scrollTop=0;for(const i of['pause','pads'])$(i).hidden=true;$('home').hidden=!inShell}
 const row=(a,b,ok)=>`<div class="${ok?'ok':''}"><span>${a}</span><b>${b}</b></div>`, LANDS=['tasajalkaa','telemark jäi kesken','telemark'];
 function stop(){running=false;hold=0;hush()}
@@ -288,10 +290,10 @@ function katsoja(){const h=S.katso,to=Math.min(h.n,Math.floor(((Date.now()-h.k)/
   for(let i=0;i<40&&S.k<to&&running;i++){for(const e of h.ev[S.k]||[])tee(e);step(TICK*pace());S.k++}}
 function duel(){demo(0);panel('Moninpeli','Mäkikisa 2–4 hyppääjälle. Jokainen hyppää vuorollaan kolme kierrosta, ja muut katsovat. Pelaa nyt vie avoimeen aulaan, Luo peli antaa koodin kavereille.',
   [['Pelaa nyt',pelaaNyt],['Luo peli',duelLuo],['Liity koodilla',()=>duelKoodi()],['Valikko',menu]])}
-async function duelLuo(){const d=D={isanta:true,avoin:false,muut:{},pist:{}};demo(0);panel('Luodaan peliä...','',[['Peru',duelPois]]);
+async function duelLuo(){const d=D={isanta:true,avoin:false,muut:{},pist:{}};demo(0);panel('Luodaan peliä...','',[['Peru',duelPois,'pois']]);
   try{const k=await KP.luo(0,duelTila,false,PELI);if(D!==d)return;d.koodi=k;aula()}
   catch{if(D===d){D=null;panel('Peli ei auennut','Tarkista verkkoyhteys ja yritä uudelleen.',[['Yritä uudelleen',duelLuo],['Takaisin',duel]])}}}
-async function pelaaNyt(){const d=D={isanta:false,avoin:true,muut:{},pist:{}};demo(0);panel('Etsitään aulaa...','',[['Peru',duelPois]]);
+async function pelaaNyt(){const d=D={isanta:false,avoin:true,muut:{},pist:{}};demo(0);panel('Etsitään aulaa...','',[['Peru',duelPois,'pois']]);
   try{for(const a of await KP.aulat(PELI)){if(D!==d)return;try{await KP.liityAulaan(a.koodi,duelTila);if(D!==d)return KP.lopeta();return aula()}catch{}}   // täyttyneen aulan ohi seuraavaan
     if(D!==d)return;d.isanta=true;d.koodi=await KP.luo(0,duelTila,true,PELI);if(D===d)aula()}   // ei tilaa missään: avataan uusi aula
   catch(e){if(D===d){D=null;panel('Aulaa ei löytynyt',viesti(e),[['Yritä uudelleen',pelaaNyt],['Takaisin',duel]])}}}
@@ -301,7 +303,7 @@ function aula(){if(!D?.d||D.alku)return;const valmis=!!D.mina?.valmis,lista=[{ni
     [[valmis?'En olekaan valmis':'Valmis',()=>KP.valmis(!valmis)],['Poistu aulasta',duelPois]],`${koodi?`<div class="koodi">${esc(koodi)}</div>`:''}<div class="sum">${lista.map(o=>row(esc(o.nimi),o.valmis?'valmis':'odottaa',o.valmis)).join('')}</div>`)}
 function duelKoodi(msg=''){demo(0);panel('Liity kisaan','Kirjoita koodi, jonka sait toiselta hyppääjältä.',[['Liity',duelLiity],['Takaisin',duel]],`<input id="kk" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Kisan koodi">${msg?`<div class="new">${esc(msg)}</div>`:''}`);
   $('kk').onkeydown=e=>{if(e.key==='Enter')duelLiity()};setTimeout(()=>$('kk')?.focus())}
-async function duelLiity(){const k=$('kk')?.value||'',d=D={isanta:false,muut:{},pist:{}};panel('Liitytään...','',[['Peru',duelPois]]);
+async function duelLiity(){const k=$('kk')?.value||'',d=D={isanta:false,muut:{},pist:{}};panel('Liitytään...','',[['Peru',duelPois,'pois']]);
   try{await KP.liity(k,duelTila,PELI);if(D!==d)return;aula()}catch(e){if(D===d){D=null;duelKoodi(viesti(e))}}}
 function duelPois(){KP?.lopeta();D=null;stop();menu()}
 function duelTila(d){if(!D)return;
@@ -311,7 +313,7 @@ function duelTila(d){if(!D)return;
   if(D.alkoi)kulku();else if(!D.alku)aula()}
 function duelLahto(){const d=D,p=D.d,rank=u=>u===p.luoja?0:+(Object.entries(p.paikat||{}).find(([,v])=>v===u)?.[0]??9);
   D.O=[D.me,...Object.keys(D.muut)].sort((a,b)=>rank(a)-rank(b)||(a<b?-1:1));      // hyppyjärjestys: luoja ensin, sitten liittymisjärjestyksessä
-  panel('Valmiina!','',[['Poistu',duelPois]],`<div class="sum">${D.O.map((u,i)=>row(`${i+1}. ${esc(nimi(u))}`,'',u===D.me)).join('')}</div>`);
+  panel('Valmiina!','',[['Poistu',duelPois,'pois']],`<div class="sum">${D.O.map((u,i)=>row(`${i+1}. ${esc(nimi(u))}`,'',u===D.me)).join('')}</div>`);
   const tick=()=>{if(D!==d||d.alkoi)return;const w=d.alku-Date.now();if(w>30){$('tx').textContent=`${HILLS[0].name}. Hyppyjärjestys alla. Kisa alkaa ${Math.ceil(w/1000)} sekunnin kuluttua.`;return setTimeout(tick,Math.min(250,w))}
     d.alkoi=true;kulku()};
   tick()}
@@ -323,21 +325,26 @@ function kulku(){if(!D?.alkoi||D.loppu||D.vaihe==='tulos')return;
   loppu()}
 function vuoro(t){const{r,u}=vuoroOf(t),h=hyppyOf(t),rt=`Hyppy ${r+1}/${KIER()}: ${HILLS[0].rounds[r].text}.`;
   if(D.nyt!==t)Object.assign(D,{nyt:t,since:Date.now(),vaihe:null,ln:-1});
-  if(u===D.me){if(D.vaihe)return;D.vaihe='vuoro';valmistele(r,u);panel('Sinun vuorosi!',rt,[['Hyppää',omaHyppy],['Poistu kisasta',duelPois]],taulu());
+  if(u===D.me){if(D.vaihe)return;D.vaihe='vuoro';valmistele(r,u);panel('Sinun vuorosi!',rt+jt(u),[['Hyppää',omaHyppy],['Poistu kisasta',duelPois]],taulu());
     const d=D;setTimeout(()=>{if(D===d&&d.nyt===t&&d.vaihe==='vuoro')omaHyppy()},15000);return}   // muut odottavat: hyppy alkaa itsestään
-  if(!h){if(!D.vaihe){D.vaihe='odota';valmistele(r,u);panel(nimi(u),`Hyppää seuraavaksi. ${rt}`,[['Poistu kisasta',duelPois]],taulu())}return}
+  if(!h){if(!D.vaihe){D.vaihe='odota';valmistele(r,u);panel(nimi(u),`Hyppää seuraavaksi. ${rt}${jt(u)}`,[['Poistu kisasta',duelPois,'pois']],taulu())}return}
   if(h.n!==D.ln){D.ln=h.n;D.since=Date.now()}
   if(D.vaihe!=='katso'){if(D.vaihe&&D.vaihe!=='odota')return;D.vaihe='katso';valmistele(r,u);S.katso={k:h.k,n:h.n,ev:lue(h.l)};resume();return}
   Object.assign(S.katso,{n:h.n,ev:lue(h.l)});const v=tulosOf(h);
   if(v&&!running&&S.ph==='done')mpValmis();else if(v&&S.k>=h.n){stop();D.vaihe='tulos';naytaTulos(t,v)}}   // tulos tuli vasta nyt, tai näytös ei päättynyt täsmälleen samaan askeleeseen
-function valmistele(r,u){stop();fresh(0);Object.assign(S,{n:r,mp:1,kuka:nimi(u),score:summa(u),seed:(D.d.siemen*7.13+r*31.7)%100});aim(0);hud();draw()}
+// johtoviiva: pituus, jolla hyppääjä nousee johtoon, kun tyylipisteet ovat tavalliset (TYYLI). Ei näy, jos hyppääjä jo johtaa tai kukaan ei ole vielä hypännyt
+const TYYLI=57;
+function johtoon(u){const l=HILLS[0],k=Math.max(0,...D.O.filter(v=>v!==u).map(summa)),need=k-summa(u);if(k<=0||need<0)return null;
+  const d=Math.ceil((l.k+(need+.5-TYYLI-60)/PERM)*2)/2;return d>=30?d:null}
+const jt=u=>{const d=johtoon(u);return d?` Johtoon ${u===D.me?'tarvitset':'tarvitaan'} noin ${half(d)} m.`:''};
+function valmistele(r,u){stop();fresh(0);Object.assign(S,{n:r,mp:1,kuka:nimi(u),score:summa(u),johto:johtoon(u),seed:(D.d.siemen*7.13+r*31.7)%100});aim(0);hud();draw()}
 function omaHyppy(){if(D?.vaihe!=='vuoro')return;const d=D,t=D.nyt,{r}=vuoroOf(t);D.vaihe='hyppy';valmistele(r,D.me);KP.hyppy(r,{k:true,l:'',n:0});
   let l='',n=0;const laheta=()=>{if(D!==d||d.nyt!==t||d.vaihe!=='hyppy')return;if(S.ev!==l||S.k!==n){l=S.ev;n=S.k;KP.hyppy(r,{l,n})}setTimeout(laheta,250)};setTimeout(laheta,250);resume()}
 function mpValmis(){if(!D||D.nyt==null)return;const t=D.nyt,{r,u}=vuoroOf(t),j=S.land;
   if(u===D.me){if(D.vaihe!=='hyppy')return;D.vaihe='tulos';KP.hyppy(r,{l:S.ev,n:S.k,t:[j.d,j.len,j.js.join(','),j.p,j.tele,j.fell].join('|')});return naytaTulos(t,j)}
   const v=tulosOf(hyppyOf(t));if(v&&D.vaihe==='katso'){D.vaihe='tulos';naytaTulos(t,v)}}   // ilman tulosta odotetaan hyppääjää (vuoro())
 function naytaTulos(t,j){const{u}=vuoroOf(t),d=D,l=HILLS[0];D.pist[t]=j.p;S.land={...S.land,...j};S.ph='done';draw();if(!j.fell)chime(660,880,1100);
-  panel(`${nimi(u)}: ${half(j.d)} m`,j.fell?'Pukki pyllähti, mutta nauraa jo!':j.d>=l.hs?'Huikea lento, yli koko mäen!':j.d>=l.k?'Punaisen viivan yli, hienoa!':'',[['Poistu kisasta',duelPois]],
+  panel(`${nimi(u)}: ${half(j.d)} m`,j.fell?'Pukki pyllähti, mutta nauraa jo!':j.d>=l.hs?'Huikea lento, yli koko mäen!':j.d>=l.k?'Punaisen viivan yli, hienoa!':'',[['Poistu kisasta',duelPois,'pois']],
     `<div class="sum">${row('Pituus',half(j.len).replace(',0',''),j.d>=l.k)}${row(`Tyyli: ${j.fell?'kaatui':LANDS[j.tele]}`,half(j.js.reduce((a,b)=>a+b,0)),j.tele===2&&!j.fell)}${row('Hyppy yhteensä',half(j.p))}</div>${taulu()}`);
   setTimeout(()=>{if(D===d&&d.nyt===t){d.vaihe='ohi';kulku()}},NAYTA)}
 function loppu(){D.loppu=true;const s=[...D.O].sort((a,b)=>summa(b)-summa(a)),oma=summa(D.me),sija=1+D.O.filter(u=>summa(u)>oma).length,tasan=D.O.some(u=>u!==D.me&&summa(u)===oma),avoin=D.avoin,t=taulu();
