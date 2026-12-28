@@ -96,6 +96,7 @@ Poro saa kisaan **yhden** varusteen. Varusteet ovat koko tallin yhteisiä, eivä
 - **Viestikisa:** kolme poroa juoksee kukin yhden osuuden. Pelaaja valitsee järjestyksen. Tämä tekee isosta tallista hyödyllisen.
 - **Ikuinen liiga:** aukeaa Revontulisarjan voitosta. Joka kaudella on viisi kisaa, joiden radat ja säät arvotaan. Voitto nostaa vaikeutta yhden pykälän, häviö ei laske sitä. Paras kausi tallentuu, ja sen voi myöhemmin viedä tulostauluun.
 - **Uudet säät:** suojasää (raskas lumi, kestävyys) ja kova pakkanen (lämpö tärkeä).
+- Toteutettu: liigakauden voitto tuo myös puuttuvan varusteen, joten muita pelejä ei ole pakko pelata. Mittaus: tason 1 täysi talli yltää noin kaudelle 5 ja tason 5 täysi talli noin kaudelle 12. Jokainen varuste nopeuttaa omalla radallaan 1–6 prosenttia, eikä mikään ole paras joka radalla.
 
 ## 5. Pelejä, joissa itse ohjataan
 Kisat pysyvät automaattisina. Näissä pelaaja tekee itse:
@@ -120,14 +121,14 @@ Jokainen vaihe on yksin julkaistava ja hauska ilman seuraavia.
 
 1. **Elävä talli:** hoito ja harjoitus peleiksi, ystävyys. Valmis 27.12.
 2. **Metsä ja tasot:** aluevalinta, uusi haku, Käpy, Sammal ja Havu sekä tasot 1–5. Valmis 27.12. Tunturin porot haetaan laaksosta, kunnes tunturin haku valmistuu.
-3. **Varusteet ja Ikuinen liiga:** kuusi varustetta ja loputon tavoite. Tuo yhteydet muihin peleihin.
+3. **Varusteet ja Ikuinen liiga (valmis):** kuusi varustetta ja loputon tavoite. Tuo yhteydet muihin peleihin.
 4. **Tunturin haku ja viestikisa.**
 5. **Poroerotus**, ja jos se toimii, rekiretki.
 6. **Revontuli:** kolme erikoista poroa.
 7. **Vasat.**
 
 ## Tekniset rajat
-- Vanha `porotalli-peli` latautuu aina. Uudet kentät: `love` (ystävyys poroittain), `lv` (taso poroittain), `gear` (saadut varusteet), `league` (kausi ja ennätys), `relay` ja `sort` (erotuksen ennätys).
+- Vanha `porotalli-peli` latautuu aina. Uudet kentät: `love` (ystävyys poroittain), `lv` (taso poroittain), `gear` (saadut varusteet), `on` (valittu varuste), `liiga` (kausi ja ennätys), `relay` ja `sort` (erotuksen ennätys).
 - `bits` on nyt vain poroille, jotka eivät ole kotona. Tasojen myötä se tarkoittaa kotona olevilla matkaa seuraavaan tasoon.
 - `DEER`-listan järjestystä ei muuteta: alue on uusi kenttä, ja karsinat ryhmitellään sen mukaan.
 - Ominaisuuksien katto `MAX` muuttuu porokohtaiseksi. Vastustajien ominaisuudet pysyvät 20:ssä, paitsi Ikuisessa liigassa.

@@ -1,7 +1,7 @@
 # Muutosloki
 
 Yhteenveto repon muutoksista. Tarkat muutokset löytyvät commit-historiasta (`git log`).
-Kaikki muutokset tehtiin 23.–26.12.2026.
+Kaikki muutokset tehtiin 23.–28.12.2026.
 
 ## Pelit valikossa
 
@@ -100,6 +100,7 @@ Kaikki muutokset tehtiin 23.–26.12.2026.
 - Metsä ja tasot 27.12.: uusi haku, jossa porot piiloutuvat kuusten taakse, sekä Käpy, Sammal ja Havu. Kotona olevien porojen palaset nostavat tasoa 1–5, joka kultaa sarvenkärkiä ja nostaa ominaisuuksien kattoa.
 - Porotallissa on nyt yhdeksän poroa.
 - Elävä talli 27.12.: kaikki hoito ja harjoitus pelataan itse: ruokinta, harjaus, takka, nopeus, ylämäki, kestävyys, alamäki ja loppukiri. Odotusajat poistuivat, ja harjoitus väsyttää. Jokaisella porolla on herkku, ja hyvä hoito kerää ystävyyden sydämiä, joista poro oppii temppuja.
+- Varusteet ja Ikuinen liiga 28.12.: poro saa kisaan yhden kuudesta varusteesta, ja osa niistä löytyy muista peleistä. Liigan joka kaudella on viisi arvottua rataa ja säätä (uutta: suojasää ja kova pakkanen), ja voitto vahvistaa vastustajia.
 - Mestaruussarja aukeaa, kun kaikki viisi kisaa on voitettu: kolme kovenevaa sarjaa, viisi kisaa kussakin, pisteet ja ruusukkeet. Sama poro ei saa juosta kahta kisaa peräkkäin.
 - Päivärajat poistuivat: saman hoidon voi antaa uudelleen neljän ja harjoituksen viiden minuutin päästä.
 - Ei lippuja eikä mitään rahalla ostettavaa.
