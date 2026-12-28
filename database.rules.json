@@ -8,6 +8,7 @@
         ".validate": "newData.hasChildren(['rata', 'luotu'])",
         "rata": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() < 5" },
         "luotu": { ".validate": "newData.val() === now" },
+        "peli": { ".validate": "newData.val() === 'maastohiihto' || newData.val() === 'makihyppy'" },
         "$muu": { ".validate": false }
       }
     },
@@ -19,6 +20,21 @@
         "rata": { ".write": "!data.exists() && newData.parent().child('luoja').val() === auth.uid", ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() < 5" },
         "luotu": { ".write": "!data.exists() && newData.parent().child('luoja').val() === auth.uid", ".validate": "newData.val() === now" },
         "avoin": { ".write": "!data.exists() && newData.parent().child('luoja').val() === auth.uid", ".validate": "newData.isBoolean()" },
+        "peli": { ".write": "!data.exists() && newData.parent().child('luoja').val() === auth.uid", ".validate": "newData.val() === 'maastohiihto' || newData.val() === 'makihyppy'" },
+        "siemen": { ".write": "!data.exists() && newData.parent().child('luoja').val() === auth.uid", ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() < 1000" },
+        "hypyt": {
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid && root.child('kaksinpeli').child($koodi).child('alku').exists() && (root.child('kaksinpeli').child($koodi).child('luoja').val() === $uid || root.child('kaksinpeli').child($koodi).child('paikat').child('1').val() === $uid || root.child('kaksinpeli').child($koodi).child('paikat').child('2').val() === $uid || root.child('kaksinpeli').child($koodi).child('paikat').child('3').val() === $uid)",
+            "$i": {
+              ".validate": "$i.matches(/^[0-9]$/) && newData.hasChildren(['k', 'l', 'n'])",
+              "k": { ".validate": "newData.isNumber()" },
+              "l": { ".validate": "newData.isString() && newData.val().length <= 8000" },
+              "n": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100000" },
+              "t": { ".validate": "newData.isString() && newData.val().length <= 80" },
+              "$muu": { ".validate": false }
+            }
+          }
+        },
         "paikat": {
           "$i": {
             ".write": "auth != null && !data.parent().parent().child('alku').exists() && (!data.exists() && newData.val() === auth.uid && data.parent().parent().child('luoja').exists() && data.parent().parent().child('luoja').val() !== auth.uid || data.val() === auth.uid && !newData.exists())",

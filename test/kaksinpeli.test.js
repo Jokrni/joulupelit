@@ -105,3 +105,29 @@ test('alkanut aula poistuu luettelosta, keskeneräistä ei voi poistaa muu kuin 
   await luo('aino', 'QQQQ2345', 1, true);
   await assertSucceeds(remove(ref(db('aino'), 'aulat/QQQQ2345')));
 });
+
+test('kisalla voi olla pelin nimi ja siemen, mutta vain sallittu peli', async () => {
+  const k = (peli, siemen = 5) => update(ref(db('aino')), { [`${P}/luoja`]: 'aino', [`${P}/rata`]: 0, [`${P}/peli`]: peli, [`${P}/siemen`]: siemen, [`${P}/luotu`]: serverTimestamp(), [`${P}/avoin`]: true,
+    [`aulat/${K}`]: { rata: 0, peli, luotu: serverTimestamp() }, [`${P}/pelaajat/aino`]: { nimi: 'aino', yhteys: true } });
+  await assertFails(k('shakki'));
+  await assertFails(k('makihyppy', 5000));
+  await assertSucceeds(k('makihyppy'));
+  await assertFails(set(ref(db('aino'), `${P}/peli`), 'maastohiihto'));
+  await assertSucceeds(get(ref(db('eero'), `aulat/${K}`)));
+});
+
+test('hypyn saa kirjoittaa vain itselleen, vain jäsen ja vasta lähdön jälkeen', async () => {
+  const h = { k: serverTimestamp(), l: '0:p;40:p', n: 40 };
+  await luo('aino'); await liity('eero');
+  await assertFails(set(ref(db('eero'), `${P}/hypyt/eero/0`), h));
+  await set(ref(db('aino'), `${P}/alku`), Date.now() + 5000);
+  await assertSucceeds(set(ref(db('eero'), `${P}/hypyt/eero/0`), h));
+  await assertSucceeds(update(ref(db('eero'), `${P}/hypyt/eero/0`), { l: '0:p;40:p;90:h1', n: 120, t: '95|69|17,17,16|119|2|0' }));
+  await assertSucceeds(set(ref(db('aino'), `${P}/hypyt/aino/2`), h));
+  await assertFails(set(ref(db('eero'), `${P}/hypyt/aino/1`), h));
+  await assertFails(set(ref(db('mari'), `${P}/hypyt/mari/0`), h));
+  await assertFails(set(ref(db('eero'), `${P}/hypyt/eero/x`), h));
+  await assertFails(set(ref(db('eero'), `${P}/hypyt/eero/1`), { ...h, roska: 1 }));
+  await assertFails(set(ref(db('eero'), `${P}/hypyt/eero/1`), { ...h, l: 'x'.repeat(8001) }));
+  await assertFails(set(ref(db('eero'), `${P}/hypyt/eero/1`), { l: '', n: 0 }));
+});

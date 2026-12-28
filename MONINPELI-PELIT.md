@@ -46,6 +46,8 @@ Suunnitelma siitä, miten Maastohiihdon moninpeli (KAKSINPELI.md) laajenee muihi
 - **Taso (ELO):** jokaisella moninpelillä on oma tasoluku, joka nousee voitoista ja laskee tappioista vastustajien tason mukaan. Se on hauska lisä, ei palkinto. Pelaaja laskee luvun itse, joten se on huijattavissa. Kaveriporukassa tämä riittää. Luku näkyy ehkä profiilissa ja aulassa.
 - **Haasteet:** kohdistettua haastetta ei toistaiseksi tehdä. Sen sijaan samaan aikaan pelaavat päätyvät samaan avoimeen aulaan automaattisesti ja nimettöminä, kuten Maastohiihdossa.
 
+**Tilanne 28.12.:** Mäkihyppy on toteutettu (vuorot, katselu painallusten avulla, tulostaulu kierrosten välissä). Seuraavaksi Suksipeli ja Big air samalla mallilla.
+
 ## Hyppypelien katselu (päätetty 28.12.)
 - Muut näkevät vuorossa olevan hypyn lähes suorana, 1–2 sekunnin viiveellä. Viive tasoittaa verkon katkot.
 - Verkossa kulkevat vain hyppääjän painallukset (Lähde, Ponnista, Telemark ja nojaus eteen tai taakse) laskenta-askeleen numeron kanssa. Katsojan puhelin laskee hypyn itse samalla koodilla ja samalla tuulella (`S.seed` kisan siemenestä).

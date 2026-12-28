@@ -24,6 +24,9 @@ h1{font-size:clamp(30px,9vw,40px);line-height:1.05;margin:0 0 8px;font-weight:80
 .stars{display:flex;justify-content:center;gap:4px;margin-bottom:10px}.stars svg{width:46px;fill:#ffb81f}.stars .off{fill:#d5d9ee}
 .sum{display:grid;gap:5px;margin-bottom:12px;text-align:left}.sum div{display:flex;align-items:center;gap:10px;padding:5px 12px;border-radius:14px;background:#eef0fb;font-size:16px;line-height:1.25}.sum .ok{background:#fff1c4}.sum span{flex:1}.sum b{font-weight:800}
 .new{padding:8px 12px;margin-bottom:12px;border-radius:14px;background:#fff1c4}
+.koodi{margin:0 0 14px;padding:10px;border-radius:14px;background:#fff1c4;font-size:34px;font-weight:800;letter-spacing:.12em;user-select:text;-webkit-user-select:text}
+#kk{display:block;width:100%;min-height:52px;margin:0 0 12px;padding:8px 12px;border:2px solid #a3acd6;border-radius:14px;background:#f3f4fd;color:#1d1f5c;font:800 24px Grandstander,sans-serif;text-align:center;letter-spacing:.1em;text-transform:uppercase;user-select:text;-webkit-user-select:text;touch-action:manipulation}
+#kk:focus-visible{outline:3px solid #1d1f5c;outline-offset:2px}
 .how{margin:0 0 14px;padding:0;list-style:none;display:grid;gap:8px;text-align:left;font-size:16px;line-height:1.3}.how b{display:block;color:#b3152f;font-weight:800}
 #pads{position:fixed;inset:auto 0 max(20px,env(safe-area-inset-bottom));display:flex;justify-content:center;align-items:flex-end;gap:10px;padding:0 14px;pointer-events:none}
 #pads button{-webkit-tap-highlight-color:transparent;pointer-events:auto;touch-action:none;font-weight:800;line-height:1.1;padding:4px 0;border-radius:22px;background:#fff;color:#1d1f5c;font-size:16px;width:min(108px,28vw);height:84px;box-shadow:0 5px 0 #a3acd6}
@@ -48,6 +51,7 @@ h1{font-size:clamp(30px,9vw,40px);line-height:1.05;margin:0 0 8px;font-weight:80
 // ---- Säädöt ----
 const M=18, GRAV=265, PULL=205, ZONE=230, SWEET=62, CUE=125, POP=[15,85];     // pikseliä metrissä, painovoima, vauhdin kasvu vauhtimäessä, ponnistusalue ennen nokkaa (px), sen paras loppupää, kehotuksen paikka (jää aikaa reagoida), ponnistuksen voima huonoimmasta parhaaseen
 const RATE=.8, SLOW=.52;                                             // pelin nopeus ja hidastus hyppyrin nokalla (1 = täysi vauhti)
+const TICK=1/60;                                                     // laskenta-askel sekunteina: aina sama, joten sama painallus antaa joka puhelimessa saman hypyn
 const LIFT=.47, DRAG=[14,95], TELE=[.24,1.1], DROP=.5;               // ilman kantavuus hyvässä asennossa, jarrutus hyvässä ja huonossa asennossa, telemarkin aikaikkuna ennen laskua (s), kantavuudesta jää telemarkin jälkeen
 const TIP=2.8, PUSH=4.6, DAMP=2.4, FALL=.72;                          // asennon epävakaus, nojauksen voima, vaimennus, asentovirhe jolla lasku kaatuu (1 = ääriasento)
 const PERM=1.8;                    // pisteitä metriltä K-pisteestä lukien (K-pisteestä saa 60), tuomarit antavat 0–20
@@ -61,7 +65,7 @@ const num=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g,' '), half=n=>(Mat
 const $=i=>document.getElementById(i), cv=$('c');
 let g=cv.getContext('2d');
 const H=960, T=Math.PI*2, INK='#1d1f3c', calm=matchMedia('(prefers-reduced-motion: reduce)').matches, inShell=window.name==='joulupeli', KEY='makihyppy-peli';
-let W=492, running=false, last=0, ac, muted=false, S, hold=0, save={stars:[],best:[],far:[],made:0,tele:0};
+let W=492, running=false, last=0, acc=0, ac, muted=false, S, hold=0, inq=[], save={stars:[],best:[],far:[],made:0,tele:0};
 try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&typeof d==='object'){save={...save,...d};for(const k of['stars','best','far'])if(!Array.isArray(save[k]))save[k]=[];for(const k of['made','tele'])save[k]=+save[k]||0}}catch{}
 const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(save))}catch{}};
 const starsFor=(l,p)=>p>=l.three?3:p>=l.two?2:1;
@@ -76,7 +80,7 @@ const ground=x=>{const h=SHAPES[S.lv],a=x<0?h.up:h.dn,q=Math.abs(x)/Q,i=Math.min
 const slope=x=>x<0?(ground(Math.min(-.01,x+5))-ground(x-5))/(Math.min(-.01,x+5)-x+5):(ground(x+5)-ground(Math.max(0,x-5)))/(x+5-Math.max(0,x-5));
 // vaiheet: gate = puomilla, run = vauhtimäessä, air = lennossa, out = laskun jälkeen, done = tuomarit
 const fresh=(lv=0)=>{S={lv,n:0,log:[],score:0,over:false};return gate()};
-const gate=()=>Object.assign(S,{ph:'gate',t:0,x:TOP,y:ground(TOP),v:0,vy:0,pop:-1,left:0,a:0,va:0,err:0,tl:-1,land:null,fell:0,seed:Math.random()*100,bits:[],notes:[],cheer:-9,cam:null});
+const gate=()=>Object.assign(S,{ph:'gate',t:0,x:TOP,y:ground(TOP),v:0,vy:0,pop:-1,left:0,a:0,va:0,err:0,tl:-1,land:null,fell:0,h:0,k:0,ev:'',seed:Math.random()*100,bits:[],notes:[],cheer:-9,cam:null});
 
 // ---- Ääni ja musiikki ----
 function wake(){try{ac??=new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch{}}
@@ -125,8 +129,9 @@ const chime=(...f)=>f.forEach((q,i)=>setTimeout(()=>beep(q,q*1.02,.2,.1),i*90));
 const round=()=>hill().rounds[Math.min(S.n,hill().rounds.length-1)];
 const gust=t=>round().gust*(Math.sin(t*1.9+S.seed)*.6+Math.sin(t*3.1+S.seed*2.3)*.45+Math.sin(t*.8+S.seed*3.7)*.5)*Math.min(1,t/.7);
 const jumpOff=p=>{S.pop=p;if(p>.93)note('Täydellinen ponnistus!','#ffe45c');else if(p>.6)note('Hyvä ponnistus!');else note('Vähän aikaisin!');beep(300+p*180,520+p*420,.18,.12)};
-// iso nappi: lähtö, ponnistus ja telemark, aina yksi kerrallaan
-function press(){if(!running)return;
+// iso nappi: lähtö, ponnistus ja telemark, aina yksi kerrallaan. Painallus odottaa seuraavan askeleen alkuun (tik)
+function press(){if(running&&!S.katso)inq.push('p')}
+function paina(){if(!running)return;
   if(S.ph==='gate'){S.ph='run';S.t=0;S.v=60;beep(300,220,.2,.1)}
   else if(S.ph==='run'){const d=-S.x;if(S.pop<0&&d<ZONE)jumpOff(d<SWEET?1:1-(d-SWEET)/(ZONE-SWEET))}
   else if(S.ph==='air'){if(S.pop<0&&S.t<.16){S.vy-=POP[1]*.8;S.a=-.05;jumpOff(.8)}else if(S.t>.7&&S.tl<0){S.tl=S.t;beep(620,880,.14,.1)}}}
@@ -138,14 +143,14 @@ function eta(){const o={x:S.x,y:S.y,v:S.v,vy:S.vy,a:S.a,t:S.t,tl:S.tl};for(let i
 function touch(){const l=hill(),d=Math.round(S.x/M*2)/2,e=Math.abs(S.a),mean=S.err/Math.max(.1,S.t),tele=S.tl<0?0:S.t-S.tl>=TELE[0]?2:1,fell=e>FALL-Math.max(0,d-l.hs)*.025?1:0;
   const len=Math.max(0,Math.round(60+PERM*(d-l.k))),base=20-mean*11-e*3-[4.5,2,0][tele]-fell*8;
   const js=[base+(d>=l.k?.5:0),base+(tele===2&&!fell?.5:-1),base-mean*3+(mean<.15?.5:0)].map(p=>Math.round(Math.max(4,Math.min(20,p))*2)/2),p=len+js.reduce((a,b)=>a+b,0);
-  const old=+save.far[S.lv]||0;S.land={d,len,js,p,tele,fell,rec:!fell&&d>old?old?2:1:0};S.log[S.n]=S.land;S.score+=p;S.ph='out';S.t=0;S.y=ground(S.x);S.fell=fell;S.cheer=0;
-  save.made++;if(tele===2&&!fell)save.tele++;if(!fell&&d>old)save.far[S.lv]=d;keep();burst(S.x,S.y,fell?26:12);
+  const old=+save.far[S.lv]||0;S.land={d,len,js,p,tele,fell,rec:!S.katso&&!fell&&d>old?old?2:1:0};S.log[S.n]=S.land;S.score+=p;S.ph='out';S.t=0;S.y=ground(S.x);S.fell=fell;S.cheer=0;
+  if(!S.katso){save.made++;if(tele===2&&!fell)save.tele++;if(!fell&&d>old)save.far[S.lv]=d;keep()}burst(S.x,S.y,fell?26:12);
   if(fell){note('Muks!','#ffb3bd');beep(240,70,.4)}else if(tele===2){note('Telemark!','#ffe45c');chime(660,880,1100)}else{note(tele?'Telemark jäi kesken':'Tasajalkaa');beep(300,180,.2)}hud()}
 function step(dt){S.t+=S.ph==='air'?0:dt;
   if(S.ph==='run'){S.v+=slope(S.x)*PULL*dt;S.x+=S.v*dt;
     if(S.x>=0){S.ph='air';S.t=0;S.y=ground(-.01);S.vy=S.v*.19-(S.pop>=0?POP[0]+(POP[1]-POP[0])*S.pop:0);S.a=S.pop>=0?-(1-S.pop)*.35:-.4;S.va=0;S.err=0;S.x=.01}
     else S.y=ground(S.x)}
-  else if(S.ph==='air'){S.va+=(TIP*S.a+gust(S.t)+hold*PUSH-DAMP*S.va)*dt;S.a+=S.va*dt;if(Math.abs(S.a)>1){S.a=Math.sign(S.a);S.va=0}S.err+=Math.abs(S.a)*dt;fly(S,dt);if(S.y>=ground(S.x))touch()}
+  else if(S.ph==='air'){S.va+=(TIP*S.a+gust(S.t)+S.h*PUSH-DAMP*S.va)*dt;S.a+=S.va*dt;if(Math.abs(S.a)>1){S.a=Math.sign(S.a);S.va=0}S.err+=Math.abs(S.a)*dt;fly(S,dt);if(S.y>=ground(S.x))touch()}
   else if(S.ph==='out'){const s=slope(S.x);S.v+=(s*PULL-(S.fell?190:40)-(s<.12?200:0))*dt;if(s>.12)S.v=Math.max(120,S.v);S.v=Math.max(0,S.v);S.x+=S.v*dt;S.y=ground(S.x);if(S.v<5){S.ph='done';S.t=0;result()}}
   S.bits=S.bits.filter(b=>S.t-b.t<.8&&S.t>=b.t);S.notes=S.notes.filter(n=>S.t-n.t<1.4&&S.t>=n.t);
   aim(dt)}
@@ -209,6 +214,7 @@ function draw(){const l=hill(),c=S.cam||(aim(0),S.cam),z=c.z,sky=g.createLinearG
   for(let i=0;i<44;i++){const q=.6+i%5*.25,x=(((hash(i+.2)*900-cam.x*.3*q)%(W+20))+W+20)%(W+20)-10;oval('#ffffffd8',x,(((hash(i+.6)*H+(calm?0:S.t*50*q))%H)+H)%H,1.400+q)}
   if(S.demo)return;
   const sx=W*c.sx,sy=H*c.sy;
+  if(S.kuka&&S.ph!=='done')word(S.kuka,W/2,96,26,6,'#ffe45c');
   if(S.ph==='gate'||S.ph==='run'){const near=S.ph==='run'&&-S.x<ZONE&&S.pop<0,hit=-S.x<CUE;box(near&&hit?'#d9203a':'#14164acc',W/2-140,112,280,near?46:70,14);if(near)word(hit?'Ponnista!':'Valmiina...',W/2,144,25,0);else{word(`Hyppy ${S.n+1}/${l.rounds.length}`,W/2,141,23,0);word(round().text,W/2,168,19,0,'#ffe45c')}}
   if(S.ph==='air'){word(num(Math.max(0,S.x/M))+' m',W/2,168,60,10);
     const w=94,y=sy-128;if(S.tl<0){box('#14164acc',sx-w-8,y-15,w*2+16,30,15);box('#ffffff40',sx-w,y-7,w*2,14,7);box('#ff8f8f',sx-w,y-7,w*(1-FALL)+4,14,7);box('#ff8f8f',sx+w*FALL-4,y-7,w*(1-FALL)+4,14,7);box('#4fdc9b',sx-w*.28,y-7,w*.56,14,7);const x=sx+S.a*w*.95;oval('#1d1f5c',x,y,13);oval(Math.abs(S.a)<.28?'#ffe45c':'#fff',x,y,10)}}      // asentomittari: pidä pallo vihreällä
@@ -218,12 +224,18 @@ function draw(){const l=hill(),c=S.cam||(aim(0),S.cam),z=c.z,sky=g.createLinearG
 function size(){const d=Math.min(devicePixelRatio||1,2);cv.width=innerWidth*d;cv.height=innerHeight*d;const z=cv.height/H;W=cv.width/z;g.setTransform(z,0,0,z,0,0);draw()}
 function hud(){$('score').innerHTML=`${half(S.score).replace(',0','')}<small>pistettä</small>`}
 const FACE={gate:['Lähde','M12 3v17M5 13l7 7 7-7'],run:['Ponnista','M12 21V4M5 11l7-7 7 7'],air:['Telemark','M4 20h16M8 20l3-8 5 2v6M11 12V5M6 7l5 2 5-2']};let face='';
-function pads(){const air=S.ph==='air',f=FACE[S.ph]?S.ph:'gate',e=air?eta().t:9;$('pads').hidden=S.ph==='out'||S.ph==='done';if(face!==f){face=f;$('go-t').textContent=FACE[f][0];$('go-i').setAttribute('d',FACE[f][1])}
+function pads(){const air=S.ph==='air',f=FACE[S.ph]?S.ph:'gate',e=air?eta().t:9;$('pads').hidden=S.ph==='out'||S.ph==='done'||!!S.katso;if(face!==f){face=f;$('go-t').textContent=FACE[f][0];$('go-i').setAttribute('d',FACE[f][1])}
   for(const[i,d]of[['b-back',-1],['b-fwd',1]]){$(i).classList.toggle('dim',!air);$(i).classList.toggle('held',air&&hold===d)}
   $('b-go').classList.toggle('dim',S.ph==='run'&&(S.pop>=0||-S.x>ZONE)||air&&(S.tl>=0||S.t<.7));$('b-go').classList.toggle('now',S.ph==='gate'||S.ph==='run'&&S.pop<0&&-S.x<CUE||air&&S.tl<0&&e>TELE[0]&&e<TELE[1]*.7)}
+// yksi askel: ensin painallukset, sitten liike. Moninpelissä painallukset kirjataan askeleen numerolla (S.ev), ja katsoja toistaa ne (katsoja())
+function tik(){const k=S.k;if(S.mp&&S.ph==='gate'&&k>=AUTO&&!inq.length)inq.push('p');      // moninpelissä puomille ei jäädä odottamaan
+  for(const e of inq.splice(0)){if(S.mp)S.ev+=`${k}:p;`;paina()}
+  if(hold!==S.h){S.h=hold;if(S.mp)S.ev+=`${k}:h${hold};`}
+  if(S.mp&&S.ph==='air'&&k%30===0)S.ev+=`${k}:c${[S.x,S.y,S.v,S.vy,S.a,S.va,S.err,S.t].map(v=>+v.toFixed(5)).join(',')};`;   // tarkistuspiste: katsojan hyppy ei pääse eroamaan
+  step(TICK*pace());S.k++}
 // hidastuu pehmeästi ennen nokkaa, jotta ponnistuksen ehtii ajoittaa
 const pace=()=>S.ph==='run'?SLOW+(RATE-SLOW)*Math.min(1,Math.max(0,(-S.x-ZONE)/160)):S.ph==='air'?SLOW+(RATE-SLOW)*Math.min(1,S.t/.35):RATE;
-function loop(n){if(!running)return;let dt=Math.min(.05,(n-last)/1000)*pace();last=n;while(dt>0&&running){step(Math.min(dt,1/60));dt-=1/60}
+function loop(n){if(!running)return;acc=Math.min(.05,acc+(n-last)/1000);last=n;if(S.katso)katsoja();else while(acc>=TICK&&running){acc-=TICK;tik()}
   if(!running)return;music();draw();pads();requestAnimationFrame(loop)}
 
 // ---- Valikot ----
@@ -234,7 +246,7 @@ function panel(t,x,btns,extra=''){$('ti').textContent=t;$('tx').textContent=x;$(
 const row=(a,b,ok)=>`<div class="${ok?'ok':''}"><span>${a}</span><b>${b}</b></div>`, LANDS=['tasajalkaa','telemark jäi kesken','telemark'];
 function stop(){running=false;hold=0;hush()}
 // yhden hypyn tulos: tuomarit näkyvät taulujensa kanssa paneelin yläpuolella
-function result(){stop();const j=S.land,l=hill(),lastOne=S.n>=l.rounds.length-1;draw();if(!j.fell)chime(660,880,1100);
+function result(){stop();if(S.mp)return mpValmis();const j=S.land,l=hill(),lastOne=S.n>=l.rounds.length-1;draw();if(!j.fell)chime(660,880,1100);
   panel(half(j.d)+' m',j.fell?'Pukki pyllähti, mutta nauraa jo!':j.rec===2?'Mäen uusi ennätys!':j.d>=l.hs?'Huikea lento, yli koko mäen!':j.d>=l.k?'Punaisen viivan yli, hienoa!':'',[[lastOne?'Lopputulos':'Seuraava hyppy',lastOne?end:next]],
     `<div class="sum">${row('Pituus',half(j.len).replace(',0',''),j.d>=l.k)}${row(`Tyyli: ${j.fell?'kaatui':LANDS[j.tele]}`,half(j.js.reduce((a,b)=>a+b,0)),j.tele===2&&!j.fell)}${row('Hyppy yhteensä',half(j.p))}</div>`)}
 function next(){S.n++;gate();resume()}
@@ -245,12 +257,12 @@ function end(){const lv=S.lv,l=hill(),p=S.score,n=starsFor(l,p),old=+save.best[l
 let logOf=[];
 function demo(lv){logOf=S?.log||[];fresh(lv);Object.assign(S,{ph:'air',x:900,v:470,vy:300,t:1.5,demo:true,over:true});S.y=ground(900)-150;S.cam={z:.8,sx:.34,sy:.3};$('score').innerHTML='';draw()}
 function menu(){demo(0);const l=HILLS[0],b=+save.best[0]||0,f=+save.far[0]||0;
-  panel('Mäkihyppy',b?`Ennätys ${half(b)} pistettä${f?`, pisin lento ${half(f)} m`:''}.`:'Pukki seisoo hyppyrimäen huipulla, ja koko kylä katsoo. Kuinka pitkälle suksilla lentää?',[[b?'Hyppää':'Pelaa',()=>b||save.made?play(0):help(1)],...(b||save.made?[['Ohjaus',()=>help()]]:[])],save.stars[0]?starRow(save.stars[0]):'')}
+  panel('Mäkihyppy',b?`Ennätys ${half(b)} pistettä${f?`, pisin lento ${half(f)} m`:''}.`:'Pukki seisoo hyppyrimäen huipulla, ja koko kylä katsoo. Kuinka pitkälle suksilla lentää?',[...(KP?[['Moninpeli',duel]]:[]),[b?'Hyppää':'Pelaa',()=>b||save.made?play(0):help(1)],...(b||save.made?[['Ohjaus',()=>help()]]:[])],save.stars[0]?starRow(save.stars[0]):'')}
 function help(first){panel(first?'Näin hypätään':'Ohjaus','',first?[['Mäkeen',()=>play(0)],['Valikko',menu]]:[['Valikko',menu]],`<ul class="how"><li><b>Ponnista</b>Napauta, kun Pukki on hyppyrin keltaisella nokalla.</li><li><b>Eteen ja taakse</b>Tuuli heiluttaa Pukkia. Nojaa niin, että pallo pysyy vihreällä. Silloin lento kantaa pisimmälle.</li><li><b>Telemark</b>Napauta juuri ennen lunta, kun nappi muuttuu keltaiseksi. Liian aikaisin tehtynä lento lyhenee.</li></ul>`)}
 function play(lv){fresh(lv);pos=0;resume()}
-function resume(){if(running)return;wake();hold=0;$('panel').hidden=true;$('home').hidden=true;$('pause').hidden=false;face='';pads();document.activeElement?.blur();hud();running=true;last=performance.now();requestAnimationFrame(loop)}
+function resume(){if(running)return;wake();hold=0;acc=0;inq=[];$('panel').hidden=true;$('home').hidden=true;$('pause').hidden=false;face='';pads();document.activeElement?.blur();hud();running=true;last=performance.now();requestAnimationFrame(loop)}
 function pause(){if(!running)return;stop();paused()}
-function paused(){panel('Tauko',`${hill().name}, hyppy ${S.n+1}/${hill().rounds.length}. Kolme tähteä: ${hill().three} pistettä.`,[['Jatka',resume],['Valikko',menu]])}
+function paused(){if(S.mp)return panel('Tauko',S.katso?'Hyppy jatkuu, kun palaat.':'Muut odottavat, kunnes jatkat.',[['Jatka',resume],['Poistu kisasta',duelPois]]);panel('Tauko',`${hill().name}, hyppy ${S.n+1}/${hill().rounds.length}. Kolme tähteä: ${hill().three} pistettä.`,[['Jatka',resume],['Valikko',menu]])}
 $('pause').onclick=pause;$('mute').onclick=()=>{muted=!muted;if(out)out.gain.value=muted?0:1;$('mute').classList.toggle('off',muted);$('mute').setAttribute('aria-label',muted?'Ääni päälle':'Ääni pois');$('mute').blur()};
 $('home').onclick=()=>parent.postMessage('peli-valikko','*');
 $('b-go').addEventListener('pointerdown',e=>{e.preventDefault();press()});$('b-go').onclick=e=>{if(e.detail===0)press()};
@@ -260,8 +272,83 @@ for(const q of['pointerup','pointercancel'])addEventListener(q,e=>{if(thumbs.del
 const TILT={ArrowLeft:-1,ArrowRight:1};addEventListener('keydown',e=>{if(!running)return;if(e.key===' '||e.key==='ArrowUp'){e.preventDefault();if(!e.repeat)press()}if(TILT[e.key]){e.preventDefault();hold=TILT[e.key]}if(e.key==='Escape')pause()});addEventListener('keyup',e=>{if(TILT[e.key]===hold)hold=0});
 addEventListener('contextmenu',e=>e.preventDefault());document.addEventListener('visibilitychange',()=>document.hidden&&pause());addEventListener('blur',()=>{thumbs.clear();hold=0});addEventListener('resize',size);
 
-function boot(d){fresh(0);aim(0);size();const s=d?.S;if(s&&!s.over&&s.ph&&HILLS[s.lv]&&Array.isArray(s.log)&&(s.ph!=='gate'||s.n)){Object.assign(fresh(s.lv),s);hud();if(s.ph==='done'&&s.land)return result();draw();return paused()}menu()}
-window.snap=()=>({S});
+// ---- Moninpeli: 2–4 hyppääjää vuorotellen, kolme kierrosta (MONINPELI-PELIT.md). Yhteys valikon kautta (parent.kaksinpeli), muualla nappia ei näy ----
+// Muut näkevät hypyn VIIVE sekuntia jäljessä: verkossa kulkevat vain painallukset askelten numeroilla (tik()), ja katsojan puhelin laskee hypyn itse samalla tuulella.
+// Pituus ja pisteet tulevat aina hyppääjältä (t), ja ne tulevat taululle vasta, kun hyppy on näytetty.
+const KP=(()=>{try{return inShell&&parent.kaksinpeli||null}catch{return null}})(), PELI='makihyppy', VIIVE=1.5, AUTO=600, ODOTUS=25000, NAYTA=5500;
+let D=null;   // {koodi, avoin, isanta, me, mina, muut: {uid: pelaaja}, d = kisan tila, alku, alkoi, O = hyppyjärjestys, nyt = vuoro, vaihe, since, pist: {vuoro: näytetyt pisteet}, loppu}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'), viesti=e=>/^[A-ZÄÖ].*\.$/.test(e?.message||'')?e.message:'Yhteyttä ei saatu. Tarkista verkko ja yritä uudelleen.';
+const KIER=()=>HILLS[0].rounds.length, nimi=u=>u===D.me?'Sinä':D.muut[u]?.nimi||'Hyppääjä', vuoroOf=t=>({r:t/D.O.length|0,u:D.O[t%D.O.length]}), hyppyOf=t=>{const{r,u}=vuoroOf(t);return D.d.hypyt?.[u]?.[r]};
+const summa=u=>Object.entries(D.pist).reduce((a,[t,p])=>a+(vuoroOf(+t).u===u?p:0),0);
+const taulu=()=>`<div class="sum">${[...D.O].sort((a,b)=>summa(b)-summa(a)).map((u,i)=>row(`${i+1}. ${esc(nimi(u))}${D.muut[u]?.yhteys===false?' (poistui)':''}`,half(summa(u)),u===D.me)).join('')}</div>`;
+const tulosOf=h=>{const v=String(h?.t||'').split('|');if(v.length!==6)return null;const js=v[2].split(',').map(Number);return v.every(x=>x!=='')&&js.length===3?{d:+v[0],len:+v[1],js,p:+v[3],tele:+v[4],fell:+v[5]}:null};
+const lue=l=>{const m={};for(const x of String(l||'').split(';')){const i=x.indexOf(':');if(i>0)(m[+x.slice(0,i)]??=[]).push(x.slice(i+1))}return m};   // askel -> painallukset
+function tee(e){if(e==='p')paina();else if(e[0]==='h')S.h=Math.sign(+e.slice(1))||0;else if(e[0]==='c'){const v=e.slice(1).split(',').map(Number);if(v.length===8&&v.every(isFinite))[S.x,S.y,S.v,S.vy,S.a,S.va,S.err,S.t]=v}}
+function katsoja(){const h=S.katso,to=Math.min(h.n,Math.floor(((Date.now()-h.k)/1000-VIIVE)*60));      // jäljessä olevat askeleet kiinni, enintään 40 kerralla
+  for(let i=0;i<40&&S.k<to&&running;i++){for(const e of h.ev[S.k]||[])tee(e);step(TICK*pace());S.k++}}
+function duel(){demo(0);panel('Moninpeli','Mäkikisa 2–4 hyppääjälle. Jokainen hyppää vuorollaan kolme kierrosta, ja muut katsovat. Pelaa nyt vie avoimeen aulaan, Luo peli antaa koodin kavereille.',
+  [['Pelaa nyt',pelaaNyt],['Luo peli',duelLuo],['Liity koodilla',()=>duelKoodi()],['Valikko',menu]])}
+async function duelLuo(){const d=D={isanta:true,avoin:false,muut:{},pist:{}};demo(0);panel('Luodaan peliä...','',[['Peru',duelPois]]);
+  try{const k=await KP.luo(0,duelTila,false,PELI);if(D!==d)return;d.koodi=k;aula()}
+  catch{if(D===d){D=null;panel('Peli ei auennut','Tarkista verkkoyhteys ja yritä uudelleen.',[['Yritä uudelleen',duelLuo],['Takaisin',duel]])}}}
+async function pelaaNyt(){const d=D={isanta:false,avoin:true,muut:{},pist:{}};demo(0);panel('Etsitään aulaa...','',[['Peru',duelPois]]);
+  try{for(const a of await KP.aulat(PELI)){if(D!==d)return;try{await KP.liityAulaan(a.koodi,duelTila);if(D!==d)return KP.lopeta();return aula()}catch{}}   // täyttyneen aulan ohi seuraavaan
+    if(D!==d)return;d.isanta=true;d.koodi=await KP.luo(0,duelTila,true,PELI);if(D===d)aula()}   // ei tilaa missään: avataan uusi aula
+  catch(e){if(D===d){D=null;panel('Aulaa ei löytynyt',viesti(e),[['Yritä uudelleen',pelaaNyt],['Takaisin',duel]])}}}
+function aula(){if(!D?.d||D.alku)return;const valmis=!!D.mina?.valmis,lista=[{nimi:`${D.mina?.nimi||'Sinä'} (sinä)`,valmis},...Object.values(D.muut).filter(o=>o.yhteys!==false)],key=JSON.stringify([lista,D.koodi]);
+  if(D.naytetty===key)return;D.naytetty=key;const n=lista.length,koodi=!D.avoin&&D.koodi;
+  panel('Aula',`${koodi?'Kerro koodi kavereille. ':''}Kisa alkaa, kun kaikki ovat valmiina. Hyppääjiä ${n}/4${n<2?', odotetaan vielä vähintään yhtä':''}.`,
+    [[valmis?'En olekaan valmis':'Valmis',()=>KP.valmis(!valmis)],['Poistu aulasta',duelPois]],`${koodi?`<div class="koodi">${esc(koodi)}</div>`:''}<div class="sum">${lista.map(o=>row(esc(o.nimi),o.valmis?'valmis':'odottaa',o.valmis)).join('')}</div>`)}
+function duelKoodi(msg=''){demo(0);panel('Liity kisaan','Kirjoita koodi, jonka sait toiselta hyppääjältä.',[['Liity',duelLiity],['Takaisin',duel]],`<input id="kk" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Kisan koodi">${msg?`<div class="new">${esc(msg)}</div>`:''}`);
+  $('kk').onkeydown=e=>{if(e.key==='Enter')duelLiity()};setTimeout(()=>$('kk')?.focus())}
+async function duelLiity(){const k=$('kk')?.value||'',d=D={isanta:false,muut:{},pist:{}};panel('Liitytään...','',[['Peru',duelPois]]);
+  try{await KP.liity(k,duelTila,PELI);if(D!==d)return;aula()}catch(e){if(D===d){D=null;duelKoodi(viesti(e))}}}
+function duelPois(){KP?.lopeta();D=null;stop();menu()}
+function duelTila(d){if(!D)return;
+  if(d.poissa){if(!D.alkoi){D=null;KP.lopeta();panel('Kisa peruttiin','Kisaa ei enää ole.',[['Moninpeli',duel],['Valikko',menu]])}return}
+  Object.assign(D,{d,me:d.uid,mina:d.mina,avoin:d.avoin,muut:Object.fromEntries(d.muut.map(o=>[o.uid,o]))});D.koodi??=d.koodi;
+  if(d.alku&&!D.alku){D.alku=d.alku;return duelLahto()}
+  if(D.alkoi)kulku();else if(!D.alku)aula()}
+function duelLahto(){const d=D,p=D.d,rank=u=>u===p.luoja?0:+(Object.entries(p.paikat||{}).find(([,v])=>v===u)?.[0]??9);
+  D.O=[D.me,...Object.keys(D.muut)].sort((a,b)=>rank(a)-rank(b)||(a<b?-1:1));      // hyppyjärjestys: luoja ensin, sitten liittymisjärjestyksessä
+  panel('Valmiina!','',[['Poistu',duelPois]],`<div class="sum">${D.O.map((u,i)=>row(`${i+1}. ${esc(nimi(u))}`,'',u===D.me)).join('')}</div>`);
+  const tick=()=>{if(D!==d||d.alkoi)return;const w=d.alku-Date.now();if(w>30){$('tx').textContent=`${HILLS[0].name}. Hyppyjärjestys alla. Kisa alkaa ${Math.ceil(w/1000)} sekunnin kuluttua.`;return setTimeout(tick,Math.min(250,w))}
+    d.alkoi=true;kulku()};
+  tick()}
+// vuorot: kierros kerrallaan kaikki järjestyksessä. Poistunut tai jumiin jäänyt hyppääjä ohitetaan, ja seuraava vuoro alkaa vasta, kun edellinen on näytetty
+function kulku(){if(!D?.alkoi||D.loppu||D.vaihe==='tulos')return;
+  for(let t=0;t<D.O.length*KIER();t++){if(D.pist[t]!=null)continue;const{u}=vuoroOf(t),h=hyppyOf(t);
+    if(u!==D.me&&!tulosOf(h)&&(D.muut[u]?.yhteys===false||D.nyt===t&&Date.now()-D.since>ODOTUS)){D.pist[t]=0;continue}
+    return vuoro(t)}
+  loppu()}
+function vuoro(t){const{r,u}=vuoroOf(t),h=hyppyOf(t),rt=`Hyppy ${r+1}/${KIER()}: ${HILLS[0].rounds[r].text}.`;
+  if(D.nyt!==t)Object.assign(D,{nyt:t,since:Date.now(),vaihe:null,ln:-1});
+  if(u===D.me){if(D.vaihe)return;D.vaihe='vuoro';valmistele(r,u);panel('Sinun vuorosi!',rt,[['Hyppää',omaHyppy],['Poistu kisasta',duelPois]],taulu());
+    const d=D;setTimeout(()=>{if(D===d&&d.nyt===t&&d.vaihe==='vuoro')omaHyppy()},15000);return}   // muut odottavat: hyppy alkaa itsestään
+  if(!h){if(!D.vaihe){D.vaihe='odota';valmistele(r,u);panel(nimi(u),`Hyppää seuraavaksi. ${rt}`,[['Poistu kisasta',duelPois]],taulu())}return}
+  if(h.n!==D.ln){D.ln=h.n;D.since=Date.now()}
+  if(D.vaihe!=='katso'){if(D.vaihe&&D.vaihe!=='odota')return;D.vaihe='katso';valmistele(r,u);S.katso={k:h.k,n:h.n,ev:lue(h.l)};resume();return}
+  Object.assign(S.katso,{n:h.n,ev:lue(h.l)});const v=tulosOf(h);
+  if(v&&!running&&S.ph==='done')mpValmis();else if(v&&S.k>=h.n){stop();D.vaihe='tulos';naytaTulos(t,v)}}   // tulos tuli vasta nyt, tai näytös ei päättynyt täsmälleen samaan askeleeseen
+function valmistele(r,u){stop();fresh(0);Object.assign(S,{n:r,mp:1,kuka:nimi(u),score:summa(u),seed:(D.d.siemen*7.13+r*31.7)%100});aim(0);hud();draw()}
+function omaHyppy(){if(D?.vaihe!=='vuoro')return;const d=D,t=D.nyt,{r}=vuoroOf(t);D.vaihe='hyppy';valmistele(r,D.me);KP.hyppy(r,{k:true,l:'',n:0});
+  let l='',n=0;const laheta=()=>{if(D!==d||d.nyt!==t||d.vaihe!=='hyppy')return;if(S.ev!==l||S.k!==n){l=S.ev;n=S.k;KP.hyppy(r,{l,n})}setTimeout(laheta,250)};setTimeout(laheta,250);resume()}
+function mpValmis(){if(!D||D.nyt==null)return;const t=D.nyt,{r,u}=vuoroOf(t),j=S.land;
+  if(u===D.me){if(D.vaihe!=='hyppy')return;D.vaihe='tulos';KP.hyppy(r,{l:S.ev,n:S.k,t:[j.d,j.len,j.js.join(','),j.p,j.tele,j.fell].join('|')});return naytaTulos(t,j)}
+  const v=tulosOf(hyppyOf(t));if(v&&D.vaihe==='katso'){D.vaihe='tulos';naytaTulos(t,v)}}   // ilman tulosta odotetaan hyppääjää (vuoro())
+function naytaTulos(t,j){const{u}=vuoroOf(t),d=D,l=HILLS[0];D.pist[t]=j.p;S.land={...S.land,...j};S.ph='done';draw();if(!j.fell)chime(660,880,1100);
+  panel(`${nimi(u)}: ${half(j.d)} m`,j.fell?'Pukki pyllähti, mutta nauraa jo!':j.d>=l.hs?'Huikea lento, yli koko mäen!':j.d>=l.k?'Punaisen viivan yli, hienoa!':'',[['Poistu kisasta',duelPois]],
+    `<div class="sum">${row('Pituus',half(j.len).replace(',0',''),j.d>=l.k)}${row(`Tyyli: ${j.fell?'kaatui':LANDS[j.tele]}`,half(j.js.reduce((a,b)=>a+b,0)),j.tele===2&&!j.fell)}${row('Hyppy yhteensä',half(j.p))}</div>${taulu()}`);
+  setTimeout(()=>{if(D===d&&d.nyt===t){d.vaihe='ohi';kulku()}},NAYTA)}
+function loppu(){D.loppu=true;const s=[...D.O].sort((a,b)=>summa(b)-summa(a)),oma=summa(D.me),sija=1+D.O.filter(u=>summa(u)>oma).length,tasan=D.O.some(u=>u!==D.me&&summa(u)===oma),avoin=D.avoin,t=taulu();
+  demo(0);chime(660,880,1100,1320);
+  panel(sija>1?`${sija}. sija`:tasan?'Tasapeli!':'Voitto!',sija>1?`Voittaja oli ${nimi(s[0])}. Sait ${half(oma)} pistettä.`:tasan?`Jaoit voiton, ${half(oma)} pistettä.`:`Voitit kisan ${half(oma)} pisteellä!`,
+    [['Uusi kisa',()=>{duelPois();avoin?pelaaNyt():duel()}],['Valikko',duelPois]],t)}
+setInterval(()=>{if(D?.alkoi&&!D.loppu)kulku()},1000);      // ohitukset ja myöhästynyt tulos, vaikka kisan tila ei muuttuisi
+
+function boot(d){fresh(0);aim(0);size();if(KP&&(()=>{try{return parent.moninpeliin?.()}catch{}})())return duel();   // valikon Moninpeli-kortti
+  const s=d?.S;if(s&&!s.over&&!s.mp&&s.ph&&HILLS[s.lv]&&Array.isArray(s.log)&&(s.ph!=='gate'||s.n)){Object.assign(fresh(s.lv),s);hud();if(s.ph==='done'&&s.land)return result();draw();return paused()}menu()}
+window.snap=()=>S?.mp?{}:{S};
 const hot=window.claude?.hot;
 if(inShell){let d;try{d=parent.takeData?.()}catch{}boot(d);parent.postMessage('peli-valmis','*')}
 else{hot?.snapshot(()=>({S}));hot?.ready?hot.ready(boot):boot(hot?.data)}

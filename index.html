@@ -28,7 +28,7 @@ dialog label{display:block;font-size:16px}dialog input{display:block;width:100%;
 #tabs{display:flex;gap:6px;margin:10px 0 4px}#tabs button{flex:1;margin:0;min-height:44px;padding:6px 4px;background:#e8eafb;color:#1d1f5c}#tabs [aria-selected=true]{background:#d9203a;color:#fff}
 </style></head><body>
 <main><h1>Joulupelit</h1><div id="games">
-<section id="moni" hidden><h2>Moninpeli</h2><p>Kisaa muita vastaan, 2–4 pelaajaa. Pelaa nyt vie aulaan, jossa on muita juuri nyt, ja Luo peli antaa koodin kavereille.</p><div><button data-g="maastohiihto">Maastohiihto</button></div></section>
+<section id="moni" hidden><h2>Moninpeli</h2><p>Kisaa muita vastaan, 2–4 pelaajaa. Pelaa nyt vie aulaan, jossa on muita juuri nyt, ja Luo peli antaa koodin kavereille.</p><div><button data-g="maastohiihto">Maastohiihto</button><button data-g="makihyppy">Mäkihyppy</button></div></section>
 <a href="#kalenteri"><img src="kalenteri.jpg" alt="Joulukalenteri, jonka luukkujen takaa paljastuu Pukin talo talviyössä"><div><h2>Joulukalenteri</h2><p id="s-kalenteri">24 luukkua ja jokaisen takana pieni peli.</p></div></a>
 <a href="#porolento"><img src="porolento.jpg" alt="Poro vetää rekeä revontulten alla"><div><h2>Porolento</h2><p id="s-porolento">Lennä, kerää paketit ja väistä kuuset.</p></div></a>
 <a href="#paja"><img src="paja.jpg" alt="Pukin pajan liukuhihna, leluja ja Muori ikkunassa"><div><h2>Pukin paja</h2><p id="s-paja">Tee toivotut lelut ennen kuin hihna loppuu.</p></div></a>
@@ -280,9 +280,10 @@ async function nayta(){const l=lauta();$('ulos').hidden=!!l.ryhma;$('sisalla').h
   catch(e){if(e.code==='permission-denied'){muuta(ilmanRyhmaa);lmsg('Et ole enää tässä ryhmässä.');return nayta()}$('lista').replaceChildren();virhe(e)}}
 async function poistu(){const l=lauta(),f=await yhdista();try{await f.deleteDoc(f.tulos(l.ryhma))}catch{}await f.deleteDoc(f.jasen(l.ryhma));muuta(ilmanRyhmaa);lmsg('Poistuit ryhmästä, ja tuloksesi poistettiin.');return nayta()}
 
-// ---- Moninpeli: 2–4 puhelinta samalla ladulla (KAKSINPELI.md). Pelaa nyt = avoin aula, Luo peli = koodilla. Realtime Database, säännöt database.rules.json ----
-// Peli kutsuu: luo(rata, cb, avoin) -> koodi, liity(koodi, cb) -> rata, aulat() -> [{koodi, rata, n}], liityAulaan(koodi, cb) -> rata, valmis(on), paikka(x, t), maali(aika), lopeta(). Kisa alkaa, kun kaikki ovat valmiina.
-// cb saa kisan tilan aina sen muuttuessa: {koodi, rata, avoin, isanta, alku, mina, muut: [{uid, nimi, x, t, aika, yhteys, valmis}]}
+// ---- Moninpeli: 2–4 puhelinta (KAKSINPELI.md, MONINPELI-PELIT.md). Pelaa nyt = avoin aula, Luo peli = koodilla. Realtime Database, säännöt database.rules.json ----
+// Peli kutsuu: luo(rata, cb, avoin, peli) -> koodi, liity(koodi, cb, peli) -> rata, aulat(peli) -> [{koodi, rata, n}], liityAulaan(koodi, cb) -> rata, valmis(on), paikka(x, t), maali(aika), hyppy(kierros, {k, l, n, t}), lopeta(). Kisa alkaa, kun kaikki ovat valmiina.
+// cb saa kisan tilan aina sen muuttuessa: {koodi, rata, peli, siemen, avoin, isanta, luoja, paikat, alku, mina, muut: [{uid, nimi, x, t, aika, yhteys, valmis}], hypyt: {uid: [{k, l, n, t}]}}. Ajat (alku, k) ovat tämän laitteen kellossa.
+const PELIT=['maastohiihto','makihyppy'], peliOf=d=>d.peli||'maastohiihto';   // vanhoissa kisoissa ei ole pelin nimeä: ne ovat hiihtoa
 const AULA=4, VANHA=3600000;
 let rd=null, kp=null;
 function tietokanta(){return rd??=(async()=>{const f=await yhdista(),R=await import(SDK+'database.js'),db=R.getDatabase(f.app);if(EMU)R.connectDatabaseEmulator(db,'127.0.0.1',9000);
@@ -295,7 +296,8 @@ function kuuntele(R,k,cb,{isanta=false,avoin=false,paikka=null}={}){const me=R.f
       if(d.alku&&kp?.k===k&&!kp.alkoi){kp.alkoi=true;R.onDisconnect(oma).cancel();if(slot)R.onDisconnect(slot).cancel();R.onDisconnect(y).set(false)}
       if(!d.alku){const mukana=Object.values(pp).filter(o=>o.yhteys!==false);   // kaikki valmiina: kuka tahansa asettaa lähtöhetken, ensimmäinen ehtii
         if(mukana.length>=2&&mukana.every(o=>o.valmis))R.update(R.ref(R.db),{[`${p}/alku`]:Date.now()+R.ero()+5000,...(d.avoin?{[`aulat/${k}`]:null}:{})}).catch(()=>{})}
-      cb({koodi:k,rata:d.rata,avoin:!!d.avoin,isanta:d.luoja===me,alku:d.alku?d.alku-R.ero():null,mina:pp[me]||null,muut})},()=>cb({poissa:true}))];
+      const hypyt={};for(const[u,l]of Object.entries(d.hypyt||{}))hypyt[u]=Object.assign([],...Object.entries(l||{}).map(([i,h])=>({[i]:{...h,k:h.k-R.ero()}})));   // hyppyjen alkuhetket tämän laitteen kelloon
+      cb({koodi:k,uid:me,rata:d.rata,peli:peliOf(d),siemen:+d.siemen||0,avoin:!!d.avoin,isanta:d.luoja===me,luoja:d.luoja,paikat:d.paikat||{},alku:d.alku?d.alku-R.ero():null,mina:pp[me]||null,muut,hypyt})},()=>cb({poissa:true}))];
   kp={R,k,me,oma,y,slot,irti,isanta,avoin,paikka,alkoi:false}}
 function lopeta(){if(!kp)return;const{R,k,me,oma,y,slot,irti,isanta,avoin,paikka,alkoi}=kp,p=`kaksinpeli/${k}`;kp=null;irti.forEach(f=>f());
   for(const r of[y,oma,slot])if(r)R.onDisconnect(r).cancel().catch(()=>{});
@@ -309,23 +311,24 @@ async function aulaan(R,k,d,cb){const me=R.f.uid,p=`kaksinpeli/${k}`,uusi={nimi:
   for(const i of oma?[oma]:[1,2,3].filter(i=>!d.paikat?.[i]))try{await R.update(R.ref(R.db),{[`${p}/paikat/${i}`]:me,[`${p}/pelaajat/${me}`]:uusi});kuuntele(R,k,cb,{avoin:!!d.avoin,paikka:i});return d.rata}catch{}
   throw Error(d.avoin?'Aula ehti täyttyä. Yritä uudelleen.':'Kisassa on jo neljä hiihtäjää.')}
 window.kaksinpeli=BOARD?{
-  async luo(rata,cb,avoin=false){lopeta();const R=await tietokanta(),me=R.f.uid;
+  async luo(rata,cb,avoin=false,peli='maastohiihto'){lopeta();const R=await tietokanta(),me=R.f.uid,siemen=crypto.getRandomValues(new Uint16Array(1))[0]%1000;   // siemen: tuuli ja muut sattumat ovat kaikille samat
     for(let i=0;;i++){const k=[...crypto.getRandomValues(new Uint8Array(8))].map(x=>KIRJAIMET[x%32]).join(''),p=`kaksinpeli/${k}`;   // varattu koodi hylätään, ja arvotaan uusi
-      try{await R.update(R.ref(R.db),{[p+'/luoja']:me,[p+'/rata']:rata,[p+'/luotu']:R.serverTimestamp(),[`${p}/pelaajat/${me}`]:{nimi:kpNimi(avoin),yhteys:true,valmis:false},
-        ...(avoin?{[p+'/avoin']:true,[`aulat/${k}`]:{rata,luotu:R.serverTimestamp()}}:{})});kuuntele(R,k,cb,{isanta:true,avoin});return k}
+      try{await R.update(R.ref(R.db),{[p+'/luoja']:me,[p+'/rata']:rata,[p+'/peli']:peli,[p+'/siemen']:siemen,[p+'/luotu']:R.serverTimestamp(),[`${p}/pelaajat/${me}`]:{nimi:kpNimi(avoin),yhteys:true,valmis:false},
+        ...(avoin?{[p+'/avoin']:true,[`aulat/${k}`]:{rata,peli,luotu:R.serverTimestamp()}}:{})});kuuntele(R,k,cb,{isanta:true,avoin});return k}
       catch(e){if(i>3)throw e}}},
-  async liity(koodi,cb){lopeta();const k=kpKoodi(koodi),R=await tietokanta(),me=R.f.uid,d=(await R.get(R.ref(R.db,`kaksinpeli/${k}`))).val();
-    if(!d)throw Error('Tällä koodilla ei löytynyt kisaa. Tarkista koodi.');if(d.alku)throw Error('Kisa on jo alkanut.');return aulaan(R,k,d,cb)},
-  async aulat(){const R=await tietokanta(),me=R.f.uid,nyt=Date.now()+R.ero(),a=(await R.get(R.query(R.ref(R.db,'aulat'),R.orderByChild('luotu'),R.limitToLast(20)))).val()||{},out=[];
+  async liity(koodi,cb,peli='maastohiihto'){lopeta();const k=kpKoodi(koodi),R=await tietokanta(),me=R.f.uid,d=(await R.get(R.ref(R.db,`kaksinpeli/${k}`))).val();
+    if(!d)throw Error('Tällä koodilla ei löytynyt kisaa. Tarkista koodi.');if(peliOf(d)!==peli)throw Error(`Tämä koodi on ${peliOf(d)==='makihyppy'?'Mäkihypyn':'Maastohiihdon'} kisaan. Liity siihen ${peliOf(d)==='makihyppy'?'Mäkihypystä':'Maastohiihdosta'}.`);if(d.alku)throw Error('Kisa on jo alkanut.');return aulaan(R,k,d,cb)},
+  async aulat(peli='maastohiihto'){const R=await tietokanta(),me=R.f.uid,nyt=Date.now()+R.ero(),a=(await R.get(R.query(R.ref(R.db,'aulat'),R.orderByChild('luotu'),R.limitToLast(20)))).val()||{},out=[];
     await Promise.all(Object.entries(a).map(async([k,q])=>{const d=(await R.get(R.ref(R.db,`kaksinpeli/${k}`)).catch(()=>null))?.val(),n=Object.values(d?.pelaajat||{}).filter(o=>o.yhteys!==false).length;
       if(!d||d.alku||nyt-q.luotu>VANHA)return R.remove(R.ref(R.db,`aulat/${k}`)).catch(()=>{});   // alkaneet ja vanhat pois luettelosta
-      if(n&&n<AULA&&([1,2,3].some(i=>!d.paikat?.[i])||d.luoja===me||Object.values(d.paikat||{}).includes(me)))out.push({koodi:k,rata:q.rata,n})}));
+      if(n&&n<AULA&&(q.peli||'maastohiihto')===peli&&([1,2,3].some(i=>!d.paikat?.[i])||d.luoja===me||Object.values(d.paikat||{}).includes(me)))out.push({koodi:k,rata:q.rata,n})}));
     return out.sort((x,y)=>y.n-x.n)},
   async liityAulaan(koodi,cb){lopeta();const k=kpKoodi(koodi),R=await tietokanta(),d=(await R.get(R.ref(R.db,`kaksinpeli/${k}`))).val();
     if(!d?.avoin)throw Error('Aula ei ole enää auki.');if(d.alku)throw Error('Kisa on jo alkanut.');return aulaan(R,k,d,cb)},
   valmis(on){if(kp&&!kp.alkoi)kp.R.update(kp.oma,{valmis:!!on}).catch(()=>{})},
   paikka(x,t){if(kp)kp.R.update(kp.oma,{x:Math.max(0,Math.min(5000,Math.round(x*10)/10)),t:Math.max(0,Math.min(3600,Math.round(t*100)/100))}).catch(()=>{})},
   maali(aika){if(kp)kp.R.update(kp.oma,{aika:Math.max(.1,Math.min(3600,aika))}).catch(()=>{})},
+  hyppy(i,o){if(kp)kp.R.update(kp.R.ref(kp.R.db,`kaksinpeli/${kp.k}/hypyt/${kp.me}/${i}`),o.k===true?{...o,k:kp.R.serverTimestamp()}:o).catch(()=>{})},   // hyppypelit: painallukset (l), laskettu askel (n) ja tulos (t)
   lopeta}:null;
 const NAKYMA={kaikki,ryhma:nayta,profiili};
 async function valilehti(t){for(const b of $('tabs').children)b.setAttribute('aria-selected',b.dataset.t===t);for(const k in NAKYMA)$('t-'+k).hidden=k!==t;try{await NAKYMA[t]()}catch(e){virhe(e)}}
