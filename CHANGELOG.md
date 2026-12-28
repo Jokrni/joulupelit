@@ -222,6 +222,8 @@ Kaikki muutokset tehtiin 23.–28.12.2026.
 - Kaksinpeli on nyt Moninpeli. Valikon ylin kortti Moninpeli avaa Maastohiihdon tai Mäkihypyn suoraan moninpeliin, ja kummankin pelin omassa valikossa Moninpeli on ensimmäinen nappi. Kortti ja napit näkyvät vain osoitteessa joulupukkipeli.web.app.
 - Mäkihypyn moninpeli: 2–4 hyppääjää, kolme kierrosta. Jokainen hyppää vuorollaan, ja muut katsovat hypyn 1,5 sekunnin viiveellä. Tulostaulu näkyy jokaisen hypyn jälkeen. Tuuli on kaikille sama, ja poistunut ohitetaan.
 - Verkossa kulkevat vain painallukset. Katsojan puhelin laskee hypyn itse, ja pituus ja pisteet tulevat hyppääjältä. Mäkihypyn laskenta etenee nyt aina 1/60 sekunnin askelin (`TICK`, `tik()`). Botti sai vanhalla ja uudella koodilla täsmälleen samat pisteet.
+- Hiontaa: johtoviiva mäessä, lähtölaskennat vuoro-, odotus- ja tulosruuduissa, Poistu-nappi ei näytä pääpainikkeelta. Kisasta ei poistu vahingossa: talonappi on piilossa, Poistu kysyy varmistuksen, eikä takaisin-ele sulje peliä. Taustalla käynyttä hyppääjää odotetaan minuutti, ja pistetaulu pysyy kaikilla samana.
+- Botit: jos avoimeen aulaan ei tule ketään 20 sekunnissa, Tuisku ja Nappi hyppäävät kanssasi (nimissä merkintä botti). Tuisku saa kolmesta hypystä noin 330 pistettä ja Nappi noin 260.
 - Kisoilla on pelin nimi (`peli`) ja siemen (`siemen`), ja hypyt tallentuvat kohtaan `hypyt`. Aulat eivät sekoitu pelien välillä. Säännöt: 2 uutta testiä, yhteensä 34. Selaintesti kolmella selaimella meni läpi: katsojat laskivat jokaisen hypyn samaksi kuin hyppääjä. Oikeilla puhelimilla ei ole vielä kokeiltu.
 
 ## Musiikki (27.12.)
