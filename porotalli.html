@@ -279,7 +279,7 @@ const shaken=(x,y)=>U.tr?U.tr.filter(q=>Math.abs(x-q.x)<52&&y>q.y-150&&y<q.y+22)
 function tap(x,y){if(!U||U.end)return;U.go=1;U.rings.push({x,y,t:clock});let any=false;
   const q=shaken(x,y),up=q&&U.d.find(d=>d.h&&U.tr[d.h-1]===q);if(q){q.s=.7;q.f=clock}
   if(up){const m=x>q.x?-1:1;Object.assign(up,{h:0,idle:0,x:q.x+m*30,y:q.y+12,px:m*150,py:20});U.rings.pop();return chime(1175,1568)}
-  for(const d of U.d){if(d.in||d.h)continue;d.idle=0;const dx=d.x-x,dy=d.y-14-y,q=Math.hypot(dx,dy)||1;if(q>SCARE)continue;any=true;const f=PUSH*(1-q/SCARE*.45);d.px=dx/q*f;d.py=dy/q*f}
+  for(const d of U.d){if(d.in||d.h)continue;d.idle=0;const dx=d.x-x,dy=d.y-14-y,q=Math.hypot(dx,dy)||1;if(q>SCARE)continue;any=true;U.ok=1;const f=PUSH*(1-q/SCARE*.45);d.px=dx/q*f;d.py=dy/q*f}
   any?beep(1250,1180,.16,.07):beep(700,660,.08,.03)}
 function stepHunt(dt){const p=pen(),b=field();U.rings=U.rings.filter(r=>clock-r.t<.5&&clock>=r.t);
   if(U.tr){for(const[i,q]of U.tr.entries()){q.s=Math.max(0,q.s-dt);q.n-=dt;if(q.n<0){const d=U.d.find(d=>d.h===i+1);q.s=.8;q.n=rand(...(d?WOODS.shake:WOODS.trick));if(d&&!U.end){q.b=clock;beep(1500+i*40,1450+i*40,.12,.05);setTimeout(()=>beep(1700+i*40,1650+i*40,.14,.04),110)}}}
@@ -292,12 +292,12 @@ function stepHunt(dt){const p=pen(),b=field();U.rings=U.rings.filter(r=>clock-r.
       if(d.y>H-130){d.y=H-130;d.py*=-.4;d.a=-d.a}
       if(d.y<p.y1+34){if(Math.abs(d.x-p.x)<p.gate){d.in=++U.got;chime(784,988,1175)}else{d.y=p.y1+34;d.py=Math.abs(d.py)*.4;d.a=Math.abs(Math.sin(d.a))}}}
     const v=Math.hypot(d.vx,d.vy);d.ph+=dt*(3+v*.055);d.run=Math.min(1,v/90);if(Math.abs(d.vx)>6)d.f=Math.sign(d.vx)}
-  if(U.end){U.end+=dt;if(U.end>1.3)caught()}else{U.t=Math.max(0,U.t-dt);if(U.t<=0||U.got>=HERD)U.end=.01}}
+  if(U.end){U.end+=dt;if(U.end>1.3)caught()}else{if(U.go||U.tr)U.t=Math.max(0,U.t-dt);if(U.t<=0||U.got>=HERD)U.end=.01}}
 function caught(){const n=U.got,area=U.area,again=()=>hunt(area);running=false;let txt,extra='',o=null;
   if(n){save.hunts++;if(!mine().length){o={bits:[],join:[],moss:0};join(DEER[0].id,o)}else o=gain(n>=HERD?3:n>=3?2:1,area)}
   if(area==='metsa'){save.woods++;if(n>=HERD)save.full++}
   keep();U=null;view='talli';
-  if(!n)txt=area==='metsa'?'Porot pysyivät piilossa. Napauta kuusta, josta kuuluu kello, ja ohjaa poro heti portille.':'Porot jäivät tällä kertaa laitumelle. Kokeile napauttaa ihan poron taakse, niin se lähtee eteenpäin.';
+  if(!n)txt=area==='metsa'?'Porot pysyivät piilossa. Napauta kuusta, josta kuuluu kello, ja ohjaa poro heti portille.':'Porot jäivät tällä kertaa laitumelle. Napauta läheltä poroa sen alapuolelta, niin se juoksee ylös portille.';
   else txt=n>=HERD?'Koko tokka on aitauksessa!':`Aitaukseen tuli ${n} ${n===1?'poro':'poroa'} viidestä.`;
   panel(o?.join.length?'Tervetuloa talliin!':n?'Hyvä haku!':'Ei hätää!',txt,[['Talliin',talli],['Uusi haku',again]],o?prize(o):'')}
 const prize=o=>{const got=[...o.bits.map(([k,n])=>`<b>+${n}</b> ${n===1?'palanen':'palasta'}: ${def(k).bit}${o.join.includes(k)||!step(k)||(o.up||[]).some(u=>u[0]===k)?'':` (${save.bits[k]}/${step(k)})`}`),...o.join.map(k=>`<b>${def(k).name}</b> muutti talliin. ${def(k).text}`),...(o.up||[]).map(([k,n])=>`<b>${def(k).name} nousi tasolle ${n}!</b> Sen ominaisuudet voivat nyt nousta lukuun ${MAX+n-1}.`),...(o.moss?['<b>+1</b> eväsjäkälä']:[])];return got.length?`<div class="new">${got.join('<br>')}</div>`:''};
@@ -558,7 +558,11 @@ function drawHunt(){const wood=U.area==='metsa'&&U.tr,p=pen(),b=field(),q=g.crea
   else for(const d of all)if(!d.in)one(d);
   for(const r of U.rings){const u=(clock-r.t)*2;g.globalAlpha=1-u;g.strokeStyle='#d9203a';g.lineWidth=5;g.beginPath();g.arc(r.x,r.y,14+u*60,0,T);g.stroke();g.globalAlpha=1}
   if(wood&&!U.end&&!U.got&&U.t>WOODS.time-9){word('Napauta kuusta, jossa kello soi,',W/2,H-50,25,8);word('ja ohjaa poro heti portille',W/2,H-20,25,8)}
-  if(!wood&&U.t>HUNT-7&&!U.end&&!U.got){word('Napauta poron taakse,',W/2,H-62,27,8);word('niin se juoksee eteenpäin',W/2,H-28,27,8)}
+  // opastus: sormi näyttää paikan poron alapuolelta, kunnes ensimmäinen poro lähtee liikkeelle. Aika alkaa ensimmäisestä napautuksesta
+  if(!wood&&!U.ok&&!U.end){const d=all.find(d=>!d.in);if(d){const k=calm?0:Math.max(0,Math.sin(clock*4)),x=d.x,y=d.y+34;g.globalAlpha=.35+.5*k;g.strokeStyle='#d9203a';g.lineWidth=5;g.beginPath();g.arc(x,y,16+(1-k)*16,0,T);g.stroke();g.globalAlpha=1;
+    line('#1f9d78',7,x,d.y-78,x,d.y-108);poly('#1f9d78',x-15,d.y-102,x,d.y-126,x+15,d.y-102);
+    at(x,y+(1-k)*12,1,()=>{for(const[c,w]of[[INK,6],['#ffd9bf',0]]){line(c,15+w,0,6,0,40);line(c,30+w,2,44,8,54)}line('#d9203a',34,8,72,9,78)})}}
+  if(!wood&&U.t>HUNT-7&&!U.end&&!U.got){word('Napauta poron alapuolelta,',W/2,H-62,27,8);word('niin se juoksee ylös portille',W/2,H-28,27,8)}
   if(U.end)word(U.got>=HERD?'Kaikki koossa!':'Aika loppui',W/2,H*.5,46,10,'#ffe45c')}
 
 const M=26, LANE=[-6,22,50,80], gy=x=>-height(x/M)*M;
@@ -681,19 +685,27 @@ function result(){const q=save.last;running=false;R=null;view='talli';if(!q)retu
 const cupFirst=(q,b)=>q.cup?b.reverse():b;                             // sarjassa pääpainike vie sarjataulukkoon
 const esc=s=>String(s).replace(/[&<>"]/g,c=>`&#${c.charCodeAt(0)};`);
 const okPrize=o=>({bits:(o?.bits||[]).filter(b=>def(b[0])).map(b=>[b[0],num(b[1])]),join:(o?.join||[]).filter(def),up:(o?.up||[]).filter(b=>def(b[0])).map(b=>[b[0],num(b[1],2,2,LEVEL.length+1)]),moss:num(o?.moss)});
-function help(){panel('Ohjeet','',[['Talliin',talli]],`<ul class="how"><li><b>Porojen haku</b>Napauta poron taakse, niin se juoksee poispäin. Ohjaa porot portista aitaukseen.</li><li><b>Palaset</b>Haku ja kisat tuovat palasia. Kun niitä on tarpeeksi, uusi poro muuttaa talliin. Napauta poron nimeä ja valitse, kenen jälkiä seuraat.</li><li><b>Metsä</b>Aukeaa, kun Pyrykisa menee kolmen parhaan joukkoon. Napauta kuusta, jossa kello soi, ja ohjaa poro portille ennen kuin se piiloutuu uudelleen.</li><li><b>Tasot</b>Kotona olevan poron palaset nostavat sen tasoa. Jokainen taso kultaa yhden sarvenkärjen ja nostaa ominaisuuksien kattoa. Valitse Harjoitus-sivulla, kenelle keräät.</li><li><b>Hoito ja harjoitus</b>Ruoki vetämällä toivottu ruoka suuhun, ja harjaa hankaamalla ja lämmitä heittämällä puita takkaan. Harjoituksessa hyvä suoritus kasvattaa ominaisuutta enemmän. Harjoitus väsyttää, harjaus virkistää.</li><li><b>Ystävyys</b>Hyvä hoito kerää sydämiä, jotka eivät katoa. Napauta edustajaa tallissa, niin näet, mitä se osaa.</li><li><b>Luonne</b>Jokaisella porolla on oma luonne, joka näkyy kisassa. Kaikki säästävät hieman voimia toisen takana.</li><li><b>Kisat</b>Edustaja juoksee itse. Jos voimat loppuvat kesken, vauhti hidastuu eikä loppukiri onnistu. Poro lepää myös pelin ollessa kiinni.</li><li><b>Mestaruussarja</b>Aukeaa, kun kaikki viisi kisaa on voitettu. Pisteet lasketaan yhteen, ja poroja pitää vuorotella.</li><li><b>Varusteet</b>Poro saa kisaan yhden varusteen. Osa löytyy tallin kisoista ja metsästä, osa muista peleistä.</li><li><b>Ikuinen liiga</b>Aukeaa, kun Revontulisarja on voitettu. Joka kaudella on viisi uutta rataa ja säätä, ja voitto vahvistaa vastustajia.</li></ul>`)}
+function help(){panel('Ohjeet','',[['Talliin',talli]],`<ul class="how"><li><b>Porojen haku</b>Napauta poron alapuolelta, niin se juoksee ylös. Ohjaa porot portista aitaukseen.</li><li><b>Palaset</b>Haku ja kisat tuovat palasia. Kun niitä on tarpeeksi, uusi poro muuttaa talliin. Napauta poron nimeä ja valitse, kenen jälkiä seuraat.</li><li><b>Metsä</b>Aukeaa, kun Pyrykisa menee kolmen parhaan joukkoon. Napauta kuusta, jossa kello soi, ja ohjaa poro portille ennen kuin se piiloutuu uudelleen.</li><li><b>Tasot</b>Kotona olevan poron palaset nostavat sen tasoa. Jokainen taso kultaa yhden sarvenkärjen ja nostaa ominaisuuksien kattoa. Valitse Harjoitus-sivulla, kenelle keräät.</li><li><b>Hoito ja harjoitus</b>Ruoki vetämällä toivottu ruoka suuhun, ja harjaa hankaamalla ja lämmitä heittämällä puita takkaan. Harjoituksessa hyvä suoritus kasvattaa ominaisuutta enemmän. Harjoitus väsyttää, harjaus virkistää.</li><li><b>Ystävyys</b>Hyvä hoito kerää sydämiä, jotka eivät katoa. Napauta edustajaa tallissa, niin näet, mitä se osaa.</li><li><b>Luonne</b>Jokaisella porolla on oma luonne, joka näkyy kisassa. Kaikki säästävät hieman voimia toisen takana.</li><li><b>Kisat</b>Edustaja juoksee itse. Jos voimat loppuvat kesken, vauhti hidastuu eikä loppukiri onnistu. Poro lepää myös pelin ollessa kiinni.</li><li><b>Mestaruussarja</b>Aukeaa, kun kaikki viisi kisaa on voitettu. Pisteet lasketaan yhteen, ja poroja pitää vuorotella.</li><li><b>Varusteet</b>Poro saa kisaan yhden varusteen. Osa löytyy tallin kisoista ja metsästä, osa muista peleistä.</li><li><b>Ikuinen liiga</b>Aukeaa, kun Revontulisarja on voitettu. Joka kaudella on viisi uutta rataa ja säätä, ja voitto vahvistaa vastustajia.</li></ul>`)}
 function pause(){if(!running)return;running=false;finger=null;if(P){P.hold=0;P.f=null;P.drag=-1}paused()}
 function paused(){const on=()=>{play();if(view==='kisa')$('pads').hidden=false};panel('Tauko',view==='puuha'?'Poro odottaa kärsivällisesti.':view==='haku'?'Porot jäivät odottamaan.':'Kisa odottaa juuri tässä kohdassa.',[['Jatka',on],view==='puuha'?['Lopeta',talli]:view==='haku'?['Lopeta haku',()=>U.got?caught():talli()]:['Tulokseen',result]])}
 $('pause').onclick=pause;$('skip').onclick=()=>running&&result();$('fast').onclick=()=>{if(R){R.fast=!R.fast;$('fast').textContent=R.fast?'Hidasta':'Nopeuta'}};
 $('mute').onclick=()=>{muted=!muted;if(out)out.gain.value=muted?0:1;$('mute').classList.toggle('off',muted);$('mute').setAttribute('aria-label',muted?'Ääni päälle':'Ääni pois');$('mute').blur()};
 let finger=null;                                                     // sormi, jolla puuhaa pelataan
 $('home').onclick=()=>{pass();keep();parent.postMessage('peli-valikko','*')};
-addEventListener('pointerdown',e=>{if(e.target.closest?.('button,#panel'))return;wake();
-  if(running&&view==='puuha'){if(finger!==null)return;e.preventDefault();finger=e.pointerId;const z=H/innerHeight;return press(e.clientX*z,e.clientY*z)}
-  if(running&&view==='haku'){e.preventDefault();const z=H/innerHeight;return tap(e.clientX*z,e.clientY*z)}
-  if(home){const h=hit.find(q=>e.clientX>q[1]&&e.clientX<q[2]&&e.clientY>q[3]&&e.clientY<q[4]);if(h)choose(h[0],1)}});
-addEventListener('pointermove',e=>{if(running&&view==='puuha'&&e.pointerId===finger){const z=H/innerHeight;drag(e.clientX*z,e.clientY*z)}});
-for(const n of['pointerup','pointercancel'])addEventListener(n,e=>{if(e.pointerId===finger){finger=null;if(running&&view==='puuha')lift()}});
+// Kosketus kuunnellaan suoraan pelialueelta. touch-tapahtumat ovat varalla puhelimille, joissa pointer-tapahtuma ei tule perille (seen = viimeisin pointer)
+let seen=-1e9;
+function down(id,x,y,first){wake();const z=H/innerHeight;
+  if(running&&view==='puuha'){if(finger!==null&&!first)return;finger=id;return press(x*z,y*z)}
+  if(running&&view==='haku')return tap(x*z,y*z);
+  if(home){const h=hit.find(q=>x>q[1]&&x<q[2]&&y>q[3]&&y<q[4]);if(h)choose(h[0],1)}}
+function move(id,x,y){if(running&&view==='puuha'&&id===finger){const z=H/innerHeight;drag(x*z,y*z)}}
+function up(id){if(id===finger){finger=null;if(running&&view==='puuha')lift()}}
+cv.addEventListener('pointerdown',e=>{seen=performance.now();e.preventDefault();down(e.pointerId,e.clientX,e.clientY,e.isPrimary)});
+addEventListener('pointermove',e=>move(e.pointerId,e.clientX,e.clientY));
+for(const n of['pointerup','pointercancel'])addEventListener(n,e=>up(e.pointerId));
+cv.addEventListener('touchstart',e=>{e.preventDefault();if(performance.now()-seen<400)return;for(const t of e.changedTouches)down('t'+t.identifier,t.clientX,t.clientY,e.touches.length===1)},{passive:false});
+cv.addEventListener('touchmove',e=>{e.preventDefault();for(const t of e.changedTouches)move('t'+t.identifier,t.clientX,t.clientY)},{passive:false});
+for(const n of['touchend','touchcancel'])cv.addEventListener(n,e=>{for(const t of e.changedTouches)up('t'+t.identifier)});
 addEventListener('keydown',e=>{if(e.key==='Escape')pause();if(e.key===' '&&!e.repeat&&running&&view==='puuha'&&['maki','kiri','vauhti','jaksa'].includes(P.k)){e.preventDefault();wake();press(W/2,H/2)}});addEventListener('keyup',e=>{if(e.key===' '&&running&&view==='puuha')lift()});addEventListener('contextmenu',e=>e.preventDefault());
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();else if(home)talli()});addEventListener('resize',size);
 
